@@ -82,7 +82,6 @@ import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon
-import org.jetbrains.compose.resources.painterResource
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.bible.BibleRef
 import com.ynotlabs.cathopedia.bible.LocalOpenBible
@@ -121,6 +120,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val PROFILE_PREF = "ordo_profile"
 private const val TEXT_SCALE_PREF = "mass_text_scale"
@@ -309,7 +309,7 @@ private fun MassHeader(
             )
             Box {
                 IconButton(onClick = { calendarMenu = true }, modifier = Modifier.size(48.dp)) {
-                    Image(painterResource(Res.drawable.mass_calendar_icon), t["screen.mass.calendar"],
+                    Image(themedPainter(Res.drawable.mass_calendar_icon), t["screen.mass.calendar"],
                         modifier = Modifier.size(38.dp))
                 }
                 DropdownMenu(expanded = calendarMenu, onDismissRequest = { calendarMenu = false }) {

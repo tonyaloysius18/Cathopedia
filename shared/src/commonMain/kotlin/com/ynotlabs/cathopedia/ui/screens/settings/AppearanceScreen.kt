@@ -53,7 +53,7 @@ import com.ynotlabs.cathopedia.resources.dark
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.light
 import com.ynotlabs.cathopedia.resources.settings_header_bg
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 @Composable
 fun AppearanceScreen(
@@ -109,7 +109,7 @@ private fun AppearanceHeader(
             .height(190.dp),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_header_bg),
+            painter = themedPainter(Res.drawable.settings_header_bg),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -325,7 +325,7 @@ private fun ThemeChoiceCard(
 
                 if (selected) {
                     Image(
-                        painter = painterResource(Res.drawable.check),
+                        painter = themedPainter(Res.drawable.check),
                         contentDescription = s.selectedDesc,
                         modifier = Modifier.size(30.dp),
                         contentScale = ContentScale.Fit,
@@ -353,7 +353,7 @@ private fun ThemeChoiceCard(
                     ThemeMode.SYSTEM -> {
                         Box(modifier = Modifier.size(68.dp)) {
                             Image(
-                                painter = painterResource(Res.drawable.light),
+                                painter = themedPainter(Res.drawable.light),
                                 contentDescription = null,
                                 modifier = Modifier
                                     .align(Alignment.TopStart)
@@ -369,7 +369,7 @@ private fun ThemeChoiceCard(
                                 )
                             }
                             Image(
-                                painter = painterResource(Res.drawable.dark),
+                                painter = themedPainter(Res.drawable.dark),
                                 contentDescription = s.themeSystem,
                                 modifier = Modifier
                                     .align(Alignment.BottomEnd)
@@ -380,7 +380,7 @@ private fun ThemeChoiceCard(
                     }
                     ThemeMode.LIGHT -> {
                         Image(
-                            painter = painterResource(Res.drawable.light),
+                            painter = themedPainter(Res.drawable.light),
                             contentDescription = s.themeLight,
                             modifier = Modifier.size(58.dp),
                             contentScale = ContentScale.Fit,
@@ -388,7 +388,7 @@ private fun ThemeChoiceCard(
                     }
                     ThemeMode.DARK -> {
                         Image(
-                            painter = painterResource(Res.drawable.dark),
+                            painter = themedPainter(Res.drawable.dark),
                             contentDescription = s.themeDark,
                             modifier = Modifier.size(58.dp),
                             contentScale = ContentScale.Fit,
@@ -453,7 +453,7 @@ private fun ThemeInfo(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Image(
-                        painter = painterResource(Res.drawable.info),
+                        painter = themedPainter(Res.drawable.info),
                         contentDescription = null,
                         modifier = Modifier.size(28.dp),
                         contentScale = ContentScale.Fit,
@@ -504,7 +504,7 @@ private fun ThemePreview(
             ),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_header_bg),
+            painter = themedPainter(Res.drawable.settings_header_bg),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.CenterEnd)
@@ -553,7 +553,7 @@ private fun ThemePreview(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
-                    painter = painterResource(Res.drawable.cathopedia_app_logo_transparent),
+                    painter = themedPainter(Res.drawable.cathopedia_app_logo_transparent),
                     contentDescription = "Cathopedia",
                     modifier = Modifier.size(54.dp),
                     contentScale = ContentScale.Fit,

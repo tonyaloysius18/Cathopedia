@@ -87,7 +87,7 @@ import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val BIBLE_ARTICLE_ID = "art.cat.bible_origin"
 private const val BIBLE_HERO_ASSET = "hub/catechism/cat_bible_hero.png"
@@ -393,7 +393,7 @@ private fun BiblePointCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Image(
-                            painter = painterResource(numberDrawable(number) ?: Res.drawable._01),
+                            painter = themedPainter(numberDrawable(number) ?: Res.drawable._01),
                             contentDescription = number.toString(),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.size(28.dp),
@@ -414,7 +414,7 @@ private fun BiblePointCard(
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(
-                            painter = painterResource(numberDrawable(number) ?: Res.drawable._01),
+                            painter = themedPainter(numberDrawable(number) ?: Res.drawable._01),
                             contentDescription = number.toString(),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.size(28.dp),
@@ -556,7 +556,7 @@ private fun BibleJourneyStep(
                     )
                 } ?: numberDrawable(step.order)?.let { numberResource ->
                     Image(
-                        painter = painterResource(numberResource),
+                        painter = themedPainter(numberResource),
                         contentDescription = step.order.toString(),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.size(44.dp),

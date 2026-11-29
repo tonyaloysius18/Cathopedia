@@ -73,7 +73,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurfaceRaised
 import com.ynotlabs.cathopedia.ui.screens.common.blockKeys
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val FRANCISCAN_FAMILY_ARTICLE_ID = "art.franciscan.family"
 
@@ -417,7 +417,7 @@ private fun FranciscanBranchCard(
                 }
 
                 Image(
-                    painter = painterResource(franciscanNumberDrawable(branch.number)),
+                    painter = themedPainter(franciscanNumberDrawable(branch.number)),
                     contentDescription = branch.number.toString(),
                     modifier = Modifier
                         .align(Alignment.TopStart)

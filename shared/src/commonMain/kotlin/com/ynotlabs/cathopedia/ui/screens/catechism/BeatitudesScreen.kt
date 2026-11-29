@@ -58,7 +58,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val BeatitudesBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val BeatitudesHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -165,7 +165,7 @@ fun BeatitudesScreen(
 @Composable
 private fun BeatitudesHeroCard() {
     Image(
-        painter = painterResource(Res.drawable.beatitudes_hero),
+        painter = themedPainter(Res.drawable.beatitudes_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -221,7 +221,7 @@ private fun BeatitudeCard(
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

@@ -119,7 +119,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.PrayerBodyText
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val FONT_SCALE_STEPS = listOf(0.85f, 1.0f, 1.15f, 1.3f, 1.45f)
 private const val DEFAULT_FONT_SCALE_INDEX = 1
@@ -198,7 +198,7 @@ fun PrayerDetailScreen(
             // Fill the entire screen with the prayer artwork
             PrayerPortraits.forPrayer(prayerId)?.let { portrait ->
                 Image(
-                    painter = painterResource(portrait),
+                    painter = themedPainter(portrait),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
@@ -280,7 +280,7 @@ fun PrayerDetailScreen(
                         modifier = Modifier.size(48.dp)
                     ) {
                         Image(
-                            painter = painterResource(Res.drawable.prayer_category_favorites),
+                            painter = themedPainter(Res.drawable.prayer_category_favorites),
                             contentDescription = if (isFavorite) s.detailRemoveFromFavorites else s.detailSaveToFavorites,
                             modifier = Modifier.size(38.dp),
                             alpha = if (isFavorite) 1f else 0.4f
@@ -377,7 +377,7 @@ private fun PrayerReadingContent(
                 Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                     sectionImage?.let { image ->
                         Image(
-                            painter = painterResource(image),
+                            painter = themedPainter(image),
                             contentDescription = section.title,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
@@ -446,7 +446,7 @@ private fun SacredPrayerHeader(
         when (icon) {
             is CategoryIcon.Resource -> {
                 Image(
-                    painter = painterResource(icon.res),
+                    painter = themedPainter(icon.res),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(70.dp),

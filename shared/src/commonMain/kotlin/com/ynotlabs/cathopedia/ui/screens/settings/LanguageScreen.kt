@@ -50,7 +50,7 @@ import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.check
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.settings_header_bg
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private data class SettingsLanguageOption(
     val code: String,
@@ -119,7 +119,7 @@ private fun SettingsLanguageHero(
             .height(190.dp),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_header_bg),
+            painter = themedPainter(Res.drawable.settings_header_bg),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -312,7 +312,7 @@ private fun SettingsLanguageRow(
         when {
             selected -> {
                 Image(
-                    painter = painterResource(Res.drawable.check),
+                    painter = themedPainter(Res.drawable.check),
                     contentDescription = s.selectedDesc,
                     modifier = Modifier.size(31.dp),
                     contentScale = ContentScale.Fit,
@@ -357,7 +357,7 @@ private fun LanguageInfoCard() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Image(
-                painter = painterResource(Res.drawable.info),
+                painter = themedPainter(Res.drawable.info),
                 contentDescription = null,
                 modifier = Modifier.size(34.dp),
                 contentScale = ContentScale.Fit,

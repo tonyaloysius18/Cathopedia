@@ -62,7 +62,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val FruitsBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val FruitsHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -192,7 +192,7 @@ fun FruitsOfHolySpiritScreen(
 @Composable
 private fun FruitsHeroCard() {
     Image(
-        painter = painterResource(Res.drawable.fruits_holy_spirit_hero),
+        painter = themedPainter(Res.drawable.fruits_holy_spirit_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -244,7 +244,7 @@ private fun FruitCard(number: Int, title: String, body: String) {
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

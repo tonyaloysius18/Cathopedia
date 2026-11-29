@@ -309,16 +309,15 @@ private fun DailyReadingsCard(
         runCatching { fullReadingsUrl(LocalDate.parse(value)) }.getOrNull()
     }
     val shape = RoundedCornerShape(24.dp)
-    // The border takes the colour of the day's Mass (violet in Advent, rose on Gaudete Sunday…).
-    val liturgicalAccent = LocalLiturgicalAccent.current
+    // Gold in every season, like the other Home cards; only the app's accent follows the calendar.
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
             .background(HomeSurface)
             .border(
-                width = 2.dp,
-                color = liturgicalAccent.copy(alpha = 0.8f),
+                width = 1.5.dp,
+                color = HomeGold.copy(alpha = 0.7f),
                 shape = shape,
             ),
     ) {

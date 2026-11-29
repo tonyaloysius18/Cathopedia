@@ -61,7 +61,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val VirtuesBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val VirtuesHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -171,7 +171,7 @@ fun VirtuesScreen(
 @Composable
 private fun VirtuesHeroCard() {
     Image(
-        painter = painterResource(Res.drawable.virtues_hero),
+        painter = themedPainter(Res.drawable.virtues_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -228,7 +228,7 @@ private fun VirtueCard(
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

@@ -5,6 +5,13 @@
 # Skip in an emergency:   git push --no-verify
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
+# The news feed needs only the standard library, so it runs even without jsonschema.
+if ! out=$(python3 tools/validate_news.py 2>&1); then
+    echo "$out" | grep -E '^ERROR' >&2
+    echo "pre-push: the Catholic News feed failed validation (every item needs an image); push stopped." >&2
+    exit 1
+fi
+
 if ! python3 -c "import jsonschema" 2>/dev/null; then
     echo "pre-push: python package 'jsonschema' is missing (pip3 install jsonschema); skipping the hub content check." >&2
     exit 0

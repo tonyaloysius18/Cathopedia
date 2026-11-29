@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-23T12:00:00Z",
+  "updated": "2026-11-25T22:00:00Z",
   "items": [
     {
       "id": "wyd-seoul-2027",
@@ -1356,7 +1356,10 @@
       "start": null,
       "end": null,
       "expires": "2026-12-21",
-      "image": null,
+      "image": "images/decrees-saint-zdenka-blesseds-2026-11.webp",
+      "imageAuthor": "Jerzy Opioła",
+      "imageLicense": "CC BY-SA 3.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Zdenka_Schelingov%C3%A1_MF2.jpg",
       "source": "Vatican News",
       "url": {
         "en": "https://www.vaticannews.va/en/pope/news/2026-11/decrees-issued-paving-way-for-a-new-saint-and-56-blesseds.html"
@@ -1415,7 +1418,10 @@
       "start": "2026-12-07",
       "end": null,
       "expires": "2026-12-10",
-      "image": null,
+      "image": "images/vatican-christmas-tree-lighting-2026-12.webp",
+      "imageAuthor": "Cruz.croce",
+      "imageLicense": "CC0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:VatikanBor2024_(7).jpg",
       "source": "Vatican News",
       "url": {
         "en": "https://www.vaticannews.va/en/vatican-city/news/2026-11/vatican-christmas-tree-gubbio-st-francis-children-nativity-scene.html"

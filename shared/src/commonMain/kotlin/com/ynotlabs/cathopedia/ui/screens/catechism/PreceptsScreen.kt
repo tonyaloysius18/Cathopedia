@@ -58,7 +58,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val PreceptsBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val PreceptsHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -173,7 +173,7 @@ fun PreceptsScreen(
 @Composable
 private fun PreceptsHeroCard() {
     Image(
-        painter = painterResource(Res.drawable.precepts_observance_hero),
+        painter = themedPainter(Res.drawable.precepts_observance_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -252,7 +252,7 @@ private fun PreceptCard(
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

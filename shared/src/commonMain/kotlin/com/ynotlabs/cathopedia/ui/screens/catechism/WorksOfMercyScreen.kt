@@ -58,7 +58,7 @@ import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val MercyBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val MercyHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -187,7 +187,7 @@ fun WorksOfMercyScreen(
 @Composable
 private fun MercyHeroCard() {
     Image(
-        painter = painterResource(Res.drawable.works_of_mercy_hero),
+        painter = themedPainter(Res.drawable.works_of_mercy_hero),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -266,7 +266,7 @@ private fun MercyCard(
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

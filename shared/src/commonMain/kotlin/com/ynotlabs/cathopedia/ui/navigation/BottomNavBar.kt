@@ -33,7 +33,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import com.ynotlabs.cathopedia.ui.theme.LocalLiturgicalAccent
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -51,7 +50,7 @@ import com.ynotlabs.cathopedia.resources.nav_prayers
 import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.resources.nav_settings
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 @Composable
 fun BottomNavBar(
@@ -65,8 +64,8 @@ fun BottomNavBar(
 
     val isLightMode = !LocalIsDarkTheme.current
     val accentColor = MaterialTheme.colorScheme.primary
-    // The selected tab glows in the colour of the day's Mass; the bar itself stays gold.
-    val selectionColor = LocalLiturgicalAccent.current
+    // The selected tab stays gold in every season; only the rest of the theme follows the day's Mass.
+    val selectionColor = accentColor
     val barBackgroundColor = if (isLightMode) {
         MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.97f)
     } else {
@@ -276,7 +275,7 @@ fun BottomNavBar(
                     center = Offset(centerX, bubbleCenterY),
                 )
 
-                // Rim in the day's liturgical colour around the raised active circle.
+                // Bright gold rim around the raised active circle.
                 drawCircle(
                     color = selectionColor.copy(alpha = 0.82f * bubbleAlpha),
                     radius = bubbleRadius + 1.5.dp.toPx(),
@@ -345,7 +344,7 @@ fun BottomNavBar(
                         },
                     ) {
                         Image(
-                            painter = painterResource(bottomNavIcon(tab)),
+                            painter = themedPainter(bottomNavIcon(tab)),
                             contentDescription = tabLabel(tab, LocalStrings.current),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.size(iconSize),
@@ -366,8 +365,8 @@ fun FloatingSearchButton(
     val s = LocalStrings.current
     val isLightMode = !LocalIsDarkTheme.current
     val accentColor = MaterialTheme.colorScheme.primary
-    // The selected tab glows in the colour of the day's Mass; the bar itself stays gold.
-    val selectionColor = LocalLiturgicalAccent.current
+    // The selected tab stays gold in every season; only the rest of the theme follows the day's Mass.
+    val selectionColor = accentColor
     val barBackgroundColor = if (isLightMode) {
         MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.97f)
     } else {
@@ -413,7 +412,7 @@ fun FloatingSearchButton(
         }
 
         Image(
-            painter = painterResource(Res.drawable.nav_search),
+            painter = themedPainter(Res.drawable.nav_search),
             contentDescription = s.searchDesc,
             contentScale = ContentScale.Fit,
             modifier = Modifier.size(44.dp),

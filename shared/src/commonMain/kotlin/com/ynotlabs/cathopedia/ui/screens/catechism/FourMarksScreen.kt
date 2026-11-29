@@ -68,7 +68,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 
 private const val FOUR_MARKS_ARTICLE_ID = "art.cat.four_marks"
@@ -247,7 +247,7 @@ private fun MarkIllustrationCard(
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(illustration),
+                painter = themedPainter(illustration),
                 contentDescription = contentDescription,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(104.dp),
@@ -294,7 +294,7 @@ private fun MarkTierCard(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Image(
-                        painter = painterResource(markNumber(mark.ordinal)),
+                        painter = themedPainter(markNumber(mark.ordinal)),
                         contentDescription = mark.ordinal.toString(),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.size(24.dp),

@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.allDrawableResources
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 /**
  * Resolves a hub content `asset` path (e.g. `"hub/holy_see/vatican_city_plan.svg"`, see
@@ -18,5 +18,5 @@ fun hubAssetPainter(assetPath: String?): Painter? {
     if (assetPath.isNullOrBlank()) return null
     val key = assetPath.substringAfterLast('/').substringBeforeLast('.')
     val resource = Res.allDrawableResources[key] ?: return null
-    return painterResource(resource)
+    return themedPainter(resource)
 }

@@ -67,7 +67,6 @@ import com.ynotlabs.cathopedia.model.HubSummary
 import com.ynotlabs.cathopedia.ui.displayName
 import com.ynotlabs.cathopedia.ui.label
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.explore_apostles
 import com.ynotlabs.cathopedia.resources.explore_churches
@@ -100,6 +99,7 @@ import com.ynotlabs.cathopedia.resources.explore_holymass
 import com.ynotlabs.cathopedia.resources.holy_mass_icon
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon
 import com.ynotlabs.cathopedia.resources.religious_order_icon
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 /** Everything the Explore screen loads once: the hub cards and the per-type tile counts. */
 data class ExploreData(
@@ -364,7 +364,7 @@ private fun ExploreHero(
                 .height(128.dp),
         ) {
             Image(
-                painter = painterResource(Res.drawable.explore_bg),
+                painter = themedPainter(Res.drawable.explore_bg),
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -588,7 +588,7 @@ private fun VestmentsSectionCard(
         Box(Modifier.fillMaxSize()) {
 
             Image(
-                painter = painterResource(Res.drawable.explore_vestments),
+                painter = themedPainter(Res.drawable.explore_vestments),
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
@@ -602,7 +602,7 @@ private fun VestmentsSectionCard(
             )
 
             Image(
-                painter = painterResource(Res.drawable.liturgical_vestments_icon),
+                painter = themedPainter(Res.drawable.liturgical_vestments_icon),
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.TopStart)
@@ -879,7 +879,7 @@ private fun PortraitHubExploreCard(
     ) {
         Box(Modifier.fillMaxSize()) {
             Image(
-                painter = painterResource(artwork),
+                painter = themedPainter(artwork),
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
@@ -892,7 +892,7 @@ private fun PortraitHubExploreCard(
 
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.TopStart)
@@ -998,7 +998,7 @@ private fun ArtExploreCard(
                 .height(140.dp)
         ) {
             Image(
-                painter = painterResource(artwork),
+                painter = themedPainter(artwork),
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
@@ -1011,7 +1011,7 @@ private fun ArtExploreCard(
 
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.TopStart)
@@ -1122,16 +1122,16 @@ private fun CategoryArtwork(
     alignment: Alignment = Alignment.Center,
 ) {
     val painter = when (type) {
-        ContentType.SAINT -> painterResource(Res.drawable.explore_saints)
-        ContentType.POPE -> painterResource(Res.drawable.explore_popes)
-        ContentType.APOSTLE -> painterResource(Res.drawable.explore_apostles)
-        ContentType.CHURCH -> painterResource(Res.drawable.explore_churches)
-        ContentType.APPARITION -> painterResource(Res.drawable.explore_marian)
-        ContentType.MIRACLE -> painterResource(Res.drawable.explore_eucharistic)
-        ContentType.FEAST -> painterResource(Res.drawable.explore_feasts)
+        ContentType.SAINT -> themedPainter(Res.drawable.explore_saints)
+        ContentType.POPE -> themedPainter(Res.drawable.explore_popes)
+        ContentType.APOSTLE -> themedPainter(Res.drawable.explore_apostles)
+        ContentType.CHURCH -> themedPainter(Res.drawable.explore_churches)
+        ContentType.APPARITION -> themedPainter(Res.drawable.explore_marian)
+        ContentType.MIRACLE -> themedPainter(Res.drawable.explore_eucharistic)
+        ContentType.FEAST -> themedPainter(Res.drawable.explore_feasts)
         // Papal documents are reached through the Holy See hub, never an Explore
         // tile, so this branch exists only to keep the when exhaustive.
-        ContentType.DOCUMENT -> painterResource(Res.drawable.explore_holy_see)
+        ContentType.DOCUMENT -> themedPainter(Res.drawable.explore_holy_see)
     }
 
     Image(
@@ -1152,14 +1152,14 @@ private fun CategoryGlyph(
 ) {
     val s = LocalStrings.current
     val iconPainter = when (type) {
-        ContentType.SAINT -> painterResource(Res.drawable.saints_icon)
-        ContentType.POPE -> painterResource(Res.drawable.popes_icon)
-        ContentType.APOSTLE -> painterResource(Res.drawable.apostles_icon)
-        ContentType.CHURCH -> painterResource(Res.drawable.churches_shrines_icon)
-        ContentType.APPARITION -> painterResource(Res.drawable.marian_apparitions_icon)
-        ContentType.MIRACLE -> painterResource(Res.drawable.eucharistic_miracles_icon)
-        ContentType.FEAST -> painterResource(Res.drawable.liturgical_feasts_icon)
-        ContentType.DOCUMENT -> painterResource(Res.drawable.holy_see_icon)
+        ContentType.SAINT -> themedPainter(Res.drawable.saints_icon)
+        ContentType.POPE -> themedPainter(Res.drawable.popes_icon)
+        ContentType.APOSTLE -> themedPainter(Res.drawable.apostles_icon)
+        ContentType.CHURCH -> themedPainter(Res.drawable.churches_shrines_icon)
+        ContentType.APPARITION -> themedPainter(Res.drawable.marian_apparitions_icon)
+        ContentType.MIRACLE -> themedPainter(Res.drawable.eucharistic_miracles_icon)
+        ContentType.FEAST -> themedPainter(Res.drawable.liturgical_feasts_icon)
+        ContentType.DOCUMENT -> themedPainter(Res.drawable.holy_see_icon)
     }
 
     Image(

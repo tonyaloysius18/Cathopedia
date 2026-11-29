@@ -53,11 +53,11 @@ import com.ynotlabs.cathopedia.resources.ic_notification
 import com.ynotlabs.cathopedia.ui.theme.ThemeMode
 import com.ynotlabs.cathopedia.ui.theme.label
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
 import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.resources.settings_header_bg
 import com.ynotlabs.cathopedia.resources.settings_quote_bg
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 
 @Composable
@@ -202,7 +202,7 @@ private fun SettingsHero() {
             .height(160.dp),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_header_bg),
+            painter = themedPainter(Res.drawable.settings_header_bg),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -352,7 +352,7 @@ private fun PremiumSettingsRow(
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(icon),
+                painter = themedPainter(icon),
                 contentDescription = null,
                 modifier = Modifier.size(35.dp),
                 contentScale = ContentScale.Fit,
@@ -499,7 +499,7 @@ private fun InspirationCard() {
             ),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_quote_bg),
+            painter = themedPainter(Res.drawable.settings_quote_bg),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

@@ -45,7 +45,7 @@ import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.settings_header_bg
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 @Composable
 fun NotificationsScreen(
@@ -99,7 +99,7 @@ private fun NotificationsHeader(
             .height(190.dp),
     ) {
         Image(
-            painter = painterResource(Res.drawable.settings_header_bg),
+            painter = themedPainter(Res.drawable.settings_header_bg),
             contentDescription = null,
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -258,7 +258,7 @@ private fun NotificationsInfoCard(text: String) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Image(
-                painter = painterResource(Res.drawable.info),
+                painter = themedPainter(Res.drawable.info),
                 contentDescription = null,
                 modifier = Modifier.size(34.dp),
                 contentScale = ContentScale.Fit,

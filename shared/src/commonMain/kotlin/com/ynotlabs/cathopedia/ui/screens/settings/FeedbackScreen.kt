@@ -82,7 +82,7 @@ import com.ynotlabs.cathopedia.resources.ic_check
 import com.preat.peekaboo.image.picker.SelectionMode
 import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
 import kotlinx.coroutines.launch
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val FeedbackMessageLimit = 1000
 private const val FeedbackImageLimit = 3
@@ -641,7 +641,7 @@ private fun FeedbackSuccess(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                painter = painterResource(Res.drawable.ic_check),
+                painter = themedPainter(Res.drawable.ic_check),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(38.dp),

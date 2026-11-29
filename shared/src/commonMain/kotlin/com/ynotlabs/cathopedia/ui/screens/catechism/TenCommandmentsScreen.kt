@@ -68,7 +68,7 @@ import com.ynotlabs.cathopedia.resources.*
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val CommandmentsBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val CommandmentsHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -238,7 +238,7 @@ private fun CommandmentsHeroCard(caption: String) {
             .border(1.dp, CardBorder, RoundedCornerShape(22.dp)),
     ) {
         Image(
-            painter = painterResource(Res.drawable.ten_commandments_hero),
+            painter = themedPainter(Res.drawable.ten_commandments_hero),
             contentDescription = caption,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
@@ -326,7 +326,7 @@ private fun CommandmentCard(
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(52.dp)
                 )

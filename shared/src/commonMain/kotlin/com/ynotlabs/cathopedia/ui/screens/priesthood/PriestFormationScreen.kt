@@ -74,7 +74,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.screens.common.WrappedImageTitleBody
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val FORMATION_ARTICLE_ID = "art.priesthood.formation"
 
@@ -303,7 +303,7 @@ private fun StepRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    painter = painterResource(formationNumberDrawable(number)),
+                    painter = themedPainter(formationNumberDrawable(number)),
                     contentDescription = number.toString(),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize(),

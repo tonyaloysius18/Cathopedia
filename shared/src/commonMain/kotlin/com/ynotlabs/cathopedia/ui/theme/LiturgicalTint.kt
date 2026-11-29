@@ -66,5 +66,26 @@ object LiturgicalTint {
     }
 }
 
+/**
+ * Light theme: the parchment keeps its warmth but takes a faint wash of the day's chasuble fabric,
+ * so the whole page reads green, violet, rose… rather than only the borders.
+ */
+fun Color.liturgicalWash(amount: Float = 0.07f): Color {
+    val fabric = when (LiturgicalTint.color) {
+        LiturgicalColor.GREEN -> Color(0xFF084C12)
+        LiturgicalColor.VIOLET -> Color(0xFF520658)
+        LiturgicalColor.ROSE -> Color(0xFFE15661)
+        LiturgicalColor.RED -> Color(0xFFA2060B)
+        LiturgicalColor.WHITE -> Color(0xFFE0D8D0)
+        LiturgicalColor.GOLD -> Color(0xFFD18D1D)
+    }
+    return Color(
+        red + (fabric.red - red) * amount,
+        green + (fabric.green - green) * amount,
+        blue + (fabric.blue - blue) * amount,
+        alpha,
+    )
+}
+
 /** This colour in the day's liturgical tint (unchanged unless it is one of the app's greens). */
 fun Color.liturgical(): Color = LiturgicalTint.shift(this)

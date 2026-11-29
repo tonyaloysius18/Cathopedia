@@ -31,8 +31,8 @@ val DarkGoldBright = Color(0xFFDDBF5F)
 val DarkLine = Color(0x1FEFE7D6) // rgba(239,231,214,.12)
 
 // Light — "the manuscript"
-val LightBackground = Color(0xFFF4EDDD)
-val LightSurface = Color(0xFFFBF6EA)
+val LightBackground: Color get() = Color(0xFFF4EDDD).liturgicalWash(0.08f)
+val LightSurface: Color get() = Color(0xFFFBF6EA).liturgicalWash(0.05f)
 val LightText = Color(0xFF1E1A14)
 val LightTextMuted = Color(0xFF5C5445)
 // MetallicGold on parchment lands ~1.8:1 — fails. Same hue/saturation, darkened
@@ -44,7 +44,7 @@ val LightGreenDeep: Color get() = Color(0xFF1F4034).liturgical()
 // slightly more saturated parchment for the pill, with the active bubble
 // popping lighter than both — the reverse relationship of dark mode, but the
 // same rule: the bubble is always the lightest, most prominent element.
-val LightPillSurface = Color(0xFFECE0C4)
+val LightPillSurface: Color get() = Color(0xFFECE0C4).liturgicalWash(0.10f)
 val LightPillBubble = Color(0xFFFFFDF7)
 
 // Entity-category accent colours (both modes) — the chip/card colour-coding

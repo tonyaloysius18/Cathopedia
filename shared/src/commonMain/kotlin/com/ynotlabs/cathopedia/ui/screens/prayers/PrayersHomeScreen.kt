@@ -98,7 +98,7 @@ import com.ynotlabs.cathopedia.resources.rosary_background
 import com.ynotlabs.cathopedia.resources.way_of_the_cross_background
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val SEARCH_DEBOUNCE_MS = 300L
 private const val HOLY_ROSARY_ID = "holy-rosary"
@@ -463,7 +463,7 @@ private fun RosaryHeroCard(
         // Same text protection as the Explore cards: the artwork is blurred and
         // faded into the card colour under the text, sharp only on the right.
         HeroArtworkLayers(
-            painter = painterResource(Res.drawable.rosary_background),
+            painter = themedPainter(Res.drawable.rosary_background),
             tint = MarianBlueDeep,
             shape = shape,
         )
@@ -559,7 +559,7 @@ private fun WayOfTheCrossCard(onClick: () -> Unit) {
         // Same text protection as the Explore cards: the artwork is blurred and
         // faded into the card colour under the text, sharp only on the right.
         HeroArtworkLayers(
-            painter = painterResource(Res.drawable.way_of_the_cross_background),
+            painter = themedPainter(Res.drawable.way_of_the_cross_background),
             tint = PassionRedDeep,
             shape = shape,
         )
@@ -728,7 +728,7 @@ private fun QuickPrayerTile(
         when (icon) {
             is CategoryIcon.Resource -> {
                 Image(
-                    painter = painterResource(icon.res),
+                    painter = themedPainter(icon.res),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(42.dp),
@@ -853,7 +853,7 @@ private fun PremiumPrayerRow(
         when (icon) {
             is CategoryIcon.Resource -> {
                 Image(
-                    painter = painterResource(icon.res),
+                    painter = themedPainter(icon.res),
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.size(54.dp),

@@ -65,7 +65,7 @@ import com.ynotlabs.cathopedia.resources.*
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val GiftsBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val GiftsHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -206,7 +206,7 @@ fun GiftsOfHolySpiritScreen(
 @Composable
 private fun GiftsHeroCard(description: String) {
     Image(
-        painter = painterResource(Res.drawable.gifts_holy_spirit_hero),
+        painter = themedPainter(Res.drawable.gifts_holy_spirit_hero),
         contentDescription = description,
         contentScale = ContentScale.Crop,
         modifier = Modifier
@@ -282,7 +282,7 @@ private fun GiftCard(number: Int, title: String, body: String) {
         ) {
             if (icon != null) {
                 Image(
-                    painter = painterResource(icon),
+                    painter = themedPainter(icon),
                     contentDescription = null,
                     modifier = Modifier.size(54.dp)
                 )

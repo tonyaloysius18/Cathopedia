@@ -142,7 +142,6 @@ import com.ynotlabs.cathopedia.model.HubArticleDetail
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.nav_search
@@ -163,6 +162,7 @@ import com.ynotlabs.cathopedia.resources._14
 import com.ynotlabs.cathopedia.resources._15
 import kotlin.math.abs
 import kotlin.math.min
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val SymbolCardSurface: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
 private val SymbolCardGold: Color @Composable get() = MaterialTheme.colorScheme.primary
@@ -1329,7 +1329,7 @@ private fun OrdersHeaderRow(
                 )
             } else {
                 Image(
-                    painter = painterResource(Res.drawable.nav_search),
+                    painter = themedPainter(Res.drawable.nav_search),
                     contentDescription = LocalStrings.current.searchDesc,
                     modifier = Modifier.size(22.dp),
                     contentScale = ContentScale.Fit,
@@ -1359,7 +1359,7 @@ private fun OrderSearchField(
         singleLine = true,
         leadingIcon = {
             Image(
-                painter = painterResource(Res.drawable.nav_search),
+                painter = themedPainter(Res.drawable.nav_search),
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
                 contentScale = ContentScale.Fit,
@@ -2221,7 +2221,7 @@ internal fun BlockView(
 
                             if (useNumberIcon) {
                                 Image(
-                                    painter = painterResource(numberDrawable(numberToUse)),
+                                    painter = themedPainter(numberDrawable(numberToUse)),
                                     contentDescription = numberToUse.toString(),
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier.size(28.dp),

@@ -161,7 +161,7 @@ import com.ynotlabs.cathopedia.ui.theme.PopeMuted
 import com.ynotlabs.cathopedia.ui.theme.PopeSurfaceElevated
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
-import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val DetailBg: Color @Composable get() = if (!LocalIsDarkTheme.current) MaterialTheme.colorScheme.background else if (LocalMarianTheme.current) MarianBg else if (LocalFeastTheme.current) FeastBg else if (LocalPopeTheme.current) PopeBg else if (LocalApostleTheme.current) ApostleBg else if (LocalMiracleTheme.current) MiracleBg else if (LocalChurchTheme.current) ChurchBg else MaterialTheme.colorScheme.background
 private val DetailSurface: Color @Composable get() = if (!LocalIsDarkTheme.current) MaterialTheme.colorScheme.surfaceContainerHigh else if (LocalMarianTheme.current) MarianCard else if (LocalFeastTheme.current) FeastCard else if (LocalPopeTheme.current) PopeCard else if (LocalApostleTheme.current) ApostleCard else if (LocalMiracleTheme.current) MiracleCard else if (LocalChurchTheme.current) ChurchCard else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -512,7 +512,7 @@ private fun DetailHero(
                 .clickable(enabled = canOpenFullImage, onClick = onImageClick),
         ) {
             Image(
-                painter = painterResource(portrait),
+                painter = themedPainter(portrait),
                 contentDescription = data.name,
                 contentScale = ContentScale.Crop,
                 alignment = Alignment.TopCenter,
@@ -551,7 +551,7 @@ private fun DetailHero(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 IconButton(onClick = onBookmark, modifier = Modifier.size(48.dp)) {
                     Image(
-                        painter = painterResource(Res.drawable.prayer_category_favorites),
+                        painter = themedPainter(Res.drawable.prayer_category_favorites),
                         contentDescription = if (bookmarked) s.detailRemoveFromFavorites else s.detailSaveToFavorites,
                         modifier = Modifier.size(28.dp),
                         alpha = if (bookmarked) 1f else 0.4f
@@ -686,7 +686,7 @@ private fun DetailActionBar(
                 label = if (bookmarked) s.detailSaved else s.detailSave,
                 icon = {
                     Image(
-                        painter = painterResource(Res.drawable.prayer_category_favorites),
+                        painter = themedPainter(Res.drawable.prayer_category_favorites),
                         contentDescription = null,
                         modifier = Modifier.size(23.dp),
                         alpha = if (bookmarked) 1f else 0.4f
@@ -948,7 +948,7 @@ private fun ImageGalleryCard(
                                     .clickable { lightboxIndex = index },
                             ) {
                                 Image(
-                                    painter = painterResource(image.image),
+                                    painter = themedPainter(image.image),
                                     contentDescription = image.captionFor(LocalScreenText.current),
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier.fillMaxSize(),
@@ -996,7 +996,7 @@ private fun GalleryLightbox(
         startIndex = startIndex,
         title = title,
         captionForPage = { page -> images[page].captionFor(screenText) },
-        painterForPage = { page -> painterResource(images[page].image) },
+        painterForPage = { page -> themedPainter(images[page].image) },
         onDismiss = onDismiss,
     )
 }
@@ -1109,7 +1109,7 @@ private fun CoatOfArmsSection(popeId: String) {
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(coatOfArms),
+            painter = themedPainter(coatOfArms),
             contentDescription = s.detailCoatOfArmsTitle,
             contentScale = ContentScale.Fit,
             modifier = Modifier.fillMaxHeight(),
@@ -1234,7 +1234,7 @@ private fun FactCard(
             contentAlignment = Alignment.Center,
         ) {
             Image(
-                painter = painterResource(icon),
+                painter = themedPainter(icon),
                 contentDescription = null,
                 modifier = Modifier.size(29.dp),
                 contentScale = ContentScale.Fit,
@@ -1305,7 +1305,7 @@ private fun ConnectedChips(
                         },
                         leadingIcon = {
                             Image(
-                                painter = painterResource(connectedIcon(resolved.item.type)),
+                                painter = themedPainter(connectedIcon(resolved.item.type)),
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp),
                                 contentScale = ContentScale.Fit,
@@ -1393,7 +1393,7 @@ private fun SourceCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    painter = painterResource(Res.drawable.source_globe_book),
+                    painter = themedPainter(Res.drawable.source_globe_book),
                     contentDescription = s.detailSourceTitle,
                     modifier = Modifier.size(32.dp),
                     contentScale = ContentScale.Fit,
@@ -1480,7 +1480,7 @@ private fun CompactNoPortraitHeader(
 
             IconButton(onClick = onBookmark, modifier = Modifier.size(48.dp)) {
                 Image(
-                    painter = painterResource(Res.drawable.prayer_category_favorites),
+                    painter = themedPainter(Res.drawable.prayer_category_favorites),
                     contentDescription = if (bookmarked) s.detailRemoveFromFavorites else s.detailSaveToFavorites,
                     modifier = Modifier.size(28.dp),
                     alpha = if (bookmarked) 1f else 0.4f
@@ -1508,7 +1508,7 @@ private fun PortraitLightbox(
                 .background(Color(0xFF030605)),
         ) {
             Image(
-                painter = painterResource(image),
+                painter = themedPainter(image),
                 contentDescription = title,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
