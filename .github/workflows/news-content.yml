@@ -1,0 +1,26 @@
+name: Catholic News feed validation
+
+on:
+  push:
+    paths:
+      - "shared/src/commonMain/composeResources/files/news/**"
+      - "tools/validate_news.py"
+  pull_request:
+    paths:
+      - "shared/src/commonMain/composeResources/files/news/**"
+      - "tools/validate_news.py"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Every item needs an image (or an official badge) with its credit, and
+      # text in all 9 languages.
+      - name: Validate news.json
+        run: python tools/validate_news.py
