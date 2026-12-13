@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "A imposição e a medalha-escapulário",
     "scapular.enrolment.text": "O escapulário de pano é recebido uma vez, em um breve rito de bênção e imposição, geralmente por um sacerdote; um escapulário gasto é simplesmente substituído por um novo. Cinco desses escapulários — o marrom, o branco, o vermelho, o azul e o preto — são muitas vezes unidos em um só par de cordões como o escapulário quíntuplo. Desde 1910, por permissão de São Pio X, quem já recebeu a imposição pode usar em seu lugar uma medalha-escapulário, com o Sagrado Coração de Jesus de um lado e Nossa Senhora do outro.",
     "scapular.remember.title": "Lembre-se",
-    "scapular.remember.text": "O escapulário não é um amuleto mágico, e usá-lo não garante nada por si só. É um sacramental: um sinal visível de devoção cristã que compromete quem o usa com a oração, a fé e uma vida de conversão. Toda a sua finalidade é aproximar-nos de Cristo."
+    "scapular.remember.text": "O escapulário não é um amuleto mágico, e usá-lo não garante nada por si só. É um sacramental: um sinal visível de devoção cristã que compromete quem o usa com a oração, a fé e uma vida de conversão. Toda a sua finalidade é aproximar-nos de Cristo.",
+    "sec.symbols.magi_gifts.title": "Os presentes dos Magos",
+    "sec.symbols.magi_gifts.summary": "Ouro, incenso e mirra: o que os três presentes dizem do Menino.",
+    "art.symbols.magi_gifts.title": "Ouro, incenso e mirra",
+    "art.symbols.magi_gifts.lead": "Três presentes que dizem quem é o Menino e o que veio fazer.",
+    "art.symbols.magi_gifts.intro": "São Mateus conta que os Magos entraram na casa, viram o Menino com Maria, sua mãe, prostraram-se e adoraram-no, e ofereceram-lhe ouro, incenso e mirra (Mt 2, 11). Eram presentes preciosos, e desde sempre os cristãos leram neles um sentido sobre o próprio Cristo.",
+    "sym.magi_gold.name": "O ouro — Cristo Rei",
+    "sym.magi_gold.desc": "O ouro é o presente para um rei. Embora nascido num estábulo, o Menino é o Rei prometido cujo reino não terá fim (Lc 1, 32-33).",
+    "sym.magi_frankincense.name": "O incenso — Cristo é Deus",
+    "sym.magi_frankincense.desc": "O incenso queima-se no culto a Deus (Ex 30, 34-38). Oferecido ao Menino, confessa que Ele é Deus e digno de adoração.",
+    "sym.magi_myrrh.name": "A mirra — Cristo morrerá por nós",
+    "sym.magi_myrrh.desc": "A mirra servia para preparar os mortos para a sepultura. Anuncia a sua Paixão: Nicodemos levou mirra e aloés para sepultar Jesus (Jo 19, 39).",
+    "art.symbols.magi_gifts.source.title": "De onde vêm estes significados",
+    "art.symbols.magi_gifts.source.body": "O Evangelho não explica os presentes. O seu sentido vem dos Padres da Igreja: no século II, Santo Ireneu escreveu que os Magos ofereceram mirra porque Ele havia de morrer e ser sepultado, ouro porque era Rei, e incenso porque era Deus.",
+    "art.symbols.magi_gifts.prophecy.title": "Anunciados pelos profetas",
+    "art.symbols.magi_gifts.prophecy.body": "Isaías viu as nações virem a Jerusalém trazendo «ouro e incenso» (Is 60, 6), e o salmo canta os reis que trazem presentes e se prostram diante do Messias (Sl 72, 10-11). A Igreja canta ambos na Epifania.",
+    "art.symbols.magi_gifts.quote": "Entraram na casa, viram o Menino com Maria, sua Mãe, e, prostrando-se diante d’Ele, adoraram-n’O. Depois, abrindo os seus tesouros, ofereceram-Lhe presentes: ouro, incenso e mirra.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2, 11"
   }
 }

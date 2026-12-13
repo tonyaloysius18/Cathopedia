@@ -21,7 +21,7 @@
       "titleKey": "cat.creed.title",
       "summaryKey": "cat.creed.summary",
       "icon": "ic_creed",
-      "articleIds": ["art.cat.three_pillars", "art.cat.trinity", "art.cat.creeds", "art.cat.four_marks", "art.cat.last_things", "art.cat.angels", "art.cat.reverence", "art.cat.relics", "art.cat.images", "art.cat.crowned", "art.cat.stigmata"]
+      "articleIds": ["art.cat.three_pillars", "art.cat.trinity", "art.cat.creeds", "art.cat.four_marks", "art.cat.founded", "art.cat.last_things", "art.cat.angels", "art.cat.exorcism", "art.cat.reverence", "art.cat.relics", "art.cat.images", "art.cat.crowned", "art.cat.stigmata"]
     },
     {
       "id": "cat.scripture",
@@ -53,7 +53,7 @@
       "summaryKey": "cat.confession.summary",
       "icon": "ic_confessional",
       "stepperId": "cat.step.confession",
-      "articleIds": ["art.cat.confession_prayers"]
+      "articleIds": ["art.cat.confession_prayers", "art.cat.mortal_venial"]
     },
     {
       "id": "cat.commandments",
@@ -142,7 +142,7 @@
     {
       "id": "art.cat.images",
       "sectionId": "cat.creed",
-      "sortOrder": 9,
+      "sortOrder": 11,
       "titleKey": "art.images.title",
       "leadKey": "art.images.lead",
       "readingTimeMinutes": 4,
@@ -165,7 +165,7 @@
     {
       "id": "art.cat.crowned",
       "sectionId": "cat.creed",
-      "sortOrder": 10,
+      "sortOrder": 12,
       "titleKey": "art.crowned.title",
       "leadKey": "art.crowned.lead",
       "readingTimeMinutes": 5,
@@ -199,7 +199,7 @@
     {
       "id": "art.cat.stigmata",
       "sectionId": "cat.creed",
-      "sortOrder": 11,
+      "sortOrder": 13,
       "titleKey": "art.stigmata.title",
       "leadKey": "art.stigmata.lead",
       "readingTimeMinutes": 4,
@@ -221,11 +221,7 @@
         { "type": "quote", "textKey": "art.stigmata.quote", "attributionKey": "art.stigmata.quote.attribution" }
       ],
       "sources": [
-        {
-          "label": "Catechism of the Catholic Church, 2003 (charisms)",
-          "url": "https://www.vatican.va/archive/ENG0015/__P6X.HTM",
-          "accessed": "2026-09-29"
-        }
+        { "label": "Catechism of the Catholic Church, 2003 (charisms)", "url": "https://www.vatican.va/archive/ENG0015/__P6X.HTM", "accessed": "2026-09-29" }
       ]
     },
     {
@@ -253,7 +249,7 @@
     {
       "id": "art.cat.relics",
       "sectionId": "cat.creed",
-      "sortOrder": 8,
+      "sortOrder": 10,
       "titleKey": "art.relics.title",
       "leadKey": "art.relics.lead",
       "readingTimeMinutes": 4,
@@ -276,7 +272,7 @@
     {
       "id": "art.cat.reverence",
       "sectionId": "cat.creed",
-      "sortOrder": 7,
+      "sortOrder": 9,
       "titleKey": "art.reverence.title",
       "leadKey": "art.reverence.lead",
       "readingTimeMinutes": 4,
@@ -299,7 +295,7 @@
     {
       "id": "art.cat.angels",
       "sectionId": "cat.creed",
-      "sortOrder": 6,
+      "sortOrder": 7,
       "titleKey": "art.angels.title",
       "leadKey": "art.angels.lead",
       "readingTimeMinutes": 5,
@@ -442,7 +438,7 @@
     {
       "id": "art.cat.last_things",
       "sectionId": "cat.creed",
-      "sortOrder": 5,
+      "sortOrder": 6,
       "titleKey": "art.last.title",
       "leadKey": "art.last.lead",
       "readingTimeMinutes": 4,
@@ -517,6 +513,89 @@
           { "type": "PRAYER", "id": "veni-sancte-spiritus", "labelKey": "art.giftsprayers.ref.venisancte" },
           { "type": "PRAYER", "id": "prayer-for-the-seven-gifts", "labelKey": "art.giftsprayers.ref.seven" }
         ] }
+      ]
+    },
+    {
+      "id": "art.cat.founded",
+      "sectionId": "cat.creed",
+      "sortOrder": 5,
+      "titleKey": "art.founded.title",
+      "leadKey": "art.founded.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.founded.intro" },
+        { "type": "image", "asset": "hub/symbols/symbol_keys_of_peter.png", "license": "IN_HOUSE", "captionKey": "art.founded.keys.caption" },
+        { "type": "heading", "level": 2, "textKey": "art.founded.how.title" },
+        { "type": "list", "style": "bullet", "itemKeys": ["art.founded.how.1", "art.founded.how.2", "art.founded.how.3", "art.founded.how.4", "art.founded.how.5"] },
+        { "type": "heading", "level": 2, "textKey": "art.founded.born.title" },
+        { "type": "paragraph", "textKey": "art.founded.born.body" },
+        { "type": "heading", "level": 2, "textKey": "art.founded.peter.title" },
+        { "type": "paragraph", "textKey": "art.founded.peter.body" },
+        { "type": "callout", "tone": "info", "titleKey": "art.founded.name.title", "textKey": "art.founded.name.body" },
+        { "type": "quote", "textKey": "art.founded.quote", "attributionKey": "art.founded.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.cat.four_marks" }
+      ],
+      "sources": [
+        { "label": "Catechism of the Catholic Church, 763–767, 830, 880–882" },
+        { "label": "Second Vatican Council, Lumen gentium, 5, 18–20" },
+        { "label": "St Ignatius of Antioch, Letter to the Smyrnaeans, 8" }
+      ]
+    },
+    {
+      "id": "art.cat.exorcism",
+      "sectionId": "cat.creed",
+      "sortOrder": 8,
+      "titleKey": "art.exorcism.title",
+      "leadKey": "art.exorcism.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.exorcism.intro" },
+        { "type": "image", "asset": "hub/catechism/cat_exorcism_minor.png", "license": "IN_HOUSE", "captionKey": "art.exorcism.minor.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.exorcism.minor.title", "textKey": "art.exorcism.minor.body" },
+        { "type": "image", "asset": "hub/catechism/cat_exorcism_major.png", "license": "IN_HOUSE", "captionKey": "art.exorcism.major.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.exorcism.major.title", "textKey": "art.exorcism.major.body" },
+        { "type": "callout", "tone": "warning", "titleKey": "art.exorcism.illness.title", "textKey": "art.exorcism.illness.body" },
+        { "type": "heading", "level": 2, "textKey": "art.exorcism.glance.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.exorcism.g.minor", "valueKey": "art.exorcism.g.minor.value" }, { "labelKey": "art.exorcism.g.major", "valueKey": "art.exorcism.g.major.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.exorcism.deliverance.title", "textKey": "art.exorcism.deliverance.body" },
+        { "type": "quote", "textKey": "art.exorcism.quote", "attributionKey": "art.exorcism.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.cat.angels" }
+      ],
+      "sources": [
+        { "label": "Catechism of the Catholic Church, 550, 1237, 1673" },
+        { "label": "Code of Canon Law, canon 1172" },
+        { "label": "Rite of Exorcism, De exorcismis et supplicationibus quibusdam (1999); Congregation for the Doctrine of the Faith, letter Inde ab aliquot annis (1985)" }
+      ]
+    },
+    {
+      "id": "art.cat.mortal_venial",
+      "sectionId": "cat.confession",
+      "sortOrder": 2,
+      "titleKey": "art.sins.title",
+      "leadKey": "art.sins.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.sins.intro" },
+        { "type": "heading", "level": 2, "textKey": "art.sins.mortal.title" },
+        { "type": "paragraph", "textKey": "art.sins.mortal.body" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.sins.m.matter", "valueKey": "art.sins.m.matter.value" }, { "labelKey": "art.sins.m.knowledge", "valueKey": "art.sins.m.knowledge.value" }, { "labelKey": "art.sins.m.consent", "valueKey": "art.sins.m.consent.value" }, { "labelKey": "art.sins.m.effect", "valueKey": "art.sins.m.effect.value" }, { "labelKey": "art.sins.m.remedy", "valueKey": "art.sins.m.remedy.value" }] },
+        { "type": "heading", "level": 2, "textKey": "art.sins.venial.title" },
+        { "type": "paragraph", "textKey": "art.sins.venial.body" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.sins.v.effect", "valueKey": "art.sins.v.effect.value" }, { "labelKey": "art.sins.v.remedy", "valueKey": "art.sins.v.remedy.value" }] },
+        { "type": "callout", "tone": "warning", "titleKey": "art.sins.small.title", "textKey": "art.sins.small.body" },
+        { "type": "callout", "tone": "info", "titleKey": "art.sins.judge.title", "textKey": "art.sins.judge.body" },
+        { "type": "quote", "textKey": "art.sins.quote", "attributionKey": "art.sins.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.cat.confession_prayers" }
+      ],
+      "sources": [
+        { "label": "Catechism of the Catholic Church, 1385, 1452, 1458, 1854–1864" },
+        { "label": "Code of Canon Law, canon 916" }
       ]
     }
   ],

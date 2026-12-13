@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "Nałożenie i medalik szkaplerzny",
     "scapular.enrolment.text": "Szkaplerz z materiału przyjmuje się raz, w krótkim obrzędzie poświęcenia i nałożenia, zwykle z rąk kapłana; zniszczony szkaplerz po prostu zastępuje się nowym. Pięć z tych szkaplerzy — brązowy, biały, czerwony, niebieski i czarny — często łączy się na jednej parze sznurków jako szkaplerz pięciokrotny. Od 1910 roku, za zezwoleniem św. Piusa X, osoba już przyjęta do szkaplerza może zamiast niego nosić medalik szkaplerzny, z Najświętszym Sercem Jezusa na jednej stronie i Matką Bożą na drugiej.",
     "scapular.remember.title": "Pamiętaj",
-    "scapular.remember.text": "Szkaplerz nie jest magicznym amuletem, a samo noszenie go niczego nie gwarantuje. Jest sakramentale: widzialnym znakiem chrześcijańskiej pobożności, który zobowiązuje tego, kto go nosi, do modlitwy, wiary i życia w nawróceniu. Cały jego cel polega na prowadzeniu nas bliżej Chrystusa."
+    "scapular.remember.text": "Szkaplerz nie jest magicznym amuletem, a samo noszenie go niczego nie gwarantuje. Jest sakramentale: widzialnym znakiem chrześcijańskiej pobożności, który zobowiązuje tego, kto go nosi, do modlitwy, wiary i życia w nawróceniu. Cały jego cel polega na prowadzeniu nas bliżej Chrystusa.",
+    "sec.symbols.magi_gifts.title": "Dary Mędrców",
+    "sec.symbols.magi_gifts.summary": "Złoto, kadzidło i mirra: co trzy dary mówią o Dziecięciu.",
+    "art.symbols.magi_gifts.title": "Złoto, kadzidło i mirra",
+    "art.symbols.magi_gifts.lead": "Trzy dary, które mówią, kim jest Dziecię i po co przyszło.",
+    "art.symbols.magi_gifts.intro": "Święty Mateusz opowiada, że Mędrcy weszli do domu, zobaczyli Dziecię z Matką Jego, Maryją, upadli na twarz i oddali Mu pokłon, i ofiarowali Mu dary: złoto, kadzidło i mirrę (Mt 2, 11). Były to dary cenne, a chrześcijanie od dawna odczytywali w nich znaczenie dotyczące samego Chrystusa.",
+    "sym.magi_gold.name": "Złoto – Chrystus Król",
+    "sym.magi_gold.desc": "Złoto to dar dla króla. Choć urodzone w stajni, Dziecię jest obiecanym Królem, którego panowaniu nie będzie końca (Łk 1, 32-33).",
+    "sym.magi_frankincense.name": "Kadzidło – Chrystus jest Bogiem",
+    "sym.magi_frankincense.desc": "Kadzidło spala się w kulcie oddawanym Bogu (Wj 30, 34-38). Ofiarowane Dziecięciu wyznaje, że jest On Bogiem i godzien uwielbienia.",
+    "sym.magi_myrrh.name": "Mirra – Chrystus umrze za nas",
+    "sym.magi_myrrh.desc": "Mirrą przygotowywano zmarłych do pogrzebu. Zapowiada Jego mękę: Nikodem przyniósł mirrę i aloes, by pogrzebać Jezusa (J 19, 39).",
+    "art.symbols.magi_gifts.source.title": "Skąd pochodzą te znaczenia",
+    "art.symbols.magi_gifts.source.body": "Ewangelia nie wyjaśnia darów. Ich znaczenie pochodzi od Ojców Kościoła: w II wieku św. Ireneusz pisał, że Mędrcy ofiarowali mirrę, ponieważ miał umrzeć i zostać pogrzebany, złoto, ponieważ był Królem, a kadzidło, ponieważ był Bogiem.",
+    "art.symbols.magi_gifts.prophecy.title": "Zapowiedziane przez proroków",
+    "art.symbols.magi_gifts.prophecy.body": "Izajasz widział narody przychodzące do Jerozolimy z „złotem i kadzidłem” (Iz 60, 6), a psalm opiewa królów, którzy przynoszą dary i oddają pokłon Mesjaszowi (Ps 72, 10-11). Kościół śpiewa jedno i drugie w uroczystość Objawienia Pańskiego.",
+    "art.symbols.magi_gifts.quote": "Weszli do domu i zobaczyli Dziecię z Matką Jego, Maryją; upadli na twarz i oddali Mu pokłon. I otworzywszy swe skarby, ofiarowali Mu dary: złoto, kadzidło i mirrę.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2, 11"
   }
 }

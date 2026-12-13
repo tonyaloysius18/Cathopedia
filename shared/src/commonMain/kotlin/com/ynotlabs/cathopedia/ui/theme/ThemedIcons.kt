@@ -196,6 +196,12 @@ import com.ynotlabs.cathopedia.resources.ic_notification_red
 import com.ynotlabs.cathopedia.resources.ic_notification_rose
 import com.ynotlabs.cathopedia.resources.ic_notification_violet
 import com.ynotlabs.cathopedia.resources.ic_notification_white
+import com.ynotlabs.cathopedia.resources.ic_profile
+import com.ynotlabs.cathopedia.resources.ic_profile_gold
+import com.ynotlabs.cathopedia.resources.ic_profile_red
+import com.ynotlabs.cathopedia.resources.ic_profile_rose
+import com.ynotlabs.cathopedia.resources.ic_profile_violet
+import com.ynotlabs.cathopedia.resources.ic_profile_white
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.resources.ic_saved_gold
 import com.ynotlabs.cathopedia.resources.ic_saved_red
@@ -386,6 +392,7 @@ object ThemedIcons {
             Res.drawable.ic_language to mapOf(VIOLET to Res.drawable.ic_language_violet, ROSE to Res.drawable.ic_language_rose, RED to Res.drawable.ic_language_red, WHITE to Res.drawable.ic_language_white, GOLD to Res.drawable.ic_language_gold),
             Res.drawable.ic_notification to mapOf(VIOLET to Res.drawable.ic_notification_violet, ROSE to Res.drawable.ic_notification_rose, RED to Res.drawable.ic_notification_red, WHITE to Res.drawable.ic_notification_white, GOLD to Res.drawable.ic_notification_gold),
             Res.drawable.ic_saved to mapOf(VIOLET to Res.drawable.ic_saved_violet, ROSE to Res.drawable.ic_saved_rose, RED to Res.drawable.ic_saved_red, WHITE to Res.drawable.ic_saved_white, GOLD to Res.drawable.ic_saved_gold),
+            Res.drawable.ic_profile to mapOf(VIOLET to Res.drawable.ic_profile_violet, ROSE to Res.drawable.ic_profile_rose, RED to Res.drawable.ic_profile_red, WHITE to Res.drawable.ic_profile_white, GOLD to Res.drawable.ic_profile_gold),
             Res.drawable.bible_icon to mapOf(VIOLET to Res.drawable.bible_icon_violet, ROSE to Res.drawable.bible_icon_rose, RED to Res.drawable.bible_icon_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_gold),
             Res.drawable.apostles_icon to mapOf(VIOLET to Res.drawable.apostles_icon_violet, ROSE to Res.drawable.apostles_icon_rose, RED to Res.drawable.apostles_icon_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_gold),
             Res.drawable.biblical_characters_icon to mapOf(VIOLET to Res.drawable.biblical_characters_icon_violet, ROSE to Res.drawable.biblical_characters_icon_rose, RED to Res.drawable.biblical_characters_icon_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_gold),

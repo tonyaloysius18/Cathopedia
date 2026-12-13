@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "L'imposizione e la medaglia-scapolare",
     "scapular.enrolment.text": "Uno scapolare di stoffa si riceve una sola volta, con un breve rito di benedizione e imposizione, di solito da un sacerdote; uno scapolare consumato si sostituisce semplicemente con uno nuovo. Cinque di questi scapolari — marrone, bianco, rosso, azzurro e nero — sono spesso riuniti su un'unica coppia di cordoncini come scapolare quintuplo. Dal 1910, per concessione di san Pio X, chi ha già ricevuto l'imposizione può portare al suo posto una medaglia-scapolare, con il Sacro Cuore di Gesù da un lato e la Madonna dall'altro.",
     "scapular.remember.title": "Ricorda",
-    "scapular.remember.text": "Uno scapolare non è un amuleto magico, e portarlo non garantisce nulla di per sé. È un sacramentale: un segno visibile di devozione cristiana che impegna chi lo porta alla preghiera, alla fede e a una vita di conversione. Il suo unico scopo è avvicinarci a Cristo."
+    "scapular.remember.text": "Uno scapolare non è un amuleto magico, e portarlo non garantisce nulla di per sé. È un sacramentale: un segno visibile di devozione cristiana che impegna chi lo porta alla preghiera, alla fede e a una vita di conversione. Il suo unico scopo è avvicinarci a Cristo.",
+    "sec.symbols.magi_gifts.title": "I doni dei Magi",
+    "sec.symbols.magi_gifts.summary": "Oro, incenso e mirra: che cosa dicono i tre doni del Bambino.",
+    "art.symbols.magi_gifts.title": "Oro, incenso e mirra",
+    "art.symbols.magi_gifts.lead": "Tre doni che dicono chi è il Bambino e che cosa è venuto a fare.",
+    "art.symbols.magi_gifts.intro": "San Matteo racconta che i Magi entrarono nella casa, videro il Bambino con Maria sua madre, si prostrarono e lo adorarono, e gli offrirono oro, incenso e mirra (Mt 2,11). Erano doni preziosi, e da sempre i cristiani vi hanno letto un significato che riguarda Cristo stesso.",
+    "sym.magi_gold.name": "L’oro — Cristo Re",
+    "sym.magi_gold.desc": "L’oro è il dono per un re. Pur nato in una stalla, il Bambino è il Re promesso il cui regno non avrà fine (Lc 1,32-33).",
+    "sym.magi_frankincense.name": "L’incenso — Cristo è Dio",
+    "sym.magi_frankincense.desc": "L’incenso si brucia nel culto reso a Dio (Es 30,34-38). Offerto al Bambino, confessa che egli è Dio e degno di adorazione.",
+    "sym.magi_myrrh.name": "La mirra — Cristo morirà per noi",
+    "sym.magi_myrrh.desc": "La mirra serviva a preparare i morti per la sepoltura. Annuncia la sua Passione: Nicodemo portò mirra e aloe per seppellire Gesù (Gv 19,39).",
+    "art.symbols.magi_gifts.source.title": "Da dove vengono questi significati",
+    "art.symbols.magi_gifts.source.body": "Il Vangelo non spiega i doni. Il loro significato viene dai Padri della Chiesa: nel II secolo sant’Ireneo scriveva che i Magi offrirono la mirra perché egli sarebbe morto e sepolto, l’oro perché era Re, e l’incenso perché era Dio.",
+    "art.symbols.magi_gifts.prophecy.title": "Annunciati dai profeti",
+    "art.symbols.magi_gifts.prophecy.body": "Isaia vedeva le genti venire a Gerusalemme portando «oro e incenso» (Is 60,6), e il salmo canta i re che portano doni e si prostrano davanti al Messia (Sal 72,10-11). La Chiesa canta l’uno e l’altro nell’Epifania.",
+    "art.symbols.magi_gifts.quote": "Entrati nella casa, videro il bambino con Maria sua madre, si prostrarono e lo adorarono. Poi aprirono i loro scrigni e gli offrirono in dono oro, incenso e mirra.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2,11"
   }
 }

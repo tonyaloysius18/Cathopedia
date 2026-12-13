@@ -185,6 +185,18 @@
       "articleIds": [
         "art.symbols.scapulars"
       ]
+    },
+    {
+      "id": "symbols.magi_gifts",
+      "sortOrder": 15,
+      "status": "PUBLISHED",
+      "layout": "ARTICLES",
+      "titleKey": "sec.symbols.magi_gifts.title",
+      "summaryKey": "sec.symbols.magi_gifts.summary",
+      "icon": "ic_star",
+      "articleIds": [
+        "art.symbols.magi_gifts"
+      ]
     }
   ],
   "articles": [
@@ -2114,6 +2126,90 @@
           "tone": "warning",
           "titleKey": "scapular.remember.title",
           "textKey": "scapular.remember.text"
+        }
+      ]
+    },
+    {
+      "id": "art.symbols.magi_gifts",
+      "sectionId": "symbols.magi_gifts",
+      "sortOrder": 1,
+      "titleKey": "art.symbols.magi_gifts.title",
+      "leadKey": "art.symbols.magi_gifts.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "textKey": "art.symbols.magi_gifts.intro"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "textKey": "sym.magi_gold.name"
+        },
+        {
+          "type": "image",
+          "asset": "hub/symbols/symbol_magi_gold.png",
+          "license": "IN_HOUSE"
+        },
+        {
+          "type": "paragraph",
+          "textKey": "sym.magi_gold.desc"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "textKey": "sym.magi_frankincense.name"
+        },
+        {
+          "type": "image",
+          "asset": "hub/symbols/symbol_magi_frankincense.png",
+          "license": "IN_HOUSE"
+        },
+        {
+          "type": "paragraph",
+          "textKey": "sym.magi_frankincense.desc"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "textKey": "sym.magi_myrrh.name"
+        },
+        {
+          "type": "image",
+          "asset": "hub/symbols/symbol_magi_myrrh.png",
+          "license": "IN_HOUSE"
+        },
+        {
+          "type": "paragraph",
+          "textKey": "sym.magi_myrrh.desc"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.symbols.magi_gifts.source.title",
+          "textKey": "art.symbols.magi_gifts.source.body"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.symbols.magi_gifts.prophecy.title",
+          "textKey": "art.symbols.magi_gifts.prophecy.body"
+        },
+        {
+          "type": "quote",
+          "textKey": "art.symbols.magi_gifts.quote",
+          "attributionKey": "art.symbols.magi_gifts.quote.attribution"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Matthew 2:1–12; Isaiah 60:6; Psalm 72:10–11; John 19:39"
+        },
+        {
+          "label": "St Irenaeus of Lyon, Against Heresies, III.9.2"
+        },
+        {
+          "label": "Catechism of the Catholic Church, 528"
         }
       ]
     }

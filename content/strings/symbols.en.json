@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "Enrolment and the scapular medal",
     "scapular.enrolment.text": "A cloth scapular is received once, in a short rite of blessing and enrolment, usually by a priest; a worn-out scapular is simply replaced with a new one. Five of these scapulars — the Brown, White, Red, Blue and Black — are often joined on a single pair of cords as the Fivefold Scapular. Since 1910, by permission of St Pius X, someone already enrolled may wear a scapular medal instead, bearing the Sacred Heart of Jesus on one side and Our Lady on the other.",
     "scapular.remember.title": "Remember",
-    "scapular.remember.text": "A scapular is not a magical charm, and wearing one guarantees nothing by itself. It is a sacramental: a visible sign of Christian devotion that commits the one who wears it to prayer, faith and a life of conversion. Its whole purpose is to lead us closer to Christ."
+    "scapular.remember.text": "A scapular is not a magical charm, and wearing one guarantees nothing by itself. It is a sacramental: a visible sign of Christian devotion that commits the one who wears it to prayer, faith and a life of conversion. Its whole purpose is to lead us closer to Christ.",
+    "sec.symbols.magi_gifts.title": "Gifts of the Magi",
+    "sec.symbols.magi_gifts.summary": "Gold, frankincense and myrrh: what the three gifts say about the Child.",
+    "art.symbols.magi_gifts.title": "Gold, Frankincense and Myrrh",
+    "art.symbols.magi_gifts.lead": "Three gifts that tell who the Child is and what he came to do.",
+    "art.symbols.magi_gifts.intro": "St Matthew tells how the Magi entered the house, saw the Child with Mary his mother, knelt and worshipped him, and offered him gold, frankincense and myrrh (Matthew 2:11). The gifts were precious, and Christians have long read in them a meaning about Christ himself.",
+    "sym.magi_gold.name": "Gold — Christ the King",
+    "sym.magi_gold.desc": "Gold is the gift for a king. Though born in a stable, the Child is the promised King whose kingdom will have no end (Luke 1:32–33).",
+    "sym.magi_frankincense.name": "Frankincense — Christ is God",
+    "sym.magi_frankincense.desc": "Frankincense is burned as incense in the worship of God (Exodus 30:34–38). Offered to the Child, it confesses that he is God and worthy of worship.",
+    "sym.magi_myrrh.name": "Myrrh — Christ will die for us",
+    "sym.magi_myrrh.desc": "Myrrh was used to prepare the dead for burial. It points ahead to his Passion: Nicodemus brought myrrh and aloes to bury Jesus (John 19:39).",
+    "art.symbols.magi_gifts.source.title": "Where the meanings come from",
+    "art.symbols.magi_gifts.source.body": "The Gospel does not explain the gifts. Their meaning comes from the Fathers of the Church: in the second century St Irenaeus wrote that the Magi offered myrrh because he would die and be buried, gold because he was a King, and frankincense because he was God.",
+    "art.symbols.magi_gifts.prophecy.title": "Foretold by the prophets",
+    "art.symbols.magi_gifts.prophecy.body": "Isaiah saw the nations coming to Jerusalem bringing \"gold and frankincense\" (Isaiah 60:6), and the Psalm sings of kings who bring gifts and bow down before the Messiah (Psalm 72:10–11). The Church sings both at the Epiphany.",
+    "art.symbols.magi_gifts.quote": "Going into the house they saw the child with Mary his mother, and they fell down and worshiped him. Then, opening their treasures, they offered him gifts, gold and frankincense and myrrh.",
+    "art.symbols.magi_gifts.quote.attribution": "Matthew 2:11"
   }
 }

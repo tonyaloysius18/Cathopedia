@@ -138,6 +138,34 @@ model spelled it correctly.
 | `ic_language` | A gold globe with lines of latitude and longitude. |
 | `ic_notification` | A gold church bell with a small cross on it and sound arcs on both sides. |
 | `ic_saved` | A gold bookmark ribbon with a notched bottom. |
+| `ic_profile` | A gold bust of a person (round head, rounded shoulders) with a small gold Latin cross on the chest, and a fine halo ring behind the head. Added 2026-12-13, see below. |
+
+#### `ic_profile` (My Profile row): ready-to-paste prompt
+
+Generate only the **green** original; the five theme colours come from the script.
+Attach `ic_language.webp` and `ic_saved.webp` as style references if the model allows.
+
+> A premium Catholic app icon: a perfectly round medallion seen straight on, filling
+> the square frame with a small even margin. A thick, polished, high-relief **gold**
+> rim with a bright specular highlight on the upper left and a soft inner bevel.
+> Inside, a smooth glossy enamel disc in **deep emerald green, `#002013` at the edges
+> to `#0B3A2A` at the centre**, slightly darker at the edges and gently lighter near the
+> centre, like vitreous enamel. In the centre, sculpted in raised polished gold with
+> crisp edges and warm reflections: **a simple, faceless bust of a person, a round
+> head above rounded shoulders, like a classic profile/user symbol, with a small gold
+> Latin cross on the chest and a thin gold halo ring behind the head.** The figure fills
+> about half the disc, centred, with clear green enamel all around it. Bright warm gold
+> (`#FCB61A` highlights). Elegant, reverent, symmetric, high detail, consistent
+> lighting from the upper left, matching a set of gilded medallion icons. Transparent
+> background outside the circle, no drop shadow on the background, no text.
+> Square, 1254 × 1254 px, PNG with alpha.
+
+**Avoid:** a face, eyes or a mouth; a realistic portrait; a saint's painting; a phone
+or ID card; any green on the figure itself (the recolour script would tint it);
+flat vector, outline icon, thin rim, cropped rim, extra text.
+
+Save it as `shared/src/commonMain/composeResources/drawable/ic_profile.webp` (WebP q82),
+then run `python3 tools/recolor_theme_icons.py --only ic_profile`.
 
 ### Explore hubs and Mass (17)
 | File | Subject |

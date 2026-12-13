@@ -297,7 +297,8 @@
       "icon": "ic_halo",
       "articleIds": [
         "art.titles.monsignor",
-        "art.titles.canon"
+        "art.titles.canon",
+        "art.holy_see.fascia"
       ]
     },
     {
@@ -2646,6 +2647,100 @@
         },
         {
           "label": "Second Vatican Council, Christus Dominus 11, 39–40"
+        }
+      ]
+    },
+    {
+      "id": "art.holy_see.fascia",
+      "sectionId": "holy_see.honorary_titles",
+      "sortOrder": 3,
+      "titleKey": "art.fascia.title",
+      "leadKey": "art.fascia.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "textKey": "art.fascia.intro"
+        },
+        {
+          "type": "image",
+          "asset": "hub/holy_see/fascia_black.png",
+          "license": "IN_HOUSE",
+          "captionKey": "art.fascia.black.caption"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.black.title",
+          "textKey": "art.fascia.black.body"
+        },
+        {
+          "type": "image",
+          "asset": "hub/holy_see/fascia_violet_monsignor.png",
+          "license": "IN_HOUSE",
+          "captionKey": "art.fascia.monsignor.caption"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.monsignor.title",
+          "textKey": "art.fascia.monsignor.body"
+        },
+        {
+          "type": "image",
+          "asset": "hub/holy_see/fascia_violet_bishop.png",
+          "license": "IN_HOUSE",
+          "captionKey": "art.fascia.bishop.caption"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.bishop.title",
+          "textKey": "art.fascia.bishop.body"
+        },
+        {
+          "type": "image",
+          "asset": "hub/holy_see/fascia_scarlet.png",
+          "license": "IN_HOUSE",
+          "captionKey": "art.fascia.cardinal.caption"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.cardinal.title",
+          "textKey": "art.fascia.cardinal.body"
+        },
+        {
+          "type": "image",
+          "asset": "hub/holy_see/fascia_white.png",
+          "license": "IN_HOUSE",
+          "captionKey": "art.fascia.pope.caption"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.pope.title",
+          "textKey": "art.fascia.pope.body"
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "titleKey": "art.fascia.magenta.title",
+          "textKey": "art.fascia.magenta.body"
+        },
+        {
+          "type": "callout",
+          "tone": "info",
+          "titleKey": "art.fascia.other.title",
+          "textKey": "art.fascia.other.body"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Secretariat of State, Instruction Ut sive sollicite on the dress, titles and coats of arms of cardinals, bishops and lesser prelates (1969)"
+        },
+        {
+          "label": "Ceremonial of Bishops, 1199–1210"
         }
       ]
     }

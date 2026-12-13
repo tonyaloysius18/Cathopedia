@@ -3,7 +3,7 @@
   "hubId": "holy_see",
   "lang": "fr",
   "contentVersion": 8,
-  "translationStatus": "COMPLETE",
+  "translationStatus": "MACHINE_DRAFT",
   "strings": {
     "hub.holy_see.title": "Le Saint-Siège",
     "hub.holy_see.subtitle": "Tout sur le Vatican",
@@ -817,6 +817,28 @@
     "art.nuncios.photo_credit": "Photo : {author} · {license} · Wikimedia Commons · arrière-plan remplacé",
     "art.nuncios.no_photo": "Aucune photo sous licence libre n’est encore disponible.",
     "art.nuncios.none_found": "Aucun envoyé ni poste ne correspond à votre recherche.",
-    "art.nuncios.source_note": "Liste au {date}. Sources : Bureau de presse du Saint-Siège ; Wikipédia. Les nominations changent souvent ; la liste est donc mise à jour en ligne."
+    "art.nuncios.source_note": "Liste au {date}. Sources : Bureau de presse du Saint-Siège ; Wikipédia. Les nominations changent souvent ; la liste est donc mise à jour en ligne.",
+    "art.fascia.title": "Les couleurs de la ceinture",
+    "art.fascia.lead": "Une ceinture de soie qui dit, d’un coup d’œil, qui la porte.",
+    "art.fascia.intro": "La ceinture (fascia) est la large bande de tissu portée à la taille sur la soutane, nouée sur le côté avec ses deux pans qui tombent. Sa couleur suit le rang de celui qui la porte, selon l’instruction du Saint-Siège de 1969 sur l’habit des clercs. Elle appartient à la soutane et à l’habit de chœur : elle ne se porte jamais avec les ornements de la messe.",
+    "art.fascia.black.title": "Noir : les prêtres",
+    "art.fascia.black.caption": "Ceinture noire avec la soutane noire",
+    "art.fascia.black.body": "Le prêtre peut porter une ceinture noire avec sa soutane noire. Elle est facultative, et beaucoup de prêtres portent la soutane sans elle. Les religieux portent plutôt leur propre habit.",
+    "art.fascia.monsignor.title": "Violet : les monseigneurs",
+    "art.fascia.monsignor.caption": "Ceinture violette d’un monseigneur",
+    "art.fascia.monsignor.body": "Les prêtres honorés du titre de monseigneur portent une ceinture violette. Le chapelain de Sa Sainteté la porte avec une soutane noire à passepoils violets ; le prélat d’honneur peut aussi porter la soutane violette.",
+    "art.fascia.bishop.title": "Violet : les évêques",
+    "art.fascia.bishop.caption": "Ceinture violette, calotte et croix pectorale d’un évêque",
+    "art.fascia.bishop.body": "Les évêques portent une ceinture violette, avec une soutane noire à passepoils et boutons rouge amarante, ou avec la soutane violette de chœur. Ce qui distingue l’évêque n’est pas la ceinture, mais la calotte violette et la croix pectorale.",
+    "art.fascia.cardinal.title": "Écarlate : les cardinaux",
+    "art.fascia.cardinal.caption": "Ceinture écarlate d’un cardinal",
+    "art.fascia.cardinal.body": "Les cardinaux portent l’écarlate, couleur du sang, signe qu’ils sont prêts à donner leur vie pour la foi et pour l’Église, « jusqu’à l’effusion du sang ».",
+    "art.fascia.pope.title": "Blanc : le pape",
+    "art.fascia.pope.caption": "La ceinture blanche du pape",
+    "art.fascia.pope.body": "Le pape porte une ceinture blanche avec sa soutane blanche. Ses pans sont souvent brodés de ses armoiries.",
+    "art.fascia.magenta.title": "Magenta ou violet ?",
+    "art.fascia.magenta.body": "Les images montrent souvent la ceinture de l’évêque rose ou magenta. La couleur officielle est le violet, mais la soie va du pourpre à un « pourpre romain » rougeâtre qui paraît magenta en photo. Monseigneurs et évêques portent la même couleur : le rang se voit à la calotte, à la croix pectorale et aux passepoils, non à une ceinture différente.",
+    "art.fascia.other.title": "Autres couleurs",
+    "art.fascia.other.body": "Dans certains collèges romains, les séminaristes portent des ceintures aux couleurs de leur collège. Elles désignent le collège, non un rang dans l’Église."
   }
 }

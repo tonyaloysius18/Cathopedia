@@ -1,8 +1,22 @@
 # Pending image prompts
 
-**No image is blocking the app.** Every image the code uses is in
-`shared/src/commonMain/composeResources/drawable/` (checked 16 October 2026; the cardinal portraits and
-candle holders that used to be listed here are done).
+## Completed: December 2026 topics (25 images, 14 December 2026)
+
+All 25 images for the new December topics have been generated, checked for real transparency,
+and bundled in the app. PNG masters are under `content/hub/` in their corresponding hub folders.
+Previews and checks: [`december-2026-assets/`](december-2026-assets/).
+Download ZIP: `Cathopedia Images/december-2026-topic-images.zip`.
+
+| Brief | Images |
+| --- | --- |
+| [`mass/december-2026-topics-image-prompts.md`](mass/december-2026-topics-image-prompts.md) | 15: ministries (4), copes and veils (3), the six traditions (6), graveyard and cemetery (2) |
+| [`holy-see/fascia-image-prompts.md`](holy-see/fascia-image-prompts.md) | 5 fascia colours |
+| [`symbols/magi-gifts-image-prompts.md`](symbols/magi-gifts-image-prompts.md) | 3 gifts of the Magi |
+| [`catechism/exorcism-image-prompts.md`](catechism/exorcism-image-prompts.md) | 2 forms of exorcism |
+
+The Advent Wreath, Who Founded the Church? and Mortal and Venial Sin need no new art.
+
+Before 13 December 2026 no image was blocking the app (checked 16 October 2026).
 
 ## Completed: Positions Given to Priests in a Diocese (17 October 2026)
 

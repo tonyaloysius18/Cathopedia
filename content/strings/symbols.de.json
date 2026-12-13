@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "Aufnahme und Skapuliermedaille",
     "scapular.enrolment.text": "Ein Stoffskapulier wird einmal empfangen, in einem kurzen Ritus der Segnung und Aufnahme, meist durch einen Priester; ein abgenutztes Skapulier wird einfach durch ein neues ersetzt. Fünf dieser Skapuliere – das Braune, Weiße, Rote, Blaue und Schwarze – werden oft an einem einzigen Bänderpaar als Fünffaches Skapulier verbunden. Seit 1910 darf, mit Erlaubnis des heiligen Pius X., wer bereits aufgenommen ist, stattdessen eine Skapuliermedaille tragen, mit dem Heiligsten Herzen Jesu auf der einen und Unserer Lieben Frau auf der anderen Seite.",
     "scapular.remember.title": "Merke",
-    "scapular.remember.text": "Ein Skapulier ist kein magischer Glücksbringer, und es zu tragen garantiert für sich allein nichts. Es ist eine Sakramentalie: ein sichtbares Zeichen christlicher Andacht, das den Träger zu Gebet, Glauben und einem Leben der Umkehr verpflichtet. Sein ganzer Zweck ist es, uns näher zu Christus zu führen."
+    "scapular.remember.text": "Ein Skapulier ist kein magischer Glücksbringer, und es zu tragen garantiert für sich allein nichts. Es ist eine Sakramentalie: ein sichtbares Zeichen christlicher Andacht, das den Träger zu Gebet, Glauben und einem Leben der Umkehr verpflichtet. Sein ganzer Zweck ist es, uns näher zu Christus zu führen.",
+    "sec.symbols.magi_gifts.title": "Die Gaben der Sterndeuter",
+    "sec.symbols.magi_gifts.summary": "Gold, Weihrauch und Myrrhe: was die drei Gaben über das Kind sagen.",
+    "art.symbols.magi_gifts.title": "Gold, Weihrauch und Myrrhe",
+    "art.symbols.magi_gifts.lead": "Drei Gaben, die sagen, wer das Kind ist und wozu es gekommen ist.",
+    "art.symbols.magi_gifts.intro": "Der hl. Matthäus erzählt, wie die Sterndeuter in das Haus gingen, das Kind mit Maria, seiner Mutter, sahen, niederfielen und ihm huldigten und ihm Gold, Weihrauch und Myrrhe schenkten (Mt 2,11). Die Gaben waren kostbar, und seit Langem haben Christen in ihnen eine Aussage über Christus selbst gelesen.",
+    "sym.magi_gold.name": "Gold – Christus, der König",
+    "sym.magi_gold.desc": "Gold ist das Geschenk für einen König. Obwohl in einem Stall geboren, ist das Kind der verheißene König, dessen Herrschaft kein Ende haben wird (Lk 1,32–33).",
+    "sym.magi_frankincense.name": "Weihrauch – Christus ist Gott",
+    "sym.magi_frankincense.desc": "Weihrauch wird im Gottesdienst verbrannt (Ex 30,34–38). Dem Kind dargebracht, bekennt er, dass es Gott ist und der Anbetung würdig.",
+    "sym.magi_myrrh.name": "Myrrhe – Christus wird für uns sterben",
+    "sym.magi_myrrh.desc": "Myrrhe diente dazu, Tote für das Begräbnis vorzubereiten. Sie weist auf sein Leiden voraus: Nikodemus brachte Myrrhe und Aloe, um Jesus zu bestatten (Joh 19,39).",
+    "art.symbols.magi_gifts.source.title": "Woher die Deutungen stammen",
+    "art.symbols.magi_gifts.source.body": "Das Evangelium erklärt die Gaben nicht. Ihre Deutung stammt von den Kirchenvätern: Im 2. Jahrhundert schrieb der hl. Irenäus, die Sterndeuter hätten Myrrhe gebracht, weil er sterben und begraben werden sollte, Gold, weil er König war, und Weihrauch, weil er Gott war.",
+    "art.symbols.magi_gifts.prophecy.title": "Von den Propheten angekündigt",
+    "art.symbols.magi_gifts.prophecy.body": "Jesaja sah die Völker nach Jerusalem kommen und „Gold und Weihrauch“ bringen (Jes 60,6), und der Psalm besingt Könige, die Gaben bringen und sich vor dem Messias niederwerfen (Ps 72,10–11). Die Kirche singt beides am Fest der Erscheinung des Herrn.",
+    "art.symbols.magi_gifts.quote": "Sie gingen in das Haus und sahen das Kind und Maria, seine Mutter; da fielen sie nieder und huldigten ihm. Dann holten sie ihre Schätze hervor und brachten ihm Gold, Weihrauch und Myrrhe als Gaben dar.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2,11"
   }
 }

@@ -3,12 +3,11 @@
   "hubId": "catechism",
   "lang": "fr",
   "contentVersion": 4,
-  "translationStatus": "COMPLETE",
+  "translationStatus": "MACHINE_DRAFT",
   "strings": {
     "cat.title": "Catéchisme",
     "cat.subtitle": "L'essentiel de la foi",
     "cat.intro": "Un catéchisme de poche : ce que l'Église croit, comment elle célèbre, comment nous sommes appelés à vivre et à prier. Organisé selon les quatre piliers du Catéchisme de l'Église catholique.",
-
     "cat.creed.title": "Ce que nous croyons",
     "cat.creed.summary": "Le Credo — le cœur de la foi professée par les chrétiens depuis l'âge des Apôtres.",
     "cat.sacraments.title": "Les sept sacrements",
@@ -31,7 +30,6 @@
     "cat.mercy.summary": "Sept œuvres corporelles et sept spirituelles — l'amour du prochain en actes.",
     "cat.precepts.title": "Préceptes, fêtes et jeûne",
     "cat.precepts.summary": "Les devoirs minimaux du catholique pratiquant et les jours d'observance de l'Église.",
-
     "art.trinity.title": "La Sainte Trinité",
     "art.trinity.lead": "Un seul Dieu en trois Personnes divines.",
     "art.trinity.p1": "Le mystère central de la foi chrétienne est la Sainte Trinité : il y a un seul Dieu, qui est Père, Fils et Saint-Esprit. Les trois Personnes sont distinctes, et pourtant chacune est pleinement et également l'unique Dieu, partageant une seule nature divine.",
@@ -42,7 +40,6 @@
     "art.trinity.callout.body": "Chaque Signe de la Croix et chaque Gloire au Père confesse la Trinité : au nom du Père, et du Fils, et du Saint-Esprit.",
     "art.trinity.quote": "Allez ! De toutes les nations faites des disciples : baptisez-les au nom du Père, et du Fils, et du Saint-Esprit.",
     "art.trinity.quote.attribution": "— Matthieu 28, 19",
-
     "art.creeds.title": "Les Credo",
     "art.creeds.lead": "Le résumé de la foi de l'Église en quelques lignes.",
     "art.creeds.p1": "Un credo est un énoncé concis de la foi. L'Église en chérit deux avant tout : l'antique Symbole des Apôtres, profession baptismale de l'Église de Rome, et le Symbole de Nicée, plus développé, professé à la messe les dimanches et solennités.",
@@ -59,38 +56,29 @@
     "art.creeds.nicene.period": "325–381",
     "art.creeds.history.title": "Une seule foi, clairement professée.",
     "art.creeds.history.body": "Des premiers temps de l’Église à aujourd’hui, les Credo unissent les fidèles dans la même foi, exprimée clairement et fidèlement.",
-
     "cat.scripture.title": "L'Écriture sainte",
     "cat.scripture.summary": "D'où vient la Bible, et pourquoi nous pouvons lui faire confiance.",
-
     "art.bible.title": "Qui a créé la Bible ?",
     "art.bible.lead": "Dieu l'a inspirée. Des hommes l'ont écrite. L'Église nous l'a transmise.",
     "art.bible.p0": "La Bible ne s'est pas écrite toute seule. Dieu l'a inspirée, des auteurs humains l'ont écrite, et l'Église nous a donné la Bible que nous avons aujourd'hui. Dieu + les auteurs humains + l'Esprit Saint = la Sainte Bible.",
-
     "art.bible.p1.title": "Dieu est l'Auteur ultime",
     "art.bible.p1.body": "Dieu est la source de toute vérité. Il a inspiré les auteurs humains afin que ce qu'ils ont écrit soit vraiment sa Parole : « Toute Écriture est inspirée de Dieu et utile pour enseigner. »",
     "art.bible.p1.ref": "2 Timothée 3, 16",
-
     "art.bible.p2.title": "Des auteurs humains l'ont écrite",
     "art.bible.p2.body": "Une quarantaine d'auteurs humains, de tous les milieux — rois, prêtres, paysans, pêcheurs, un médecin, bergers, un collecteur d'impôts — écrivant en des lieux et des temps différents. Ils ont employé leurs propres mots et leur propre style, mais guidés par l'Esprit Saint.",
     "art.bible.p2.ref": "2 Pierre 1, 21",
-
     "art.bible.p3.title": "Écrite sur une longue période",
     "art.bible.p3.body": "La Bible a été écrite sur quelque 1 600 ans, de Moïse (vers 1400 av. J.-C.) à saint Jean (vers 100 apr. J.-C.). Ce n'est pas un livre, mais une bibliothèque, rassemblée au fil des siècles.",
     "art.bible.p3.ref": "Vers 1400 av. J.-C. – 100 apr. J.-C.",
-
     "art.bible.p4.title": "Inspirée par l'Esprit Saint",
     "art.bible.p4.body": "L'Esprit Saint a guidé les auteurs pour qu'ils écrivent ce que Dieu veut nous faire connaître. L'inspiration ne signifie pas que Dieu a dicté chaque mot, mais qu'il a garanti la vérité sans erreur dans les écrits originaux.",
     "art.bible.p4.ref": "2 Pierre 1, 21",
-
     "art.bible.p5.title": "L'Église a discerné le canon",
     "art.bible.p5.body": "L'Église primitive a reconnu quels livres étaient vraiment inspirés. Par les conciles et sous la conduite de l'Esprit Saint, l'Église nous a donné la liste officielle des 73 livres — les conciles de Rome (382), d'Hippone (393) et de Carthage (397 et 419). Ces conciles n'ont pas créé la Bible : ils ont reconnu les livres déjà en usage dans l'Église.",
     "art.bible.p5.ref": "Rome 382 · Hippone 393 · Carthage 397, 419",
-
     "art.bible.p6.title": "Transmise par l'Église",
     "art.bible.p6.body": "L'Église a conservé, copié et enseigné les Écritures à travers tous les âges. Sans l'Église, nous n'aurions pas la Bible aujourd'hui : l'Église l'a conservée, protégée, et donnée au monde.",
     "art.bible.p6.ref": "2 Timothée 2, 2",
-
     "cat.step.bible_journey.title": "Le chemin de la Bible",
     "cat.step.bible_journey.intro": "De la révélation de Dieu au livre que vous tenez.",
     "step.bible.reveals.title": "Dieu révèle sa Parole",
@@ -103,18 +91,15 @@
     "step.bible.preserve.body": "L'Église copie, prêche et conserve les Écritures.",
     "step.bible.reaches.title": "La Bible nous parvient",
     "step.bible.reaches.body": "Nous recevons la Bible par l'Église, pour connaître et aimer Dieu.",
-
     "art.bible.remember.title": "À retenir",
     "art.bible.remember1": "Dieu en est l'Auteur.",
     "art.bible.remember2": "Des hommes l'ont écrite.",
     "art.bible.remember3": "L'Esprit Saint l'a inspirée.",
     "art.bible.remember4": "L'Église nous a donné la Bible.",
-
     "art.bible.bottom.title": "L'essentiel",
     "art.bible.bottom.body": "La Bible n'est pas un livre venu de nulle part. Elle a un Auteur divin, des écrivains humains, la conduite de l'Esprit Saint, et la reconnaissance et la conservation de l'Église. C'est pourquoi la Bible est la Parole de Dieu, à laquelle l'Église fait confiance.",
     "art.bible.quote": "« Le ciel et la terre passeront, mais mes paroles ne passeront pas. »",
     "art.bible.quote.attribution": "Matthieu 24, 35",
-
     "art.marks.title": "Les quatre notes de l'Église",
     "art.marks.lead": "Une, sainte, catholique et apostolique.",
     "art.marks.p1": "Dans le Symbole de Nicée–Constantinople, nous professons que l'Église est une, sainte, catholique et apostolique. Elle est un seul corps dans le Christ, bâtie sur lui comme pierre angulaire et sur le fondement des Apôtres.",
@@ -130,17 +115,14 @@
     "art.marks.why.body": "Ces quatre notes ne sont pas de simples titres. Ce sont des dons du Christ qui montrent ce qu'est son Église et quelle est sa mission dans le monde.",
     "art.marks.closing.title": "C'est notre Église",
     "art.marks.closing.body": "L'Église n'est pas parfaite à cause de nous, mais à cause du Christ qui l'a fondée. Une, sainte, catholique et apostolique — telle est notre foi, telle est l'Église fondée par le Christ.",
-
     "art.last.title": "Les fins dernières",
     "art.last.lead": "Une seule vie. Un seul choix. Des conséquences éternelles.",
-
     "art.sacrament.title": "Qu'est-ce qu'un sacrement ?",
     "art.sacrament.lead": "Un signe sensible, institué par le Christ, pour donner la grâce.",
     "art.sacrament.p1": "Les sept sacrements sont des signes efficaces de la grâce, institués par le Christ et confiés à l'Église, par lesquels la vie divine nous est donnée. Ils touchent toutes les étapes et tous les moments importants de la vie chrétienne.",
     "art.sacrament.li1": "Sacrements de l'initiation — le Baptême, la Confirmation et l'Eucharistie.",
     "art.sacrament.li2": "Sacrements de guérison — la Pénitence et l'Onction des malades.",
     "art.sacrament.li3": "Sacrements au service de la communion — l'Ordre et le Mariage.",
-
     "art.confprayers.title": "Prières pour la confession",
     "art.confprayers.lead": "Que prier avant, pendant et après.",
     "art.confprayers.p1": "Un bref examen de conscience prépare le cœur ; un acte de contrition exprime notre regret ; une prière d'action de grâce suit la grâce de l'absolution.",
@@ -149,13 +131,11 @@
     "art.confprayers.ref.before": "Prière avant la confession",
     "art.confprayers.ref.contrition": "Acte de contrition",
     "art.confprayers.ref.after": "Prière après la confession",
-
     "art.great.title": "Les deux grands commandements",
     "art.great.lead": "De ces deux dépendent toute la Loi et les Prophètes.",
     "art.great.quote": "Tu aimeras le Seigneur ton Dieu de tout ton cœur… et ton prochain comme toi-même.",
     "art.great.quote.attr": "Matthieu 22, 37-39",
     "art.great.p1": "Jésus a résumé toute la Loi dans l'amour : l'amour de Dieu et l'amour du prochain. Les trois premiers commandements concernent notre amour de Dieu ; les sept autres, notre amour du prochain.",
-
     "art.giftsprayers.title": "Prier le Saint-Esprit",
     "art.giftsprayers.lead": "Demander les dons de l'Esprit.",
     "art.giftsprayers.p1": "Les dons du Saint-Esprit, reçus au Baptême et fortifiés à la Confirmation, sont ravivés par la prière. Ces hymnes et prières antiques appellent l'Esprit.",
@@ -163,7 +143,6 @@
     "art.giftsprayers.ref.venicreator": "Veni Creator Spiritus",
     "art.giftsprayers.ref.venisancte": "Veni Sancte Spiritus",
     "art.giftsprayers.ref.seven": "Prière pour les sept dons",
-
     "cat.fs.sacraments.title": "Les sept sacrements",
     "sac.baptism.label": "Baptême",
     "sac.baptism.value": "Libère du péché et fait de nous des enfants de Dieu et des membres de l'Église.",
@@ -182,7 +161,6 @@
     "sac.group.initiation": "Sacrements de l'initiation",
     "sac.group.healing": "Sacrements de guérison",
     "sac.group.service": "Sacrements au service de la communion",
-
     "cat.fs.commandments.title": "Les dix commandements",
     "cmd.1.label": "Premier",
     "cmd.1.value": "Je suis le Seigneur ton Dieu ; tu n'auras pas d'autres dieux devant moi.",
@@ -204,7 +182,6 @@
     "cmd.9.value": "Tu ne convoiteras pas la femme de ton prochain.",
     "cmd.10.label": "Dixième",
     "cmd.10.value": "Tu ne convoiteras pas les biens de ton prochain.",
-
     "cat.fs.gifts.title": "Les sept dons",
     "gift.wisdom.label": "Sagesse",
     "gift.wisdom.value": "Goûter les choses de Dieu et voir à sa lumière.",
@@ -220,7 +197,6 @@
     "gift.piety.value": "Une dévotion aimante envers Dieu, comme un enfant confiant.",
     "gift.fear.label": "Crainte de Dieu",
     "gift.fear.value": "Un respect aimant devant la majesté de Dieu.",
-
     "cat.fs.fruits.title": "Les douze fruits",
     "fruit.charity.label": "Charité",
     "fruit.charity.value": "L'amour désintéressé de Dieu et du prochain.",
@@ -246,7 +222,6 @@
     "fruit.self_control.value": "La maîtrise des désirs et des impulsions.",
     "fruit.chastity.label": "Chasteté",
     "fruit.chastity.value": "L'intégrité de l'amour selon son état de vie.",
-
     "cat.fs.virtues.title": "Les sept vertus",
     "virt.faith.label": "Foi",
     "virt.faith.value": "Croire en Dieu et en tout ce qu'il a révélé.",
@@ -264,7 +239,6 @@
     "virt.temperance.value": "Modérer l'attrait des plaisirs.",
     "virt.group.theological": "Vertus théologales",
     "virt.group.cardinal": "Vertus cardinales",
-
     "cat.fs.sins.title": "Péchés capitaux et leurs remèdes",
     "sin.pride.label": "Orgueil",
     "sin.pride.value": "Vaincu par l'Humilité.",
@@ -280,7 +254,6 @@
     "sin.wrath.value": "Vaincue par la Patience et la douceur.",
     "sin.sloth.label": "Paresse",
     "sin.sloth.value": "Vaincue par la Diligence.",
-
     "cat.fs.beatitudes.title": "Les huit Béatitudes",
     "beat.1.label": "Heureux les pauvres de cœur",
     "beat.1.value": "car le Royaume des cieux est à eux.",
@@ -298,7 +271,6 @@
     "beat.7.value": "car ils seront appelés fils de Dieu.",
     "beat.8.label": "Heureux les persécutés pour la justice",
     "beat.8.value": "car le Royaume des cieux est à eux.",
-
     "cat.fs.mercy.title": "Les œuvres de miséricorde",
     "mercy.c1.label": "Donner à manger aux affamés",
     "mercy.c1.value": "Corporelle",
@@ -330,7 +302,6 @@
     "mercy.s7.value": "Spirituelle",
     "mercy.group.corporal": "Œuvres de miséricorde corporelles",
     "mercy.group.spiritual": "Œuvres de miséricorde spirituelles",
-
     "cat.fs.precepts.title": "Devoirs et jours d'observance",
     "prec.1.label": "Premier précepte",
     "prec.1.value": "Assister à la messe les dimanches et fêtes, en s'abstenant des travaux serviles.",
@@ -352,7 +323,6 @@
     "prec.communion_fast.value": "Une heure sans manger ni boire (sauf l'eau) avant la communion.",
     "prec.group.precepts": "Les préceptes de l'Église",
     "prec.group.observance": "Jours et règles d'observance",
-
     "cat.step.confession.title": "Comment faire une bonne confession",
     "cat.step.confession.intro": "Le sacrement de Pénitence restaure la grâce du Baptême. Si cela fait longtemps, dites-le simplement au prêtre — il vous aidera.",
     "conf.1.title": "Examine ta conscience",
@@ -369,7 +339,6 @@
     "conf.6.body": "Écoute le conseil du prêtre, accepte ta pénitence et récite un acte de contrition.",
     "conf.7.title": "Reçois l'absolution",
     "conf.7.body": "Le prêtre t'absout au nom du Christ. Rends grâce à Dieu et accomplis ta pénitence.",
-
     "art.last.intro": "L'Église a toujours enseigné quatre fins dernières : la mort, le jugement, le ciel et l'enfer. Derrière elles se tient une vérité simple — cette vie est le temps du choix, et ce que nous choisissons ici a des conséquences qui ne finissent pas.",
     "art.last.earth.title": "La terre — notre vie terrestre",
     "art.last.earth.body": "Un temps d'épreuve et de choix. Ici nous vivons, croyons, aimons, nous repentons, et choisissons de suivre Dieu ou non. La mort met fin à cette vie terrestre : nous ne revenons pas à une autre.",
@@ -394,7 +363,6 @@
     "art.last.end.body": "À la fin des temps viennent la résurrection de la chair et le Jugement dernier, puis la plénitude du Royaume de Dieu — les cieux nouveaux et la terre nouvelle.",
     "art.last.remember.title": "À retenir",
     "art.last.remember.body": "La terre est le lieu où nous choisissons. Le purgatoire est où les sauvés sont purifiés. Le ciel est la vie éternelle avec Dieu. L'enfer est la séparation éternelle d'avec Dieu.",
-
     "art.angels.title": "Les neuf chœurs des anges",
     "art.angels.lead": "Louer, gouverner, servir — des chœurs différents, une seule mission.",
     "art.angels.intro": "Les anges sont des créatures purement spirituelles, douées d'intelligence et de volonté, qui contemplent Dieu et servent son dessein. La tradition chrétienne les répartit en neuf chœurs, groupés en trois hiérarchies. Cette répartition est un cadre théologique plutôt qu'une doctrine définie — mais elle façonne l'imaginaire catholique depuis quinze siècles.",
@@ -436,7 +404,6 @@
     "art.angels.clarify.body": "L'Église enseigne que les anges existent comme créatures spirituelles, non corporelles, et qu'ils servent Dieu comme ses messagers (CEC 328-336). Les neuf chœurs sont une classification théologique traditionnelle, non un dogme défini : aucun catholique n'est tenu de croire que l'Écriture en énumère exactement neuf.",
     "art.angels.quote": "« Bénissez le Seigneur, vous ses anges, puissants héros qui accomplissez sa parole, attentifs au son de sa parole. »",
     "art.angels.quote.attribution": "Psaume 103, 20",
-
     "art.reverence.title": "Les formes de la vénération",
     "art.reverence.lead": "Latrie, hyperdulie, protodulie et dulie.",
     "art.reverence.intro": "Les catholiques n'adorent ni Marie, ni les saints, ni les anges. L'adoration n'appartient qu'à Dieu seul. Ce qui est rendu aux saints est la vénération : l'honneur rendu à la grâce de Dieu à l'œuvre en eux. La théologie a des noms pour ces différents degrés de révérence, et la distinction entre eux importe.",
@@ -461,7 +428,6 @@
     "art.reverence.notworship.body": "La différence est de nature, et non seulement de degré. Si grand que soit l'honneur rendu à Notre-Dame ou aux saints, il n'est jamais l'adoration due à Dieu — et aucune somme de vénération ne devient adoration. Le deuxième concile de Nicée et le concile de Trente l'ont enseigné explicitement.",
     "art.reverence.proto.title": "Un mot sur la protodulie",
     "art.reverence.proto.body": "La distinction classique est triple : latrie, dulie et hyperdulie. La protodulie est un terme plus tardif, employé par les théologiens pour exprimer la prééminence de saint Joseph parmi les saints. Elle désigne un rang au sein de la dulie plutôt qu'une quatrième forme de révérence.",
-
     "art.relics.title": "Les types de reliques",
     "art.relics.lead": "Les trois classes de reliques, et pourquoi l'Église les honore.",
     "art.relics.intro": "Les reliques sont les restes corporels des saints, ou des objets étroitement liés à eux. Les chrétiens les honorent depuis les premiers siècles : vers l'an 155, les fidèles de Smyrne recueillirent les ossements du martyr Polycarpe comme plus précieux que des pierreries, et aujourd'hui encore une relique de saint est traditionnellement placée dans l'autel d'une église consacrée. Le Catéchisme compte la vénération des reliques parmi les formes de piété qui entourent la vie sacramentelle de l'Église (CEC 1674-1675). Par coutume, on classe les reliques en trois catégories.",
@@ -486,7 +452,6 @@
     "art.relics.sale.body": "Le droit canonique interdit absolument de vendre des reliques sacrées (CIC can. 1190 § 1). Les reliques peuvent être données, mais jamais achetées ni vendues.",
     "art.relics.quote": "« Nous ne rendons pas de culte, nous n'adorons pas, de peur de nous prosterner devant la créature plutôt que devant le Créateur ; mais nous vénérons les reliques des martyrs afin de mieux adorer Celui dont ils sont les martyrs. »",
     "art.relics.quote.attribution": "Saint Jérôme, Lettre à Riparius",
-
     "art.pillars.title": "Les trois piliers de la foi",
     "art.pillars.lead": "L'Écriture, la Tradition et le Magistère.",
     "art.pillars.intro": "Dieu s'est révélé, et cette révélation nous parvient de deux manières : la Sainte Écriture, Parole de Dieu consignée par écrit, et la Sainte Tradition, ce même Évangile transmis dans l'Église vivante. Toutes deux ont été confiées aux Apôtres et, par eux, à l'Église, dont la charge d'enseignement — le Magistère — les garde et les interprète. Ôtez l'un des trois, et les deux autres perdent leur appui.",
@@ -510,7 +475,6 @@
     "art.pillars.smallt.body": "La Sainte Tradition, qui vient des Apôtres, ne se confond pas avec les coutumes nées autour d'elle selon les temps et les lieux. Ces traditions secondaires — dévotions, disciplines, manières de faire — peuvent être gardées, modifiées ou abandonnées par l'Église. La Tradition apostolique, elle, ne le peut pas.",
     "art.pillars.quote": "« La Sainte Tradition, la Sainte Écriture et le Magistère de l'Église sont si étroitement unis et solidaires qu'aucune de ces réalités ne subsiste sans les autres. »",
     "art.pillars.quote.attribution": "Concile Vatican II, Dei Verbum 10",
-
     "art.images.title": "Idoles et images sacrées",
     "art.images.lead": "Pourquoi un crucifix n'est pas une idole.",
     "art.images.intro": "On reproche parfois aux catholiques de transgresser le premier commandement en gardant des statues, des crucifix et des icônes. L'Église trace ici une frontière nette, et elle ne passe pas là où on l'attend : non entre avoir une image et n'en avoir aucune, mais dans ce qu'on en fait. Une idole est une chose créée traitée comme un dieu. Une image sacrée est une chose créée qui renvoie au-delà d'elle-même, vers Dieu ou vers ceux qu'il a rendus saints.",
@@ -537,7 +501,6 @@
     "art.images.short.body": "Une idole dit : cet objet est un dieu, et je l'adore comme un dieu. Une image sacrée dit : ceci représente quelqu'un que j'honore, et mon adoration appartient à Dieu seul. Nous n'adorons pas les statues. Nous adorons Dieu.",
     "art.images.quote": "« L'honneur rendu à une image remonte à celui qu'elle représente. »",
     "art.images.quote.attribution": "Saint Basile, cité dans le CEC 2132",
-
     "art.stigmata.title": "Les stigmates",
     "art.stigmata.lead": "Les blessures de la Passion du Christ, apparaissant sur le corps d'un saint.",
     "art.stigmata.intro": "Les stigmates sont des blessures correspondant à celles que le Christ a subies durant sa Passion — aux mains et aux pieds, au côté, et parfois à la tête et aux épaules — apparaissant sur le corps d'une personne comme un signe extraordinaire d'union à ses souffrances. Le premier cas largement attesté fut saint François d'Assise, qui reçut les stigmates sur le mont Alverne en 1224, deux ans avant sa mort.",
@@ -586,7 +549,6 @@
     "art.crowned.king.body": "Ces images montrent Jésus petit enfant, portant une couronne et tenant un globe surmonté d'une croix, signe de sa souveraineté sur le monde. Elles unissent l'humilité de Bethléem à la gloire du Seigneur ressuscité : le Roi de l'univers a choisi de venir à nous comme un nourrisson. Le pape François a célébré la messe à Manille en la fête du Santo Niño en 2015, devant l'une des plus grandes foules jamais réunies pour une messe papale.",
     "art.crowned.quote": "« L'honneur rendu à une image va à son prototype. »",
     "art.crowned.quote.attribution": "Saint Basile le Grand, cité dans le Catéchisme de l'Église catholique, 2132",
-
     "art.era.title": "AD, BC, CE et BCE",
     "art.era.lead": "Quatre sigles, deux façons de nommer—et une même chronologie centrée sur la naissance du Christ.",
     "art.era.intro": "Les sigles **BC**, **AD**, **BCE** et **CE** indiquent la place d’une année dans le système de datation historique utilisé dans une grande partie du monde. BC et AD emploient un langage explicitement chrétien ; BCE et CE un langage plus neutre. Les nombres, eux, ne changent pas.",
@@ -615,6 +577,71 @@
     "art.era.remember.title": "La règle simple",
     "art.era.remember.body": "**BC correspond à BCE, et AD correspond à CE.** Sous l’une ou l’autre forme, ce système historique demeure lié à la datation traditionnelle de l’Incarnation—le moment où le Fils éternel de Dieu est entré dans l’histoire humaine.",
     "art.era.quote": "Au commencement était le Verbe, et le Verbe était auprès de Dieu, et le Verbe était Dieu.",
-    "art.era.quote.source": "Jean 1, 1"
-}
+    "art.era.quote.source": "Jean 1, 1",
+    "art.founded.title": "Qui a fondé l’Église ?",
+    "art.founded.lead": "Ni un concile, ni un empereur : Jésus-Christ lui-même.",
+    "art.founded.intro": "L’Église catholique ne fait pas remonter son origine à un réformateur, à un roi ou à un concile, mais à Jésus-Christ. Il a rassemblé des disciples, choisi les Douze, donné à Pierre une place unique parmi eux, et les a envoyés enseigner, sanctifier et gouverner en son nom.",
+    "art.founded.keys.caption": "Les clés du Royaume, données à Pierre (Mt 16, 19)",
+    "art.founded.how.title": "Comment le Christ a fondé son Église",
+    "art.founded.how.1": "Il a annoncé la venue du Règne de Dieu et rassemblé des gens autour de lui (Mc 1, 15).",
+    "art.founded.how.2": "Il a choisi douze Apôtres, avec Pierre à leur tête (Mc 3, 13-19).",
+    "art.founded.how.3": "Il a dit à Pierre : « Sur cette pierre je bâtirai mon Église » (Mt 16, 18).",
+    "art.founded.how.4": "Il a donné l’Eucharistie à l’Église lors de la dernière Cène (Lc 22, 19-20).",
+    "art.founded.how.5": "Il a envoyé les Apôtres faire de toutes les nations des disciples (Mt 28, 19-20).",
+    "art.founded.born.title": "Née de la Croix, manifestée à la Pentecôte",
+    "art.founded.born.body": "Les Pères de l’Église disent que l’Église est née du côté transpercé du Christ sur la Croix, comme Ève fut formée du côté d’Adam. Elle a été manifestée au monde à la Pentecôte, lorsque l’Esprit Saint descendit sur les Apôtres et qu’ils commencèrent à prêcher.",
+    "art.founded.peter.title": "Pierre et ses successeurs",
+    "art.founded.peter.body": "Le Christ a fait de Pierre le fondement visible de l’unité de l’Église. L’évêque de Rome est le successeur de Pierre, et les évêques sont les successeurs des Apôtres. C’est pourquoi l’Église catholique se dit apostolique.",
+    "art.founded.name.title": "Pourquoi « catholique » ?",
+    "art.founded.name.body": "Le mot signifie « universel ». Vers l’an 107, saint Ignace d’Antioche écrivait aux chrétiens de Smyrne : « Là où est Jésus-Christ, là est l’Église catholique. » C’est le plus ancien emploi connu de ce nom.",
+    "art.founded.quote": "Et moi, je te le déclare : Tu es Pierre, et sur cette pierre je bâtirai mon Église ; et la puissance de la Mort ne l’emportera pas sur elle.",
+    "art.founded.quote.attribution": "Mt 16, 18",
+    "art.exorcism.title": "L’exorcisme : majeur et mineur",
+    "art.exorcism.lead": "Rare dans sa forme solennelle ; présent dans tout baptême sous sa forme simple.",
+    "art.exorcism.intro": "Quand l’Église demande publiquement et avec autorité, au nom de Jésus-Christ, qu’une personne ou un objet soit protégé contre l’emprise du Malin et soustrait à son pouvoir, on parle d’exorcisme. Jésus a chassé les démons, et il a donné à son Église le pouvoir et la charge d’en faire autant.",
+    "art.exorcism.minor.title": "Exorcisme mineur (simple)",
+    "art.exorcism.minor.caption": "Une prière d’exorcisme avant le baptême",
+    "art.exorcism.minor.body": "Les exorcismes simples sont des prières qui demandent à Dieu de libérer une personne du pouvoir du mal et de la fortifier contre la tentation. L’un d’eux est dit à chaque baptême, et les adultes qui se préparent au baptême en reçoivent plusieurs pendant le catéchuménat. Ils s’adressent à Dieu, non au démon, et n’ont rien à voir avec la possession.",
+    "art.exorcism.major.title": "Exorcisme majeur (solennel)",
+    "art.exorcism.major.caption": "Le rite solennel, avec l’étole violette",
+    "art.exorcism.major.body": "Le rite solennel n’est employé que lorsqu’une personne est jugée réellement possédée. Seul un prêtre peut l’accomplir, et seulement avec la permission particulière et expresse de son évêque diocésain. Ce prêtre doit être connu pour sa piété, sa science, sa prudence et l’intégrité de sa vie, et il suit le rituel de l’Église, révisé en 1999.",
+    "art.exorcism.illness.title": "La maladie est une autre affaire",
+    "art.exorcism.illness.body": "Avant un exorcisme solennel, l’Église doit avoir la certitude morale qu’il s’agit de la présence du Malin et non d’une maladie. La maladie psychique relève de la médecine, et l’Église exige un discernement attentif, généralement avec des médecins, avant d’accorder toute permission.",
+    "art.exorcism.deliverance.title": "Ce que peuvent faire les fidèles",
+    "art.exorcism.deliverance.body": "Tout chrétien peut prier pour être protégé du mal — la prière à saint Michel Archange est très aimée — et les plus sûres défenses sont la confession, l’Eucharistie, la prière et les sacramentaux. Les prières d’exorcisme elles-mêmes sont réservées aux prêtres autorisés.",
+    "art.exorcism.glance.title": "En un coup d’œil",
+    "art.exorcism.g.minor": "Exorcisme mineur",
+    "art.exorcism.g.minor.value": "Prière de protection contre le mal, au baptême et pendant le catéchuménat. Tout ministre du rite peut la dire.",
+    "art.exorcism.g.major": "Exorcisme majeur",
+    "art.exorcism.g.major.value": "Rite solennel pour une réelle possession, par un prêtre avec la permission expresse de l’évêque, après un discernement attentif.",
+    "art.exorcism.quote": "En mon nom, ils expulseront les démons.",
+    "art.exorcism.quote.attribution": "Mc 16, 17",
+    "art.sins.title": "Péché mortel et péché véniel",
+    "art.sins.lead": "Tout péché blesse ; tout péché ne tue pas la vie de la grâce.",
+    "art.sins.intro": "L’Écriture elle-même distingue entre les péchés : « il y a un péché qui mène à la mort », et « il y a un péché qui ne mène pas à la mort » (1 Jn 5, 16-17). L’Église les appelle péché mortel et péché véniel, et la différence compte surtout quand nous nous préparons à la confession et à la communion.",
+    "art.sins.mortal.title": "Le péché mortel",
+    "art.sins.mortal.body": "Un péché est mortel lorsque les trois conditions sont réunies ensemble :",
+    "art.sins.m.matter": "Matière grave",
+    "art.sins.m.matter.value": "Un acte gravement mauvais, tel que le précisent les dix commandements.",
+    "art.sins.m.knowledge": "Pleine conscience",
+    "art.sins.m.knowledge.value": "Savoir que l’acte est gravement mauvais.",
+    "art.sins.m.consent": "Consentement délibéré",
+    "art.sins.m.consent.value": "Le choisir librement, par une décision personnelle.",
+    "art.sins.m.effect": "Ses effets",
+    "art.sins.m.effect.value": "Il détruit la charité dans le cœur et prive l’âme de la grâce sanctifiante.",
+    "art.sins.m.remedy": "Le remède",
+    "art.sins.m.remedy.value": "Le repentir et la confession sacramentelle. Celui qui a conscience d’un péché mortel doit se confesser avant de recevoir la communion.",
+    "art.sins.venial.title": "Le péché véniel",
+    "art.sins.venial.body": "Un péché est véniel lorsque la matière est moins grave, ou lorsque la matière est grave mais que la conscience ou le consentement ne sont pas entiers.",
+    "art.sins.v.effect": "Ses effets",
+    "art.sins.v.effect.value": "Il affaiblit la charité et blesse l’âme, mais ne détruit ni la grâce sanctifiante ni l’amitié avec Dieu.",
+    "art.sins.v.remedy": "Son pardon",
+    "art.sins.v.remedy.value": "Par une contrition sincère, la prière, les œuvres de charité et l’Eucharistie. Il est vivement recommandé de confesser aussi les péchés véniels.",
+    "art.sins.small.title": "Aucun péché n’est « petit »",
+    "art.sins.small.body": "Le péché véniel délibéré dont on ne se repent jamais dispose peu à peu au péché mortel. Lutter contre les petites fautes, c’est ainsi qu’on grandit dans la vertu.",
+    "art.sins.judge.title": "Qui peut juger ?",
+    "art.sins.judge.body": "Nous pouvons juger qu’un acte est en soi gravement mauvais, mais nous devons confier le jugement des personnes à la justice et à la miséricorde de Dieu.",
+    "art.sins.quote": "Toute injustice est péché, mais tout péché ne mène pas à la mort.",
+    "art.sins.quote.attribution": "1 Jn 5, 17"
+  }
 }

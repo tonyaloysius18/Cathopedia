@@ -8,6 +8,7 @@ import com.ynotlabs.cathopedia.liturgical.LiturgicalColor
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /**
  * Tints the app's green base (the "sanctuary" background, surfaces and bar) into the colour of the
@@ -47,8 +48,30 @@ object LiturgicalTint {
         }.let { if (it < 0f) it + 360f else it }
         val sat = d / mx
         if (hue !in 80f..190f || sat < 0.08f) return c
-        return hsv(t.hue, (sat * t.saturation).coerceIn(0f, 1f), (mx * t.value).coerceIn(0f, 1f), c.alpha)
+        val s = (sat * t.saturation).coerceIn(0f, 1f)
+        var v = (mx * t.value).coerceIn(0f, 1f)
+        var out = hsv(t.hue, s, v, c.alpha)
+        // Keep text legible: every text colour was tuned against the green surfaces, so a tinted
+        // surface may be at most [MAX_CONTRAST_LOSS] lighter (in contrast terms) than the green it
+        // replaces. Without this the rose lift turned raised cards bright pink and the muted grey
+        // text on them fell to ~1.2:1.
+        val limit = (luminance(c) + 0.05f) * MAX_CONTRAST_LOSS - 0.05f
+        var i = 0
+        while (luminance(out) > limit && i < 40) {
+            v *= 0.97f
+            out = hsv(t.hue, s, v, c.alpha)
+            i++
+        }
+        return out
     }
+
+    private const val MAX_CONTRAST_LOSS = 1.15f
+
+    private fun channel(x: Float): Float =
+        if (x <= 0.04045f) x / 12.92f else ((x + 0.055f) / 1.055f).toDouble().pow(2.4).toFloat()
+
+    private fun luminance(c: Color): Float =
+        0.2126f * channel(c.red) + 0.7152f * channel(c.green) + 0.0722f * channel(c.blue)
 
     private fun hsv(h: Float, s: Float, v: Float, alpha: Float): Color {
         val c = v * s

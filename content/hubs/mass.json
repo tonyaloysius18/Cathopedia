@@ -36,7 +36,7 @@
       "titleKey": "sec.mass.types.title",
       "summaryKey": "sec.mass.types.summary",
       "icon": "ic_chalice",
-      "articleIds": ["art.mass.types"]
+      "articleIds": ["art.mass.types", "art.mass.traditions"]
     },
     {
       "id": "mass.liturgical_year",
@@ -46,7 +46,7 @@
       "titleKey": "sec.mass.year.title",
       "summaryKey": "sec.mass.year.summary",
       "icon": "ic_calendar",
-      "articleIds": ["art.mass.liturgical_year"]
+      "articleIds": ["art.mass.liturgical_year", "art.mass.advent_wreath"]
     },
     {
       "id": "mass.readings",
@@ -159,10 +159,7 @@
       "titleKey": "sec.church.title",
       "summaryKey": "sec.church.summary",
       "icon": "ic_basilica",
-      "articleIds": [
-        "art.churchmap.overview",
-        "art.sanctuary.overview"
-      ]
+      "articleIds": ["art.churchmap.overview", "art.sanctuary.overview", "art.mass.burial"]
     },
     {
       "id": "mass.bells",
@@ -245,9 +242,7 @@
       "titleKey": "sec.mass.roles.title",
       "summaryKey": "sec.mass.roles.summary",
       "icon": "ic_procession",
-      "articleIds": [
-        "art.mass.roles"
-      ]
+      "articleIds": ["art.mass.roles", "art.mass.ministries"]
     },
     {
       "id": "mass.towers",
@@ -282,6 +277,16 @@
       "summaryKey": "sec.mass.hours.summary",
       "icon": "ic_book",
       "articleIds": ["art.mass.hours"]
+    },
+    {
+      "id": "mass.garments",
+      "sortOrder": 24,
+      "status": "PUBLISHED",
+      "layout": "ARTICLES",
+      "titleKey": "sec.mass.garments.title",
+      "summaryKey": "sec.mass.garments.summary",
+      "icon": "ic_priesthood",
+      "articleIds": ["art.mass.garments"]
     }
   ],
   "articles": [
@@ -1631,6 +1636,163 @@
           "textKey": "art.hours.quote",
           "attributionKey": "art.hours.quote.attribution"
         }
+      ]
+    },
+    {
+      "id": "art.mass.ministries",
+      "sectionId": "mass.roles",
+      "sortOrder": 2,
+      "titleKey": "art.ministries.title",
+      "leadKey": "art.ministries.lead",
+      "readingTimeMinutes": 6,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.ministries.intro" },
+        { "type": "image", "asset": "hub/mass/ministry_ordained.png", "license": "IN_HOUSE", "captionKey": "art.ministries.ordained.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.ministries.ordained.title", "textKey": "art.ministries.ordained.body" },
+        { "type": "image", "asset": "hub/mass/ministry_instituted.png", "license": "IN_HOUSE", "captionKey": "art.ministries.instituted.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.ministries.instituted.title", "textKey": "art.ministries.instituted.body" },
+        { "type": "image", "asset": "hub/mass/ministry_liturgical.png", "license": "IN_HOUSE", "captionKey": "art.ministries.liturgical.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.ministries.liturgical.title", "textKey": "art.ministries.liturgical.body" },
+        { "type": "image", "asset": "hub/mass/ministry_parish.png", "license": "IN_HOUSE", "captionKey": "art.ministries.parish.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.ministries.parish.title", "textKey": "art.ministries.parish.body" },
+        { "type": "heading", "level": 2, "textKey": "art.ministries.ordained.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.ministries.bishop", "valueKey": "art.ministries.bishop.value" }, { "labelKey": "art.ministries.priest", "valueKey": "art.ministries.priest.value" }, { "labelKey": "art.ministries.deacon", "valueKey": "art.ministries.deacon.value" }] },
+        { "type": "heading", "level": 2, "textKey": "art.ministries.instituted.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.ministries.lector", "valueKey": "art.ministries.lector.value" }, { "labelKey": "art.ministries.acolyte", "valueKey": "art.ministries.acolyte.value" }, { "labelKey": "art.ministries.catechist", "valueKey": "art.ministries.catechist.value" }] },
+        { "type": "heading", "level": 2, "textKey": "art.ministries.liturgical.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.ministries.server", "valueKey": "art.ministries.server.value" }, { "labelKey": "art.ministries.reader", "valueKey": "art.ministries.reader.value" }, { "labelKey": "art.ministries.emhc", "valueKey": "art.ministries.emhc.value" }, { "labelKey": "art.ministries.music", "valueKey": "art.ministries.music.value" }, { "labelKey": "art.ministries.sacristan", "valueKey": "art.ministries.sacristan.value" }, { "labelKey": "art.ministries.usher", "valueKey": "art.ministries.usher.value" }, { "labelKey": "art.ministries.collector", "valueKey": "art.ministries.collector.value" }] },
+        { "type": "heading", "level": 2, "textKey": "art.ministries.parish.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.ministries.catechesis", "valueKey": "art.ministries.catechesis.value" }, { "labelKey": "art.ministries.youth", "valueKey": "art.ministries.youth.value" }, { "labelKey": "art.ministries.family", "valueKey": "art.ministries.family.value" }, { "labelKey": "art.ministries.social", "valueKey": "art.ministries.social.value" }, { "labelKey": "art.ministries.media", "valueKey": "art.ministries.media.value" }, { "labelKey": "art.ministries.council", "valueKey": "art.ministries.council.value" }, { "labelKey": "art.ministries.finance", "valueKey": "art.ministries.finance.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.ministries.fit.title", "textKey": "art.ministries.fit.body" },
+        { "type": "quote", "textKey": "art.ministries.quote", "attributionKey": "art.ministries.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.mass.roles" }
+      ],
+      "sources": [
+        { "label": "Catechism of the Catholic Church, 871–879, 910, 1554" },
+        { "label": "Paul VI, Ministeria quaedam (1972); Francis, Spiritus Domini and Antiquum ministerium (2021)" },
+        { "label": "Code of Canon Law, canons 230, 536–537; General Instruction of the Roman Missal, 98–107" }
+      ]
+    },
+    {
+      "id": "art.mass.advent_wreath",
+      "sectionId": "mass.liturgical_year",
+      "sortOrder": 2,
+      "titleKey": "art.advent_wreath.title",
+      "leadKey": "art.advent_wreath.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.advent_wreath.intro" },
+        { "type": "image", "asset": "hub/symbols/symbol_advent_wreath.png", "license": "IN_HOUSE", "captionKey": "art.advent_wreath.image.caption" },
+        { "type": "heading", "level": 2, "textKey": "art.advent_wreath.candles.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.advent_wreath.c1", "valueKey": "art.advent_wreath.c1.value" }, { "labelKey": "art.advent_wreath.c2", "valueKey": "art.advent_wreath.c2.value" }, { "labelKey": "art.advent_wreath.c3", "valueKey": "art.advent_wreath.c3.value" }, { "labelKey": "art.advent_wreath.c4", "valueKey": "art.advent_wreath.c4.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.advent_wreath.names.title", "textKey": "art.advent_wreath.names.body" },
+        { "type": "heading", "level": 2, "textKey": "art.advent_wreath.meaning.title" },
+        { "type": "list", "style": "bullet", "itemKeys": ["art.advent_wreath.meaning.1", "art.advent_wreath.meaning.2", "art.advent_wreath.meaning.3"] },
+        { "type": "heading", "level": 2, "textKey": "art.advent_wreath.history.title" },
+        { "type": "paragraph", "textKey": "art.advent_wreath.history.body" },
+        { "type": "callout", "tone": "info", "titleKey": "art.advent_wreath.white.title", "textKey": "art.advent_wreath.white.body" },
+        { "type": "quote", "textKey": "art.advent_wreath.quote", "attributionKey": "art.advent_wreath.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.mass.liturgical_year" }
+      ],
+      "sources": [
+        { "label": "Directory on Popular Piety and the Liturgy (2001), 98" },
+        { "label": "Book of Blessings, Order for the Blessing of an Advent Wreath" }
+      ]
+    },
+    {
+      "id": "art.mass.garments",
+      "sectionId": "mass.garments",
+      "sortOrder": 1,
+      "titleKey": "art.garments.title",
+      "leadKey": "art.garments.lead",
+      "readingTimeMinutes": 4,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.garments.intro" },
+        { "type": "image", "asset": "hub/mass/vest_humeral_veil.png", "license": "IN_HOUSE", "captionKey": "art.garments.veil.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.garments.veil.title", "textKey": "art.garments.veil.body" },
+        { "type": "image", "asset": "hub/mass/vest_cope.png", "license": "IN_HOUSE", "captionKey": "art.garments.cope.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.garments.cope.title", "textKey": "art.garments.cope.body" },
+        { "type": "image", "asset": "hub/mass/vest_cappa_magna.png", "license": "IN_HOUSE", "captionKey": "art.garments.cappa.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.garments.cappa.title", "textKey": "art.garments.cappa.body" },
+        { "type": "heading", "level": 2, "textKey": "art.garments.glance.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.garments.g.veil", "valueKey": "art.garments.g.veil.value" }, { "labelKey": "art.garments.g.cope", "valueKey": "art.garments.g.cope.value" }, { "labelKey": "art.garments.g.cappa", "valueKey": "art.garments.g.cappa.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.garments.deacon.title", "textKey": "art.garments.deacon.body" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.monstrance.overview" }
+      ],
+      "sources": [
+        { "label": "Holy Communion and Worship of the Eucharist outside Mass, 92" },
+        { "label": "Ceremonial of Bishops, 66, 1199–1210" },
+        { "label": "Secretariat of State, Instruction Ut sive sollicite (1969)" }
+      ]
+    },
+    {
+      "id": "art.mass.traditions",
+      "sectionId": "mass.types",
+      "sortOrder": 2,
+      "titleKey": "art.traditions.title",
+      "leadKey": "art.traditions.lead",
+      "readingTimeMinutes": 5,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.traditions.intro" },
+        { "type": "image", "asset": "hub/mass/tradition_latin.png", "license": "IN_HOUSE", "captionKey": "art.traditions.latin.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.latin.title", "textKey": "art.traditions.latin.body" },
+        { "type": "image", "asset": "hub/mass/tradition_byzantine.png", "license": "IN_HOUSE", "captionKey": "art.traditions.byz.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.byz.title", "textKey": "art.traditions.byz.body" },
+        { "type": "image", "asset": "hub/mass/tradition_west_syriac.png", "license": "IN_HOUSE", "captionKey": "art.traditions.ws.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.ws.title", "textKey": "art.traditions.ws.body" },
+        { "type": "image", "asset": "hub/mass/tradition_east_syriac.png", "license": "IN_HOUSE", "captionKey": "art.traditions.es.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.es.title", "textKey": "art.traditions.es.body" },
+        { "type": "image", "asset": "hub/mass/tradition_alexandrian.png", "license": "IN_HOUSE", "captionKey": "art.traditions.alex.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.alex.title", "textKey": "art.traditions.alex.body" },
+        { "type": "image", "asset": "hub/mass/tradition_armenian.png", "license": "IN_HOUSE", "captionKey": "art.traditions.arm.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.arm.title", "textKey": "art.traditions.arm.body" },
+        { "type": "heading", "level": 2, "textKey": "art.traditions.stole.title" },
+        { "type": "paragraph", "textKey": "art.traditions.stole.body" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.traditions.st.latin", "valueKey": "art.traditions.st.latin.value" }, { "labelKey": "art.traditions.st.byz", "valueKey": "art.traditions.st.byz.value" }, { "labelKey": "art.traditions.st.ws", "valueKey": "art.traditions.st.ws.value" }, { "labelKey": "art.traditions.st.es", "valueKey": "art.traditions.st.es.value" }, { "labelKey": "art.traditions.st.alex", "valueKey": "art.traditions.st.alex.value" }, { "labelKey": "art.traditions.st.arm", "valueKey": "art.traditions.st.arm.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.traditions.terms.title", "textKey": "art.traditions.terms.body" },
+        { "type": "quote", "textKey": "art.traditions.quote", "attributionKey": "art.traditions.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.holy_see.patriarch_vs_pope" }
+      ],
+      "sources": [
+        { "label": "Code of Canons of the Eastern Churches, canons 27–28" },
+        { "label": "Second Vatican Council, Orientalium Ecclesiarum, 2–3; Sacrosanctum Concilium, 4" },
+        { "label": "St John Paul II, Ut unum sint (1995), 54; Annuario Pontificio" }
+      ]
+    },
+    {
+      "id": "art.mass.burial",
+      "sectionId": "mass.church",
+      "sortOrder": 3,
+      "titleKey": "art.burial.title",
+      "leadKey": "art.burial.lead",
+      "readingTimeMinutes": 3,
+      "blocks": [
+        { "type": "paragraph", "textKey": "art.burial.intro" },
+        { "type": "image", "asset": "hub/mass/burial_graveyard.png", "license": "IN_HOUSE", "captionKey": "art.burial.yard.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.burial.yard.title", "textKey": "art.burial.yard.body" },
+        { "type": "image", "asset": "hub/mass/burial_cemetery.png", "license": "IN_HOUSE", "captionKey": "art.burial.cem.caption" },
+        { "type": "callout", "tone": "info", "titleKey": "art.burial.cem.title", "textKey": "art.burial.cem.body" },
+        { "type": "heading", "level": 2, "textKey": "art.burial.glance.title" },
+        { "type": "factGrid", "facts": [{ "labelKey": "art.burial.g.yard", "valueKey": "art.burial.g.yard.value" }, { "labelKey": "art.burial.g.cem", "valueKey": "art.burial.g.cem.value" }] },
+        { "type": "callout", "tone": "info", "titleKey": "art.burial.blessed.title", "textKey": "art.burial.blessed.body" },
+        { "type": "callout", "tone": "info", "titleKey": "art.burial.cremation.title", "textKey": "art.burial.cremation.body" },
+        { "type": "quote", "textKey": "art.burial.quote", "attributionKey": "art.burial.quote.attribution" }
+      ],
+      "related": [
+        { "type": "ARTICLE", "id": "art.cat.last_things" }
+      ],
+      "sources": [
+        { "label": "Catechism of the Catholic Church, 2300–2301" },
+        { "label": "Code of Canon Law, canons 1176 §3, 1240–1243" },
+        { "label": "Congregation for the Doctrine of the Faith, Ad resurgendum cum Christo (2016)" }
       ]
     }
   ],

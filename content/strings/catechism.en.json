@@ -8,7 +8,6 @@
     "cat.title": "Catechism",
     "cat.subtitle": "The essentials of the faith",
     "cat.intro": "A pocket catechism: what the Church believes, how she worships, how we are called to live, and how we pray. Grouped by the four pillars of the Catechism of the Catholic Church.",
-
     "cat.creed.title": "What We Believe",
     "cat.creed.summary": "The Creed — the heart of the faith professed by Christians since the age of the Apostles.",
     "cat.sacraments.title": "The Seven Sacraments",
@@ -31,7 +30,6 @@
     "cat.mercy.summary": "Seven corporal and seven spiritual works — love of neighbour in action.",
     "cat.precepts.title": "Precepts, Holy Days & Fasting",
     "cat.precepts.summary": "The minimum duties of a practising Catholic and the Church's days of observance.",
-
     "art.trinity.title": "The Holy Trinity",
     "art.trinity.lead": "One God in three divine Persons.",
     "art.trinity.p1": "The central mystery of the Christian faith is the Holy Trinity: there is one God, who is Father, Son, and Holy Spirit. The three Persons are distinct, yet each is fully and equally the one God, sharing one divine nature.",
@@ -42,7 +40,6 @@
     "art.trinity.callout.body": "Every Sign of the Cross and Glory Be confesses the Trinity: in the name of the Father, and of the Son, and of the Holy Spirit.",
     "art.trinity.quote": "Go, therefore, and make disciples of all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Spirit.",
     "art.trinity.quote.attribution": "— Matthew 28:19",
-
     "art.creeds.title": "The Creeds",
     "art.creeds.lead": "The Church's summary of the faith in a few lines.",
     "art.creeds.p1": "A creed is a concise statement of belief. The Church treasures two above all: the ancient Apostles' Creed, the baptismal symbol of the Church of Rome, and the fuller Nicene Creed, professed at Mass on Sundays and solemnities.",
@@ -59,38 +56,29 @@
     "art.creeds.nicene.period": "325–381",
     "art.creeds.history.title": "One faith, clearly professed.",
     "art.creeds.history.body": "From the earliest Church to today, the Creeds unite believers in the same faith, expressed clearly and faithfully.",
-
     "cat.scripture.title": "Sacred Scripture",
     "cat.scripture.summary": "Where the Bible came from, and why we can trust it.",
-
     "art.bible.title": "Who Created the Bible?",
     "art.bible.lead": "God inspired it. People wrote it. The Church gave it to us.",
     "art.bible.p0": "The Bible did not write itself. God inspired it, human authors wrote it, and the Church gave us the Bible we have today. God + human authors + the Holy Spirit = The Holy Bible.",
-
     "art.bible.p1.title": "God is the Ultimate Author",
     "art.bible.p1.body": "God is the source of all truth. He inspired the human authors so that what they wrote is truly his Word: “All Scripture is breathed out by God and profitable for teaching.”",
     "art.bible.p1.ref": "2 Timothy 3:16",
-
     "art.bible.p2.title": "Human Authors Wrote the Bible",
     "art.bible.p2.body": "About forty different human authors, from every walk of life — kings, priests, farmers, fishermen, a doctor, shepherds, a tax collector — writing in different places and times. They used their own words and writing styles, but were guided by the Holy Spirit.",
     "art.bible.p2.ref": "2 Peter 1:21",
-
     "art.bible.p3.title": "Written Over a Long Period",
     "art.bible.p3.body": "The Bible was written over some 1,600 years, from Moses (about 1400 BC) to St John (about 100 AD). It is not one book but a library, gathered across the centuries.",
     "art.bible.p3.ref": "About 1400 BC – 100 AD",
-
     "art.bible.p4.title": "Inspired by the Holy Spirit",
     "art.bible.p4.body": "The Holy Spirit guided the authors so that they wrote what God wants us to know. Inspiration does not mean God dictated every word, but that he ensured the truth without error in the original writings.",
     "art.bible.p4.ref": "2 Peter 1:21",
-
     "art.bible.p5.title": "The Church Discerned the Canon",
     "art.bible.p5.body": "The early Church recognised which books were truly inspired. Through councils and the guidance of the Holy Spirit, the Church gave us the official list of 73 books — the Councils of Rome (382), Hippo (393) and Carthage (397 and 419). These councils did not create the Bible; they recognised the books already used in the Church.",
     "art.bible.p5.ref": "Rome 382 · Hippo 393 · Carthage 397, 419",
-
     "art.bible.p6.title": "Handed Down by the Church",
     "art.bible.p6.body": "The Church preserved, copied, and taught the Scriptures through every age. Without the Church we would not have the Bible today: the Church preserved it, protected it, and gave it to the world.",
     "art.bible.p6.ref": "2 Timothy 2:2",
-
     "cat.step.bible_journey.title": "The Journey of the Bible",
     "cat.step.bible_journey.intro": "From God's revelation to the book in your hands.",
     "step.bible.reveals.title": "God Reveals His Word",
@@ -103,18 +91,15 @@
     "step.bible.preserve.body": "The Church copies, preaches, and preserves the Scriptures.",
     "step.bible.reaches.title": "The Bible Reaches Us",
     "step.bible.reaches.body": "We receive the Bible through the Church, to know and love God.",
-
     "art.bible.remember.title": "Remember",
     "art.bible.remember1": "God is the Author.",
     "art.bible.remember2": "People wrote it.",
     "art.bible.remember3": "The Holy Spirit inspired it.",
     "art.bible.remember4": "The Church gave us the Bible.",
-
     "art.bible.bottom.title": "The bottom line",
     "art.bible.bottom.body": "The Bible is not a book that came from nowhere. It has a divine Author, human writers, the Holy Spirit's guidance, and the Church's recognition and preservation. That is why the Bible is the Word of God, trusted by the Church.",
     "art.bible.quote": "“Heaven and earth will pass away, but my words will not pass away.”",
     "art.bible.quote.attribution": "Matthew 24:35",
-
     "art.marks.title": "The Four Marks of the Church",
     "art.marks.lead": "One, Holy, Catholic, and Apostolic.",
     "art.marks.p1": "In the Nicene–Constantinopolitan Creed we profess that the Church is One, Holy, Catholic, and Apostolic. She is one body in Christ, built on him as the cornerstone and on the foundation of the Apostles.",
@@ -130,17 +115,14 @@
     "art.marks.why.body": "These four marks are not just titles. They are gifts from Christ that show who his Church is and what her mission is in the world.",
     "art.marks.closing.title": "This is our Church",
     "art.marks.closing.body": "The Church is not perfect because of us, but because of Christ who founded her. One, Holy, Catholic, and Apostolic — this is our faith, and this is the Church founded by Christ.",
-
     "art.last.title": "The Last Things",
     "art.last.lead": "One life. One choice. Eternal consequences.",
-
     "art.sacrament.title": "What Is a Sacrament?",
     "art.sacrament.lead": "An outward sign, instituted by Christ, to give grace.",
     "art.sacrament.p1": "The seven sacraments are efficacious signs of grace, instituted by Christ and entrusted to the Church, by which divine life is given to us. They touch every stage and important moment of Christian life.",
     "art.sacrament.li1": "Sacraments of Initiation — Baptism, Confirmation, and the Eucharist.",
     "art.sacrament.li2": "Sacraments of Healing — Penance and the Anointing of the Sick.",
     "art.sacrament.li3": "Sacraments at the Service of Communion — Holy Orders and Matrimony.",
-
     "art.confprayers.title": "Prayers for Confession",
     "art.confprayers.lead": "What to pray before, during, and after.",
     "art.confprayers.p1": "A short examination of conscience prepares the heart; an act of contrition expresses our sorrow; a prayer of thanksgiving follows the grace of absolution.",
@@ -149,13 +131,11 @@
     "art.confprayers.ref.before": "Prayer Before Confession",
     "art.confprayers.ref.contrition": "Act of Contrition",
     "art.confprayers.ref.after": "Prayer After Confession",
-
     "art.great.title": "The Two Great Commandments",
     "art.great.lead": "On these two hang all the Law and the Prophets.",
     "art.great.quote": "You shall love the Lord your God with all your heart… and your neighbour as yourself.",
     "art.great.quote.attr": "Matthew 22:37–39",
     "art.great.p1": "Jesus summed up the whole Law in love: love of God and love of neighbour. The first three commandments concern our love of God; the remaining seven, our love of neighbour.",
-
     "art.giftsprayers.title": "Praying to the Holy Spirit",
     "art.giftsprayers.lead": "Ask for the Spirit's gifts.",
     "art.giftsprayers.p1": "The gifts of the Holy Spirit, received in Baptism and strengthened in Confirmation, are stirred up by prayer. These ancient hymns and prayers call down the Spirit.",
@@ -163,7 +143,6 @@
     "art.giftsprayers.ref.venicreator": "Veni Creator Spiritus",
     "art.giftsprayers.ref.venisancte": "Veni Sancte Spiritus",
     "art.giftsprayers.ref.seven": "Prayer for the Seven Gifts",
-
     "cat.fs.sacraments.title": "The Seven Sacraments",
     "sac.baptism.label": "Baptism",
     "sac.baptism.value": "Frees from sin and makes us children of God and members of the Church.",
@@ -182,7 +161,6 @@
     "sac.group.initiation": "Sacraments of Initiation",
     "sac.group.healing": "Sacraments of Healing",
     "sac.group.service": "Sacraments at the Service of Communion",
-
     "cat.fs.commandments.title": "The Ten Commandments",
     "cmd.1.label": "First",
     "cmd.1.value": "I am the Lord your God; you shall have no strange gods before me.",
@@ -204,7 +182,6 @@
     "cmd.9.value": "You shall not covet your neighbour's wife.",
     "cmd.10.label": "Tenth",
     "cmd.10.value": "You shall not covet your neighbour's goods.",
-
     "cat.fs.gifts.title": "The Seven Gifts",
     "gift.wisdom.label": "Wisdom",
     "gift.wisdom.value": "To relish the things of God and see by his light.",
@@ -220,7 +197,6 @@
     "gift.piety.value": "Loving devotion to God as a trusting child.",
     "gift.fear.label": "Fear of the Lord",
     "gift.fear.value": "Loving reverence and awe before God's majesty.",
-
     "cat.fs.fruits.title": "The Twelve Fruits",
     "fruit.charity.label": "Charity",
     "fruit.charity.value": "Selfless love of God and neighbour.",
@@ -246,7 +222,6 @@
     "fruit.self_control.value": "Mastery of desires and impulses.",
     "fruit.chastity.label": "Chastity",
     "fruit.chastity.value": "Integrity of love according to one's state.",
-
     "cat.fs.virtues.title": "The Seven Virtues",
     "virt.faith.label": "Faith",
     "virt.faith.value": "Believing in God and all he has revealed.",
@@ -264,7 +239,6 @@
     "virt.temperance.value": "Moderating attraction to pleasures.",
     "virt.group.theological": "Theological Virtues",
     "virt.group.cardinal": "Cardinal Virtues",
-
     "cat.fs.sins.title": "Capital Sins & Their Remedies",
     "sin.pride.label": "Pride",
     "sin.pride.value": "Overcome by Humility.",
@@ -280,7 +254,6 @@
     "sin.wrath.value": "Overcome by Patience and meekness.",
     "sin.sloth.label": "Sloth",
     "sin.sloth.value": "Overcome by Diligence.",
-
     "cat.fs.beatitudes.title": "The Eight Beatitudes",
     "beat.1.label": "Blessed are the poor in spirit",
     "beat.1.value": "for theirs is the kingdom of heaven.",
@@ -298,7 +271,6 @@
     "beat.7.value": "for they shall be called children of God.",
     "beat.8.label": "Blessed are they persecuted for righteousness",
     "beat.8.value": "for theirs is the kingdom of heaven.",
-
     "cat.fs.mercy.title": "The Works of Mercy",
     "mercy.c1.label": "Feed the hungry",
     "mercy.c1.value": "Corporal",
@@ -330,7 +302,6 @@
     "mercy.s7.value": "Spiritual",
     "mercy.group.corporal": "Corporal Works of Mercy",
     "mercy.group.spiritual": "Spiritual Works of Mercy",
-
     "cat.fs.precepts.title": "Duties & Days of Observance",
     "prec.1.label": "First Precept",
     "prec.1.value": "Attend Mass on Sundays and holy days, resting from servile work.",
@@ -352,7 +323,6 @@
     "prec.communion_fast.value": "One hour without food or drink (except water) before Communion.",
     "prec.group.precepts": "The Precepts of the Church",
     "prec.group.observance": "Days & Rules of Observance",
-
     "cat.step.confession.title": "How to Make a Good Confession",
     "cat.step.confession.intro": "The Sacrament of Penance restores the grace of Baptism. If it has been a while, simply tell the priest — he will help you.",
     "conf.1.title": "Examine your conscience",
@@ -369,7 +339,6 @@
     "conf.6.body": "Listen to the priest's counsel, accept your penance, and pray an Act of Contrition.",
     "conf.7.title": "Receive absolution",
     "conf.7.body": "The priest absolves you in the name of Christ. Give thanks to God and carry out your penance.",
-
     "art.last.intro": "The Church has always taught four last things: death, judgement, heaven and hell. Behind them stands one simple truth — this life is the time of choosing, and what we choose here has consequences that do not end.",
     "art.last.earth.title": "Earth — our earthly life",
     "art.last.earth.body": "A time of trial and choice. Here we live, believe, love, repent, and choose whether to follow God. Death ends this earthly life: we do not return to another one.",
@@ -394,7 +363,6 @@
     "art.last.end.body": "At the end of time come the resurrection of the body and the Last Judgement, and then the fullness of God's kingdom — the new heavens and the new earth.",
     "art.last.remember.title": "Remember",
     "art.last.remember.body": "Earth is where we choose. Purgatory is where the saved are purified. Heaven is eternal life with God. Hell is eternal separation from God.",
-
     "art.angels.title": "The Nine Choirs of Angels",
     "art.angels.lead": "Praise, govern, serve — different choirs, one mission.",
     "art.angels.intro": "Angels are purely spiritual creatures, with intelligence and will, who behold God and serve his plan. Christian tradition arranges them in nine choirs, grouped in three hierarchies. That arrangement is a theological framework rather than a defined doctrine — but it has shaped the Catholic imagination for fifteen centuries.",
@@ -436,7 +404,6 @@
     "art.angels.clarify.body": "The Church teaches that angels exist as spiritual, non-corporeal creatures, and that they serve God as his messengers (CCC 328–336). The nine choirs are a traditional theological classification, not a defined dogma: no Catholic is required to hold that Scripture lists exactly nine.",
     "art.angels.quote": "“Bless the Lord, O you his angels, you mighty ones who do his word, obeying the voice of his word.”",
     "art.angels.quote.attribution": "Psalm 103:20",
-
     "art.reverence.title": "Types of Reverence",
     "art.reverence.lead": "Latria, hyperdulia, protodulia and dulia.",
     "art.reverence.intro": "Catholics do not worship Mary, the saints or the angels. Worship — adoration — belongs to God alone. What is given to the saints is veneration: honour paid to God's grace at work in them. Theology has names for these different degrees of reverence, and the distinction between them matters.",
@@ -461,7 +428,6 @@
     "art.reverence.notworship.body": "The difference is one of kind, not merely of degree. However great the honour paid to Our Lady or to the saints, it is never the adoration owed to God — and no amount of veneration adds up to worship. The Second Council of Nicaea and the Council of Trent both taught this explicitly.",
     "art.reverence.proto.title": "A word about protodulia",
     "art.reverence.proto.body": "The classical distinction is threefold: latria, dulia and hyperdulia. Protodulia is a later term, used by theologians to express St Joseph's pre-eminence among the saints. It names a rank within dulia rather than a fourth kind of reverence.",
-
     "art.relics.title": "Types of Relics",
     "art.relics.lead": "The three classes of relics, and why the Church honours them.",
     "art.relics.intro": "Relics are the physical remains of the saints, or objects closely connected with them. Christians have honoured them from the earliest centuries: around the year 155 the faithful of Smyrna gathered up the bones of the martyr Polycarp as more precious than jewels, and to this day a saint's relic is traditionally placed in the altar of a consecrated church. The Catechism counts the veneration of relics among the forms of piety that surround the Church's sacramental life (CCC 1674–1675). By custom, relics are sorted into three classes.",
@@ -486,7 +452,6 @@
     "art.relics.sale.body": "Canon law absolutely forbids the sale of sacred relics (CIC can. 1190 §1). Relics may be given, but never bought or sold.",
     "art.relics.quote": "“We do not worship, we do not adore, for fear that we should bow down to the creature rather than to the Creator, but we venerate the relics of the martyrs in order the better to adore Him whose martyrs they are.”",
     "art.relics.quote.attribution": "St Jerome, Letter to Riparius",
-
     "art.pillars.title": "The Three Pillars of the Faith",
     "art.pillars.lead": "Scripture, Tradition and the Magisterium.",
     "art.pillars.intro": "God has revealed himself, and that revelation reaches us in two ways: Sacred Scripture, the Word of God set down in writing, and Sacred Tradition, the same Gospel handed on in the living Church. Both were entrusted to the Apostles and, through them, to the Church, whose teaching office — the Magisterium — guards and interprets them. Take away any one of the three and the other two lose their footing.",
@@ -510,7 +475,6 @@
     "art.pillars.smallt.body": "Sacred Tradition, which comes from the Apostles, is not the same as the customs that grow up around it in different times and places. Those lesser traditions — devotions, disciplines, ways of doing things — can be kept, changed or set aside by the Church. Apostolic Tradition cannot.",
     "art.pillars.quote": "“Sacred Tradition, Sacred Scripture and the Magisterium of the Church are so connected and associated that one of them cannot stand without the others.”",
     "art.pillars.quote.attribution": "Second Vatican Council, Dei Verbum 10",
-
     "art.images.title": "Idols and Sacred Images",
     "art.images.lead": "Why a crucifix is not an idol.",
     "art.images.intro": "Catholics are sometimes accused of breaking the First Commandment by keeping statues, crucifixes and icons. The Church draws a sharp line here, and it does not fall where people expect: not between having an image and having none, but between what is done with it. An idol is a created thing treated as a god. A sacred image is a created thing that points beyond itself to God, or to those God has made holy.",
@@ -537,7 +501,6 @@
     "art.images.short.body": "An idol says: this object is a god, and I worship it as a god. A sacred image says: this represents someone I honour, and my worship belongs to God alone. We do not worship statues. We worship God.",
     "art.images.quote": "“The honour rendered to an image passes to its prototype.”",
     "art.images.quote.attribution": "St Basil, quoted in CCC 2132",
-
     "art.stigmata.title": "The Stigmata",
     "art.stigmata.lead": "The wounds of Christ's Passion, appearing on the body of a saint.",
     "art.stigmata.intro": "The stigmata are wounds that correspond to those Christ suffered in his Passion — in the hands and feet, the side, and sometimes the head and shoulders — appearing on the body of a person as an extraordinary sign of union with his sufferings. The first widely recorded case was St Francis of Assisi, who received the wounds on Mount La Verna in 1224, two years before his death.",
@@ -586,7 +549,6 @@
     "art.crowned.king.body": "These images show Jesus as a small child wearing a crown and holding a globe topped by a cross, the sign of rule over the world. They join the humility of Bethlehem to the glory of the risen Lord: the King of the universe chose to come to us as an infant. Pope Francis celebrated Mass in Manila on the feast of the Santo Niño in 2015, before one of the largest crowds ever gathered for a papal Mass.",
     "art.crowned.quote": "“The honour rendered to an image passes to its prototype.”",
     "art.crowned.quote.attribution": "St Basil the Great, quoted in the Catechism of the Catholic Church, 2132",
-
     "art.era.title": "AD, BC, CE and BCE",
     "art.era.lead": "Four labels, two naming systems—and one historical timeline centred on the birth of Christ.",
     "art.era.intro": "The labels **BC**, **AD**, **BCE** and **CE** tell us where a year falls in the historical numbering system used across much of the world. BC and AD use explicitly Christian language; BCE and CE use more neutral language. The numbers themselves do not change.",
@@ -615,6 +577,71 @@
     "art.era.remember.title": "The simple rule",
     "art.era.remember.body": "**BC equals BCE, and AD equals CE.** In either form, the historical numbering system remains connected to the traditional dating of the Incarnation—the moment when the eternal Son of God entered human history.",
     "art.era.quote": "In the beginning was the Word, and the Word was with God, and the Word was God.",
-    "art.era.quote.source": "John 1:1"
-}
+    "art.era.quote.source": "John 1:1",
+    "art.founded.title": "Who Founded the Church?",
+    "art.founded.lead": "Not a council, not an emperor: Jesus Christ himself.",
+    "art.founded.intro": "The Catholic Church does not trace its beginning to a reformer, a king or a council, but to Jesus Christ. He gathered disciples, chose the Twelve, gave Peter a unique place among them, and sent them out to teach, sanctify and govern in his name.",
+    "art.founded.keys.caption": "The keys of the kingdom, given to Peter (Matthew 16:19)",
+    "art.founded.how.title": "How Christ founded his Church",
+    "art.founded.how.1": "He preached the coming of the Kingdom of God and gathered people around him (Mark 1:15).",
+    "art.founded.how.2": "He chose twelve Apostles, with Peter at their head (Mark 3:13–19).",
+    "art.founded.how.3": "He said to Peter: \"On this rock I will build my church\" (Matthew 16:18).",
+    "art.founded.how.4": "He gave the Church the Eucharist at the Last Supper (Luke 22:19–20).",
+    "art.founded.how.5": "He sent the Apostles to make disciples of all nations (Matthew 28:19–20).",
+    "art.founded.born.title": "Born from the Cross, revealed at Pentecost",
+    "art.founded.born.body": "The Fathers of the Church say that the Church was born from the pierced side of Christ on the Cross, as Eve was formed from the side of Adam. She was revealed to the world at Pentecost, when the Holy Spirit came upon the Apostles and they began to preach.",
+    "art.founded.peter.title": "Peter and his successors",
+    "art.founded.peter.body": "Christ made Peter the visible foundation of the Church's unity. The Bishop of Rome is Peter's successor, and the bishops are the successors of the Apostles. This is why the Catholic Church calls herself apostolic.",
+    "art.founded.name.title": "Why \"Catholic\"?",
+    "art.founded.name.body": "The word means \"universal\". Around the year 107, St Ignatius of Antioch wrote to the Christians of Smyrna: \"Wherever Jesus Christ is, there is the Catholic Church.\" It is the oldest known use of the name.",
+    "art.founded.quote": "And I tell you, you are Peter, and on this rock I will build my church, and the powers of death shall not prevail against it.",
+    "art.founded.quote.attribution": "Matthew 16:18",
+    "art.exorcism.title": "Exorcism: Major and Minor",
+    "art.exorcism.lead": "Rare in its solemn form; part of every Baptism in its simple form.",
+    "art.exorcism.intro": "When the Church asks publicly and with authority, in the name of Jesus Christ, that a person or object be protected against the power of the Evil One and withdrawn from his dominion, this is called exorcism. Jesus cast out demons, and he gave his Church the power and the duty to do the same.",
+    "art.exorcism.minor.title": "Minor (simple) exorcism",
+    "art.exorcism.minor.caption": "A prayer of exorcism before Baptism",
+    "art.exorcism.minor.body": "Simple exorcisms are prayers that ask God to free a person from the power of evil and strengthen them against temptation. One is said at every Baptism, and adults preparing for Baptism receive several during the catechumenate. They are addressed to God, not to the devil, and they have nothing to do with possession.",
+    "art.exorcism.major.title": "Major (solemn) exorcism",
+    "art.exorcism.major.caption": "The solemn rite, with the violet stole",
+    "art.exorcism.major.body": "The solemn rite is used only when a person is judged to be truly possessed. Only a priest may perform it, and only with the special and express permission of his diocesan bishop. The priest must be known for piety, knowledge, prudence and integrity of life, and he follows the Church's rite, revised in 1999.",
+    "art.exorcism.illness.title": "Illness is a different matter",
+    "art.exorcism.illness.body": "Before a solemn exorcism, the Church must be morally certain that it is dealing with the presence of the Evil One and not with an illness. Psychological illness is treated by medicine, and the Church requires careful discernment, usually with doctors, before any permission is given.",
+    "art.exorcism.deliverance.title": "What the faithful can do",
+    "art.exorcism.deliverance.body": "Every Christian can pray for protection from evil — the prayer to St Michael the Archangel is a favourite — and the surest defences are Confession, the Eucharist, prayer and the sacramentals. The exorcism prayers themselves are reserved to priests who have been authorised.",
+    "art.exorcism.glance.title": "At a glance",
+    "art.exorcism.g.minor": "Minor exorcism",
+    "art.exorcism.g.minor.value": "Prayer for protection from evil, in Baptism and the catechumenate. Any minister of the rite may say it.",
+    "art.exorcism.g.major": "Major exorcism",
+    "art.exorcism.g.major.value": "A solemn rite for real possession, by a priest with the bishop's express permission, after careful discernment.",
+    "art.exorcism.quote": "In my name they will cast out demons.",
+    "art.exorcism.quote.attribution": "Mark 16:17",
+    "art.sins.title": "Mortal and Venial Sin",
+    "art.sins.lead": "Every sin wounds; not every sin kills the life of grace.",
+    "art.sins.intro": "Scripture itself distinguishes between sins: \"There is sin which is mortal\", and \"there is sin which is not mortal\" (1 John 5:16–17). The Church calls them mortal and venial sin, and the difference matters most when we prepare for Confession and Communion.",
+    "art.sins.mortal.title": "Mortal sin",
+    "art.sins.mortal.body": "A sin is mortal when all three conditions are met together:",
+    "art.sins.m.matter": "Grave matter",
+    "art.sins.m.matter.value": "A seriously wrong act, as named by the Ten Commandments.",
+    "art.sins.m.knowledge": "Full knowledge",
+    "art.sins.m.knowledge.value": "Knowing that the act is seriously wrong.",
+    "art.sins.m.consent": "Deliberate consent",
+    "art.sins.m.consent.value": "Choosing it freely, as a personal decision.",
+    "art.sins.m.effect": "Its effect",
+    "art.sins.m.effect.value": "It destroys charity in the heart and deprives the soul of sanctifying grace.",
+    "art.sins.m.remedy": "The remedy",
+    "art.sins.m.remedy.value": "Repentance and sacramental Confession. A person conscious of mortal sin must go to Confession before receiving Holy Communion.",
+    "art.sins.venial.title": "Venial sin",
+    "art.sins.venial.body": "A sin is venial when the matter is less serious, or when the matter is grave but the knowledge or consent is not complete.",
+    "art.sins.v.effect": "Its effect",
+    "art.sins.v.effect.value": "It weakens charity and wounds the soul, but it does not destroy sanctifying grace or friendship with God.",
+    "art.sins.v.remedy": "Its forgiveness",
+    "art.sins.v.remedy.value": "Through sincere sorrow, prayer, works of charity and the Eucharist. Confessing venial sins too is strongly recommended.",
+    "art.sins.small.title": "No sin is \"small\"",
+    "art.sins.small.body": "Deliberate venial sin that is never repented of slowly disposes us to mortal sin. Fighting the small faults is how we grow in virtue.",
+    "art.sins.judge.title": "Who can judge?",
+    "art.sins.judge.body": "We can judge that an act is gravely wrong in itself, but we must leave the judgement of persons to the justice and mercy of God.",
+    "art.sins.quote": "All wrongdoing is sin, but there is sin which is not mortal.",
+    "art.sins.quote.attribution": "1 John 5:17"
+  }
 }

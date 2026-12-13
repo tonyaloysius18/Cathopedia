@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "La imposición y la medalla escapulario",
     "scapular.enrolment.text": "El escapulario de tela se recibe una sola vez, en un breve rito de bendición e imposición, normalmente de manos de un sacerdote; un escapulario gastado simplemente se sustituye por uno nuevo. Cinco de estos escapularios —el marrón, el blanco, el rojo, el azul y el negro— suelen unirse en un solo par de cordones como escapulario quíntuple. Desde 1910, con permiso de san Pío X, quien ya ha recibido la imposición puede llevar en su lugar una medalla escapulario, con el Sagrado Corazón de Jesús en una cara y Nuestra Señora en la otra.",
     "scapular.remember.title": "Recuerda",
-    "scapular.remember.text": "Un escapulario no es un amuleto mágico, y llevarlo no garantiza nada por sí mismo. Es un sacramental: un signo visible de devoción cristiana que compromete a quien lo lleva con la oración, la fe y una vida de conversión. Toda su finalidad es acercarnos más a Cristo."
+    "scapular.remember.text": "Un escapulario no es un amuleto mágico, y llevarlo no garantiza nada por sí mismo. Es un sacramental: un signo visible de devoción cristiana que compromete a quien lo lleva con la oración, la fe y una vida de conversión. Toda su finalidad es acercarnos más a Cristo.",
+    "sec.symbols.magi_gifts.title": "Los dones de los Magos",
+    "sec.symbols.magi_gifts.summary": "Oro, incienso y mirra: lo que los tres dones dicen del Niño.",
+    "art.symbols.magi_gifts.title": "Oro, incienso y mirra",
+    "art.symbols.magi_gifts.lead": "Tres dones que dicen quién es el Niño y a qué ha venido.",
+    "art.symbols.magi_gifts.intro": "San Mateo cuenta que los Magos entraron en la casa, vieron al Niño con María, su madre, y cayendo de rodillas lo adoraron, y le ofrecieron oro, incienso y mirra (Mt 2, 11). Eran dones preciosos, y desde antiguo los cristianos han leído en ellos un sentido sobre Cristo mismo.",
+    "sym.magi_gold.name": "El oro — Cristo Rey",
+    "sym.magi_gold.desc": "El oro es el regalo para un rey. Aunque nació en un establo, el Niño es el Rey prometido cuyo reino no tendrá fin (Lc 1, 32-33).",
+    "sym.magi_frankincense.name": "El incienso — Cristo es Dios",
+    "sym.magi_frankincense.desc": "El incienso se quema en el culto a Dios (Ex 30, 34-38). Ofrecido al Niño, confiesa que él es Dios y digno de adoración.",
+    "sym.magi_myrrh.name": "La mirra — Cristo morirá por nosotros",
+    "sym.magi_myrrh.desc": "La mirra se usaba para preparar a los difuntos para la sepultura. Anuncia su Pasión: Nicodemo llevó mirra y áloe para sepultar a Jesús (Jn 19, 39).",
+    "art.symbols.magi_gifts.source.title": "De dónde vienen estos significados",
+    "art.symbols.magi_gifts.source.body": "El Evangelio no explica los dones. Su significado viene de los Padres de la Iglesia: en el siglo II, san Ireneo escribió que los Magos ofrecieron mirra porque iba a morir y ser sepultado, oro porque era Rey, e incienso porque era Dios.",
+    "art.symbols.magi_gifts.prophecy.title": "Anunciados por los profetas",
+    "art.symbols.magi_gifts.prophecy.body": "Isaías vio a las naciones venir a Jerusalén trayendo «oro e incienso» (Is 60, 6), y el salmo canta a los reyes que traen regalos y se postran ante el Mesías (Sal 72, 10-11). La Iglesia canta ambos textos en la Epifanía.",
+    "art.symbols.magi_gifts.quote": "Entraron en la casa, vieron al niño con María, su madre, y cayendo de rodillas lo adoraron; después, abriendo sus cofres, le ofrecieron regalos: oro, incienso y mirra.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2, 11"
   }
 }

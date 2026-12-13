@@ -27,7 +27,7 @@ ICONS = (
     [f"{n:02d}" for n in range(1, 16)]
     + ["nav_home", "nav_explore", "nav_prayers", "nav_search", "nav_settings"]
     + ["back_arrow", "info", "connected_person"]
-    + ["ic_about", "ic_appearance", "ic_check", "ic_feedback", "ic_language", "ic_notification", "ic_saved"]
+    + ["ic_about", "ic_appearance", "ic_check", "ic_feedback", "ic_language", "ic_notification", "ic_saved", "ic_profile"]
     + [
         "bible_icon", "apostles_icon", "biblical_characters_icon", "catechism_icon",
         "churches_shrines_icon", "eucharistic_miracles_icon", "holy_mass_icon", "holy_see_icon",

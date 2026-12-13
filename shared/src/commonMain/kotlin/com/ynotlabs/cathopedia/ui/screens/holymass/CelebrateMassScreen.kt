@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.holymass
 
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.Layout
 import com.ynotlabs.cathopedia.ui.theme.liturgical
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -554,39 +556,41 @@ private fun PagedMass(
             }
         }
     }, controls = {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        StepBar(
             modifier = Modifier.fillMaxWidth().navigationBarsPadding()
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-        ) {
-            TextButton(
-                onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } },
-                enabled = pager.currentPage > 0,
-            ) { Text(t["screen.mass.previous"]) }
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp))
-                    .clickable(enabled = plan.parts.isNotEmpty()) { showParts = true }
-                    .padding(vertical = 8.dp),
-            ) {
-                Icon(Icons.AutoMirrored.Filled.List, t["screen.mass.parts"], tint = colors.primary, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(6.dp))
-                Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(t["screen.mass.parts"], color = colors.onSurface, fontSize = 11.sp,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("${if (plan.parts.isEmpty()) 0 else pager.currentPage + 1} / ${plan.parts.size}", color = colors.onSurfaceVariant, fontSize = 11.sp)
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            previous = {
+                MassStepButton(
+                    label = t["screen.mass.previous"],
+                    forward = false,
+                    enabled = pager.currentPage > 0,
+                ) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }
+            },
+            middle = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
+                    modifier = Modifier.padding(horizontal = 6.dp).clip(RoundedCornerShape(10.dp))
+                        .clickable(enabled = plan.parts.isNotEmpty()) { showParts = true }
+                        .padding(vertical = 8.dp),
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.List, t["screen.mass.parts"], tint = colors.primary, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(t["screen.mass.parts"], color = colors.onSurface, fontSize = 11.sp,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text("${if (plan.parts.isEmpty()) 0 else pager.currentPage + 1} / ${plan.parts.size}", color = colors.onSurfaceVariant, fontSize = 11.sp)
+                    }
                 }
-            }
-            Button(
-                onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
-                enabled = pager.currentPage < plan.parts.lastIndex,
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Text(t["screen.mass.next"])
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, modifier = Modifier.size(20.dp))
-            }
-        }
+            },
+            next = {
+                MassStepButton(
+                    label = t["screen.mass.next"],
+                    forward = true,
+                    enabled = pager.currentPage < plan.parts.lastIndex,
+                ) { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }
+            },
+        )
     })
     if (showParts) {
         ModalBottomSheet(onDismissRequest = { showParts = false }) {
@@ -615,11 +619,12 @@ private fun TwoPaneMass(plan: MassPlan, text: OrderOfMassText, language: String,
             Box(Modifier.weight(1f)) {
                 plan.parts.getOrNull(selected)?.let { PartContent(it, text, language, textScale, profile, plan.celebration.key, wide = true) }
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                TextButton(onClick = { selected-- }, enabled = selected > 0) { Text(t["screen.mass.previous"]) }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = { selected++ }, enabled = selected < plan.parts.lastIndex) { Text(t["screen.mass.next"]) }
-            }
+            StepBar(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                previous = { MassStepButton(t["screen.mass.previous"], forward = false, enabled = selected > 0) { selected-- } },
+                middle = {},
+                next = { MassStepButton(t["screen.mass.next"], forward = true, enabled = selected < plan.parts.lastIndex) { selected++ } },
+            )
         }
     }
 }
@@ -961,6 +966,51 @@ private fun SpokenLines(lines: List<SpokenLine>, scale: Float) {
         line.note?.let {
             Text(it, color = colors.onSurfaceVariant, fontSize = (12 * scale).sp, lineHeight = (17 * scale).sp,
                 modifier = Modifier.padding(top = 4.dp))
+        }
+    }
+}
+
+
+/** A compact gold step button: "‹ Previous" or "Next ›". It is only as wide as its label. */
+@Composable
+private fun MassStepButton(label: String, forward: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(12.dp),
+        contentPadding = PaddingValues(start = if (forward) 14.dp else 8.dp, end = if (forward) 8.dp else 14.dp),
+        modifier = Modifier.height(40.dp),
+    ) {
+        if (!forward) Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, modifier = Modifier.size(20.dp))
+        Text(label, fontSize = 14.sp, maxLines = 1, modifier = Modifier.padding(horizontal = 2.dp))
+        if (forward) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, modifier = Modifier.size(20.dp))
+    }
+}
+
+/**
+ * Previous · middle · Next, with both step buttons the same width: the width the longer label
+ * needs, so "Previous"/"Next" (and longer translations) always match. The middle takes the rest.
+ */
+@Composable
+private fun StepBar(
+    modifier: Modifier,
+    previous: @Composable () -> Unit,
+    middle: @Composable () -> Unit,
+    next: @Composable () -> Unit,
+) {
+    Layout(contents = listOf(previous, middle, next), modifier = modifier) { (prevM, midM, nextM), c ->
+        val natural = (prevM + nextM).maxOfOrNull { it.maxIntrinsicWidth(Constraints.Infinity) } ?: 0
+        val side = natural.coerceAtMost(c.maxWidth / 3)
+        val sideC = Constraints(side, side, 0, c.maxHeight)
+        val prev = prevM.map { it.measure(sideC) }
+        val nxt = nextM.map { it.measure(sideC) }
+        val midWidth = (c.maxWidth - 2 * side).coerceAtLeast(0)
+        val mid = midM.map { it.measure(Constraints(0, midWidth, 0, c.maxHeight)) }
+        val height = (prev + nxt + mid).maxOfOrNull { it.height } ?: 0
+        layout(c.maxWidth, height) {
+            prev.forEach { it.place(0, (height - it.height) / 2) }
+            mid.forEach { it.place(side + (midWidth - it.width) / 2, (height - it.height) / 2) }
+            nxt.forEach { it.place(c.maxWidth - side, (height - it.height) / 2) }
         }
     }
 }

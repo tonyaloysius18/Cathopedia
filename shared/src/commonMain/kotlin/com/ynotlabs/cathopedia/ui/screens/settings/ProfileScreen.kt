@@ -25,8 +25,20 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.ui.graphics.Color
+import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,10 +46,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -69,9 +79,10 @@ import com.ynotlabs.cathopedia.profile.StateOfLife
 import com.ynotlabs.cathopedia.profile.UserProfile
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.screens.common.WheelDateDialog
+import com.ynotlabs.cathopedia.ui.screens.common.toDdMmYyyy
 import kotlinx.datetime.LocalDate
 
-private const val DAY_MS = 86_400_000L
 
 /** A sacramental date shown on the profile form, in form order. */
 private val dateKinds = listOf(
@@ -224,8 +235,51 @@ fun ProfileScreen(
 
         item(key = "delete") {
             if (!profile.isEmpty) {
-                TextButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(t["screen.profile.delete"], color = colors.error, fontSize = 14.sp)
+                // A clear destructive button. AlertRed is too dark to read on the dark theme,
+                // so dark mode uses a lighter red for the text, border and icon.
+                val red = if (LocalIsDarkTheme.current) Color(0xFFE8898A) else colors.error
+                val scope = rememberCoroutineScope()
+                val binTilt = remember { Animatable(0f) }
+                val binScale = remember { Animatable(1f) }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    OutlinedButton(
+                        onClick = {
+                            if (binTilt.isRunning) return@OutlinedButton
+                            scope.launch {
+                                // The bin hops and wobbles, then the confirm dialog opens.
+                                launch {
+                                    binScale.animateTo(1.25f, tween(120))
+                                    binScale.animateTo(1f, spring(dampingRatio = 0.4f, stiffness = 500f))
+                                }
+                                for (angle in listOf(-18f, 15f, -11f, 7f, -3f, 0f)) {
+                                    binTilt.animateTo(angle, tween(55))
+                                }
+                                confirmDelete = true
+                            }
+                        },
+                        shape = RoundedCornerShape(26.dp),
+                        border = BorderStroke(1.5.dp, red.copy(alpha = 0.75f)),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = red.copy(alpha = 0.10f),
+                            contentColor = red,
+                        ),
+                        contentPadding = PaddingValues(horizontal = 28.dp),
+                        modifier = Modifier.height(48.dp),
+                    ) {
+                        Icon(
+                            Icons.Default.Delete,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp).graphicsLayer {
+                                rotationZ = binTilt.value
+                                scaleX = binScale.value
+                                scaleY = binScale.value
+                                // Pivot at the bottom, like a bin rocking on its base.
+                                transformOrigin = TransformOrigin(0.5f, 1f)
+                            },
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(t["screen.profile.delete"], fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
             Spacer(Modifier.height(24.dp))
@@ -275,18 +329,20 @@ fun ProfileScreen(
                     profile = UserProfile()
                     dirty = true
                     confirmDelete = false
-                }) { Text(t["screen.profile.delete_confirm"], color = MaterialTheme.colorScheme.error) }
+                }) { Text(
+                    t["screen.profile.delete_confirm"],
+                    color = if (LocalIsDarkTheme.current) Color(0xFFE8898A) else MaterialTheme.colorScheme.error,
+                    fontWeight = FontWeight.SemiBold,
+                ) }
             },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(t["screen.profile.cancel"]) } },
         )
     }
 }
 
-/** "21 May 1994" in the app language, using the saints' month names. */
-internal fun formatDate(date: LocalDate, t: ScreenText): String {
-    val mmdd = "${(date.month.ordinal + 1).toString().padStart(2, '0')}-${date.day.toString().padStart(2, '0')}"
-    return "${t.monthDay(mmdd)} ${date.year}"
-}
+/** "21/05/1994": day, month, year. */
+@Suppress("UNUSED_PARAMETER")
+internal fun formatDate(date: LocalDate, t: ScreenText): String = date.toDdMmYyyy()
 
 @Composable
 private fun SectionLabel(text: String) {
@@ -370,71 +426,41 @@ private fun DateRow(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SacramentDateDialog(initial: LocalDate?, t: ScreenText, onDismiss: () -> Unit, onPick: (LocalDate) -> Unit) {
     val today = remember { LiturgicalCalendar.today() }
-    val todayMs = today.toEpochDays() * DAY_MS
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = initial?.let { it.toEpochDays() * DAY_MS },
-        yearRange = 1900..today.year,
+    WheelDateDialog(
+        initial = initial ?: today,
+        minYear = 1900,
         // No future dates: an anniversary needs a day that has already happened.
-        selectableDates = object : SelectableDates {
-            override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= todayMs
-            override fun isSelectableYear(year: Int) = year <= today.year
-        },
+        maxDate = today,
+        monthName = { t["screen.saints.month.$it"] },
+        title = null,
+        confirmLabel = t["screen.profile.ok"],
+        cancelLabel = t["screen.profile.cancel"],
+        onDismiss = onDismiss,
+        onConfirm = onPick,
     )
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(
-                enabled = state.selectedDateMillis != null,
-                onClick = { state.selectedDateMillis?.let { onPick(LocalDate.fromEpochDays((it / DAY_MS).toInt())) } },
-            ) { Text(t["screen.profile.ok"]) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(t["screen.profile.cancel"]) } },
-    ) { DatePicker(state = state) }
 }
 
 /** Day and month only (the year is fixed to a leap year so 29 February can be picked). */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MonthDayDialog(initial: String?, t: ScreenText, onDismiss: () -> Unit, onPick: (String) -> Unit) {
     val start = ProfileGreetings.parseMonthDay(initial)?.let { (m, d) -> LocalDate(2024, m, d) }
         ?: LiturgicalCalendar.today().let { LocalDate(2024, it.month.ordinal + 1, minOf(it.day, 28)) }
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = start.toEpochDays() * DAY_MS,
-        yearRange = 2024..2024,
+    WheelDateDialog(
+        initial = start,
+        minYear = 2024,
+        maxDate = LocalDate(2024, 12, 31),
+        monthName = { t["screen.saints.month.$it"] },
+        title = t["screen.profile.feast_manual"],
+        confirmLabel = t["screen.profile.ok"],
+        cancelLabel = t["screen.profile.cancel"],
+        showYear = false,
+        headline = { t.monthDay("${it.month.ordinal + 1}-${it.day}") },
+        onDismiss = onDismiss,
+        onConfirm = { d -> onPick("${(d.month.ordinal + 1).toString().padStart(2, '0')}-${d.day.toString().padStart(2, '0')}") },
     )
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(
-                enabled = state.selectedDateMillis != null,
-                onClick = {
-                    state.selectedDateMillis?.let {
-                        val d = LocalDate.fromEpochDays((it / DAY_MS).toInt())
-                        onPick("${(d.month.ordinal + 1).toString().padStart(2, '0')}-${d.day.toString().padStart(2, '0')}")
-                    }
-                },
-            ) { Text(t["screen.profile.ok"]) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(t["screen.profile.cancel"]) } },
-    ) {
-        DatePicker(
-            state = state,
-            showModeToggle = false,
-            title = { Text(t["screen.profile.feast_manual"], modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp)) },
-            headline = {
-                val ms = state.selectedDateMillis
-                Text(
-                    ms?.let { val d = LocalDate.fromEpochDays((it / DAY_MS).toInt()); t.monthDay("${d.month.ordinal + 1}-${d.day}") } ?: "",
-                    fontSize = 26.sp,
-                    modifier = Modifier.padding(start = 24.dp, end = 12.dp, bottom = 12.dp),
-                )
-            },
-        )
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

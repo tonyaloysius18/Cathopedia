@@ -3,7 +3,7 @@
   "hubId": "symbols",
   "lang": "fr",
   "contentVersion": 5,
-  "translationStatus": "COMPLETE",
+  "translationStatus": "MACHINE_DRAFT",
   "strings": {
     "hub.symbols.title": "Les symboles sacrés",
     "hub.symbols.subtitle": "Les signes de la foi",
@@ -363,6 +363,23 @@
     "scapular.enrolment.title": "L'imposition et la médaille-scapulaire",
     "scapular.enrolment.text": "Un scapulaire d'étoffe se reçoit une seule fois, par un bref rite de bénédiction et d'imposition, le plus souvent des mains d'un prêtre ; un scapulaire usé se remplace simplement par un neuf. Cinq de ces scapulaires — le brun, le blanc, le rouge, le bleu et le noir — sont souvent réunis sur une même paire de cordons : c'est le scapulaire quintuple. Depuis 1910, avec la permission de saint Pie X, celui qui a déjà reçu le scapulaire peut porter à sa place une médaille-scapulaire, qui montre le Sacré-Cœur de Jésus sur une face et Notre-Dame sur l'autre.",
     "scapular.remember.title": "À retenir",
-    "scapular.remember.text": "Un scapulaire n'est pas un porte-bonheur, et le porter ne garantit rien à lui seul. C'est un sacramental : un signe visible de dévotion chrétienne qui engage celui qui le porte à la prière, à la foi et à une vie de conversion. Toute sa raison d'être est de nous conduire plus près du Christ."
+    "scapular.remember.text": "Un scapulaire n'est pas un porte-bonheur, et le porter ne garantit rien à lui seul. C'est un sacramental : un signe visible de dévotion chrétienne qui engage celui qui le porte à la prière, à la foi et à une vie de conversion. Toute sa raison d'être est de nous conduire plus près du Christ.",
+    "sec.symbols.magi_gifts.title": "Les présents des Mages",
+    "sec.symbols.magi_gifts.summary": "L’or, l’encens et la myrrhe : ce que les trois présents disent de l’Enfant.",
+    "art.symbols.magi_gifts.title": "L’or, l’encens et la myrrhe",
+    "art.symbols.magi_gifts.lead": "Trois présents qui disent qui est l’Enfant et ce qu’il est venu faire.",
+    "art.symbols.magi_gifts.intro": "Saint Matthieu raconte que les Mages entrèrent dans la maison, virent l’Enfant avec Marie sa mère, se prosternèrent et l’adorèrent, et lui offrirent de l’or, de l’encens et de la myrrhe (Mt 2, 11). Ces présents étaient précieux, et les chrétiens y ont lu depuis longtemps un sens qui concerne le Christ lui-même.",
+    "sym.magi_gold.name": "L’or — le Christ Roi",
+    "sym.magi_gold.desc": "L’or est le présent offert à un roi. Bien que né dans une étable, l’Enfant est le Roi promis dont le règne n’aura pas de fin (Lc 1, 32-33).",
+    "sym.magi_frankincense.name": "L’encens — le Christ est Dieu",
+    "sym.magi_frankincense.desc": "L’encens se brûle dans le culte rendu à Dieu (Ex 30, 34-38). Offert à l’Enfant, il confesse qu’il est Dieu et digne d’adoration.",
+    "sym.magi_myrrh.name": "La myrrhe — le Christ mourra pour nous",
+    "sym.magi_myrrh.desc": "La myrrhe servait à préparer les morts pour la sépulture. Elle annonce sa Passion : Nicodème apporta de la myrrhe et de l’aloès pour ensevelir Jésus (Jn 19, 39).",
+    "art.symbols.magi_gifts.source.title": "D’où viennent ces significations",
+    "art.symbols.magi_gifts.source.body": "L’Évangile n’explique pas les présents. Leur sens vient des Pères de l’Église : au IIe siècle, saint Irénée écrivait que les Mages offrirent la myrrhe parce qu’il allait mourir et être enseveli, l’or parce qu’il était Roi, et l’encens parce qu’il était Dieu.",
+    "art.symbols.magi_gifts.prophecy.title": "Annoncés par les prophètes",
+    "art.symbols.magi_gifts.prophecy.body": "Isaïe voyait les nations venir à Jérusalem apportant « l’or et l’encens » (Is 60, 6), et le psaume chante les rois qui apportent des présents et se prosternent devant le Messie (Ps 71, 10-11). L’Église chante l’un et l’autre à l’Épiphanie.",
+    "art.symbols.magi_gifts.quote": "Ils entrèrent dans la maison, ils virent l’enfant avec Marie sa mère ; et, tombant à ses pieds, ils se prosternèrent devant lui. Ils ouvrirent leurs coffrets, et lui offrirent leurs présents : de l’or, de l’encens et de la myrrhe.",
+    "art.symbols.magi_gifts.quote.attribution": "Mt 2, 11"
   }
 }

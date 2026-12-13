@@ -1,0 +1,352 @@
+[
+  {
+    "asset": "ministry_ordained",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-4de9d7b7-cb98-4461-a491-80b83da73dc8.png",
+    "png": "content/hub/mass/ministry_ordained.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/ministry_ordained.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.283,
+    "alphaPreservedExactly": true,
+    "pngSha256": "3a7d87df05dfe494612d3084992e5a726ec21fccc7242cea4a508c6433973975",
+    "webpBytes": 453116
+  },
+  {
+    "asset": "ministry_instituted",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-b7ecc969-4057-4eff-a553-a064f7ab61b4.png",
+    "png": "content/hub/mass/ministry_instituted.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/ministry_instituted.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.3364,
+    "alphaPreservedExactly": true,
+    "pngSha256": "65cafa980d09c28b54317d6c7072fb2b11a4228698c47c08b72312527fd46506",
+    "webpBytes": 285044
+  },
+  {
+    "asset": "ministry_liturgical",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-168991e3-c3f5-4505-8ab1-efd0ef4fefa9.png",
+    "png": "content/hub/mass/ministry_liturgical.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/ministry_liturgical.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.3659,
+    "alphaPreservedExactly": true,
+    "pngSha256": "583a3568b35deff17f02a052ac8aae2288d4bf56b32e1989b3746c84b822fc9b",
+    "webpBytes": 305806
+  },
+  {
+    "asset": "ministry_parish",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-882d18f2-3c30-4f7c-ac5e-4cd48938b551.png",
+    "png": "content/hub/mass/ministry_parish.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/ministry_parish.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.3434,
+    "alphaPreservedExactly": true,
+    "pngSha256": "896120d46e87f6c8659ab4748a35e0f14732b0ce3fdc81851ed129587bd64fdd",
+    "webpBytes": 367952
+  },
+  {
+    "asset": "vest_humeral_veil",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-a504a417-bf32-40bc-a820-eba5bd13f072.png",
+    "png": "content/hub/mass/vest_humeral_veil.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/vest_humeral_veil.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6618,
+    "alphaPreservedExactly": true,
+    "pngSha256": "dbeed1cd7dfb76256c5ebf327e198607599a1cebe50d10829a9ee49dc30c4126",
+    "webpBytes": 173918
+  },
+  {
+    "asset": "vest_cope",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-8fd1ecf1-4db3-4cc3-8b66-e66ec93230be.png",
+    "png": "content/hub/mass/vest_cope.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/vest_cope.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6141,
+    "alphaPreservedExactly": true,
+    "pngSha256": "5a90babf4060cd872fd938edffbbc4d1b4168873cdeb692907f8dd3f7c54a7be",
+    "webpBytes": 219886
+  },
+  {
+    "asset": "vest_cappa_magna",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-c75a345d-e228-402c-91dd-575cdb4a3a95.png",
+    "png": "content/hub/mass/vest_cappa_magna.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/vest_cappa_magna.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.5451,
+    "alphaPreservedExactly": true,
+    "pngSha256": "b54da24c48b094911d650726c21a5558fe83abdd3fd3486806f63d79ef948acf",
+    "webpBytes": 175906
+  },
+  {
+    "asset": "tradition_latin",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-e7d8e602-d877-42b2-9a5f-35c898d0a8f8.png",
+    "png": "content/hub/mass/tradition_latin.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_latin.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.4479,
+    "alphaPreservedExactly": true,
+    "pngSha256": "4f2be4065b3f6fd97979994556ed01369a1996622abd4a86d942e3156599226e",
+    "webpBytes": 264146
+  },
+  {
+    "asset": "tradition_byzantine",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-93309834-a7d1-4671-ba84-788030c6d3da.png",
+    "png": "content/hub/mass/tradition_byzantine.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_byzantine.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.4468,
+    "alphaPreservedExactly": true,
+    "pngSha256": "402c2373289971c9418056be53c07222776ed2c6ab42e2da6d95ec7fde8dfdaa",
+    "webpBytes": 331960
+  },
+  {
+    "asset": "tradition_west_syriac",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-c94a4928-b7ad-405c-b2d6-03ee6c7757c3.png",
+    "png": "content/hub/mass/tradition_west_syriac.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_west_syriac.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.4302,
+    "alphaPreservedExactly": true,
+    "pngSha256": "9f658275693207aa5828240cbbcfa7dba0327a35921e34c9e3c0c1bc13a2d821",
+    "webpBytes": 304390
+  },
+  {
+    "asset": "tradition_east_syriac",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-efa50d62-cfca-4339-9194-2fbf6dff1bd3.png",
+    "png": "content/hub/mass/tradition_east_syriac.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_east_syriac.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.4528,
+    "alphaPreservedExactly": true,
+    "pngSha256": "a7ed1d3b1fd0d6583fd906eb9490ecafd0c42f014650948c7f9b94d63a0ba3be",
+    "webpBytes": 316726
+  },
+  {
+    "asset": "tradition_alexandrian",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-f647ff21-dec4-402f-bcd6-374e7e371621.png",
+    "png": "content/hub/mass/tradition_alexandrian.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_alexandrian.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.4652,
+    "alphaPreservedExactly": true,
+    "pngSha256": "eb34da090b8313c67374cba03bbc7cf4deaee6d0fb4ac5a0b20aa9b209d43ab2",
+    "webpBytes": 291036
+  },
+  {
+    "asset": "tradition_armenian",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-18512462-fead-4b0a-8ca4-d381fceaa30f.png",
+    "png": "content/hub/mass/tradition_armenian.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/tradition_armenian.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.5065,
+    "alphaPreservedExactly": true,
+    "pngSha256": "642daa888f3646eb61963f711d0a722d42577d28e334f1d70a42a7ace10ffafe",
+    "webpBytes": 298818
+  },
+  {
+    "asset": "burial_graveyard",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-e4f1b702-e8d1-4a02-97ba-efa10d76971c.png",
+    "png": "content/hub/mass/burial_graveyard.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/burial_graveyard.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.3706,
+    "alphaPreservedExactly": true,
+    "pngSha256": "ce35f6d2aaec57a78cee3a357796bed3effb300170680e845e11edf20abc2af4",
+    "webpBytes": 403484
+  },
+  {
+    "asset": "burial_cemetery",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-a48d5387-706b-4484-9189-3f523854be6d.png",
+    "png": "content/hub/mass/burial_cemetery.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/burial_cemetery.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.2328,
+    "alphaPreservedExactly": true,
+    "pngSha256": "8ad3a603fedd5de6aaf13a95234be2e9a89bee2b89a8ebc8ba586ed90cb6856b",
+    "webpBytes": 495890
+  },
+  {
+    "asset": "fascia_black",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-b3283c5d-73ae-4989-9128-1ab1822e8493.png",
+    "png": "content/hub/holy_see/fascia_black.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/fascia_black.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6743,
+    "alphaPreservedExactly": true,
+    "pngSha256": "0691fe6fc38f28566486b3c42dc3c37bdc7c5550423462854a0a0286cc79b8a0",
+    "webpBytes": 87608
+  },
+  {
+    "asset": "fascia_violet_monsignor",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-bb3b6b81-3006-4458-b86a-b191dc10fab3.png",
+    "png": "content/hub/holy_see/fascia_violet_monsignor.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/fascia_violet_monsignor.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6246,
+    "alphaPreservedExactly": true,
+    "pngSha256": "5b5c38ff49cb02c5b47baf734334437be57c4c8a314a803ed285120cd9d5e3dc",
+    "webpBytes": 115610
+  },
+  {
+    "asset": "fascia_violet_bishop",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-fecd9a58-4154-4a35-8f8d-f3ea9e1bfb89.png",
+    "png": "content/hub/holy_see/fascia_violet_bishop.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/fascia_violet_bishop.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6253,
+    "alphaPreservedExactly": true,
+    "pngSha256": "0e30d667e548c6a33070291aeee465fe61d826c56445920e4c325ca56a8bdef3",
+    "webpBytes": 112668
+  },
+  {
+    "asset": "fascia_scarlet",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-f9553484-4aee-46e0-be33-8c6c2d4a0c5a.png",
+    "png": "content/hub/holy_see/fascia_scarlet.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/fascia_scarlet.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6353,
+    "alphaPreservedExactly": true,
+    "pngSha256": "9d459414204ebbbca8a8fafc6aaeb6b24c812108463fe8f0b8d2202ff49c5ccd",
+    "webpBytes": 130880
+  },
+  {
+    "asset": "fascia_white",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-6cb6940c-ea9d-48d6-a46a-b562ae5adba5.png",
+    "png": "content/hub/holy_see/fascia_white.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/fascia_white.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.508,
+    "alphaPreservedExactly": true,
+    "pngSha256": "385a67a02ba06dcaee870cad90446d6f51fbcc9fa97639a6917d91b4f81dac97",
+    "webpBytes": 174778
+  },
+  {
+    "asset": "symbol_magi_gold",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-c4f39470-aeb8-4bae-a897-3253a32fac4a.png",
+    "png": "content/hub/symbols/symbol_magi_gold.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/symbol_magi_gold.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.271,
+    "alphaPreservedExactly": true,
+    "pngSha256": "ab09fd64d9e3573a79e9e5d81c5275f8fbf094fccd726623fd606b5fb382ed67",
+    "webpBytes": 396100
+  },
+  {
+    "asset": "symbol_magi_frankincense",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-a46bd8f4-c626-48cb-8f13-21a314feab50.png",
+    "png": "content/hub/symbols/symbol_magi_frankincense.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/symbol_magi_frankincense.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6361,
+    "alphaPreservedExactly": true,
+    "pngSha256": "78253073a71f3ad4937c10ae8fb832f63fa83e8166c11e43c3c7000ad04b60a2",
+    "webpBytes": 261510
+  },
+  {
+    "asset": "symbol_magi_myrrh",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-e122c2bc-c4b4-4dcb-b187-864092ceee20.png",
+    "png": "content/hub/symbols/symbol_magi_myrrh.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/symbol_magi_myrrh.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.6257,
+    "alphaPreservedExactly": true,
+    "pngSha256": "7d69602e9b2d8540280e8b557b83a51d9c882235a57cb48803f4ede724576772",
+    "webpBytes": 171920
+  },
+  {
+    "asset": "cat_exorcism_minor",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-1bc3c1d7-28c8-4caa-9462-eb8cc9511638.png",
+    "png": "content/hub/catechism/cat_exorcism_minor.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/cat_exorcism_minor.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.206,
+    "alphaPreservedExactly": true,
+    "pngSha256": "739aa1f618ebc33b7a445344c47b521257a65ce8d2674a7b6fc6b75bbc0095b2",
+    "webpBytes": 392828
+  },
+  {
+    "asset": "cat_exorcism_major",
+    "source": "/Users/tonyaloysius/.codex/generated_images/01a14721-4a85-7ee0-87a8-11357e24afb3/exec-3827f210-d1a1-46a3-98bb-37adfe706788.png",
+    "png": "content/hub/catechism/cat_exorcism_major.png",
+    "webp": "shared/src/commonMain/composeResources/drawable/cat_exorcism_major.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparentFraction": 0.3433,
+    "alphaPreservedExactly": true,
+    "pngSha256": "57700526ab8ecdbea86388f9ab147995747cf76128b379aaff1f12ba6916ab19",
+    "webpBytes": 311450
+  }
+]

@@ -703,7 +703,13 @@ fun HubArticleScreen(
                 articleId == "art.cat.stigmata" ||
                 articleId == "art.cat.crowned" ||
                 articleId == "art.mass.roles" ||
-                articleId == "art.mass.altar_parts"
+                articleId == "art.mass.altar_parts" ||
+                articleId == "art.mass.ministries" ||
+                articleId == "art.mass.garments" ||
+                articleId == "art.mass.traditions" ||
+                articleId == "art.mass.burial" ||
+                articleId == "art.cat.exorcism" ||
+                articleId == "art.holy_see.fascia"
             ) {
                 current.blocks.asSacredObjectArticleContent()
             } else {

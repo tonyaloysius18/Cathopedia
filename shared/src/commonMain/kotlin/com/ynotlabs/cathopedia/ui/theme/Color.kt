@@ -16,7 +16,9 @@ val DarkBackground: Color get() = Color(0xFF0B1A15).liturgical()
 val DarkSurface: Color get() = Color(0xFF12241D).liturgical()
 val DarkRaised: Color get() = Color(0xFF1A2E26).liturgical()
 val DarkText = Color(0xFFEFE7D6)
-val DarkTextMuted = Color(0xFF9C9683)
+// Lifted from #9C9683 (2026-12-13): the old grey fell under 3:1 on raised cards and the
+// selected-tile bubble, worst on the rose and white days. This keeps ≥4:1 on every tinted surface.
+val DarkTextMuted = Color(0xFFC8C1AD)
 // The floating pill bar needs to read as a distinct object sitting above the
 // page, not a same-toned panel — DarkSurface is only ~1.6x DarkBackground's
 // lightness, too close once it's a thin floating shape instead of a full-bleed
