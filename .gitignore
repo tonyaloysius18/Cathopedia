@@ -37,3 +37,6 @@ tools/audio/dist/
 # ICEL Missal texts: kept local (public repo) until ICEL grants written permission; see content/icel/README
 content/icel/*.json
 shared/src/commonMain/composeResources/files/content/ordo/icel/
+
+# Copy of the app images for the Play asset pack, filled by :imagepack:syncImages
+imagepack/src/main/assets/

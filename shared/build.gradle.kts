@@ -310,8 +310,15 @@ val syncIcelDraft by tasks.registering {
     val release = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) } ||
         System.getenv("CONFIGURATION")?.equals("Release", ignoreCase = true) == true
     outputs.upToDateWhen { false }
+    val buildDir = layout.buildDirectory.get().asFile
     doLast {
         target.deleteRecursively()
+        // Compose's resource copy tasks only add files, so a copy left by an earlier debug build
+        // would ride into a release. Remove every copy under build/ before a release.
+        if (release) {
+            buildDir.walkTopDown().filter { it.isDirectory && it.name == "icel" && it.parentFile?.name == "ordo" }
+                .toList().forEach { it.deleteRecursively() }
+        }
         if (!release && source.isDirectory) {
             source.listFiles { f -> f.isFile && f.extension == "json" }?.forEach { it.copyTo(target.resolve(it.name), overwrite = true) }
         }

@@ -47,6 +47,11 @@ android {
         }
     }
 
+    // The images (~500 MB) go to Google Play in an install-time asset pack; the base download
+    // is capped at 200 MB. Install-time packs are merged into the app's AssetManager, which is
+    // where Compose resources read from, so no code changes. Debug APKs keep the images inside.
+    assetPacks += listOf(":imagepack")
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -56,5 +61,14 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Release builds leave the images out of the base module: :imagepack carries them.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.androidResources.ignoreAssetsPatterns.add("<dir>drawable")
+        // Never ship the ICEL draft texts until permission is complete (see IcelTexts).
+        variant.androidResources.ignoreAssetsPatterns.add("<dir>icel")
     }
 }

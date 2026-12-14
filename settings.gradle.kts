@@ -36,4 +36,5 @@ dependencyResolutionManagement {
 }
 
 include(":androidApp")
+include(":imagepack")
 include(":shared")
