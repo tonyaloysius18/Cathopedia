@@ -40,3 +40,8 @@ shared/src/commonMain/composeResources/files/content/ordo/icel/
 
 # Copy of the app images for the Play asset pack, filled by :imagepack:syncImages
 imagepack/src/main/assets/
+
+# Upload key for Play: never commit
+keystore.properties
+*.jks
+*.keystore
