@@ -1,7 +1,131 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-25T22:00:00Z",
+  "updated": "2026-12-07T06:30:00Z",
   "items": [
+    {
+      "id": "pope-visits-roman-seminary-2027-02",
+      "kind": "event",
+      "theme": "papal",
+      "pinned": false,
+      "published": "2026-12-07",
+      "start": "2027-02-06",
+      "end": null,
+      "expires": "2027-02-13",
+      "image": "images/pope-visits-roman-seminary-2027-02.webp",
+      "imageAuthor": "Wilfredo Rodríguez (Wilfredor)",
+      "imageLicense": "CC0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Façade_of_the_Archbasilica_of_Saint_John_Lateran_under_a_cloudy_sky,_Rome.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-xiv-to-meet-seminarians-in-february.html"
+      },
+      "title": {
+        "en": "Pope Leo visits Rome's seminarians",
+        "fr": "Le pape Léon rend visite aux séminaristes de Rome",
+        "es": "El papa León visita a los seminaristas de Roma",
+        "it": "Papa Leone visita i seminaristi di Roma",
+        "pt": "O Papa Leão visita os seminaristas de Roma",
+        "de": "Papst Leo besucht die Seminaristen Roms",
+        "nl": "Paus Leo bezoekt de seminaristen van Rome",
+        "pl": "Papież Leon odwiedza seminarzystów rzymskich",
+        "ta": "உரோமை குருத்துவ மாணவர்களைத் திருத்தந்தை லியோ சந்திக்கிறார்"
+      },
+      "location": {
+        "en": "Pontifical Roman Major Seminary, Rome",
+        "fr": "Séminaire romain majeur pontifical, Rome",
+        "es": "Pontificio Seminario Romano Mayor, Roma",
+        "it": "Pontificio Seminario Romano Maggiore, Roma",
+        "pt": "Pontifício Seminário Romano Maior, Roma",
+        "de": "Päpstliches Römisches Priesterseminar, Rom",
+        "nl": "Pauselijk Romeins Groot Seminarie, Rome",
+        "pl": "Papieskie Rzymskie Seminarium Większe, Rzym",
+        "ta": "திருத்தந்தையின் உரோமை மேலை குருத்துவக் கல்லூரி, உரோமை"
+      },
+      "summary": {
+        "en": "On 6 February 2027, the feast of Our Lady of Trust, Pope Leo visits the seminarians of the Diocese of Rome at their seminary beside St John Lateran.",
+        "fr": "Le 6 février 2027, fête de Notre-Dame de la Confiance, le pape Léon rend visite aux séminaristes du diocèse de Rome dans leur séminaire, près de Saint-Jean-de-Latran.",
+        "es": "El 6 de febrero de 2027, fiesta de Nuestra Señora de la Confianza, el papa León visita a los seminaristas de la diócesis de Roma en su seminario, junto a San Juan de Letrán.",
+        "it": "Il 6 febbraio 2027, festa della Madonna della Fiducia, Papa Leone visita i seminaristi della diocesi di Roma nel loro seminario, accanto a San Giovanni in Laterano.",
+        "pt": "A 6 de fevereiro de 2027, festa de Nossa Senhora da Confiança, o Papa Leão visita os seminaristas da diocese de Roma no seu seminário, junto a São João de Latrão.",
+        "de": "Am 6. Februar 2027, dem Fest Unserer Lieben Frau vom Vertrauen, besucht Papst Leo die Seminaristen des Bistums Rom in ihrem Seminar neben San Giovanni in Laterano.",
+        "nl": "Op 6 februari 2027, het feest van Onze-Lieve-Vrouw van het Vertrouwen, bezoekt paus Leo de seminaristen van het bisdom Rome in hun seminarie naast de Sint-Jan van Lateranen.",
+        "pl": "6 lutego 2027 r., we wspomnienie Matki Bożej Ufności, papież Leon odwiedza seminarzystów diecezji rzymskiej w ich seminarium przy Bazylice św. Jana na Lateranie.",
+        "ta": "2027 பிப்ரவரி 6, நம்பிக்கையின் அன்னை விழாவன்று, இலாத்தரன் புனித யோவான் பேராலயத்தை அடுத்துள்ள குருத்துவக் கல்லூரியில் உரோமை மறைமாவட்ட குருத்துவ மாணவர்களைத் திருத்தந்தை லியோ சந்திக்கிறார்."
+      },
+      "body": {
+        "en": "Pope Leo XIV will meet the seminarians of the Diocese of Rome on Saturday 6 February 2027, the feast of Our Lady of Trust, at the Pontifical Roman Major Seminary in St John Lateran Square. He will be welcomed by Cardinal Baldo Reina, the Pope's Vicar General for Rome, and by the rector, Msgr Simone Renna.\n\nThe Pope will speak with the seminarians and then pray in the small chapel dedicated to Our Lady of Trust. Cardinal Reina described the visit as a joy for the whole diocese.",
+        "fr": "Le pape Léon XIV rencontrera les séminaristes du diocèse de Rome le samedi 6 février 2027, fête de Notre-Dame de la Confiance, au Séminaire romain majeur pontifical, place Saint-Jean-de-Latran. Il sera accueilli par le cardinal Baldo Reina, vicaire général du pape pour Rome, et par le recteur, Mgr Simone Renna.\n\nLe pape s’entretiendra avec les séminaristes, puis priera dans la petite chapelle dédiée à Notre-Dame de la Confiance. Le cardinal Reina a qualifié cette visite de joie pour tout le diocèse.",
+        "es": "El papa León XIV se reunirá con los seminaristas de la diócesis de Roma el sábado 6 de febrero de 2027, fiesta de Nuestra Señora de la Confianza, en el Pontificio Seminario Romano Mayor, en la plaza de San Juan de Letrán. Lo recibirán el cardenal Baldo Reina, vicario general del papa para Roma, y el rector, monseñor Simone Renna.\n\nEl papa conversará con los seminaristas y después rezará en la pequeña capilla dedicada a Nuestra Señora de la Confianza. El cardenal Reina calificó la visita como una alegría para toda la diócesis.",
+        "it": "Papa Leone XIV incontrerà i seminaristi della diocesi di Roma sabato 6 febbraio 2027, festa della Madonna della Fiducia, al Pontificio Seminario Romano Maggiore, in piazza San Giovanni in Laterano. Sarà accolto dal cardinale Baldo Reina, vicario generale del Papa per Roma, e dal rettore, mons. Simone Renna.\n\nIl Papa parlerà con i seminaristi e poi pregherà nella piccola cappella dedicata alla Madonna della Fiducia. Il cardinale Reina ha definito la visita una gioia per tutta la diocesi.",
+        "pt": "O Papa Leão XIV encontrar-se-á com os seminaristas da diocese de Roma no sábado, 6 de fevereiro de 2027, festa de Nossa Senhora da Confiança, no Pontifício Seminário Romano Maior, na praça de São João de Latrão. Será recebido pelo cardeal Baldo Reina, vigário-geral do Papa para Roma, e pelo reitor, mons. Simone Renna.\n\nO Papa conversará com os seminaristas e depois rezará na pequena capela dedicada a Nossa Senhora da Confiança. O cardeal Reina descreveu a visita como uma alegria para toda a diocese.",
+        "de": "Papst Leo XIV trifft am Samstag, dem 6. Februar 2027, dem Fest Unserer Lieben Frau vom Vertrauen, die Seminaristen des Bistums Rom im Päpstlichen Römischen Priesterseminar an der Piazza San Giovanni in Laterano. Empfangen wird er von Kardinal Baldo Reina, dem Generalvikar des Papstes für Rom, und vom Rektor, Msgr. Simone Renna.\n\nDer Papst wird mit den Seminaristen sprechen und anschließend in der kleinen Kapelle beten, die Unserer Lieben Frau vom Vertrauen geweiht ist. Kardinal Reina nannte den Besuch eine Freude für das ganze Bistum.",
+        "nl": "Paus Leo XIV ontmoet op zaterdag 6 februari 2027, het feest van Onze-Lieve-Vrouw van het Vertrouwen, de seminaristen van het bisdom Rome in het Pauselijk Romeins Groot Seminarie aan het Sint-Jan-van-Lateranenplein. Hij wordt ontvangen door kardinaal Baldo Reina, vicaris-generaal van de paus voor Rome, en door de rector, mgr. Simone Renna.\n\nDe paus spreekt met de seminaristen en bidt daarna in de kleine kapel die is toegewijd aan Onze-Lieve-Vrouw van het Vertrouwen. Kardinaal Reina noemde het bezoek een vreugde voor het hele bisdom.",
+        "pl": "Papież Leon XIV spotka się z seminarzystami diecezji rzymskiej w sobotę 6 lutego 2027 r., we wspomnienie Matki Bożej Ufności, w Papieskim Rzymskim Seminarium Większym na placu św. Jana na Lateranie. Przywita go kardynał Baldo Reina, wikariusz generalny papieża dla Rzymu, oraz rektor, ks. prał. Simone Renna.\n\nPapież porozmawia z seminarzystami, a następnie pomodli się w małej kaplicy poświęconej Matce Bożej Ufności. Kardynał Reina nazwał tę wizytę radością dla całej diecezji.",
+        "ta": "திருத்தந்தை பதினான்காம் லியோ 2027 பிப்ரவரி 6, சனிக்கிழமை, நம்பிக்கையின் அன்னை விழாவன்று, இலாத்தரன் புனித யோவான் சதுக்கத்தில் உள்ள உரோமை மேலை குருத்துவக் கல்லூரியில் உரோமை மறைமாவட்டக் குருத்துவ மாணவர்களைச் சந்திக்கிறார். திருத்தந்தையின் உரோமைக்கான தலைமை விகாரான கர்தினால் பால்தோ ரேய்னாவும், கல்லூரி அதிபர் மேதகு சிமோனே ரென்னாவும் அவரை வரவேற்பார்கள்.\n\nதிருத்தந்தை குருத்துவ மாணவர்களுடன் உரையாடி, பின்னர் நம்பிக்கையின் அன்னைக்கு அர்ப்பணிக்கப்பட்ட சிறிய சிற்றாலயத்தில் இறைவேண்டல் செய்வார். இந்தச் சந்திப்பு முழு மறைமாவட்டத்துக்கும் மகிழ்ச்சி என்று கர்தினால் ரேய்னா கூறினார்."
+      }
+    },
+    {
+      "id": "protection-minors-third-report-2026-12",
+      "kind": "news",
+      "theme": "document",
+      "pinned": false,
+      "published": "2026-12-03",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-17",
+      "image": "images/protection-minors-third-report-2026-12.webp",
+      "imageAuthor": "Jebulon",
+      "imageLicense": "CC0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Pontifical_appartments_from_Piazza_San_Pietro_Vatican_City.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/vatican-city/news/2026-12/commission-protection-minors-third-church-safeguarding-report.html"
+      },
+      "title": {
+        "en": "Third safeguarding report from the Commission for the Protection of Minors",
+        "fr": "Troisième rapport de la Commission pour la protection des mineurs",
+        "es": "Tercer informe de la Comisión para la Tutela de los Menores",
+        "it": "Terzo rapporto della Commissione per la tutela dei minori",
+        "pt": "Terceiro relatório da Comissão para a Tutela dos Menores",
+        "de": "Dritter Bericht der Kommission zum Schutz von Minderjährigen",
+        "nl": "Derde rapport van de Commissie voor de bescherming van minderjarigen",
+        "pl": "Trzeci raport Komisji ds. Ochrony Małoletnich",
+        "ta": "சிறார் பாதுகாப்பு ஆணையத்தின் மூன்றாம் ஆண்டறிக்கை"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "On 3 December the Pontifical Commission for the Protection of Minors presented its third annual report on Church safeguarding, calling for accountability and truth.",
+        "fr": "Le 3 décembre, la Commission pontificale pour la protection des mineurs a présenté son troisième rapport annuel sur la protection dans l’Église, appelant à la responsabilité et à la vérité.",
+        "es": "El 3 de diciembre, la Pontificia Comisión para la Tutela de los Menores presentó su tercer informe anual sobre la protección en la Iglesia, y pidió responsabilidad y verdad.",
+        "it": "Il 3 dicembre la Pontificia Commissione per la tutela dei minori ha presentato il suo terzo rapporto annuale sulla salvaguardia nella Chiesa, chiedendo responsabilità e verità.",
+        "pt": "A 3 de dezembro, a Pontifícia Comissão para a Tutela dos Menores apresentou o seu terceiro relatório anual sobre a proteção na Igreja, pedindo responsabilidade e verdade.",
+        "de": "Am 3. Dezember legte die Päpstliche Kommission zum Schutz von Minderjährigen ihren dritten Jahresbericht zum Schutz in der Kirche vor und mahnte Verantwortung und Wahrheit an.",
+        "nl": "Op 3 december presenteerde de Pauselijke Commissie voor de bescherming van minderjarigen haar derde jaarverslag over bescherming in de Kerk en riep op tot verantwoordelijkheid en waarheid.",
+        "pl": "3 grudnia Papieska Komisja ds. Ochrony Małoletnich przedstawiła swój trzeci roczny raport o ochronie w Kościele, wzywając do odpowiedzialności i prawdy.",
+        "ta": "டிசம்பர் 3 அன்று திருத்தந்தையின் சிறார் பாதுகாப்பு ஆணையம் திருஅவையில் பாதுகாப்பு குறித்த தனது மூன்றாம் ஆண்டறிக்கையை வெளியிட்டு, பொறுப்புணர்வையும் உண்மையையும் வலியுறுத்தியது."
+      },
+      "body": {
+        "en": "The Pontifical Commission for the Protection of Minors, whose president is Archbishop Thibault Verny, presented its third annual report on Church safeguarding policies and procedures on 3 December at the Holy See Press Office. The report of about 200 pages covers 2025 and, for the first time, gives special attention to consecrated life.\n\nIt asks Church authorities to take responsibility, criticising delays, opaque canonical procedures, cover-ups and impunity, and warns that excessive confidentiality can itself become a scandal. It also calls for clearer responsibilities among the dicasteries of the Roman Curia and notes that a focus group of survivors now takes part in preparing and following up the report.",
+        "fr": "La Commission pontificale pour la protection des mineurs, présidée par Mgr Thibault Verny, a présenté le 3 décembre, à la Salle de presse du Saint-Siège, son troisième rapport annuel sur les politiques et procédures de protection dans l’Église. Ce rapport d’environ 200 pages couvre l’année 2025 et accorde pour la première fois une attention particulière à la vie consacrée.\n\nIl demande aux autorités ecclésiales d’assumer leurs responsabilités, critique les lenteurs, l’opacité des procédures canoniques, les dissimulations et l’impunité, et avertit qu’un excès de confidentialité peut devenir lui-même un scandale. Il appelle aussi à clarifier les compétences entre les dicastères de la Curie romaine et note qu’un groupe de réflexion de victimes participe désormais à la préparation et au suivi du rapport.",
+        "es": "La Pontificia Comisión para la Tutela de los Menores, presidida por monseñor Thibault Verny, presentó el 3 de diciembre, en la Oficina de Prensa de la Santa Sede, su tercer informe anual sobre las políticas y procedimientos de protección en la Iglesia. El informe, de unas 200 páginas, abarca 2025 y, por primera vez, presta especial atención a la vida consagrada.\n\nPide a las autoridades eclesiales que asuman su responsabilidad, critica las demoras, la opacidad de los procedimientos canónicos, los encubrimientos y la impunidad, y advierte de que el exceso de confidencialidad puede ser en sí mismo un escándalo. También reclama competencias más claras entre los dicasterios de la Curia romana y señala que un grupo de víctimas participa ahora en la preparación y el seguimiento del informe.",
+        "it": "La Pontificia Commissione per la tutela dei minori, presieduta da mons. Thibault Verny, ha presentato il 3 dicembre, presso la Sala Stampa della Santa Sede, il suo terzo rapporto annuale sulle politiche e le procedure di salvaguardia nella Chiesa. Il rapporto, di circa 200 pagine, riguarda il 2025 e per la prima volta dedica un’attenzione particolare alla vita consacrata.\n\nChiede alle autorità ecclesiali di assumersi le proprie responsabilità, critica i ritardi, l’opacità delle procedure canoniche, le coperture e l’impunità, e avverte che un’eccessiva riservatezza può diventare essa stessa uno scandalo. Chiede inoltre competenze più chiare tra i dicasteri della Curia romana e segnala che un gruppo di sopravvissuti partecipa ora alla preparazione e al seguito del rapporto.",
+        "pt": "A Pontifícia Comissão para a Tutela dos Menores, presidida por D. Thibault Verny, apresentou a 3 de dezembro, na Sala de Imprensa da Santa Sé, o seu terceiro relatório anual sobre as políticas e procedimentos de proteção na Igreja. O relatório, com cerca de 200 páginas, abrange 2025 e, pela primeira vez, dá especial atenção à vida consagrada.\n\nPede às autoridades eclesiais que assumam as suas responsabilidades, critica os atrasos, a opacidade dos procedimentos canónicos, os encobrimentos e a impunidade, e adverte que o excesso de confidencialidade pode tornar-se, ele próprio, um escândalo. Pede também competências mais claras entre os dicastérios da Cúria Romana e assinala que um grupo de sobreviventes participa agora na preparação e no acompanhamento do relatório.",
+        "de": "Die Päpstliche Kommission zum Schutz von Minderjährigen unter ihrem Präsidenten Erzbischof Thibault Verny stellte am 3. Dezember im Presseamt des Heiligen Stuhls ihren dritten Jahresbericht über Schutzrichtlinien und -verfahren in der Kirche vor. Der rund 200 Seiten starke Bericht umfasst das Jahr 2025 und widmet zum ersten Mal dem geweihten Leben besondere Aufmerksamkeit.\n\nEr fordert die kirchlichen Verantwortlichen auf, Verantwortung zu übernehmen, kritisiert Verzögerungen, undurchsichtige kirchenrechtliche Verfahren, Vertuschung und Straflosigkeit und warnt, dass übermäßige Vertraulichkeit selbst zum Skandal werden kann. Außerdem verlangt er klarere Zuständigkeiten zwischen den Dikasterien der Römischen Kurie und vermerkt, dass eine Fokusgruppe von Betroffenen nun an der Erstellung und Nachbereitung des Berichts beteiligt ist.",
+        "nl": "De Pauselijke Commissie voor de bescherming van minderjarigen, onder voorzitterschap van aartsbisschop Thibault Verny, presenteerde op 3 december in de Perszaal van de Heilige Stoel haar derde jaarverslag over beleid en procedures voor bescherming in de Kerk. Het verslag van ongeveer 200 pagina’s heeft betrekking op 2025 en besteedt voor het eerst bijzondere aandacht aan het godgewijde leven.\n\nHet vraagt de kerkelijke overheden hun verantwoordelijkheid te nemen, bekritiseert vertragingen, ondoorzichtige kerkrechtelijke procedures, doofpotten en straffeloosheid, en waarschuwt dat overdreven vertrouwelijkheid zelf een schandaal kan worden. Het vraagt ook om duidelijkere bevoegdheden tussen de dicasteries van de Romeinse Curie en merkt op dat een focusgroep van slachtoffers nu deelneemt aan de voorbereiding en opvolging van het verslag.",
+        "pl": "Papieska Komisja ds. Ochrony Małoletnich, której przewodniczy abp Thibault Verny, przedstawiła 3 grudnia w Biurze Prasowym Stolicy Apostolskiej swój trzeci roczny raport o zasadach i procedurach ochrony w Kościele. Raport, liczący około 200 stron, obejmuje rok 2025 i po raz pierwszy poświęca szczególną uwagę życiu konsekrowanemu.\n\nWzywa władze kościelne do wzięcia odpowiedzialności, krytykuje opóźnienia, nieprzejrzyste procedury kanoniczne, zatajanie i bezkarność oraz ostrzega, że nadmierna poufność sama może stać się zgorszeniem. Domaga się też jaśniejszego podziału kompetencji między dykasteriami Kurii Rzymskiej i zauważa, że grupa osób skrzywdzonych uczestniczy teraz w przygotowaniu raportu i jego dalszym monitorowaniu.",
+        "ta": "சிறார் பாதுகாப்புக்கான திருத்தந்தையின் ஆணையம், அதன் தலைவர் பேராயர் திபோ வெர்னி தலைமையில், திருஅவையில் பாதுகாப்புக் கொள்கைகள், நடைமுறைகள் குறித்த தனது மூன்றாம் ஆண்டறிக்கையை டிசம்பர் 3 அன்று திருப்பீட செய்தி அலுவலகத்தில் வெளியிட்டது. சுமார் 200 பக்கங்கள் கொண்ட இந்த அறிக்கை 2025ஐ உள்ளடக்கியது; முதல்முறையாகத் துறவற வாழ்வுக்குச் சிறப்புக் கவனம் அளிக்கிறது.\n\nதிருஅவை அதிகாரிகள் பொறுப்பேற்க வேண்டும் என்று அது கோருகிறது; தாமதங்கள், தெளிவற்ற திருச்சட்ட நடைமுறைகள், மறைப்புகள், தண்டனையின்மை ஆகியவற்றை விமர்சிக்கிறது; அளவுக்கு மீறிய இரகசியம் தானே ஒரு இடறலாகிவிடக்கூடும் என்றும் எச்சரிக்கிறது. உரோமைத் திருஅவை அலுவலகத் துறைகளிடையே பொறுப்புகள் தெளிவாக்கப்பட வேண்டும் என்றும், பாதிக்கப்பட்டோரின் குழு ஒன்று இப்போது அறிக்கையைத் தயாரிப்பதிலும் தொடர்நடவடிக்கையிலும் பங்கேற்பதாகவும் குறிப்பிடுகிறது."
+      }
+    },
     {
       "id": "wyd-seoul-2027",
       "kind": "event",
@@ -76,6 +200,203 @@
         "nl": "De volgende internationale Wereldjongerendagen vinden plaats in Seoel, Zuid-Korea, van 3 tot 8 augustus 2027. Paus Leo XIV maakte de data bekend bij de afsluiting van het Jubileum van de Jongeren in Rome, in augustus 2025. Het worden de eerste Wereldjongerendagen in Korea, en de tweede in Azië na Manilla in 1995.\n\nHet thema is het woord van Christus tot zijn leerlingen: ‘Houd moed: Ik heb de wereld overwonnen’ (Johannes 16,33). Het officiële themalied, ‘Confidite, Ego Vici Mundum’, verscheen op 3 augustus 2026, bij de start van het aftellen van één jaar.\n\nVóór de hoofdweek kunnen pelgrims deelnemen aan de Dagen in de Bisdommen, van 29 juli tot 2 augustus, te gast bij plaatselijke gemeenschappen in heel Korea. Het WJD-kruis en de icoon van Maria zijn al op pelgrimstocht door de Koreaanse bisdommen.\n\nDe internationale inschrijving gaat eind 2026 open op de officiële website, inclusief logies, maaltijden, vervoer en verzekering.",
         "pl": "Kolejne międzynarodowe Światowe Dni Młodzieży odbędą się w Seulu, w Korei Południowej, od 3 do 8 sierpnia 2027 roku. Papież Leon XIV ogłosił ich termin na zakończenie Jubileuszu Młodzieży w Rzymie w sierpniu 2025 roku. Będą to pierwsze ŚDM w Korei i drugie w Azji, po Manili w 1995 roku.\n\nIch hasłem są słowa Chrystusa do uczniów: „Odwagi! Jam zwyciężył świat” (J 16,33). Oficjalny hymn „Confidite, Ego Vici Mundum” ukazał się 3 sierpnia 2026 roku, gdy rozpoczęło się roczne odliczanie.\n\nPrzed głównym tygodniem pielgrzymi mogą wziąć udział w Dniach w Diecezjach, od 29 lipca do 2 sierpnia, goszczeni przez lokalne wspólnoty w całej Korei. Krzyż ŚDM i ikona Maryi już pielgrzymują po koreańskich diecezjach.\n\nMiędzynarodowe zapisy mają ruszyć na oficjalnej stronie pod koniec 2026 roku i obejmą zakwaterowanie, wyżywienie, transport i ubezpieczenie.",
         "ta": "அடுத்த அனைத்துலக உலக இளைஞர் தினம் 2027 ஆகஸ்ட் 3 முதல் 8 வரை தென் கொரியாவின் சியோல் நகரில் நடைபெறும். 2025 ஆகஸ்டில் உரோமையில் நடந்த இளைஞர் யூபிலியின் நிறைவில் திருத்தந்தை பதினான்காம் லியோ இந்தத் தேதிகளை அறிவித்தார். இது கொரியாவில் நடைபெறும் முதல் உலக இளைஞர் தினம்; 1995-இல் மணிலாவுக்குப் பிறகு ஆசியாவில் நடைபெறும் இரண்டாவது.\n\nஇதன் மையக்கருத்து, கிறிஸ்து தம் சீடர்களுக்குச் சொன்ன வார்த்தை: “துணிவுடன் இருங்கள்; நான் உலகை வென்றுவிட்டேன்” (யோவான் 16:33). அதிகாரபூர்வ கருப்பொருள் பாடலான “Confidite, Ego Vici Mundum”, ஓராண்டுக் கவுண்ட்டவுன் தொடங்கிய 2026 ஆகஸ்ட் 3 அன்று வெளியிடப்பட்டது.\n\nமுதன்மை வாரத்திற்கு முன், ஜூலை 29 முதல் ஆகஸ்ட் 2 வரை நடைபெறும் “மறைமாவட்ட நாட்களில்” திருப்பயணிகள் பங்கேற்று, கொரியா முழுவதும் உள்ள உள்ளூர் சமூகங்களுடன் தங்கலாம். உலக இளைஞர் தினச் சிலுவையும் மரியாவின் திருவோவியமும் ஏற்கெனவே கொரிய மறைமாவட்டங்கள் வழியாகத் திருப்பயணம் மேற்கொண்டு வருகின்றன.\n\nதங்குமிடம், உணவு, போக்குவரத்து, காப்பீடு உள்ளிட்ட அனைத்துலகப் பதிவு 2026 இறுதியில் அதிகாரபூர்வ இணையதளத்தில் தொடங்கும்."
+      }
+    },
+    {
+      "id": "papal-christmas-liturgies-2026-12",
+      "kind": "event",
+      "theme": "papal",
+      "pinned": false,
+      "published": "2026-11-24",
+      "start": "2026-12-24",
+      "end": "2027-01-10",
+      "expires": "2027-01-17",
+      "image": "images/papal-christmas-liturgies-2026-12.webp",
+      "imageAuthor": "Vyacheslav Argenberg",
+      "imageLicense": "CC BY 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Rome,_Vatican,_Italy,_Facade_of_St._Peter%27s_Basilica.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-s-set-to-preside-at-liturgies-throughout-christmas.html"
+      },
+      "title": {
+        "en": "Pope Leo’s Christmas liturgies",
+        "fr": "Les célébrations de Noël du pape Léon",
+        "es": "Las celebraciones navideñas del papa León",
+        "it": "Le celebrazioni natalizie di Papa Leone",
+        "pt": "As celebrações natalinas do papa Leão",
+        "de": "Die Weihnachtsliturgien von Papst Leo",
+        "nl": "De kerstliturgieën van paus Leo",
+        "pl": "Bożonarodzeniowe liturgie papieża Leona",
+        "ta": "திருத்தந்தை லியோவின் கிறிஸ்து பிறப்புக் காலத் திருவழிபாடுகள்"
+      },
+      "location": {
+        "en": "St Peter’s Basilica, Vatican City",
+        "fr": "Basilique Saint-Pierre, Cité du Vatican",
+        "es": "Basílica de San Pedro, Ciudad del Vaticano",
+        "it": "Basilica di San Pietro, Città del Vaticano",
+        "pt": "Basílica de São Pedro, Cidade do Vaticano",
+        "de": "Petersdom, Vatikanstadt",
+        "nl": "Sint-Pietersbasiliek, Vaticaanstad",
+        "pl": "Bazylika św. Piotra, Watykan",
+        "ta": "புனித பேதுரு பேராலயம், வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "From Christmas Eve to the Baptism of the Lord on 10 January, Pope Leo will preside at the liturgies of the Christmas season, with the published schedule.",
+        "fr": "De la nuit de Noël au Baptême du Seigneur, le 10 janvier, le pape Léon présidera les célébrations du temps de Noël selon le calendrier publié.",
+        "es": "Desde la Nochebuena hasta el Bautismo del Señor, el 10 de enero, el papa León presidirá las celebraciones del tiempo de Navidad según el calendario publicado.",
+        "it": "Dalla notte di Natale al Battesimo del Signore, il 10 gennaio, Papa Leone presiederà le celebrazioni del tempo natalizio secondo il calendario pubblicato.",
+        "pt": "Da noite de Natal ao Batismo do Senhor, a 10 de janeiro, o papa Leão presidirá às celebrações do tempo do Natal, segundo o calendário publicado.",
+        "de": "Von der Christnacht bis zur Taufe des Herrn am 10. Januar leitet Papst Leo die Liturgien der Weihnachtszeit nach dem veröffentlichten Kalender.",
+        "nl": "Van de kerstnacht tot het Doopsel van de Heer op 10 januari leidt paus Leo de liturgieën van de kersttijd, volgens het gepubliceerde programma.",
+        "pl": "Od Wigilii do Chrztu Pańskiego 10 stycznia papież Leon będzie przewodniczył liturgiom okresu Bożego Narodzenia według opublikowanego programu.",
+        "ta": "கிறிஸ்து பிறப்பு இரவு முதல் ஜனவரி 10 ஆம் தேதி ஆண்டவரின் திருமுழுக்கு வரை, வெளியிடப்பட்ட அட்டவணையின்படி திருத்தந்தை லியோ கிறிஸ்து பிறப்புக் காலத் திருவழிபாடுகளுக்குத் தலைமை தாங்குவார்."
+      },
+      "body": {
+        "en": "The Office for the Liturgical Celebrations of the Supreme Pontiff has published the Pope’s Christmas-season calendar. On 24 December, Pope Leo will celebrate the Mass of the Night in St Peter’s Basilica at 10:00 pm. On Christmas Day, 25 December, he will celebrate the Mass of the Nativity at 10:00 am, followed at noon by the Urbi et Orbi blessing from the central loggia of the Basilica.\n\nOn 31 December he will preside at First Vespers of the Solemnity of Mary, Mother of God, at 5:00 pm, with the Te Deum of thanksgiving. On 1 January he will celebrate Mass for the same solemnity at 10:00 am in St Peter’s, and on 6 January, the Epiphany, Mass at 10:00 am.\n\nThe season closes on Sunday 10 January 2027 with Mass for the Baptism of the Lord at 9:30 am in the Sistine Chapel, during which he will baptise several children.",
+        "fr": "Le Bureau des célébrations liturgiques du Souverain Pontife a publié le calendrier du pape pour le temps de Noël. Le 24 décembre, le pape Léon célébrera la messe de la nuit dans la basilique Saint-Pierre à 22 h. Le jour de Noël, 25 décembre, il célébrera la messe du jour à 10 h, suivie à midi de la bénédiction Urbi et Orbi depuis la loggia centrale de la basilique.\n\nLe 31 décembre, il présidera à 17 h les premières vêpres de la solennité de Marie, Mère de Dieu, avec le Te Deum d’action de grâce. Le 1er janvier, il célébrera la messe de cette solennité à 10 h à Saint-Pierre, et le 6 janvier, jour de l’Épiphanie, la messe à 10 h.\n\nLe temps de Noël se clôt le dimanche 10 janvier 2027 avec la messe du Baptême du Seigneur à 9 h 30 dans la chapelle Sixtine, au cours de laquelle il baptisera plusieurs enfants.",
+        "es": "La Oficina de las Celebraciones Litúrgicas del Sumo Pontífice ha publicado el calendario del Papa para el tiempo de Navidad. El 24 de diciembre, el papa León celebrará la Misa de la Noche en la basílica de San Pedro a las 22:00. El día de Navidad, 25 de diciembre, celebrará la Misa del día a las 10:00, seguida al mediodía de la bendición Urbi et Orbi desde la logia central de la basílica.\n\nEl 31 de diciembre presidirá a las 17:00 las primeras vísperas de la solemnidad de Santa María, Madre de Dios, con el Te Deum de acción de gracias. El 1 de enero celebrará la Misa de esa solemnidad a las 10:00 en San Pedro, y el 6 de enero, Epifanía, la Misa a las 10:00.\n\nEl tiempo de Navidad concluye el domingo 10 de enero de 2027 con la Misa del Bautismo del Señor a las 9:30 en la Capilla Sixtina, en la que bautizará a varios niños.",
+        "it": "L’Ufficio delle Celebrazioni Liturgiche del Sommo Pontefice ha pubblicato il calendario del Papa per il tempo di Natale. Il 24 dicembre Papa Leone celebrerà la Messa della Notte nella Basilica di San Pietro alle 22. Nel giorno di Natale, 25 dicembre, celebrerà la Messa del giorno alle 10, seguita a mezzogiorno dalla benedizione Urbi et Orbi dalla loggia centrale della Basilica.\n\nIl 31 dicembre presiederà alle 17 i primi Vespri della solennità di Maria Santissima Madre di Dio, con il Te Deum di ringraziamento. Il 1° gennaio celebrerà la Messa della stessa solennità alle 10 a San Pietro e il 6 gennaio, Epifania, la Messa alle 10.\n\nIl tempo natalizio si chiude domenica 10 gennaio 2027 con la Messa del Battesimo del Signore alle 9.30 nella Cappella Sistina, durante la quale battezzerà alcuni bambini.",
+        "pt": "O Gabinete das Celebrações Litúrgicas do Sumo Pontífice publicou o calendário do Papa para o tempo do Natal. A 24 de dezembro, o papa Leão celebrará a Missa da Noite na Basílica de São Pedro, às 22h00. No dia de Natal, 25 de dezembro, celebrará a Missa do dia às 10h00, seguida, ao meio-dia, da bênção Urbi et Orbi a partir da loggia central da Basílica.\n\nA 31 de dezembro presidirá, às 17h00, às Primeiras Vésperas da solenidade de Santa Maria, Mãe de Deus, com o Te Deum de ação de graças. A 1 de janeiro celebrará a Missa dessa solenidade, às 10h00, em São Pedro, e a 6 de janeiro, Epifania, a Missa às 10h00.\n\nO tempo do Natal termina no domingo, 10 de janeiro de 2027, com a Missa do Batismo do Senhor, às 9h30, na Capela Sistina, durante a qual batizará várias crianças.",
+        "de": "Das Amt für die liturgischen Feiern des Papstes hat den Kalender des Papstes für die Weihnachtszeit veröffentlicht. Am 24. Dezember feiert Papst Leo um 22 Uhr die Christmette im Petersdom. Am Weihnachtstag, dem 25. Dezember, feiert er um 10 Uhr das Hochamt vom Tag, gefolgt um 12 Uhr vom Segen Urbi et Orbi von der Mittelloggia der Basilika.\n\nAm 31. Dezember steht er um 17 Uhr der Ersten Vesper zum Hochfest der Gottesmutter Maria mit dem Te Deum zum Jahresschluss vor. Am 1. Januar feiert er um 10 Uhr im Petersdom die Messe zu diesem Hochfest, am 6. Januar, dem Hochfest der Erscheinung des Herrn, um 10 Uhr die Messe.\n\nDie Weihnachtszeit endet am Sonntag, dem 10. Januar 2027, mit der Messe zum Fest der Taufe des Herrn um 9.30 Uhr in der Sixtinischen Kapelle, bei der er mehrere Kinder tauft.",
+        "nl": "Het Bureau voor de liturgische vieringen van de paus heeft de kalender van de paus voor de kersttijd gepubliceerd. Op 24 december viert paus Leo om 22.00 uur de nachtmis in de Sint-Pietersbasiliek. Op eerste kerstdag, 25 december, viert hij om 10.00 uur de mis van de dag, gevolgd om 12.00 uur door de zegen Urbi et Orbi vanaf de centrale loggia van de basiliek.\n\nOp 31 december leidt hij om 17.00 uur de eerste vespers van het hoogfeest van Maria, Moeder van God, met het Te Deum van dankzegging. Op 1 januari viert hij om 10.00 uur de mis van dat hoogfeest in de Sint-Pieter, en op 6 januari, Driekoningen, om 10.00 uur de mis.\n\nDe kersttijd eindigt op zondag 10 januari 2027 met de mis van het Doopsel van de Heer om 9.30 uur in de Sixtijnse Kapel, waarbij hij enkele kinderen doopt.",
+        "pl": "Biuro Papieskich Celebracji Liturgicznych opublikowało kalendarz papieża na okres Bożego Narodzenia. 24 grudnia papież Leon odprawi w bazylice św. Piotra Pasterkę o godz. 22.00. W uroczystość Bożego Narodzenia, 25 grudnia, odprawi Mszę w dzień o 10.00, a w południe udzieli błogosławieństwa Urbi et Orbi z centralnej loggii bazyliki.\n\n31 grudnia o 17.00 przewodniczyć będzie I Nieszporom uroczystości Świętej Bożej Rodzicielki Maryi z Te Deum dziękczynnym. 1 stycznia odprawi o 10.00 Mszę w tę uroczystość w bazylice św. Piotra, a 6 stycznia, w Objawienie Pańskie, Mszę o 10.00.\n\nOkres Bożego Narodzenia zakończy się w niedzielę 10 stycznia 2027 Mszą w święto Chrztu Pańskiego o 9.30 w Kaplicy Sykstyńskiej, podczas której papież ochrzci kilkoro dzieci.",
+        "ta": "திருத்தந்தையின் திருவழிபாட்டுக் கொண்டாட்டங்களுக்கான அலுவலகம், கிறிஸ்து பிறப்புக் காலத்துக்கான திருத்தந்தையின் நிகழ்ச்சி நிரலை வெளியிட்டுள்ளது. டிசம்பர் 24 அன்று இரவு 10:00 மணிக்குப் புனித பேதுரு பேராலயத்தில் திருத்தந்தை லியோ நள்ளிரவுத் திருப்பலியை நிறைவேற்றுவார். டிசம்பர் 25 கிறிஸ்து பிறப்புப் பெருவிழாவன்று காலை 10:00 மணிக்குப் பகல் திருப்பலியை நிறைவேற்றி, நண்பகலில் பேராலயத்தின் மைய மாடத்திலிருந்து 'உர்பி எத் ஓர்பி' ஆசீரை வழங்குவார்.\n\nடிசம்பர் 31 அன்று மாலை 5:00 மணிக்கு இறைவனின் தாய் புனித கன்னிமரியா பெருவிழாவின் முதல் மாலைச் செபத்தை நன்றித் திருப்பாடலுடன் (Te Deum) தலைமை தாங்கி நடத்துவார். ஜனவரி 1 அன்று காலை 10:00 மணிக்குப் புனித பேதுரு பேராலயத்தில் அதே பெருவிழாவின் திருப்பலியையும், ஜனவரி 6 திருக்காட்சிப் பெருவிழாவன்று காலை 10:00 மணிக்குத் திருப்பலியையும் நிறைவேற்றுவார்.\n\n2027 ஜனவரி 10 ஞாயிறு அன்று காலை 9:30 மணிக்கு சிஸ்டைன் சிற்றாலயத்தில் ஆண்டவரின் திருமுழுக்கு விழாத் திருப்பலியுடன் இக்காலம் நிறைவடைகிறது; அதில் பல குழந்தைகளுக்குத் திருமுழுக்கு அளிப்பார்."
+      }
+    },
+    {
+      "id": "lent-message-2027-theme-2026-11",
+      "kind": "news",
+      "theme": "document",
+      "pinned": false,
+      "published": "2026-11-27",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-15",
+      "image": "images/lent-message-2027-theme-2026-11.webp",
+      "imageAuthor": "Wenzel Cobergher",
+      "imageLicense": "Public domain",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Augustins_-Ecce_homo_-_Wenzel_Coebergher.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/pope/news/2026-11/pope-leo-theme-lent-message-2027-fragility-magnifica-humanitas.html"
+      },
+      "title": {
+        "en": "Lent 2027 message: “Let us embrace fragility”",
+        "fr": "Message de Carême 2027 : « Embrassons la fragilité »",
+        "es": "Mensaje de Cuaresma 2027: «Abracemos la fragilidad»",
+        "it": "Messaggio per la Quaresima 2027: «Abbracciamo la fragilità»",
+        "pt": "Mensagem para a Quaresma de 2027: «Abracemos a fragilidade»",
+        "de": "Fastenbotschaft 2027: „Nehmen wir die Zerbrechlichkeit an“",
+        "nl": "Vastenboodschap 2027: „Laten we de kwetsbaarheid omarmen”",
+        "pl": "Orędzie na Wielki Post 2027: „Przyjmijmy kruchość”",
+        "ta": "2027 தவக்காலச் செய்தி: “பலவீனத்தை ஏற்றுக்கொள்வோம்”"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "The Dicastery for Integral Human Development announced the Pope’s chosen theme for the 2027 Lenten message, drawn from Saint Paul and the encyclical Magnifica Humanitas.",
+        "fr": "Le dicastère pour le Service du développement humain intégral a annoncé le thème choisi par le pape pour son message de Carême 2027, tiré de saint Paul et de l’encyclique Magnifica humanitas.",
+        "es": "El Dicasterio para el Servicio del Desarrollo Humano Integral anunció el tema elegido por el Papa para su mensaje de Cuaresma 2027, tomado de san Pablo y de la encíclica Magnifica humanitas.",
+        "it": "Il Dicastero per il Servizio dello Sviluppo Umano Integrale ha annunciato il tema scelto dal Papa per il Messaggio per la Quaresima 2027, tratto da san Paolo e dall’enciclica Magnifica humanitas.",
+        "pt": "O Dicastério para o Serviço do Desenvolvimento Humano Integral anunciou o tema escolhido pelo Papa para a mensagem da Quaresma de 2027, inspirado em são Paulo e na encíclica Magnifica humanitas.",
+        "de": "Das Dikasterium für den Dienst zugunsten der ganzheitlichen Entwicklung des Menschen hat das vom Papst gewählte Thema der Fastenbotschaft 2027 bekanntgegeben, entnommen aus dem heiligen Paulus und der Enzyklika Magnifica humanitas.",
+        "nl": "Het Dicasterie voor de Dienst aan de Integrale Menselijke Ontwikkeling maakte het door de paus gekozen thema van de vastenboodschap 2027 bekend, ontleend aan de heilige Paulus en de encycliek Magnifica humanitas.",
+        "pl": "Dykasteria ds. Integralnego Rozwoju Człowieka ogłosiła temat orędzia na Wielki Post 2027, wybrany przez papieża na podstawie słów św. Pawła i encykliki Magnifica humanitas.",
+        "ta": "முழுமையான மனித மேம்பாட்டுச் சேவைக்கான திருப்பீடத் துறை, புனித பவுலின் வார்த்தைகள் மற்றும் “மேக்னிஃபிகா ஹுமானிடாஸ்” சுற்றுமடலை அடிப்படையாகக் கொண்டு, 2027 தவக்காலச் செய்திக்குத் திருத்தந்தை தேர்ந்த கருப்பொருளை அறிவித்தது."
+      },
+      "body": {
+        "en": "On 27 November the Dicastery for Promoting Integral Human Development announced that Pope Leo XIV has chosen “Let us embrace fragility” as the theme of his Message for Lent 2027. It draws on Saint Paul’s words in 2 Corinthians 12:9 and on paragraphs 118–126 of the encyclical Magnifica Humanitas.\n\nAccording to the Dicastery’s statement, the theme presents Lent as a time of conversion: accepting our limits as creatures, in a culture that dreams of overcoming every limit. This is not resignation, but a way to protect our humanity and open ourselves to God’s grace, looking to the Incarnation, in which the Son of God took on human weakness.\n\nThe statement describes the theme as an alternative to the illusion of a humanity that wants to recreate itself without limits. The text of the Message itself has not yet been published.",
+        "fr": "Le 27 novembre, le dicastère pour le Service du développement humain intégral a annoncé que le pape Léon XIV a choisi « Embrassons la fragilité » comme thème de son message de Carême 2027. Il s’inspire des paroles de saint Paul en 2 Corinthiens 12, 9 et des paragraphes 118 à 126 de l’encyclique Magnifica humanitas.\n\nSelon le communiqué du dicastère, ce thème présente le Carême comme un temps de conversion : accepter nos limites de créatures, dans une culture qui rêve de dépasser toutes les limites. Il ne s’agit pas de résignation, mais d’un chemin pour protéger notre humanité et nous ouvrir à la grâce de Dieu, en regardant l’Incarnation, où le Fils de Dieu a assumé la faiblesse humaine.\n\nLe communiqué le décrit comme une alternative à l’illusion d’une humanité qui voudrait se recréer sans limites. Le texte du message n’a pas encore été publié.",
+        "es": "El 27 de noviembre, el Dicasterio para el Servicio del Desarrollo Humano Integral anunció que el papa León XIV ha elegido «Abracemos la fragilidad» como tema de su mensaje de Cuaresma 2027. Se inspira en las palabras de san Pablo en 2 Corintios 12, 9 y en los párrafos 118 a 126 de la encíclica Magnifica humanitas.\n\nSegún el comunicado del Dicasterio, el tema presenta la Cuaresma como un tiempo de conversión: aceptar nuestros límites de criaturas, en una cultura que sueña con superar todo límite. No se trata de resignación, sino de una manera de proteger nuestra humanidad y abrirnos a la gracia de Dios, mirando a la Encarnación, en la que el Hijo de Dios asumió la debilidad humana.\n\nEl comunicado lo describe como una alternativa a la ilusión de una humanidad que quiere recrearse a sí misma sin límites. El texto del Mensaje aún no se ha publicado.",
+        "it": "Il 27 novembre il Dicastero per il Servizio dello Sviluppo Umano Integrale ha annunciato che Papa Leone XIV ha scelto «Abbracciamo la fragilità» come tema del Messaggio per la Quaresima 2027. Il tema si ispira alle parole di san Paolo in 2 Corinzi 12,9 e ai paragrafi 118–126 dell’enciclica Magnifica humanitas.\n\nSecondo il comunicato del Dicastero, il tema presenta la Quaresima come tempo di conversione: accettare i nostri limiti di creature, in una cultura che sogna di superare ogni limite. Non si tratta di rassegnazione, ma di un modo per custodire la nostra umanità e aprirci alla grazia di Dio, guardando all’Incarnazione, in cui il Figlio di Dio ha assunto la debolezza umana.\n\nIl comunicato lo descrive come un’alternativa all’illusione di un’umanità che vuole ricrearsi senza limiti. Il testo del Messaggio non è ancora stato pubblicato.",
+        "pt": "A 27 de novembro, o Dicastério para o Serviço do Desenvolvimento Humano Integral anunciou que o papa Leão XIV escolheu «Abracemos a fragilidade» como tema da sua mensagem para a Quaresma de 2027. Inspira-se nas palavras de são Paulo em 2 Coríntios 12, 9 e nos parágrafos 118 a 126 da encíclica Magnifica humanitas.\n\nSegundo o comunicado do Dicastério, o tema apresenta a Quaresma como tempo de conversão: aceitar os nossos limites de criaturas, numa cultura que sonha superar todos os limites. Não se trata de resignação, mas de um caminho para proteger a nossa humanidade e abrir-nos à graça de Deus, olhando para a Encarnação, em que o Filho de Deus assumiu a fraqueza humana.\n\nO comunicado descreve-o como uma alternativa à ilusão de uma humanidade que quer recriar-se sem limites. O texto da Mensagem ainda não foi publicado.",
+        "de": "Am 27. November gab das Dikasterium für den Dienst zugunsten der ganzheitlichen Entwicklung des Menschen bekannt, dass Papst Leo XIV. „Nehmen wir die Zerbrechlichkeit an“ als Thema seiner Fastenbotschaft 2027 gewählt hat. Es greift Worte des heiligen Paulus aus 2 Korinther 12,9 sowie die Absätze 118–126 der Enzyklika Magnifica humanitas auf.\n\nNach der Mitteilung des Dikasteriums versteht das Thema die Fastenzeit als Zeit der Umkehr: die Grenzen anzunehmen, die uns als Geschöpfen gesetzt sind, in einer Kultur, die davon träumt, jede Grenze zu überwinden. Das sei keine Resignation, sondern ein Weg, unser Menschsein zu schützen und uns für Gottes Gnade zu öffnen – im Blick auf die Menschwerdung, in der der Sohn Gottes die menschliche Schwachheit angenommen hat.\n\nDie Mitteilung nennt das Thema eine Alternative zur Illusion einer Menschheit, die sich ohne Grenzen neu erschaffen will. Der Text der Botschaft selbst ist noch nicht veröffentlicht.",
+        "nl": "Op 27 november maakte het Dicasterie voor de Dienst aan de Integrale Menselijke Ontwikkeling bekend dat paus Leo XIV „Laten we de kwetsbaarheid omarmen” heeft gekozen als thema van zijn boodschap voor de vastentijd 2027. Het put uit de woorden van de heilige Paulus in 2 Korintiërs 12,9 en uit de paragrafen 118–126 van de encycliek Magnifica humanitas.\n\nVolgens de verklaring van het Dicasterie ziet het thema de vastentijd als een tijd van bekering: onze grenzen als schepselen aanvaarden, in een cultuur die ervan droomt elke grens te overwinnen. Dat is geen berusting, maar een weg om onze menselijkheid te beschermen en ons open te stellen voor Gods genade, met het oog op de menswording, waarin de Zoon van God de menselijke zwakheid aannam.\n\nDe verklaring noemt het thema een alternatief voor de illusie van een mensheid die zichzelf zonder grenzen wil herscheppen. De tekst van de boodschap zelf is nog niet gepubliceerd.",
+        "pl": "27 listopada Dykasteria ds. Integralnego Rozwoju Człowieka ogłosiła, że papież Leon XIV wybrał „Przyjmijmy kruchość” jako temat orędzia na Wielki Post 2027. Nawiązuje ono do słów św. Pawła z 2 Listu do Koryntian 12,9 oraz do punktów 118–126 encykliki Magnifica humanitas.\n\nWedług komunikatu Dykasterii temat ukazuje Wielki Post jako czas nawrócenia: przyjęcia naszych ograniczeń jako stworzeń w kulturze, która marzy o przekraczaniu wszelkich granic. Nie chodzi o rezygnację, lecz o drogę ochrony naszego człowieczeństwa i otwarcia się na łaskę Bożą, z spojrzeniem na Wcielenie, w którym Syn Boży przyjął ludzką słabość.\n\nKomunikat określa ten temat jako alternatywę wobec iluzji ludzkości, która chce odtworzyć siebie bez granic. Tekst samego orędzia nie został jeszcze opublikowany.",
+        "ta": "நவம்பர் 27 அன்று, முழுமையான மனித மேம்பாட்டுச் சேவைக்கான திருப்பீடத் துறை, திருத்தந்தை பதினான்காம் லியோ தமது 2027 தவக்காலச் செய்திக்கு “பலவீனத்தை ஏற்றுக்கொள்வோம்” என்பதைக் கருப்பொருளாகத் தேர்ந்துள்ளதாக அறிவித்தது. இது 2 கொரிந்தியர் 12:9-இல் உள்ள புனித பவுலின் வார்த்தைகளையும், “மேக்னிஃபிகா ஹுமானிடாஸ்” சுற்றுமடலின் 118–126 பத்திகளையும் அடிப்படையாகக் கொண்டது.\n\nதுறையின் அறிக்கையின்படி, இக்கருப்பொருள் தவக்காலத்தை மனமாற்றத்தின் காலமாகக் காட்டுகிறது: எல்லா எல்லைகளையும் கடக்கக் கனவு காணும் ஒரு பண்பாட்டில், படைப்புகளான நமது எல்லைகளை ஏற்றுக்கொள்ளுதல். இது கைவிடுதல் அல்ல; நமது மனிதத்தன்மையைக் காத்து, இறைவனின் அருளுக்குத் திறந்த மனதுடன் இருப்பதற்கான வழி; இறைமகன் மனித பலவீனத்தை ஏற்ற மனித அவதாரத்தை நோக்குவதே அதன் அடிப்படை.\n\nஎல்லைகளின்றித் தன்னையே மீண்டும் உருவாக்கிக்கொள்ள விரும்பும் மனிதகுலம் என்ற மாயைக்கு இது ஒரு மாற்று என்று அறிக்கை கூறுகிறது. செய்தியின் முழு உரை இன்னும் வெளியிடப்படவில்லை."
+      },
+      "tagline": {
+        "en": "“My grace is sufficient for you, for power is made perfect in weakness.” — 2 Corinthians 12:9",
+        "fr": "« Ma grâce te suffit : ma puissance donne toute sa mesure dans la faiblesse. » — 2 Corinthiens 12, 9",
+        "es": "«Te basta mi gracia; la fuerza se realiza en la debilidad.» — 2 Corintios 12, 9",
+        "it": "«Ti basta la mia grazia; la forza infatti si manifesta pienamente nella debolezza.» — 2 Corinzi 12,9",
+        "pt": "«Basta-te a minha graça, porque o meu poder se manifesta na fraqueza.» — 2 Coríntios 12, 9",
+        "de": "„Meine Gnade genügt dir; denn die Kraft kommt in der Schwachheit zur Vollendung.“ — 2 Korinther 12,9",
+        "nl": "„Mijn genade is u genoeg, want mijn kracht wordt in zwakheid volkomen.” — 2 Korintiërs 12,9",
+        "pl": "„Wystarczy ci mojej łaski, moc bowiem w słabości się doskonali.” — 2 Koryntian 12,9",
+        "ta": "“என் அருள் உனக்குப் போதும்; வலுவின்மையில்தான் வல்லமை நிறைவு பெறுகிறது.” — 2 கொரிந்தியர் 12:9"
+      }
+    },
+    {
+      "id": "prison-ministry-motu-proprio-2026-11",
+      "kind": "news",
+      "theme": "document",
+      "pinned": false,
+      "published": "2026-11-25",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-05",
+      "image": "images/prison-ministry-motu-proprio-2026-11.webp",
+      "imageAuthor": "Caravaggio",
+      "imageLicense": "Public domain",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_The_Seven_Works_of_Mercy_-_Google_Art_Project.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/vatican-city/news/2026-11/pope-leo-xiv-motu-proprio-prison-ministry-coordination-service.html"
+      },
+      "title": {
+        "en": "A new service for prison ministry worldwide",
+        "fr": "Un nouveau service pour la pastorale carcérale dans le monde",
+        "es": "Un nuevo servicio para la pastoral penitenciaria en el mundo",
+        "it": "Un nuovo servizio per la pastorale carceraria nel mondo",
+        "pt": "Um novo serviço para a pastoral carcerária no mundo",
+        "de": "Ein neuer Dienst für die Gefängnisseelsorge weltweit",
+        "nl": "Een nieuwe dienst voor de gevangenispastoraat wereldwijd",
+        "pl": "Nowa służba dla duszpasterstwa więziennego na świecie",
+        "ta": "உலகெங்கும் சிறைப் பணிக்கான புதிய சேவை"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "By the motu proprio “In carcere eram”, Pope Leo replaces the International Commission of Catholic Prison Pastoral Care with a network linked to the Dicastery for Integral Human Development.",
+        "fr": "Par le motu proprio « In carcere eram », le pape Léon remplace la Commission internationale de la pastorale catholique des prisons par un réseau lié au dicastère pour le Service du développement humain intégral.",
+        "es": "Con el motu proprio «In carcere eram», el papa León sustituye la Comisión Internacional de la Pastoral Penitenciaria Católica por una red vinculada al Dicasterio para el Servicio del Desarrollo Humano Integral.",
+        "it": "Con il motu proprio «In carcere eram», Papa Leone sostituisce la Commissione internazionale della pastorale carceraria cattolica con una rete legata al Dicastero per il Servizio dello Sviluppo Umano Integrale.",
+        "pt": "Com o motu proprio «In carcere eram», o papa Leão substitui a Comissão Internacional da Pastoral Carcerária Católica por uma rede ligada ao Dicastério para o Serviço do Desenvolvimento Humano Integral.",
+        "de": "Mit dem Motu proprio „In carcere eram“ ersetzt Papst Leo die Internationale Kommission für katholische Gefängnisseelsorge durch ein Netzwerk beim Dikasterium für den Dienst zugunsten der ganzheitlichen Entwicklung des Menschen.",
+        "nl": "Met het motu proprio „In carcere eram” vervangt paus Leo de Internationale Commissie voor katholieke gevangenispastoraat door een netwerk dat verbonden is met het Dicasterie voor de Dienst aan de Integrale Menselijke Ontwikkeling.",
+        "pl": "Motu proprio „In carcere eram” papież Leon zastępuje Międzynarodową Komisję Katolickiego Duszpasterstwa Więziennego siecią powiązaną z Dykasterią ds. Integralnego Rozwoju Człowieka.",
+        "ta": "“In carcere eram” என்ற தன்னார்வ ஆணையின் மூலம், திருத்தந்தை லியோ சிறைப் பணிக்கான பன்னாட்டு கத்தோலிக்க ஆணையத்திற்குப் பதிலாக, முழுமையான மனித மேம்பாட்டுச் சேவைக்கான திருப்பீடத் துறையுடன் இணைந்த ஒரு பணிக்கூட்டமைப்பை ஏற்படுத்தியுள்ளார்."
+      },
+      "body": {
+        "en": "Pope Leo XIV signed the motu proprio “In carcere eram, et venistis ad me” (“I was in prison and you came to me”) on 22 November; it was published on 25 November. It abolishes the International Commission of Catholic Prison Pastoral Care (ICCPPC), founded in Rome in 1950, as a canonical juridical entity.\n\nIn its place the Pope creates a Prison Ministry Pastoral Outreach Service for the whole Church. It is attached to the Dicastery for Promoting Integral Human Development, has no juridical personality of its own, and works as a voluntary network of cooperation among local Churches, bishops’ conferences and Eastern Church structures. Each participating body names a representative for a five-year term, renewable once.\n\nThe Pope appointed Archbishop Jorge Ignacio García Cuerva of Buenos Aires, who was already papal delegate to the Commission, as coordinator. He will be assisted by at least three advisers engaged in prison ministry.",
+        "fr": "Le pape Léon XIV a signé le 22 novembre le motu proprio « In carcere eram, et venistis ad me » (« J’étais en prison et vous êtes venus me voir »), publié le 25 novembre. Il supprime, en tant qu’entité juridique canonique, la Commission internationale de la pastorale catholique des prisons (ICCPPC), fondée à Rome en 1950.\n\nÀ sa place, le pape crée un Service d’animation pastorale de la pastorale carcérale pour l’Église universelle. Rattaché au dicastère pour le Service du développement humain intégral, sans personnalité juridique propre, il fonctionne comme un réseau volontaire de coopération entre Églises particulières, conférences épiscopales et structures des Églises orientales. Chaque organisme participant désigne un représentant pour un mandat de cinq ans, renouvelable une fois.\n\nLe pape a nommé coordinateur Mgr Jorge Ignacio García Cuerva, archevêque de Buenos Aires, déjà délégué pontifical auprès de la Commission. Il sera assisté d’au moins trois conseillers engagés dans la pastorale carcérale.",
+        "es": "El papa León XIV firmó el 22 de noviembre el motu proprio «In carcere eram, et venistis ad me» («Estaba en la cárcel y vinisteis a mí»), publicado el 25 de noviembre. Suprime, como entidad jurídica canónica, la Comisión Internacional de la Pastoral Penitenciaria Católica (ICCPPC), fundada en Roma en 1950.\n\nEn su lugar, el Papa crea un Servicio de Animación Pastoral de la Pastoral Penitenciaria para toda la Iglesia. Está adscrito al Dicasterio para el Servicio del Desarrollo Humano Integral, no tiene personalidad jurídica propia y funciona como una red voluntaria de colaboración entre Iglesias particulares, conferencias episcopales y estructuras de las Iglesias orientales. Cada organismo participante nombra un representante por un mandato de cinco años, renovable una vez.\n\nEl Papa nombró coordinador a monseñor Jorge Ignacio García Cuerva, arzobispo de Buenos Aires, que ya era delegado pontificio ante la Comisión. Contará con la ayuda de al menos tres asesores comprometidos en la pastoral penitenciaria.",
+        "it": "Papa Leone XIV ha firmato il 22 novembre il motu proprio «In carcere eram, et venistis ad me» («Ero in carcere e siete venuti a trovarmi»), pubblicato il 25 novembre. Esso sopprime, come ente giuridico canonico, la Commissione internazionale della pastorale carceraria cattolica (ICCPPC), fondata a Roma nel 1950.\n\nAl suo posto il Papa istituisce un Servizio di animazione pastorale della pastorale carceraria per la Chiesa universale. È collegato al Dicastero per il Servizio dello Sviluppo Umano Integrale, non ha personalità giuridica propria e opera come rete volontaria di collaborazione tra Chiese particolari, conferenze episcopali e strutture delle Chiese orientali. Ogni organismo partecipante designa un rappresentante per un mandato di cinque anni, rinnovabile una volta.\n\nIl Papa ha nominato coordinatore monsignor Jorge Ignacio García Cuerva, arcivescovo di Buenos Aires, già delegato pontificio presso la Commissione. Sarà aiutato da almeno tre consiglieri impegnati nella pastorale carceraria.",
+        "pt": "O papa Leão XIV assinou, a 22 de novembro, o motu proprio «In carcere eram, et venistis ad me» («Estava na prisão e viestes ter comigo»), publicado a 25 de novembro. Suprime, como entidade jurídica canónica, a Comissão Internacional da Pastoral Carcerária Católica (ICCPPC), fundada em Roma em 1950.\n\nNo seu lugar, o Papa cria um Serviço de Animação Pastoral da Pastoral Carcerária para toda a Igreja. Está ligado ao Dicastério para o Serviço do Desenvolvimento Humano Integral, não tem personalidade jurídica própria e funciona como uma rede voluntária de colaboração entre Igrejas particulares, conferências episcopais e estruturas das Igrejas orientais. Cada organismo participante nomeia um representante por um mandato de cinco anos, renovável uma vez.\n\nO Papa nomeou coordenador dom Jorge Ignacio García Cuerva, arcebispo de Buenos Aires, que já era delegado pontifício junto da Comissão. Será assistido por pelo menos três conselheiros empenhados na pastoral carcerária.",
+        "de": "Papst Leo XIV. unterzeichnete am 22. November das Motu proprio „In carcere eram, et venistis ad me“ („Ich war im Gefängnis, und ihr seid zu mir gekommen“), veröffentlicht am 25. November. Es hebt die 1950 in Rom gegründete Internationale Kommission für katholische Gefängnisseelsorge (ICCPPC) als kanonische juristische Person auf.\n\nAn ihre Stelle setzt der Papst einen Dienst zur pastoralen Förderung der Gefängnisseelsorge für die Gesamtkirche. Er ist dem Dikasterium für den Dienst zugunsten der ganzheitlichen Entwicklung des Menschen zugeordnet, hat keine eigene Rechtspersönlichkeit und arbeitet als freiwilliges Netzwerk der Zusammenarbeit zwischen Teilkirchen, Bischofskonferenzen und Strukturen der Ostkirchen. Jede teilnehmende Stelle benennt einen Vertreter für fünf Jahre, einmal verlängerbar.\n\nZum Koordinator ernannte der Papst Erzbischof Jorge Ignacio García Cuerva von Buenos Aires, der bereits päpstlicher Delegat bei der Kommission war. Ihm stehen mindestens drei in der Gefängnisseelsorge tätige Berater zur Seite.",
+        "nl": "Paus Leo XIV ondertekende op 22 november het motu proprio „In carcere eram, et venistis ad me” („Ik zat in de gevangenis en gij hebt mij bezocht”), gepubliceerd op 25 november. Het heft de in 1950 in Rome opgerichte Internationale Commissie voor katholieke gevangenispastoraat (ICCPPC) op als kerkrechtelijke rechtspersoon.\n\nIn haar plaats creëert de paus een Dienst voor pastorale ondersteuning van de gevangenispastoraat voor de hele Kerk. Die is verbonden aan het Dicasterie voor de Dienst aan de Integrale Menselijke Ontwikkeling, heeft geen eigen rechtspersoonlijkheid en werkt als een vrijwillig samenwerkingsnetwerk van plaatselijke kerken, bisschoppenconferenties en structuren van de oosterse kerken. Elke deelnemende instantie benoemt een vertegenwoordiger voor vijf jaar, eenmaal verlengbaar.\n\nDe paus benoemde aartsbisschop Jorge Ignacio García Cuerva van Buenos Aires, die al pauselijk gedelegeerde bij de Commissie was, tot coördinator. Hij wordt bijgestaan door ten minste drie adviseurs uit de gevangenispastoraat.",
+        "pl": "Papież Leon XIV podpisał 22 listopada motu proprio „In carcere eram, et venistis ad me” („Byłem w więzieniu, a przyszliście do mnie”), opublikowane 25 listopada. Znosi ono jako kanoniczną osobę prawną Międzynarodową Komisję Katolickiego Duszpasterstwa Więziennego (ICCPPC), założoną w Rzymie w 1950 roku.\n\nW jej miejsce papież tworzy Służbę Animacji Duszpasterskiej Duszpasterstwa Więziennego dla całego Kościoła. Jest ona przypisana do Dykasterii ds. Integralnego Rozwoju Człowieka, nie ma własnej osobowości prawnej i działa jako dobrowolna sieć współpracy Kościołów partykularnych, konferencji episkopatów i struktur Kościołów wschodnich. Każdy uczestniczący podmiot wyznacza przedstawiciela na pięcioletnią kadencję, odnawialną raz.\n\nPapież mianował koordynatorem abp. Jorge Ignacio Garcíę Cuervę z Buenos Aires, który był już delegatem papieskim przy Komisji. Będzie mu pomagać co najmniej trzech doradców zaangażowanych w duszpasterstwo więzienne.",
+        "ta": "திருத்தந்தை பதினான்காம் லியோ, “In carcere eram, et venistis ad me” (“நான் சிறையில் இருந்தேன்; நீங்கள் என்னிடம் வந்தீர்கள்”) என்ற தன்னார்வ ஆணையில் நவம்பர் 22 அன்று கையெழுத்திட்டார்; அது நவம்பர் 25 அன்று வெளியிடப்பட்டது. 1950-ஆம் ஆண்டு உரோமையில் தொடங்கப்பட்ட சிறைப் பணிக்கான பன்னாட்டு கத்தோலிக்க ஆணையத்தை (ICCPPC) திருச்சபைச் சட்டப்படியான அமைப்பாக இது நீக்குகிறது.\n\nஅதற்குப் பதிலாக, உலகளாவிய திருச்சபைக்கான சிறைப் பணி மேய்ப்புப் பணிச் சேவையைத் திருத்தந்தை உருவாக்குகிறார். இது முழுமையான மனித மேம்பாட்டுச் சேவைக்கான திருப்பீடத் துறையுடன் இணைந்தது; தனிச் சட்ட அடையாளம் இல்லை; தனித் திருச்சபைகள், ஆயர் பேரவைகள், கிழக்குத் திருச்சபை அமைப்புகள் இடையிலான தன்னார்வ ஒத்துழைப்புக் கூட்டமைப்பாகச் செயல்படுகிறது. பங்கேற்கும் ஒவ்வோர் அமைப்பும் ஐந்தாண்டுப் பதவிக்காலத்திற்கு (ஒருமுறை புதுப்பிக்கத்தக்கது) ஒரு பிரதிநிதியை நியமிக்கும்.\n\nமுன்பே ஆணையத்துக்கான திருத்தந்தையின் பிரதிநிதியாக இருந்த புவனஸ் அயிரஸ் பேராயர் ஹோர்கே இஞ்ஞாசியோ கார்சியா குவேர்வாவை ஒருங்கிணைப்பாளராகத் திருத்தந்தை நியமித்தார். சிறைப் பணியில் ஈடுபட்டுள்ள குறைந்தது மூன்று ஆலோசகர்கள் அவருக்கு உதவுவார்கள்."
       }
     },
     {
@@ -783,7 +1104,7 @@
       "kind": "news",
       "theme": "mission",
       "pinned": false,
-      "published": "2026-05-20",
+      "published": "2026-12-04",
       "start": null,
       "end": null,
       "expires": "2027-06-30",
@@ -791,20 +1112,20 @@
       "imageAuthor": "Air fans",
       "imageLicense": "CC0",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Aula_Paolo_VI.jpg",
-      "source": "Synod.va",
+      "source": "Vatican News",
       "url": {
-        "en": "https://www.synod.va/en/news/towards-the-ecclesial-assembly-of-october-2028.html"
+        "en": "https://www.vaticannews.va/en/vatican-city/news/2026-12/synod-synodality-ecclesial-assembly-january-february-2029.html"
       },
       "title": {
-        "en": "The synod’s road to the 2028 Ecclesial Assembly",
-        "fr": "Le chemin synodal vers l’Assemblée ecclésiale de 2028",
-        "es": "El camino sinodal hacia la Asamblea eclesial de 2028",
-        "it": "Il cammino sinodale verso l’Assemblea ecclesiale del 2028",
-        "pt": "O caminho sinodal rumo à Assembleia Eclesial de 2028",
-        "de": "Der synodale Weg zur Kirchlichen Versammlung 2028",
-        "nl": "De synodale weg naar de Kerkelijke Vergadering van 2028",
-        "pl": "Droga synodalna ku Zgromadzeniu Eklezjalnemu 2028",
-        "ta": "2028 திருஅவைப் பேரவையை நோக்கிய சினடல் பயணம்"
+        "en": "The synod’s road to the Ecclesial Assembly",
+        "fr": "Le chemin synodal vers l’Assemblée ecclésiale",
+        "es": "El camino sinodal hacia la Asamblea eclesial",
+        "it": "Il cammino sinodale verso l’Assemblea ecclesiale",
+        "pt": "O caminho sinodal rumo à Assembleia Eclesial",
+        "de": "Der synodale Weg zur Kirchlichen Versammlung",
+        "nl": "De synodale weg naar de Kerkelijke Vergadering",
+        "pl": "Droga synodalna ku Zgromadzeniu Eklezjalnemu",
+        "ta": "திருஅவைப் பேரவையை நோக்கிய சினடல் பயணம்"
       },
       "location": {
         "en": "Worldwide · Vatican",
@@ -818,26 +1139,26 @@
         "ta": "உலகெங்கும் · வத்திக்கான்"
       },
       "summary": {
-        "en": "Dioceses hold evaluation assemblies in the first half of 2027, the first of four stages leading to the Vatican in October 2028.",
-        "fr": "Les diocèses tiennent des assemblées d’évaluation au premier semestre 2027, première des quatre étapes menant au Vatican en octobre 2028.",
-        "es": "Las diócesis celebran asambleas de evaluación en el primer semestre de 2027, la primera de cuatro etapas hacia el Vaticano en octubre de 2028.",
-        "it": "Le diocesi tengono assemblee di valutazione nel primo semestre del 2027, prima di quattro tappe verso il Vaticano nell’ottobre 2028.",
-        "pt": "As dioceses realizam assembleias de avaliação no primeiro semestre de 2027, a primeira de quatro etapas rumo ao Vaticano em outubro de 2028.",
-        "de": "Die Bistümer halten im ersten Halbjahr 2027 Auswertungsversammlungen, die erste von vier Etappen bis zum Vatikan im Oktober 2028.",
-        "nl": "De bisdommen houden in de eerste helft van 2027 evaluatievergaderingen, de eerste van vier etappes naar het Vaticaan in oktober 2028.",
-        "pl": "Diecezje organizują zgromadzenia ewaluacyjne w pierwszej połowie 2027 roku – pierwszy z czterech etapów prowadzących do Watykanu w październiku 2028 roku.",
-        "ta": "2027இன் முதல் அரையாண்டில் மறைமாவட்டங்கள் மதிப்பீட்டுப் பேரவைகளை நடத்துகின்றன: 2028 அக்டோபரில் வத்திக்கானை நோக்கிய நான்கு கட்டங்களில் முதலாவது."
+        "en": "The Ecclesial Assembly is rescheduled to 24 January – 4 February 2029; dioceses still hold their evaluation assemblies in the first half of 2027.",
+        "fr": "L’Assemblée ecclésiale est reportée du 24 janvier au 4 février 2029 ; les diocèses tiennent toujours leurs assemblées d’évaluation au premier semestre 2027.",
+        "es": "La Asamblea eclesial se aplaza del 24 de enero al 4 de febrero de 2029; las diócesis siguen celebrando sus asambleas de evaluación en el primer semestre de 2027.",
+        "it": "L’Assemblea ecclesiale è rinviata dal 24 gennaio al 4 febbraio 2029; le diocesi tengono comunque le assemblee di valutazione nel primo semestre del 2027.",
+        "pt": "A Assembleia Eclesial foi adiada para 24 de janeiro a 4 de fevereiro de 2029; as dioceses continuam a realizar as assembleias de avaliação no primeiro semestre de 2027.",
+        "de": "Die Kirchliche Versammlung wird auf den 24. Januar bis 4. Februar 2029 verschoben; die Bistümer halten ihre Auswertungsversammlungen weiterhin im ersten Halbjahr 2027.",
+        "nl": "De Kerkelijke Vergadering wordt verplaatst naar 24 januari – 4 februari 2029; de bisdommen houden hun evaluatievergaderingen nog steeds in de eerste helft van 2027.",
+        "pl": "Zgromadzenie Eklezjalne zostało przesunięte na 24 stycznia – 4 lutego 2029 r.; diecezje nadal organizują zgromadzenia ewaluacyjne w pierwszej połowie 2027 roku.",
+        "ta": "திருஅவைப் பேரவை 2029 ஜனவரி 24 முதல் பிப்ரவரி 4 வரை என மாற்றப்பட்டுள்ளது; மறைமாவட்டங்கள் 2027இன் முதல் அரையாண்டில் தங்கள் மதிப்பீட்டுப் பேரவைகளை இன்னும் நடத்துகின்றன."
       },
       "body": {
-        "en": "The Synod on synodality is now in its implementation phase. On 20 May 2026 the General Secretariat of the Synod published the stages, criteria and tools that will accompany the local Churches until an Ecclesial Assembly at the Vatican, with the Pope, in October 2028.\n\nThere are four stages. Recollecting: evaluation assemblies in dioceses and eparchies in the first half of 2027, with material due by 30 June 2027. Interpreting: assemblies of episcopal conferences in the second half of 2027, by 31 December 2027. Orienting: continental assemblies in the first four months of 2028, by 30 April 2028. Celebrating: the Ecclesial Assembly in October 2028.\n\nThe assembly is not a new synod. It will gather what the Churches have lived since the 2024 synod assembly and its final document, which Pope Francis approved for the whole Church.",
-        "fr": "Le Synode sur la synodalité est entré dans sa phase de mise en œuvre. Le 20 mai 2026, le Secrétariat général du Synode a publié les étapes, critères et outils qui accompagneront les Églises locales jusqu’à une Assemblée ecclésiale au Vatican, avec le pape, en octobre 2028.\n\nQuatre étapes : Faire mémoire, avec des assemblées d’évaluation dans les diocèses et éparchies au premier semestre 2027, contributions attendues avant le 30 juin 2027 ; Interpréter, avec les assemblées des conférences épiscopales au second semestre 2027, avant le 31 décembre 2027 ; Orienter, avec les assemblées continentales pendant les quatre premiers mois de 2028, avant le 30 avril 2028 ; Célébrer, avec l’Assemblée ecclésiale en octobre 2028.\n\nCette assemblée n’est pas un nouveau synode : elle recueillera ce que les Églises ont vécu depuis l’assemblée synodale de 2024 et son document final, approuvé par le pape François pour toute l’Église.",
-        "es": "El Sínodo sobre la sinodalidad está en su fase de implementación. El 20 de mayo de 2026 la Secretaría General del Sínodo publicó las etapas, criterios e instrumentos que acompañarán a las Iglesias locales hasta una Asamblea eclesial en el Vaticano, con el papa, en octubre de 2028.\n\nSon cuatro etapas. Hacer memoria: asambleas de evaluación en diócesis y eparquías en el primer semestre de 2027, con materiales antes del 30 de junio de 2027. Interpretar: asambleas de las conferencias episcopales en el segundo semestre de 2027, antes del 31 de diciembre de 2027. Orientar: asambleas continentales en los cuatro primeros meses de 2028, antes del 30 de abril de 2028. Celebrar: la Asamblea eclesial en octubre de 2028.\n\nNo es un nuevo sínodo: recogerá lo que las Iglesias han vivido desde la asamblea sinodal de 2024 y su documento final, aprobado por el papa Francisco para toda la Iglesia.",
-        "it": "Il Sinodo sulla sinodalità è nella fase di attuazione. Il 20 maggio 2026 la Segreteria generale del Sinodo ha pubblicato le tappe, i criteri e gli strumenti che accompagneranno le Chiese locali fino a un’Assemblea ecclesiale in Vaticano, con il papa, nell’ottobre 2028.\n\nLe tappe sono quattro. Fare memoria: assemblee di valutazione nelle diocesi ed eparchie nel primo semestre 2027, con i contributi entro il 30 giugno 2027. Interpretare: assemblee delle conferenze episcopali nel secondo semestre 2027, entro il 31 dicembre 2027. Orientare: assemblee continentali nei primi quattro mesi del 2028, entro il 30 aprile 2028. Celebrare: l’Assemblea ecclesiale nell’ottobre 2028.\n\nNon si tratta di un nuovo sinodo: l’assemblea raccoglierà quanto le Chiese hanno vissuto dopo l’assemblea sinodale del 2024 e il suo documento finale, approvato da papa Francesco per tutta la Chiesa.",
-        "pt": "O Sínodo sobre a sinodalidade está na fase de implementação. A 20 de maio de 2026, a Secretaria-Geral do Sínodo publicou as etapas, critérios e instrumentos que vão acompanhar as Igrejas locais até uma Assembleia Eclesial no Vaticano, com o Papa, em outubro de 2028.\n\nSão quatro etapas. Fazer memória: assembleias de avaliação nas dioceses e eparquias no primeiro semestre de 2027, com contributos até 30 de junho de 2027. Interpretar: assembleias das conferências episcopais no segundo semestre de 2027, até 31 de dezembro de 2027. Orientar: assembleias continentais nos primeiros quatro meses de 2028, até 30 de abril de 2028. Celebrar: a Assembleia Eclesial em outubro de 2028.\n\nNão é um novo sínodo: a assembleia recolherá o que as Igrejas viveram desde a assembleia sinodal de 2024 e o seu documento final, aprovado pelo Papa Francisco para toda a Igreja.",
-        "de": "Die Synode zur Synodalität ist in der Umsetzungsphase. Am 20. Mai 2026 veröffentlichte das Generalsekretariat der Synode die Etappen, Kriterien und Hilfsmittel, die die Ortskirchen bis zu einer Kirchlichen Versammlung im Vatikan mit dem Papst im Oktober 2028 begleiten.\n\nEs gibt vier Etappen. Erinnern: Auswertungsversammlungen in Diözesen und Eparchien im ersten Halbjahr 2027, Beiträge bis 30. Juni 2027. Deuten: Versammlungen der Bischofskonferenzen im zweiten Halbjahr 2027, bis 31. Dezember 2027. Ausrichten: kontinentale Versammlungen in den ersten vier Monaten 2028, bis 30. April 2028. Feiern: die Kirchliche Versammlung im Oktober 2028.\n\nSie ist keine neue Synode: Sie sammelt, was die Kirchen seit der Synodenversammlung 2024 und ihrem Schlussdokument erlebt haben, das Papst Franziskus für die ganze Kirche approbiert hat.",
-        "nl": "De Synode over synodaliteit is in de uitvoeringsfase. Op 20 mei 2026 publiceerde het Algemeen Secretariaat van de Synode de etappes, criteria en hulpmiddelen die de lokale Kerken begeleiden tot een Kerkelijke Vergadering in het Vaticaan, met de paus, in oktober 2028.\n\nEr zijn vier etappes. Gedenken: evaluatievergaderingen in bisdommen en eparchieën in de eerste helft van 2027, bijdragen uiterlijk 30 juni 2027. Duiden: vergaderingen van de bisschoppenconferenties in de tweede helft van 2027, uiterlijk 31 december 2027. Richten: continentale vergaderingen in de eerste vier maanden van 2028, uiterlijk 30 april 2028. Vieren: de Kerkelijke Vergadering in oktober 2028.\n\nHet is geen nieuwe synode: de vergadering brengt samen wat de Kerken hebben beleefd sinds de synodevergadering van 2024 en haar slotdocument, dat paus Franciscus voor heel de Kerk goedkeurde.",
-        "pl": "Synod o synodalności jest w fazie wdrażania. 20 maja 2026 roku Sekretariat Generalny Synodu opublikował etapy, kryteria i narzędzia, które będą towarzyszyć Kościołom lokalnym aż do Zgromadzenia Eklezjalnego w Watykanie, z udziałem papieża, w październiku 2028 roku.\n\nEtapy są cztery. Wspominanie: zgromadzenia ewaluacyjne w diecezjach i eparchiach w pierwszej połowie 2027 roku, materiały do 30 czerwca 2027 roku. Interpretowanie: zgromadzenia konferencji episkopatów w drugiej połowie 2027 roku, do 31 grudnia 2027 roku. Ukierunkowanie: zgromadzenia kontynentalne w pierwszych czterech miesiącach 2028 roku, do 30 kwietnia 2028 roku. Celebrowanie: Zgromadzenie Eklezjalne w październiku 2028 roku.\n\nNie jest to nowy synod: zgromadzenie zbierze to, czym Kościoły żyły od zgromadzenia synodalnego w 2024 roku i jego dokumentu końcowego, zatwierdzonego przez papieża Franciszka dla całego Kościoła.",
-        "ta": "சினடலிட்டி குறித்த ஆயர் மாமன்றம் இப்போது செயல்படுத்தும் கட்டத்தில் உள்ளது. 2028 அக்டோபரில் வத்திக்கானில் திருத்தந்தையுடன் நடைபெறும் திருஅவைப் பேரவை வரை தலத்திருஅவைகளுக்குத் துணைநிற்கும் கட்டங்கள், அளவுகோல்கள், கருவிகளை ஆயர் மாமன்றப் பொதுச் செயலகம் 2026 மே 20 அன்று வெளியிட்டது.\n\nநான்கு கட்டங்கள்: நினைவுகூர்தல் — 2027இன் முதல் அரையாண்டில் மறைமாவட்டங்களிலும் எபார்க்கிகளிலும் மதிப்பீட்டுப் பேரவைகள், 2027 ஜூன் 30க்குள்; விளக்குதல் — 2027இன் இரண்டாம் அரையாண்டில் ஆயர் பேரவைகளின் கூட்டங்கள், 2027 டிசம்பர் 31க்குள்; வழிநடத்துதல் — 2028இன் முதல் நான்கு மாதங்களில் கண்டப் பேரவைகள், 2028 ஏப்ரல் 30க்குள்; கொண்டாடுதல் — 2028 அக்டோபரில் திருஅவைப் பேரவை.\n\nஇது புதிய ஆயர் மாமன்றம் அல்ல: 2024 மாமன்ற அமர்வும், முழுத் திருஅவைக்கும் திருத்தந்தை பிரான்சிஸ் அங்கீகரித்த அதன் இறுதி ஆவணமும் முதல் திருஅவைகள் வாழ்ந்தவற்றை இப்பேரவை ஒன்றுதிரட்டும்."
+        "en": "The Synod on synodality is now in its implementation phase. On 4 December 2026 the General Secretariat of the Synod announced that the Ecclesial Assembly, first planned for October 2028, will take place from Wednesday 24 January to Sunday 4 February 2029. The extra time is meant to give local Churches, eparchies and national and continental bodies room to prepare. The Assembly will assess how the Synod’s Final Document, “For a Synodal Church: Communion, Participation, Mission”, has been received and applied.\n\nThe rest of the timetable is unchanged. Recollecting: evaluation assemblies in dioceses and eparchies in the first half of 2027, with material due by 30 June 2027. Interpreting: assemblies of episcopal conferences and other groupings of Churches in the second half of 2027. Orienting: continental assemblies in the first half of 2028. Celebrating: the Ecclesial Assembly at the Vatican.\n\nThe Assembly’s conclusions will be presented to the Pope to help shape the next steps of the synodal process.",
+        "fr": "Le Synode sur la synodalité est dans sa phase de mise en œuvre. Le 4 décembre 2026, le Secrétariat général du Synode a annoncé que l’Assemblée ecclésiale, d’abord prévue en octobre 2028, se tiendra du mercredi 24 janvier au dimanche 4 février 2029. Ce délai supplémentaire doit laisser aux Églises locales, aux éparchies et aux instances nationales et continentales le temps de se préparer. L’Assemblée évaluera la réception et la mise en œuvre du Document final du Synode, « Pour une Église synodale : communion, participation, mission ».\n\nLe reste du calendrier est inchangé. Faire mémoire : assemblées d’évaluation dans les diocèses et éparchies au premier semestre 2027, contributions attendues avant le 30 juin 2027. Interpréter : assemblées des conférences épiscopales et d’autres regroupements d’Églises au second semestre 2027. Orienter : assemblées continentales au premier semestre 2028. Célébrer : l’Assemblée ecclésiale au Vatican.\n\nLes conclusions de l’Assemblée seront présentées au pape pour aider à définir les prochaines étapes du processus synodal.",
+        "es": "El Sínodo sobre la sinodalidad está en su fase de implementación. El 4 de diciembre de 2026, la Secretaría General del Sínodo anunció que la Asamblea eclesial, prevista primero para octubre de 2028, se celebrará del miércoles 24 de enero al domingo 4 de febrero de 2029. El tiempo adicional busca dar margen de preparación a las Iglesias locales, las eparquías y los organismos nacionales y continentales. La Asamblea evaluará cómo se ha recibido y aplicado el Documento final del Sínodo, «Por una Iglesia sinodal: comunión, participación, misión».\n\nEl resto del calendario no cambia. Hacer memoria: asambleas de evaluación en diócesis y eparquías en el primer semestre de 2027, con materiales antes del 30 de junio de 2027. Interpretar: asambleas de las conferencias episcopales y otras agrupaciones de Iglesias en el segundo semestre de 2027. Orientar: asambleas continentales en el primer semestre de 2028. Celebrar: la Asamblea eclesial en el Vaticano.\n\nLas conclusiones de la Asamblea se presentarán al papa para orientar los próximos pasos del proceso sinodal.",
+        "it": "Il Sinodo sulla sinodalità è nella fase di attuazione. Il 4 dicembre 2026 la Segreteria generale del Sinodo ha annunciato che l’Assemblea ecclesiale, inizialmente prevista per l’ottobre 2028, si terrà da mercoledì 24 gennaio a domenica 4 febbraio 2029. Il tempo in più serve a dare alle Chiese locali, alle eparchie e agli organismi nazionali e continentali il modo di prepararsi. L’Assemblea valuterà come è stato recepito e applicato il Documento finale del Sinodo, «Per una Chiesa sinodale: comunione, partecipazione, missione».\n\nIl resto del calendario non cambia. Fare memoria: assemblee di valutazione nelle diocesi ed eparchie nel primo semestre 2027, con i contributi entro il 30 giugno 2027. Interpretare: assemblee delle conferenze episcopali e di altri raggruppamenti di Chiese nel secondo semestre 2027. Orientare: assemblee continentali nel primo semestre 2028. Celebrare: l’Assemblea ecclesiale in Vaticano.\n\nLe conclusioni dell’Assemblea saranno presentate al Papa per orientare i prossimi passi del processo sinodale.",
+        "pt": "O Sínodo sobre a sinodalidade está na fase de implementação. A 4 de dezembro de 2026, a Secretaria-Geral do Sínodo anunciou que a Assembleia Eclesial, inicialmente prevista para outubro de 2028, se realizará de quarta-feira, 24 de janeiro, a domingo, 4 de fevereiro de 2029. O tempo adicional destina-se a dar às Igrejas locais, às eparquias e aos organismos nacionais e continentais margem para se prepararem. A Assembleia avaliará como foi acolhido e aplicado o Documento Final do Sínodo, «Por uma Igreja sinodal: comunhão, participação, missão».\n\nO restante calendário não muda. Fazer memória: assembleias de avaliação nas dioceses e eparquias no primeiro semestre de 2027, com contributos até 30 de junho de 2027. Interpretar: assembleias das conferências episcopais e de outros agrupamentos de Igrejas no segundo semestre de 2027. Orientar: assembleias continentais no primeiro semestre de 2028. Celebrar: a Assembleia Eclesial no Vaticano.\n\nAs conclusões da Assembleia serão apresentadas ao Papa para orientar os próximos passos do processo sinodal.",
+        "de": "Die Synode zur Synodalität befindet sich in der Umsetzungsphase. Am 4. Dezember 2026 gab das Generalsekretariat der Synode bekannt, dass die Kirchliche Versammlung, zunächst für Oktober 2028 geplant, von Mittwoch, dem 24. Januar, bis Sonntag, dem 4. Februar 2029 stattfinden wird. Die zusätzliche Zeit soll den Ortskirchen, Eparchien sowie nationalen und kontinentalen Gremien Raum zur Vorbereitung geben. Die Versammlung wird prüfen, wie das Schlussdokument der Synode „Für eine synodale Kirche: Gemeinschaft, Teilhabe, Sendung“ aufgenommen und umgesetzt wurde.\n\nDer übrige Zeitplan bleibt unverändert. Erinnern: Auswertungsversammlungen in Diözesen und Eparchien im ersten Halbjahr 2027, Beiträge bis 30. Juni 2027. Deuten: Versammlungen der Bischofskonferenzen und anderer Kirchenverbände im zweiten Halbjahr 2027. Ausrichten: kontinentale Versammlungen im ersten Halbjahr 2028. Feiern: die Kirchliche Versammlung im Vatikan.\n\nDie Ergebnisse der Versammlung werden dem Papst vorgelegt, um die nächsten Schritte des synodalen Prozesses zu bestimmen.",
+        "nl": "De Synode over synodaliteit bevindt zich in de uitvoeringsfase. Op 4 december 2026 maakte het Algemeen Secretariaat van de Synode bekend dat de Kerkelijke Vergadering, oorspronkelijk gepland voor oktober 2028, zal plaatsvinden van woensdag 24 januari tot zondag 4 februari 2029. De extra tijd moet de lokale Kerken, eparchieën en nationale en continentale organen ruimte geven om zich voor te bereiden. De Vergadering zal nagaan hoe het Slotdocument van de Synode, „Voor een synodale Kerk: gemeenschap, participatie, missie”, is ontvangen en toegepast.\n\nDe rest van het tijdschema blijft ongewijzigd. Gedenken: evaluatievergaderingen in bisdommen en eparchieën in de eerste helft van 2027, bijdragen uiterlijk 30 juni 2027. Duiden: vergaderingen van de bisschoppenconferenties en andere groeperingen van Kerken in de tweede helft van 2027. Richten: continentale vergaderingen in de eerste helft van 2028. Vieren: de Kerkelijke Vergadering in het Vaticaan.\n\nDe conclusies van de Vergadering worden aan de paus voorgelegd om de volgende stappen in het synodale proces te bepalen.",
+        "pl": "Synod o synodalności jest w fazie wdrażania. 4 grudnia 2026 r. Sekretariat Generalny Synodu ogłosił, że Zgromadzenie Eklezjalne, początkowo planowane na październik 2028 r., odbędzie się od środy 24 stycznia do niedzieli 4 lutego 2029 r. Dodatkowy czas ma dać Kościołom lokalnym, eparchiom oraz organom krajowym i kontynentalnym możliwość przygotowania się. Zgromadzenie oceni, jak przyjęto i wdrożono Dokument końcowy Synodu „Dla Kościoła synodalnego: komunia, uczestnictwo, misja”.\n\nResztę harmonogramu pozostawiono bez zmian. Wspominanie: zgromadzenia ewaluacyjne w diecezjach i eparchiach w pierwszej połowie 2027 r., materiały do 30 czerwca 2027 r. Interpretowanie: zgromadzenia konferencji episkopatów i innych grup Kościołów w drugiej połowie 2027 r. Ukierunkowanie: zgromadzenia kontynentalne w pierwszej połowie 2028 r. Celebrowanie: Zgromadzenie Eklezjalne w Watykanie.\n\nWnioski ze Zgromadzenia zostaną przedstawione papieżowi, aby pomóc określić kolejne kroki procesu synodalnego.",
+        "ta": "சினடலிட்டி குறித்த ஆயர் மாமன்றம் இப்போது செயல்படுத்தும் கட்டத்தில் உள்ளது. முதலில் 2028 அக்டோபருக்குத் திட்டமிடப்பட்டிருந்த திருஅவைப் பேரவை, 2029 ஜனவரி 24, புதன்கிழமை முதல் பிப்ரவரி 4, ஞாயிற்றுக்கிழமை வரை நடைபெறும் என்று ஆயர் மாமன்றப் பொதுச் செயலகம் 2026 டிசம்பர் 4 அன்று அறிவித்தது. தலத்திருஅவைகள், எபார்க்கிகள், தேசிய, கண்டக் குழுக்கள் தயாராவதற்குக் கூடுதல் அவகாசம் தருவதே இதன் நோக்கம். மாமன்றத்தின் இறுதி ஆவணமான “சினடல் திருஅவைக்காக: ஒன்றிப்பு, பங்கேற்பு, பணி” எவ்வாறு ஏற்கப்பட்டு நடைமுறைப்படுத்தப்பட்டது என்பதைப் பேரவை மதிப்பிடும்.\n\nமற்ற கால அட்டவணை மாறவில்லை. நினைவுகூர்தல்: 2027இன் முதல் அரையாண்டில் மறைமாவட்டங்களிலும் எபார்க்கிகளிலும் மதிப்பீட்டுப் பேரவைகள், 2027 ஜூன் 30க்குள். விளக்குதல்: 2027இன் இரண்டாம் அரையாண்டில் ஆயர் பேரவைகள், பிற திருஅவைக் குழுக்களின் கூட்டங்கள். வழிநடத்துதல்: 2028இன் முதல் அரையாண்டில் கண்டப் பேரவைகள். கொண்டாடுதல்: வத்திக்கானில் திருஅவைப் பேரவை.\n\nபேரவையின் முடிவுகள் சினடல் செயல்முறையின் அடுத்த படிகளை வகுக்க உதவுமாறு திருத்தந்தையிடம் சமர்ப்பிக்கப்படும்."
       }
     },
     {
@@ -988,9 +1309,9 @@
       "imageAuthor": "Kurt Kaiser",
       "imageLicense": "CC0",
       "imageSource": "https://commons.wikimedia.org/wiki/File:Column_of_the_Immaculate_Conception_3.jpg",
-      "source": "ACI Africa",
+      "source": "Vatican News",
       "url": {
-        "en": "https://www.aciafrica.org/news/24991/vatican-publishes-pope-leo-xivs-mass-schedule-from-all-souls-day-to-december-20"
+        "en": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-to-honour-the-immaculate-conception-in-rome.html"
       },
       "title": {
         "en": "The Pope honours the Immaculate in Rome",
