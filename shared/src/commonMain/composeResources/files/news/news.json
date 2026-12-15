@@ -1,7 +1,131 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-07T06:30:00Z",
+  "updated": "2026-12-15T06:30:00Z",
   "items": [
+    {
+      "id": "consistory-new-cardinals-2027-02",
+      "kind": "event",
+      "theme": "cardinal",
+      "pinned": false,
+      "published": "2026-12-15",
+      "start": "2027-02-22",
+      "end": null,
+      "expires": "2027-03-01",
+      "image": "images/consistory-new-cardinals-2027-02.webp",
+      "imageAuthor": "Vyacheslav Argenberg",
+      "imageLicense": "CC BY 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Rome,_Vatican,_Italy,_Facade_of_St._Peter%27s_Basilica.jpg",
+      "source": "Holy See",
+      "url": {
+        "en": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/13/261213e.html"
+      },
+      "title": {
+        "en": "Seven new cardinals to be created on 22 February",
+        "fr": "Sept nouveaux cardinaux seront créés le 22 février",
+        "es": "Siete nuevos cardenales serán creados el 22 de febrero",
+        "it": "Sette nuovi cardinali saranno creati il 22 febbraio",
+        "pt": "Sete novos cardeais serão criados a 22 de fevereiro",
+        "de": "Sieben neue Kardinäle am 22. Februar",
+        "nl": "Zeven nieuwe kardinalen op 22 februari",
+        "pl": "Siedmiu nowych kardynałów 22 lutego",
+        "ta": "பிப்ரவரி 22 அன்று ஏழு புதிய கர்தினால்கள்"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "At the Angelus on 13 December Pope Leo announced he will create seven new cardinals on 22 February 2027, the first day of the Consistory.",
+        "fr": "Lors de l’Angélus du 13 décembre, le pape Léon a annoncé qu’il créera sept nouveaux cardinaux le 22 février 2027, premier jour du consistoire.",
+        "es": "En el Ángelus del 13 de diciembre, el papa León anunció que creará siete nuevos cardenales el 22 de febrero de 2027, primer día del consistorio.",
+        "it": "All’Angelus del 13 dicembre Papa Leone ha annunciato che creerà sette nuovi cardinali il 22 febbraio 2027, primo giorno del Concistoro.",
+        "pt": "No Ângelus de 13 de dezembro, o Papa Leão anunciou que criará sete novos cardeais a 22 de fevereiro de 2027, primeiro dia do Consistório.",
+        "de": "Beim Angelus am 13. Dezember kündigte Papst Leo an, am 22. Februar 2027, dem ersten Tag des Konsistoriums, sieben neue Kardinäle zu kreieren.",
+        "nl": "Tijdens het Angelus van 13 december kondigde paus Leo aan dat hij op 22 februari 2027, de eerste dag van het consistorie, zeven nieuwe kardinalen zal creëren.",
+        "pl": "Podczas Anioła Pańskiego 13 grudnia papież Leon zapowiedział, że 22 lutego 2027 r., w pierwszym dniu konsystorza, mianuje siedmiu nowych kardynałów.",
+        "ta": "டிசம்பர் 13 அன்று மூவேளை செபத்தில், கர்தினால்கள் மாமன்றத்தின் முதல் நாளான 2027 பிப்ரவரி 22 அன்று ஏழு புதிய கர்தினால்களை நியமிப்பதாகத் திருத்தந்தை லியோ அறிவித்தார்."
+      },
+      "body": {
+        "en": "On 13 December 2026, at the Angelus, Pope Leo XIV announced that on 22 February 2027, the first day of the Consistory already convened, he will create seven new members of the College of Cardinals.\n\nThe named archbishops are: Filippo Iannone, O. Carm., Prefect of the Dicastery for Bishops; Laurent Ulrich of Paris; José Manuel Imbamba of Saurimo; Charles Moth of Westminster; Dražen Kutleša of Zagreb; Ronald Hicks of New York; and Tesfaye Tadesse Gebresilasie, M.C.C.J., of Addis Ababa.\n\nThe Pope invited the faithful to pray for them, entrusting them to the Virgin Mary, Mother of the Church.",
+        "fr": "Le 13 décembre 2026, lors de l’Angélus, le pape Léon XIV a annoncé que le 22 février 2027, premier jour du consistoire déjà convoqué, il créera sept nouveaux membres du Collège cardinalice.\n\nLes archevêques désignés sont : Filippo Iannone, O. Carm., préfet du dicastère pour les Évêques ; Laurent Ulrich, de Paris ; José Manuel Imbamba, de Saurimo ; Charles Moth, de Westminster ; Dražen Kutleša, de Zagreb ; Ronald Hicks, de New York ; et Tesfaye Tadesse Gebresilasie, M.C.C.J., d’Addis-Abeba.\n\nLe pape a invité les fidèles à prier pour eux, en les confiant à la Vierge Marie, Mère de l’Église.",
+        "es": "El 13 de diciembre de 2026, en el Ángelus, el papa León XIV anunció que el 22 de febrero de 2027, primer día del consistorio ya convocado, creará siete nuevos miembros del Colegio Cardenalicio.\n\nLos arzobispos nombrados son: Filippo Iannone, O. Carm., prefecto del Dicasterio para los Obispos; Laurent Ulrich, de París; José Manuel Imbamba, de Saurimo; Charles Moth, de Westminster; Dražen Kutleša, de Zagreb; Ronald Hicks, de Nueva York; y Tesfaye Tadesse Gebresilasie, M.C.C.J., de Adís Abeba.\n\nEl Papa invitó a los fieles a rezar por ellos, encomendándolos a la Virgen María, Madre de la Iglesia.",
+        "it": "Il 13 dicembre 2026, all’Angelus, Papa Leone XIV ha annunciato che il 22 febbraio 2027, primo giorno del Concistoro già convocato, creerà sette nuovi membri del Collegio cardinalizio.\n\nGli arcivescovi indicati sono: Filippo Iannone, O. Carm., prefetto del Dicastero per i Vescovi; Laurent Ulrich, di Parigi; José Manuel Imbamba, di Saurimo; Charles Moth, di Westminster; Dražen Kutleša, di Zagabria; Ronald Hicks, di New York; e Tesfaye Tadesse Gebresilasie, M.C.C.J., di Addis Abeba.\n\nIl Papa ha invitato i fedeli a pregare per loro, affidandoli alla Vergine Maria, Madre della Chiesa.",
+        "pt": "A 13 de dezembro de 2026, no Ângelus, o Papa Leão XIV anunciou que a 22 de fevereiro de 2027, primeiro dia do Consistório já convocado, criará sete novos membros do Colégio Cardinalício.\n\nOs arcebispos indicados são: Filippo Iannone, O. Carm., prefeito do Dicastério para os Bispos; Laurent Ulrich, de Paris; José Manuel Imbamba, de Saurimo; Charles Moth, de Westminster; Dražen Kutleša, de Zagreb; Ronald Hicks, de Nova Iorque; e Tesfaye Tadesse Gebresilasie, M.C.C.J., de Adis Abeba.\n\nO Papa convidou os fiéis a rezar por eles, confiando-os à Virgem Maria, Mãe da Igreja.",
+        "de": "Am 13. Dezember 2026 kündigte Papst Leo XIV. beim Angelus an, dass er am 22. Februar 2027, dem ersten Tag des bereits einberufenen Konsistoriums, sieben neue Mitglieder des Kardinalskollegiums kreieren wird.\n\nDie genannten Erzbischöfe sind: Filippo Iannone, O. Carm., Präfekt des Dikasteriums für die Bischöfe; Laurent Ulrich von Paris; José Manuel Imbamba von Saurimo; Charles Moth von Westminster; Dražen Kutleša von Zagreb; Ronald Hicks von New York; und Tesfaye Tadesse Gebresilasie, M.C.C.J., von Addis Abeba.\n\nDer Papst lud die Gläubigen ein, für sie zu beten, und vertraute sie der Jungfrau Maria, der Mutter der Kirche, an.",
+        "nl": "Op 13 december 2026 kondigde paus Leo XIV tijdens het Angelus aan dat hij op 22 februari 2027, de eerste dag van het reeds bijeengeroepen consistorie, zeven nieuwe leden van het College van Kardinalen zal creëren.\n\nDe genoemde aartsbisschoppen zijn: Filippo Iannone, O. Carm., prefect van het Dicasterie voor de Bisschoppen; Laurent Ulrich van Parijs; José Manuel Imbamba van Saurimo; Charles Moth van Westminster; Dražen Kutleša van Zagreb; Ronald Hicks van New York; en Tesfaye Tadesse Gebresilasie, M.C.C.J., van Addis Abeba.\n\nDe paus nodigde de gelovigen uit voor hen te bidden en vertrouwde hen toe aan de Maagd Maria, Moeder van de Kerk.",
+        "pl": "13 grudnia 2026 r. podczas modlitwy Anioł Pański papież Leon XIV ogłosił, że 22 lutego 2027 r., w pierwszym dniu już zwołanego konsystorza, utworzy siedmiu nowych członków Kolegium Kardynalskiego.\n\nWymienieni arcybiskupi to: Filippo Iannone, O. Carm., prefekt Dykasterii ds. Biskupów; Laurent Ulrich z Paryża; José Manuel Imbamba z Saurimo; Charles Moth z Westminsteru; Dražen Kutleša z Zagrzebia; Ronald Hicks z Nowego Jorku; oraz Tesfaye Tadesse Gebresilasie, M.C.C.J., z Addis Abeby.\n\nPapież zachęcił wiernych do modlitwy za nich, powierzając ich Maryi, Matce Kościoła.",
+        "ta": "2026 டிசம்பர் 13 அன்று மூவேளை செபத்தின்போது, ஏற்கெனவே கூட்டப்பட்டுள்ள கர்தினால்கள் மாமன்றத்தின் முதல் நாளான 2027 பிப்ரவரி 22 அன்று கர்தினால்கள் குழுவுக்கு ஏழு புதிய உறுப்பினர்களை நியமிப்பதாகத் திருத்தந்தை பதினான்காம் லியோ அறிவித்தார்.\n\nபெயர் குறிப்பிடப்பட்ட பேராயர்கள்: ஆயர்களுக்கான துறையின் தலைவர் பிலிப்போ இயன்னோனே, O. Carm.; பாரிஸ் பேராயர் லோரன் உல்ரிக்; சவுரிமோ பேராயர் ஹோசே மானுவேல் இம்பாம்பா; வெஸ்ட்மின்ஸ்டர் பேராயர் சார்ல்ஸ் மோத்; ஸாக்ரெப் பேராயர் டிராஜென் கூத்லேஷா; நியூயார்க் பேராயர் ரொனால்டு ஹிக்ஸ்; அடிஸ் அபாபா பேராயர் தெஸ்ஃபாயே தடேசே கெப்ரெசிலாசியே, M.C.C.J.\n\nஅவர்களுக்காக மன்றாடுமாறு விசுவாசிகளை அழைத்த திருத்தந்தை, அவர்களைத் திருஅவையின் அன்னையான கன்னி மரியாவின் பாதுகாப்பில் ஒப்படைத்தார்."
+      }
+    },
+    {
+      "id": "papal-journey-croatia-slovenia-2027-05",
+      "kind": "event",
+      "theme": "journey",
+      "pinned": false,
+      "published": "2026-12-15",
+      "start": "2027-05-15",
+      "end": "2027-05-17",
+      "expires": "2027-05-24",
+      "image": "images/papal-journey-croatia-slovenia-2027-05.webp",
+      "imageAuthor": "Koreanovsky",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Assumption_of_Mary_in_Zagreb.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/pope/news/2026-12/pope-to-visit-croatia-and-slovenia-in-may-2027.html"
+      },
+      "title": {
+        "en": "Pope Leo to visit Croatia and Slovenia",
+        "fr": "Le pape Léon se rendra en Croatie et en Slovénie",
+        "es": "El papa León visitará Croacia y Eslovenia",
+        "it": "Papa Leone visiterà la Croazia e la Slovenia",
+        "pt": "O Papa Leão visitará a Croácia e a Eslovénia",
+        "de": "Papst Leo besucht Kroatien und Slowenien",
+        "nl": "Paus Leo bezoekt Kroatië en Slovenië",
+        "pl": "Papież Leon odwiedzi Chorwację i Słowenię",
+        "ta": "திருத்தந்தை லியோ குரோவாசியா, ஸ்லோவேனியாவுக்குப் பயணம்"
+      },
+      "location": {
+        "en": "Croatia, Slovenia",
+        "fr": "Croatie, Slovénie",
+        "es": "Croacia, Eslovenia",
+        "it": "Croazia, Slovenia",
+        "pt": "Croácia, Eslovénia",
+        "de": "Kroatien, Slowenien",
+        "nl": "Kroatië, Slovenië",
+        "pl": "Chorwacja, Słowenia",
+        "ta": "குரோவாசியா, ஸ்லோவேனியா"
+      },
+      "summary": {
+        "en": "15–17 May 2027: the Holy See announced an apostolic journey to Croatia (15–16 May) and Slovenia (16–17 May).",
+        "fr": "Du 15 au 17 mai 2027 : le Saint-Siège annonce un voyage apostolique en Croatie (15-16 mai) et en Slovénie (16-17 mai).",
+        "es": "Del 15 al 17 de mayo de 2027: la Santa Sede anuncia un viaje apostólico a Croacia (15-16 de mayo) y Eslovenia (16-17 de mayo).",
+        "it": "15–17 maggio 2027: la Santa Sede annuncia un viaggio apostolico in Croazia (15-16 maggio) e Slovenia (16-17 maggio).",
+        "pt": "15 a 17 de maio de 2027: a Santa Sé anuncia uma viagem apostólica à Croácia (15-16 de maio) e à Eslovénia (16-17 de maio).",
+        "de": "15.–17. Mai 2027: Der Heilige Stuhl kündigt eine Apostolische Reise nach Kroatien (15.–16. Mai) und Slowenien (16.–17. Mai) an.",
+        "nl": "15–17 mei 2027: de Heilige Stoel kondigt een apostolische reis aan naar Kroatië (15–16 mei) en Slovenië (16–17 mei).",
+        "pl": "15–17 maja 2027: Stolica Apostolska ogłosiła podróż apostolską do Chorwacji (15–16 maja) i Słowenii (16–17 maja).",
+        "ta": "மே 15–17, 2027: குரோவாசியா (மே 15–16), ஸ்லோவேனியா (மே 16–17) ஆகிய நாடுகளுக்கு அப்போஸ்தலிகப் பயணத்தைத் திருப்பீடம் அறிவித்தது."
+      },
+      "body": {
+        "en": "On 7 December 2026 the Holy See Press Office announced that Pope Leo XIV will make an apostolic journey to Croatia and Slovenia from 15 to 17 May 2027: Croatia on 15 and 16 May, Slovenia on 16 and 17 May.\n\nThe Pope accepted invitations from the heads of state and the Church authorities of both countries. The detailed programme will be published later. The Slovenian bishops thanked the Pope, noting that they had invited him during their ad limina visit in January 2026.",
+        "fr": "Le 7 décembre 2026, la Salle de presse du Saint-Siège a annoncé que le pape Léon XIV effectuera un voyage apostolique en Croatie et en Slovénie du 15 au 17 mai 2027 : la Croatie les 15 et 16 mai, la Slovénie les 16 et 17 mai.\n\nLe pape a accepté les invitations des chefs d’État et des autorités ecclésiales des deux pays. Le programme détaillé sera publié ultérieurement. Les évêques slovènes ont remercié le pape, rappelant qu’ils l’avaient invité lors de leur visite ad limina en janvier 2026.",
+        "es": "El 7 de diciembre de 2026, la Oficina de Prensa de la Santa Sede anunció que el papa León XIV realizará un viaje apostólico a Croacia y Eslovenia del 15 al 17 de mayo de 2027: Croacia los días 15 y 16 de mayo y Eslovenia los días 16 y 17.\n\nEl Papa aceptó las invitaciones de los jefes de Estado y de las autoridades eclesiásticas de ambos países. El programa detallado se publicará más adelante. Los obispos eslovenos agradecieron al Papa, recordando que lo invitaron durante su visita ad limina en enero de 2026.",
+        "it": "Il 7 dicembre 2026 la Sala Stampa della Santa Sede ha annunciato che Papa Leone XIV compirà un viaggio apostolico in Croazia e Slovenia dal 15 al 17 maggio 2027: Croazia il 15 e 16 maggio, Slovenia il 16 e 17 maggio.\n\nIl Papa ha accolto gli inviti dei capi di Stato e delle autorità ecclesiali dei due Paesi. Il programma dettagliato sarà pubblicato in seguito. I vescovi sloveni hanno ringraziato il Papa, ricordando di averlo invitato durante la visita ad limina del gennaio 2026.",
+        "pt": "A 7 de dezembro de 2026, a Sala de Imprensa da Santa Sé anunciou que o Papa Leão XIV fará uma viagem apostólica à Croácia e à Eslovénia de 15 a 17 de maio de 2027: Croácia a 15 e 16 de maio, Eslovénia a 16 e 17.\n\nO Papa aceitou os convites dos chefes de Estado e das autoridades eclesiais dos dois países. O programa detalhado será publicado mais tarde. Os bispos eslovenos agradeceram ao Papa, recordando que o convidaram durante a visita ad limina em janeiro de 2026.",
+        "de": "Am 7. Dezember 2026 gab das Presseamt des Heiligen Stuhls bekannt, dass Papst Leo XIV. vom 15. bis 17. Mai 2027 eine Apostolische Reise nach Kroatien und Slowenien unternehmen wird: Kroatien am 15. und 16. Mai, Slowenien am 16. und 17. Mai.\n\nDer Papst nahm die Einladungen der Staatsoberhäupter und der kirchlichen Autoritäten beider Länder an. Das genaue Programm wird später veröffentlicht. Die slowenischen Bischöfe dankten dem Papst und erinnerten daran, dass sie ihn bei ihrem Ad-limina-Besuch im Januar 2026 eingeladen hatten.",
+        "nl": "Op 7 december 2026 kondigde het Perskantoor van de Heilige Stoel aan dat paus Leo XIV van 15 tot 17 mei 2027 een apostolische reis maakt naar Kroatië en Slovenië: Kroatië op 15 en 16 mei, Slovenië op 16 en 17 mei.\n\nDe paus nam de uitnodigingen van de staatshoofden en de kerkelijke autoriteiten van beide landen aan. Het gedetailleerde programma wordt later bekendgemaakt. De Sloveense bisschoppen bedankten de paus en herinnerden eraan dat zij hem hadden uitgenodigd tijdens hun ad-limina-bezoek in januari 2026.",
+        "pl": "7 grudnia 2026 r. Biuro Prasowe Stolicy Apostolskiej ogłosiło, że papież Leon XIV odbędzie podróż apostolską do Chorwacji i Słowenii w dniach 15–17 maja 2027 r.: w Chorwacji 15 i 16 maja, w Słowenii 16 i 17 maja.\n\nPapież przyjął zaproszenia głów państw i władz kościelnych obu krajów. Szczegółowy program zostanie opublikowany później. Biskupi słoweńscy podziękowali papieżowi, przypominając, że zaprosili go podczas wizyty ad limina w styczniu 2026 r.",
+        "ta": "2026 டிசம்பர் 7 அன்று திருப்பீட செய்தித் தொடர்பகம், திருத்தந்தை பதினான்காம் லியோ 2027 மே 15 முதல் 17 வரை குரோவாசியா, ஸ்லோவேனியா நாடுகளுக்கு அப்போஸ்தலிகப் பயணம் மேற்கொள்வார் என்று அறிவித்தது: குரோவாசியாவில் மே 15, 16; ஸ்லோவேனியாவில் மே 16, 17.\n\nஇரு நாடுகளின் அரசுத் தலைவர்களும் திருஅவை அதிகாரிகளும் விடுத்த அழைப்புகளைத் திருத்தந்தை ஏற்றுக்கொண்டார். விரிவான நிகழ்ச்சி நிரல் பின்னர் வெளியிடப்படும். 2026 ஜனவரியில் நடந்த ஆட் லிமினா சந்திப்பின்போது தாங்கள் அழைப்பு விடுத்ததை நினைவுகூர்ந்து, ஸ்லோவேனிய ஆயர்கள் திருத்தந்தைக்கு நன்றி தெரிவித்தனர்."
+      }
+    },
     {
       "id": "pope-visits-roman-seminary-2027-02",
       "kind": "event",
