@@ -204,7 +204,10 @@ fun ExploreScreen(
                                 hub = hub,
                                 title = if (hub.id == "mass") t["screen.explore.catholic_church"]
                                     else hubStrings[hub.titleKey].orEmpty(),
-                                subtitle = hub.subtitleKey?.let { hubStrings[it] },
+                                // The Mass hub is shown as "The Catholic Church" here, so
+                                // it needs its own subtitle, not the Mass hub's.
+                                subtitle = if (hub.id == "mass") t["screen.explore.catholic_church.subtitle"]
+                                    else hub.subtitleKey?.let { hubStrings[it] },
                                 onClick = { onHubSelected(hub) },
                                 modifier = Modifier.weight(1f).fillMaxHeight()
                             )

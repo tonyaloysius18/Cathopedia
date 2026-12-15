@@ -248,6 +248,7 @@
     "screen.home.full_readings": "Read full readings · USCCB",
     "screen.home.readings_error": "Could not open the readings. Please try again.",
     "screen.explore.catholic_church": "The Catholic Church",
+    "screen.explore.catholic_church.subtitle": "Mass, churches and liturgy",
     "screen.mass.celebrate": "Celebrate this Mass",
     "screen.mass.title": "Order of Mass",
     "screen.mass.parts": "Parts of the Mass",

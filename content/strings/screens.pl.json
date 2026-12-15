@@ -248,6 +248,7 @@
     "screen.home.full_readings": "Pełne czytania · USCCB",
     "screen.home.readings_error": "Nie można otworzyć czytań. Spróbuj ponownie.",
     "screen.explore.catholic_church": "Kościół katolicki",
+    "screen.explore.catholic_church.subtitle": "Msza, kościoły i liturgia",
     "screen.mass.celebrate": "Odpraw tę Mszę",
     "screen.mass.title": "Obrzędy Mszy",
     "screen.mass.parts": "Części Mszy",

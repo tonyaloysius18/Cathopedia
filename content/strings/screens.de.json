@@ -248,6 +248,7 @@
     "screen.home.full_readings": "Vollständige Lesungen · USCCB",
     "screen.home.readings_error": "Die Lesungen konnten nicht geöffnet werden. Bitte erneut versuchen.",
     "screen.explore.catholic_church": "Die katholische Kirche",
+    "screen.explore.catholic_church.subtitle": "Messe, Kirchen und Liturgie",
     "screen.mass.celebrate": "Diese Messe feiern",
     "screen.mass.title": "Messordnung",
     "screen.mass.parts": "Teile der Messe",

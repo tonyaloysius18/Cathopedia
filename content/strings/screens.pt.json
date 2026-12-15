@@ -248,6 +248,7 @@
     "screen.home.full_readings": "Leituras completas · USCCB",
     "screen.home.readings_error": "Não foi possível abrir as leituras. Tente novamente.",
     "screen.explore.catholic_church": "A Igreja Católica",
+    "screen.explore.catholic_church.subtitle": "Missa, igrejas e liturgia",
     "screen.mass.celebrate": "Celebrar esta Missa",
     "screen.mass.title": "Ordinário da Missa",
     "screen.mass.parts": "Partes da Missa",

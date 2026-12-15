@@ -248,6 +248,7 @@
     "screen.home.full_readings": "முழு வாசகங்கள் · USCCB",
     "screen.home.readings_error": "வாசகங்களைத் திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "screen.explore.catholic_church": "கத்தோலிக்க திருஅவை",
+    "screen.explore.catholic_church.subtitle": "திருப்பலி, ஆலயங்கள், வழிபாடு",
     "screen.mass.celebrate": "இத்திருப்பலியை நிறைவேற்று",
     "screen.mass.title": "திருப்பலி ஒழுங்கு",
     "screen.mass.parts": "திருப்பலியின் பகுதிகள்",
