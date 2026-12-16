@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Calendário romano geral",
     "screen.mass.calendar.general_sunday": "Epifania, Ascensão e Corpus Christi ao domingo",
     "screen.mass.calendar.us": "Estados Unidos",
+    "screen.mass.calendar.india": "Índia",
     "screen.mass.calendar.hint": "Escolha o calendário seguido no seu país. Ele define a celebração e as leituras do dia.",
     "screen.mass.cycle": "Ano {sunday} (domingos) · Ano {weekday} (dias de semana)",
     "screen.mass.weekday_readings": "Leituras do dia de semana",

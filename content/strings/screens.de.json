@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Allgemeiner Römischer Kalender",
     "screen.mass.calendar.general_sunday": "Erscheinung, Himmelfahrt und Fronleichnam am Sonntag",
     "screen.mass.calendar.us": "Vereinigte Staaten",
+    "screen.mass.calendar.india": "Indien",
     "screen.mass.calendar.hint": "Wähle den Kalender, dem dein Land folgt. Er bestimmt die Feier und die Lesungen des Tages.",
     "screen.mass.cycle": "Lesejahr {sunday} · Wochentagsreihe {weekday}",
     "screen.mass.weekday_readings": "Lesungen vom Wochentag",

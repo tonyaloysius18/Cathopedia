@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "General Roman Calendar",
     "screen.mass.calendar.general_sunday": "Epiphany, Ascension and Corpus Christi on Sunday",
     "screen.mass.calendar.us": "United States",
+    "screen.mass.calendar.india": "India",
     "screen.mass.calendar.hint": "Choose the calendar your country follows. It decides the day's celebration and readings.",
     "screen.mass.cycle": "Sunday Year {sunday} · Weekday Year {weekday}",
     "screen.mass.weekday_readings": "Readings of the weekday",

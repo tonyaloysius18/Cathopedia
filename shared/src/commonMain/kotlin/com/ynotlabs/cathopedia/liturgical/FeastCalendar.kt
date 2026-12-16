@@ -76,6 +76,7 @@ object FeastCalendar {
         "NativityJohnBaptist" to "nativity-of-john-the-baptist",
         "StsPeterPaulAp" to "sts-peter-and-paul",
         "StThomasAp" to "thomas-the-apostle",
+        "InStThomasAp" to "thomas-the-apostle",
         "StJamesAp" to "james-the-greater",
         "StMaryMagdalene" to "mary-magdalene",
         "Transfiguration" to "transfiguration",
@@ -103,6 +104,8 @@ object FeastCalendar {
     )
 
     fun isMajor(key: String, rank: OrdoRank): Boolean = when {
+        // India's own saints (calendar_in) are listed with the great feasts whenever they are kept.
+        key.startsWith("In") && rank >= OrdoRank.COMMEMORATION -> true
         rank < OrdoRank.FEAST -> false
         key in keptSundays -> true
         skipped.matches(key) -> false

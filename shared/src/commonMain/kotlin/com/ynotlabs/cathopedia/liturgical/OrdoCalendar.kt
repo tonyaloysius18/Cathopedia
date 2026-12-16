@@ -41,6 +41,12 @@ enum class OrdoProfile(val file: String) {
     GENERAL_SUNDAY("calendar_general_sunday"),
     /** The proper calendar of the United States. */
     US("calendar_us"),
+    /**
+     * The proper calendar of the Latin Church in India (CCBI): Epiphany, Ascension and Corpus
+     * Christi on Sunday, St Thomas and St Francis Xavier as solemnities, and India's own saints.
+     * Built by tools/liturgy/build_ordo_india.py.
+     */
+    INDIA("calendar_in"),
 }
 
 data class OrdoCelebration(
