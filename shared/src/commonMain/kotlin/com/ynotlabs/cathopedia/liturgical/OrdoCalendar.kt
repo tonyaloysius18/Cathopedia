@@ -47,6 +47,17 @@ enum class OrdoProfile(val file: String) {
      * Built by tools/liturgy/build_ordo_india.py.
      */
     INDIA("calendar_in"),
+    ;
+
+    companion object {
+        /**
+         * The calendar to use: the one the reader picked, if any; otherwise India for Tamil
+         * readers (Tamil speakers are overwhelmingly in India) and the General Roman Calendar
+         * for everyone else. Picking a calendar always overrides this default.
+         */
+        fun fromPreference(saved: String?, language: String): OrdoProfile =
+            entries.firstOrNull { it.name == saved } ?: if (language == "ta") INDIA else GENERAL
+    }
 }
 
 data class OrdoCelebration(

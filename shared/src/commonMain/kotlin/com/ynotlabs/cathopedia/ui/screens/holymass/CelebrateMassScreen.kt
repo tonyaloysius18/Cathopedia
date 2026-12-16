@@ -166,8 +166,8 @@ private fun MassReader(repository: CathopediaRepository, language: String, onBac
     KeepScreenOn(enabled = true)
 
     var date by remember { mutableStateOf(LiturgicalCalendar.today()) }
-    var profile by remember {
-        mutableStateOf(OrdoProfile.entries.firstOrNull { it.name == repository.getPreference(PROFILE_PREF) } ?: OrdoProfile.GENERAL)
+    var profile by remember(language) {
+        mutableStateOf(OrdoProfile.fromPreference(repository.getPreference(PROFILE_PREF), language))
     }
     var textScale by remember { mutableFloatStateOf(repository.getPreference(TEXT_SCALE_PREF)?.toFloatOrNull() ?: 1f) }
     var celebrationKey by remember(date, profile) { mutableStateOf<String?>(null) }

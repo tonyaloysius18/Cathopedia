@@ -182,8 +182,7 @@ fun ExploreScreen(
             item(key = "feast_calendar") {
                 FeastCalendarCard(
                     language = language,
-                    profile = OrdoProfile.entries.firstOrNull { it.name == repository.getPreference("ordo_profile") }
-                        ?: OrdoProfile.GENERAL,
+                    profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
                     onClick = onFeastCalendarSelected,
                 )
             }

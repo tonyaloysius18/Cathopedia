@@ -297,8 +297,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             if (now != liturgicalToday) liturgicalToday = now
         }
     }
-    val liturgicalColor by produceState(LiturgicalCalendar.liturgicalDayFor(liturgicalToday).color, liturgicalToday) {
-        val profile = OrdoProfile.entries.firstOrNull { it.name == repository.getPreference("ordo_profile") } ?: OrdoProfile.GENERAL
+    val liturgicalColor by produceState(LiturgicalCalendar.liturgicalDayFor(liturgicalToday).color, liturgicalToday, language) {
+        val profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language)
         value = LiturgicalColorOfDay.forDate(liturgicalToday, profile)
     }
     // Tint the whole app's green base into the day's colour (see LiturgicalTint).
@@ -424,7 +424,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
 
                 is Destination.FeastCalendar -> FeastCalendarScreen(
                     language = language,
-                    profile = OrdoProfile.entries.firstOrNull { it.name == repository.getPreference("ordo_profile") } ?: OrdoProfile.GENERAL,
+                    profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
                     onBack = nav::back,
                 )
 
