@@ -63,7 +63,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
@@ -112,6 +117,7 @@ fun ProfileScreen(
     val t = LocalScreenText.current
     val colors = MaterialTheme.colorScheme
     val store = remember { ProfileStore(repository) }
+    val focusManager = LocalFocusManager.current
     var profile by remember { mutableStateOf(store.load()) }
     var editing by remember { mutableStateOf<OccasionKind?>(null) }
     var pickingSaint by remember { mutableStateOf(false) }
@@ -133,6 +139,8 @@ fun ProfileScreen(
         backDescription = s.back,
         onBack = onBack,
         horizontalPadding = 18.dp,
+        // A tap anywhere outside the text fields closes the keyboard.
+        modifier = Modifier.pointerInput(Unit) { detectTapGestures(onTap = { focusManager.clearFocus() }) },
     ) {
         item(key = "privacy") {
             Row(
@@ -373,12 +381,14 @@ private fun RowDivider() {
 @Composable
 private fun ProfileField(label: String, value: String, onChange: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val focusManager = LocalFocusManager.current
     OutlinedTextField(
         value = value,
         onValueChange = { onChange(it.take(60)) },
         label = { Text(label) },
         singleLine = true,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
         shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedContainerColor = colors.surfaceContainer,
