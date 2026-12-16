@@ -342,9 +342,7 @@ class Strings {
     var aboutAppTagline: String = "A Catholic knowledge companion for learning, discovery and reflection."
     var aboutVersionPrefix: String = "Version"
     var aboutSectionTitle: String = "About Cathopedia"
-    var aboutBody: String = "Cathopedia is an offline-first Catholic encyclopedia and spiritual reference " +
-        "designed to bring saints, popes, apostles, churches, Marian apparitions, " +
-        "Eucharistic miracles and liturgical feasts together in one carefully organized experience."
+    var aboutBody: String = "Cathopedia is an offline-first Catholic encyclopedia and spiritual reference designed to bring saints, popes, apostles, churches, Marian apparitions, Eucharistic miracles and liturgical feasts together in one carefully organized experience."
     var aboutAppDataSectionTitle: String = "App & data"
     var aboutOfflineFirstTitle: String = "Offline-first"
     var aboutOfflineFirstSubtitle: String = "Core encyclopedia content is stored on your device."
@@ -366,9 +364,7 @@ class Strings {
     var aboutCreditSerializationPurpose: String = "Content and data serialization"
     var aboutCreditAelfPurpose: String = "French liturgical texts (daily readings, Liturgy of the Hours), www.aelf.org"
     var aboutContentNoteSectionTitle: String = "Content note"
-    var aboutContentNoteBody: String = "Cathopedia is an independent educational reference app. " +
-        "It is not an official publication of the Holy See or any diocese. " +
-        "Historical and devotional material should be read alongside authoritative Church sources."
+    var aboutContentNoteBody: String = "Cathopedia is an independent educational reference app. It is not an official publication of the Holy See or any diocese. Historical and devotional material should be read alongside authoritative Church sources."
     var aboutCopyrightPrefix: String = "© 2026"
 
     // Intro / onboarding

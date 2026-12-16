@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Algemene Romeinse kalender",
     "screen.mass.calendar.general_sunday": "Driekoningen, Hemelvaart en Sacramentsdag op zondag",
     "screen.mass.calendar.us": "Verenigde Staten",
+    "screen.mass.calendar.hint": "Kies de kalender die uw land volgt. Die bepaalt de viering en de lezingen van de dag.",
     "screen.mass.cycle": "Jaar {sunday} (zondagen) · Jaar {weekday} (weekdagen)",
     "screen.mass.weekday_readings": "Lezingen van de weekdag",
     "screen.mass.choose_celebration": "In plaats daarvan vieren",

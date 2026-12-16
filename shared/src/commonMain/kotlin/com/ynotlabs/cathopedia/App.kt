@@ -117,6 +117,10 @@ import com.ynotlabs.cathopedia.ui.screens.settings.ProfileScreen
 import com.ynotlabs.cathopedia.profile.ProfileStore
 import com.ynotlabs.cathopedia.profile.profileGreetingNotifications
 import com.ynotlabs.cathopedia.ui.screens.startup.SplashScreen
+import com.ynotlabs.cathopedia.ui.screens.startup.StartupIntro
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import kotlin.time.Clock
 import com.ynotlabs.cathopedia.ui.screens.holymass.CelebrateMassScreen
 import com.ynotlabs.cathopedia.ui.screens.holymass.LiturgyOfHoursScreen
 import com.ynotlabs.cathopedia.bible.BibleRef
@@ -141,7 +145,7 @@ private val TAB_DESTINATIONS = setOf(
 )
 
 /** Root composable, shared verbatim between the Android and iOS entry points. */
-@OptIn(ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class, kotlin.time.ExperimentalTime::class)
 @Composable
 fun App(container: AppContainer, notificationScheduler: FeastNotificationScheduler) {
     val repository = container.repository
@@ -150,6 +154,17 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     }
     val onboardingComplete = remember {
         repository.getPreference(PreferenceKeys.ONBOARDING_COMPLETE) == "true"
+    }
+    val playIntro = remember {
+        StartupIntro.shouldPlay(
+            isFirstRun = !onboardingComplete,
+            lastBackgroundedAt = repository.getPreference(PreferenceKeys.LAST_BACKGROUNDED_AT)?.toLongOrNull(),
+            now = Clock.System.now().toEpochMilliseconds(),
+        )
+    }
+    // Remember when the app was left, so a quick return skips the startup animation.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        repository.setPreference(PreferenceKeys.LAST_BACKGROUNDED_AT, Clock.System.now().toEpochMilliseconds().toString())
     }
     var themeMode by remember {
         mutableStateOf(ThemeMode.fromStorageKey(repository.getPreference(PreferenceKeys.THEME_MODE)))
@@ -351,7 +366,12 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                 label = "screenNavigation",
             ) { animatedDestination ->
             when (val current = animatedDestination) {
-                is Destination.Splash -> SplashScreen(isFirstRun = !onboardingComplete, repository = repository) { firstRun ->
+                is Destination.Splash -> SplashScreen(
+                    isFirstRun = !onboardingComplete,
+                    repository = repository,
+                    playIntro = playIntro,
+                ) { firstRun ->
+                    StartupIntro.shownThisProcess = true
                     nav.resetTo(if (firstRun) Destination.LanguageStartup else Destination.Home)
                 }
 

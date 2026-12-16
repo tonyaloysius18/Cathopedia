@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.painter.Painter
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColor
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.GOLD
+import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.GREEN
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.RED
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.ROSE
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.VIOLET
@@ -12,342 +13,671 @@ import com.ynotlabs.cathopedia.liturgical.LiturgicalColor.WHITE
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources._01
 import com.ynotlabs.cathopedia.resources._01_gold
+import com.ynotlabs.cathopedia.resources._01_light_gold
+import com.ynotlabs.cathopedia.resources._01_light_green
+import com.ynotlabs.cathopedia.resources._01_light_red
+import com.ynotlabs.cathopedia.resources._01_light_rose
+import com.ynotlabs.cathopedia.resources._01_light_violet
 import com.ynotlabs.cathopedia.resources._01_red
 import com.ynotlabs.cathopedia.resources._01_rose
 import com.ynotlabs.cathopedia.resources._01_violet
 import com.ynotlabs.cathopedia.resources._01_white
 import com.ynotlabs.cathopedia.resources._02
 import com.ynotlabs.cathopedia.resources._02_gold
+import com.ynotlabs.cathopedia.resources._02_light_gold
+import com.ynotlabs.cathopedia.resources._02_light_green
+import com.ynotlabs.cathopedia.resources._02_light_red
+import com.ynotlabs.cathopedia.resources._02_light_rose
+import com.ynotlabs.cathopedia.resources._02_light_violet
 import com.ynotlabs.cathopedia.resources._02_red
 import com.ynotlabs.cathopedia.resources._02_rose
 import com.ynotlabs.cathopedia.resources._02_violet
 import com.ynotlabs.cathopedia.resources._02_white
 import com.ynotlabs.cathopedia.resources._03
 import com.ynotlabs.cathopedia.resources._03_gold
+import com.ynotlabs.cathopedia.resources._03_light_gold
+import com.ynotlabs.cathopedia.resources._03_light_green
+import com.ynotlabs.cathopedia.resources._03_light_red
+import com.ynotlabs.cathopedia.resources._03_light_rose
+import com.ynotlabs.cathopedia.resources._03_light_violet
 import com.ynotlabs.cathopedia.resources._03_red
 import com.ynotlabs.cathopedia.resources._03_rose
 import com.ynotlabs.cathopedia.resources._03_violet
 import com.ynotlabs.cathopedia.resources._03_white
 import com.ynotlabs.cathopedia.resources._04
 import com.ynotlabs.cathopedia.resources._04_gold
+import com.ynotlabs.cathopedia.resources._04_light_gold
+import com.ynotlabs.cathopedia.resources._04_light_green
+import com.ynotlabs.cathopedia.resources._04_light_red
+import com.ynotlabs.cathopedia.resources._04_light_rose
+import com.ynotlabs.cathopedia.resources._04_light_violet
 import com.ynotlabs.cathopedia.resources._04_red
 import com.ynotlabs.cathopedia.resources._04_rose
 import com.ynotlabs.cathopedia.resources._04_violet
 import com.ynotlabs.cathopedia.resources._04_white
 import com.ynotlabs.cathopedia.resources._05
 import com.ynotlabs.cathopedia.resources._05_gold
+import com.ynotlabs.cathopedia.resources._05_light_gold
+import com.ynotlabs.cathopedia.resources._05_light_green
+import com.ynotlabs.cathopedia.resources._05_light_red
+import com.ynotlabs.cathopedia.resources._05_light_rose
+import com.ynotlabs.cathopedia.resources._05_light_violet
 import com.ynotlabs.cathopedia.resources._05_red
 import com.ynotlabs.cathopedia.resources._05_rose
 import com.ynotlabs.cathopedia.resources._05_violet
 import com.ynotlabs.cathopedia.resources._05_white
 import com.ynotlabs.cathopedia.resources._06
 import com.ynotlabs.cathopedia.resources._06_gold
+import com.ynotlabs.cathopedia.resources._06_light_gold
+import com.ynotlabs.cathopedia.resources._06_light_green
+import com.ynotlabs.cathopedia.resources._06_light_red
+import com.ynotlabs.cathopedia.resources._06_light_rose
+import com.ynotlabs.cathopedia.resources._06_light_violet
 import com.ynotlabs.cathopedia.resources._06_red
 import com.ynotlabs.cathopedia.resources._06_rose
 import com.ynotlabs.cathopedia.resources._06_violet
 import com.ynotlabs.cathopedia.resources._06_white
 import com.ynotlabs.cathopedia.resources._07
 import com.ynotlabs.cathopedia.resources._07_gold
+import com.ynotlabs.cathopedia.resources._07_light_gold
+import com.ynotlabs.cathopedia.resources._07_light_green
+import com.ynotlabs.cathopedia.resources._07_light_red
+import com.ynotlabs.cathopedia.resources._07_light_rose
+import com.ynotlabs.cathopedia.resources._07_light_violet
 import com.ynotlabs.cathopedia.resources._07_red
 import com.ynotlabs.cathopedia.resources._07_rose
 import com.ynotlabs.cathopedia.resources._07_violet
 import com.ynotlabs.cathopedia.resources._07_white
 import com.ynotlabs.cathopedia.resources._08
 import com.ynotlabs.cathopedia.resources._08_gold
+import com.ynotlabs.cathopedia.resources._08_light_gold
+import com.ynotlabs.cathopedia.resources._08_light_green
+import com.ynotlabs.cathopedia.resources._08_light_red
+import com.ynotlabs.cathopedia.resources._08_light_rose
+import com.ynotlabs.cathopedia.resources._08_light_violet
 import com.ynotlabs.cathopedia.resources._08_red
 import com.ynotlabs.cathopedia.resources._08_rose
 import com.ynotlabs.cathopedia.resources._08_violet
 import com.ynotlabs.cathopedia.resources._08_white
 import com.ynotlabs.cathopedia.resources._09
 import com.ynotlabs.cathopedia.resources._09_gold
+import com.ynotlabs.cathopedia.resources._09_light_gold
+import com.ynotlabs.cathopedia.resources._09_light_green
+import com.ynotlabs.cathopedia.resources._09_light_red
+import com.ynotlabs.cathopedia.resources._09_light_rose
+import com.ynotlabs.cathopedia.resources._09_light_violet
 import com.ynotlabs.cathopedia.resources._09_red
 import com.ynotlabs.cathopedia.resources._09_rose
 import com.ynotlabs.cathopedia.resources._09_violet
 import com.ynotlabs.cathopedia.resources._09_white
 import com.ynotlabs.cathopedia.resources._10
 import com.ynotlabs.cathopedia.resources._10_gold
+import com.ynotlabs.cathopedia.resources._10_light_gold
+import com.ynotlabs.cathopedia.resources._10_light_green
+import com.ynotlabs.cathopedia.resources._10_light_red
+import com.ynotlabs.cathopedia.resources._10_light_rose
+import com.ynotlabs.cathopedia.resources._10_light_violet
 import com.ynotlabs.cathopedia.resources._10_red
 import com.ynotlabs.cathopedia.resources._10_rose
 import com.ynotlabs.cathopedia.resources._10_violet
 import com.ynotlabs.cathopedia.resources._10_white
 import com.ynotlabs.cathopedia.resources._11
 import com.ynotlabs.cathopedia.resources._11_gold
+import com.ynotlabs.cathopedia.resources._11_light_gold
+import com.ynotlabs.cathopedia.resources._11_light_green
+import com.ynotlabs.cathopedia.resources._11_light_red
+import com.ynotlabs.cathopedia.resources._11_light_rose
+import com.ynotlabs.cathopedia.resources._11_light_violet
 import com.ynotlabs.cathopedia.resources._11_red
 import com.ynotlabs.cathopedia.resources._11_rose
 import com.ynotlabs.cathopedia.resources._11_violet
 import com.ynotlabs.cathopedia.resources._11_white
 import com.ynotlabs.cathopedia.resources._12
 import com.ynotlabs.cathopedia.resources._12_gold
+import com.ynotlabs.cathopedia.resources._12_light_gold
+import com.ynotlabs.cathopedia.resources._12_light_green
+import com.ynotlabs.cathopedia.resources._12_light_red
+import com.ynotlabs.cathopedia.resources._12_light_rose
+import com.ynotlabs.cathopedia.resources._12_light_violet
 import com.ynotlabs.cathopedia.resources._12_red
 import com.ynotlabs.cathopedia.resources._12_rose
 import com.ynotlabs.cathopedia.resources._12_violet
 import com.ynotlabs.cathopedia.resources._12_white
 import com.ynotlabs.cathopedia.resources._13
 import com.ynotlabs.cathopedia.resources._13_gold
+import com.ynotlabs.cathopedia.resources._13_light_gold
+import com.ynotlabs.cathopedia.resources._13_light_green
+import com.ynotlabs.cathopedia.resources._13_light_red
+import com.ynotlabs.cathopedia.resources._13_light_rose
+import com.ynotlabs.cathopedia.resources._13_light_violet
 import com.ynotlabs.cathopedia.resources._13_red
 import com.ynotlabs.cathopedia.resources._13_rose
 import com.ynotlabs.cathopedia.resources._13_violet
 import com.ynotlabs.cathopedia.resources._13_white
 import com.ynotlabs.cathopedia.resources._14
 import com.ynotlabs.cathopedia.resources._14_gold
+import com.ynotlabs.cathopedia.resources._14_light_gold
+import com.ynotlabs.cathopedia.resources._14_light_green
+import com.ynotlabs.cathopedia.resources._14_light_red
+import com.ynotlabs.cathopedia.resources._14_light_rose
+import com.ynotlabs.cathopedia.resources._14_light_violet
 import com.ynotlabs.cathopedia.resources._14_red
 import com.ynotlabs.cathopedia.resources._14_rose
 import com.ynotlabs.cathopedia.resources._14_violet
 import com.ynotlabs.cathopedia.resources._14_white
 import com.ynotlabs.cathopedia.resources._15
 import com.ynotlabs.cathopedia.resources._15_gold
+import com.ynotlabs.cathopedia.resources._15_light_gold
+import com.ynotlabs.cathopedia.resources._15_light_green
+import com.ynotlabs.cathopedia.resources._15_light_red
+import com.ynotlabs.cathopedia.resources._15_light_rose
+import com.ynotlabs.cathopedia.resources._15_light_violet
 import com.ynotlabs.cathopedia.resources._15_red
 import com.ynotlabs.cathopedia.resources._15_rose
 import com.ynotlabs.cathopedia.resources._15_violet
 import com.ynotlabs.cathopedia.resources._15_white
 import com.ynotlabs.cathopedia.resources.apostles_icon
 import com.ynotlabs.cathopedia.resources.apostles_icon_gold
+import com.ynotlabs.cathopedia.resources.apostles_icon_light_gold
+import com.ynotlabs.cathopedia.resources.apostles_icon_light_green
+import com.ynotlabs.cathopedia.resources.apostles_icon_light_red
+import com.ynotlabs.cathopedia.resources.apostles_icon_light_rose
+import com.ynotlabs.cathopedia.resources.apostles_icon_light_violet
 import com.ynotlabs.cathopedia.resources.apostles_icon_red
 import com.ynotlabs.cathopedia.resources.apostles_icon_rose
 import com.ynotlabs.cathopedia.resources.apostles_icon_violet
 import com.ynotlabs.cathopedia.resources.apostles_icon_white
 import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.back_arrow_gold
+import com.ynotlabs.cathopedia.resources.back_arrow_light_gold
+import com.ynotlabs.cathopedia.resources.back_arrow_light_green
+import com.ynotlabs.cathopedia.resources.back_arrow_light_red
+import com.ynotlabs.cathopedia.resources.back_arrow_light_rose
+import com.ynotlabs.cathopedia.resources.back_arrow_light_violet
 import com.ynotlabs.cathopedia.resources.back_arrow_red
 import com.ynotlabs.cathopedia.resources.back_arrow_rose
 import com.ynotlabs.cathopedia.resources.back_arrow_violet
 import com.ynotlabs.cathopedia.resources.back_arrow_white
 import com.ynotlabs.cathopedia.resources.bible_icon
 import com.ynotlabs.cathopedia.resources.bible_icon_gold
+import com.ynotlabs.cathopedia.resources.bible_icon_light_gold
+import com.ynotlabs.cathopedia.resources.bible_icon_light_green
+import com.ynotlabs.cathopedia.resources.bible_icon_light_red
+import com.ynotlabs.cathopedia.resources.bible_icon_light_rose
+import com.ynotlabs.cathopedia.resources.bible_icon_light_violet
 import com.ynotlabs.cathopedia.resources.bible_icon_red
 import com.ynotlabs.cathopedia.resources.bible_icon_rose
 import com.ynotlabs.cathopedia.resources.bible_icon_violet
 import com.ynotlabs.cathopedia.resources.bible_icon_white
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon_gold
+import com.ynotlabs.cathopedia.resources.biblical_characters_icon_light_gold
+import com.ynotlabs.cathopedia.resources.biblical_characters_icon_light_green
+import com.ynotlabs.cathopedia.resources.biblical_characters_icon_light_red
+import com.ynotlabs.cathopedia.resources.biblical_characters_icon_light_rose
+import com.ynotlabs.cathopedia.resources.biblical_characters_icon_light_violet
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon_red
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon_rose
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon_violet
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon_white
 import com.ynotlabs.cathopedia.resources.catechism_icon
 import com.ynotlabs.cathopedia.resources.catechism_icon_gold
+import com.ynotlabs.cathopedia.resources.catechism_icon_light_gold
+import com.ynotlabs.cathopedia.resources.catechism_icon_light_green
+import com.ynotlabs.cathopedia.resources.catechism_icon_light_red
+import com.ynotlabs.cathopedia.resources.catechism_icon_light_rose
+import com.ynotlabs.cathopedia.resources.catechism_icon_light_violet
 import com.ynotlabs.cathopedia.resources.catechism_icon_red
 import com.ynotlabs.cathopedia.resources.catechism_icon_rose
 import com.ynotlabs.cathopedia.resources.catechism_icon_violet
 import com.ynotlabs.cathopedia.resources.catechism_icon_white
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon_gold
+import com.ynotlabs.cathopedia.resources.churches_shrines_icon_light_gold
+import com.ynotlabs.cathopedia.resources.churches_shrines_icon_light_green
+import com.ynotlabs.cathopedia.resources.churches_shrines_icon_light_red
+import com.ynotlabs.cathopedia.resources.churches_shrines_icon_light_rose
+import com.ynotlabs.cathopedia.resources.churches_shrines_icon_light_violet
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon_red
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon_rose
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon_violet
 import com.ynotlabs.cathopedia.resources.churches_shrines_icon_white
 import com.ynotlabs.cathopedia.resources.connected_person
 import com.ynotlabs.cathopedia.resources.connected_person_gold
+import com.ynotlabs.cathopedia.resources.connected_person_light_gold
+import com.ynotlabs.cathopedia.resources.connected_person_light_green
+import com.ynotlabs.cathopedia.resources.connected_person_light_red
+import com.ynotlabs.cathopedia.resources.connected_person_light_rose
+import com.ynotlabs.cathopedia.resources.connected_person_light_violet
 import com.ynotlabs.cathopedia.resources.connected_person_red
 import com.ynotlabs.cathopedia.resources.connected_person_rose
 import com.ynotlabs.cathopedia.resources.connected_person_violet
 import com.ynotlabs.cathopedia.resources.connected_person_white
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_gold
+import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_light_gold
+import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_light_green
+import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_light_red
+import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_light_rose
+import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_light_violet
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_red
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_rose
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_violet
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_white
 import com.ynotlabs.cathopedia.resources.holy_mass_icon
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_gold
+import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_gold
+import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_green
+import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_red
+import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_rose
+import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_violet
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_red
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_rose
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_violet
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_white
 import com.ynotlabs.cathopedia.resources.holy_see_icon
 import com.ynotlabs.cathopedia.resources.holy_see_icon_gold
+import com.ynotlabs.cathopedia.resources.holy_see_icon_light_gold
+import com.ynotlabs.cathopedia.resources.holy_see_icon_light_green
+import com.ynotlabs.cathopedia.resources.holy_see_icon_light_red
+import com.ynotlabs.cathopedia.resources.holy_see_icon_light_rose
+import com.ynotlabs.cathopedia.resources.holy_see_icon_light_violet
 import com.ynotlabs.cathopedia.resources.holy_see_icon_red
 import com.ynotlabs.cathopedia.resources.holy_see_icon_rose
 import com.ynotlabs.cathopedia.resources.holy_see_icon_violet
 import com.ynotlabs.cathopedia.resources.holy_see_icon_white
 import com.ynotlabs.cathopedia.resources.ic_about
 import com.ynotlabs.cathopedia.resources.ic_about_gold
+import com.ynotlabs.cathopedia.resources.ic_about_light_gold
+import com.ynotlabs.cathopedia.resources.ic_about_light_green
+import com.ynotlabs.cathopedia.resources.ic_about_light_red
+import com.ynotlabs.cathopedia.resources.ic_about_light_rose
+import com.ynotlabs.cathopedia.resources.ic_about_light_violet
 import com.ynotlabs.cathopedia.resources.ic_about_red
 import com.ynotlabs.cathopedia.resources.ic_about_rose
 import com.ynotlabs.cathopedia.resources.ic_about_violet
 import com.ynotlabs.cathopedia.resources.ic_about_white
 import com.ynotlabs.cathopedia.resources.ic_appearance
 import com.ynotlabs.cathopedia.resources.ic_appearance_gold
+import com.ynotlabs.cathopedia.resources.ic_appearance_light_gold
+import com.ynotlabs.cathopedia.resources.ic_appearance_light_green
+import com.ynotlabs.cathopedia.resources.ic_appearance_light_red
+import com.ynotlabs.cathopedia.resources.ic_appearance_light_rose
+import com.ynotlabs.cathopedia.resources.ic_appearance_light_violet
 import com.ynotlabs.cathopedia.resources.ic_appearance_red
 import com.ynotlabs.cathopedia.resources.ic_appearance_rose
 import com.ynotlabs.cathopedia.resources.ic_appearance_violet
 import com.ynotlabs.cathopedia.resources.ic_appearance_white
 import com.ynotlabs.cathopedia.resources.ic_check
 import com.ynotlabs.cathopedia.resources.ic_check_gold
+import com.ynotlabs.cathopedia.resources.ic_check_light_gold
+import com.ynotlabs.cathopedia.resources.ic_check_light_green
+import com.ynotlabs.cathopedia.resources.ic_check_light_red
+import com.ynotlabs.cathopedia.resources.ic_check_light_rose
+import com.ynotlabs.cathopedia.resources.ic_check_light_violet
 import com.ynotlabs.cathopedia.resources.ic_check_red
 import com.ynotlabs.cathopedia.resources.ic_check_rose
 import com.ynotlabs.cathopedia.resources.ic_check_violet
 import com.ynotlabs.cathopedia.resources.ic_check_white
 import com.ynotlabs.cathopedia.resources.ic_feedback
 import com.ynotlabs.cathopedia.resources.ic_feedback_gold
+import com.ynotlabs.cathopedia.resources.ic_feedback_light_gold
+import com.ynotlabs.cathopedia.resources.ic_feedback_light_green
+import com.ynotlabs.cathopedia.resources.ic_feedback_light_red
+import com.ynotlabs.cathopedia.resources.ic_feedback_light_rose
+import com.ynotlabs.cathopedia.resources.ic_feedback_light_violet
 import com.ynotlabs.cathopedia.resources.ic_feedback_red
 import com.ynotlabs.cathopedia.resources.ic_feedback_rose
 import com.ynotlabs.cathopedia.resources.ic_feedback_violet
 import com.ynotlabs.cathopedia.resources.ic_feedback_white
+import com.ynotlabs.cathopedia.resources.ic_filter
+import com.ynotlabs.cathopedia.resources.ic_filter_gold
+import com.ynotlabs.cathopedia.resources.ic_filter_light_gold
+import com.ynotlabs.cathopedia.resources.ic_filter_light_green
+import com.ynotlabs.cathopedia.resources.ic_filter_light_red
+import com.ynotlabs.cathopedia.resources.ic_filter_light_rose
+import com.ynotlabs.cathopedia.resources.ic_filter_light_violet
+import com.ynotlabs.cathopedia.resources.ic_filter_red
+import com.ynotlabs.cathopedia.resources.ic_filter_rose
+import com.ynotlabs.cathopedia.resources.ic_filter_violet
+import com.ynotlabs.cathopedia.resources.ic_filter_white
 import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.resources.ic_language_gold
+import com.ynotlabs.cathopedia.resources.ic_language_light_gold
+import com.ynotlabs.cathopedia.resources.ic_language_light_green
+import com.ynotlabs.cathopedia.resources.ic_language_light_red
+import com.ynotlabs.cathopedia.resources.ic_language_light_rose
+import com.ynotlabs.cathopedia.resources.ic_language_light_violet
 import com.ynotlabs.cathopedia.resources.ic_language_red
 import com.ynotlabs.cathopedia.resources.ic_language_rose
 import com.ynotlabs.cathopedia.resources.ic_language_violet
 import com.ynotlabs.cathopedia.resources.ic_language_white
 import com.ynotlabs.cathopedia.resources.ic_notification
 import com.ynotlabs.cathopedia.resources.ic_notification_gold
+import com.ynotlabs.cathopedia.resources.ic_notification_light_gold
+import com.ynotlabs.cathopedia.resources.ic_notification_light_green
+import com.ynotlabs.cathopedia.resources.ic_notification_light_red
+import com.ynotlabs.cathopedia.resources.ic_notification_light_rose
+import com.ynotlabs.cathopedia.resources.ic_notification_light_violet
 import com.ynotlabs.cathopedia.resources.ic_notification_red
 import com.ynotlabs.cathopedia.resources.ic_notification_rose
 import com.ynotlabs.cathopedia.resources.ic_notification_violet
 import com.ynotlabs.cathopedia.resources.ic_notification_white
 import com.ynotlabs.cathopedia.resources.ic_profile
 import com.ynotlabs.cathopedia.resources.ic_profile_gold
+import com.ynotlabs.cathopedia.resources.ic_profile_light_gold
+import com.ynotlabs.cathopedia.resources.ic_profile_light_green
+import com.ynotlabs.cathopedia.resources.ic_profile_light_red
+import com.ynotlabs.cathopedia.resources.ic_profile_light_rose
+import com.ynotlabs.cathopedia.resources.ic_profile_light_violet
 import com.ynotlabs.cathopedia.resources.ic_profile_red
 import com.ynotlabs.cathopedia.resources.ic_profile_rose
 import com.ynotlabs.cathopedia.resources.ic_profile_violet
 import com.ynotlabs.cathopedia.resources.ic_profile_white
+import com.ynotlabs.cathopedia.resources.ic_related
+import com.ynotlabs.cathopedia.resources.ic_related_gold
+import com.ynotlabs.cathopedia.resources.ic_related_light_gold
+import com.ynotlabs.cathopedia.resources.ic_related_light_green
+import com.ynotlabs.cathopedia.resources.ic_related_light_red
+import com.ynotlabs.cathopedia.resources.ic_related_light_rose
+import com.ynotlabs.cathopedia.resources.ic_related_light_violet
+import com.ynotlabs.cathopedia.resources.ic_related_red
+import com.ynotlabs.cathopedia.resources.ic_related_rose
+import com.ynotlabs.cathopedia.resources.ic_related_violet
+import com.ynotlabs.cathopedia.resources.ic_related_white
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.resources.ic_saved_gold
+import com.ynotlabs.cathopedia.resources.ic_saved_light_gold
+import com.ynotlabs.cathopedia.resources.ic_saved_light_green
+import com.ynotlabs.cathopedia.resources.ic_saved_light_red
+import com.ynotlabs.cathopedia.resources.ic_saved_light_rose
+import com.ynotlabs.cathopedia.resources.ic_saved_light_violet
 import com.ynotlabs.cathopedia.resources.ic_saved_red
 import com.ynotlabs.cathopedia.resources.ic_saved_rose
 import com.ynotlabs.cathopedia.resources.ic_saved_violet
 import com.ynotlabs.cathopedia.resources.ic_saved_white
+import com.ynotlabs.cathopedia.resources.ic_share
+import com.ynotlabs.cathopedia.resources.ic_share_gold
+import com.ynotlabs.cathopedia.resources.ic_share_light_gold
+import com.ynotlabs.cathopedia.resources.ic_share_light_green
+import com.ynotlabs.cathopedia.resources.ic_share_light_red
+import com.ynotlabs.cathopedia.resources.ic_share_light_rose
+import com.ynotlabs.cathopedia.resources.ic_share_light_violet
+import com.ynotlabs.cathopedia.resources.ic_share_red
+import com.ynotlabs.cathopedia.resources.ic_share_rose
+import com.ynotlabs.cathopedia.resources.ic_share_violet
+import com.ynotlabs.cathopedia.resources.ic_share_white
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.resources.ic_source_gold
+import com.ynotlabs.cathopedia.resources.ic_source_light_gold
+import com.ynotlabs.cathopedia.resources.ic_source_light_green
+import com.ynotlabs.cathopedia.resources.ic_source_light_red
+import com.ynotlabs.cathopedia.resources.ic_source_light_rose
+import com.ynotlabs.cathopedia.resources.ic_source_light_violet
+import com.ynotlabs.cathopedia.resources.ic_source_red
+import com.ynotlabs.cathopedia.resources.ic_source_rose
+import com.ynotlabs.cathopedia.resources.ic_source_violet
+import com.ynotlabs.cathopedia.resources.ic_source_white
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.info_gold
+import com.ynotlabs.cathopedia.resources.info_light_gold
+import com.ynotlabs.cathopedia.resources.info_light_green
+import com.ynotlabs.cathopedia.resources.info_light_red
+import com.ynotlabs.cathopedia.resources.info_light_rose
+import com.ynotlabs.cathopedia.resources.info_light_violet
 import com.ynotlabs.cathopedia.resources.info_red
 import com.ynotlabs.cathopedia.resources.info_rose
 import com.ynotlabs.cathopedia.resources.info_violet
 import com.ynotlabs.cathopedia.resources.info_white
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_gold
+import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_light_gold
+import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_light_green
+import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_light_red
+import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_light_rose
+import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_light_violet
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_red
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_rose
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_violet
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon_white
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_gold
+import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_light_gold
+import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_light_green
+import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_light_red
+import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_light_rose
+import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_light_violet
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_red
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_rose
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_violet
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon_white
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_gold
+import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_light_gold
+import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_light_green
+import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_light_red
+import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_light_rose
+import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_light_violet
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_red
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_rose
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_violet
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon_white
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon_gold
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon_light_gold
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon_light_green
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon_light_red
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon_light_rose
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon_light_violet
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon_red
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon_rose
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon_violet
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon_white
 import com.ynotlabs.cathopedia.resources.nav_explore
 import com.ynotlabs.cathopedia.resources.nav_explore_gold
+import com.ynotlabs.cathopedia.resources.nav_explore_light_gold
+import com.ynotlabs.cathopedia.resources.nav_explore_light_green
+import com.ynotlabs.cathopedia.resources.nav_explore_light_red
+import com.ynotlabs.cathopedia.resources.nav_explore_light_rose
+import com.ynotlabs.cathopedia.resources.nav_explore_light_violet
 import com.ynotlabs.cathopedia.resources.nav_explore_red
 import com.ynotlabs.cathopedia.resources.nav_explore_rose
 import com.ynotlabs.cathopedia.resources.nav_explore_violet
 import com.ynotlabs.cathopedia.resources.nav_explore_white
 import com.ynotlabs.cathopedia.resources.nav_home
 import com.ynotlabs.cathopedia.resources.nav_home_gold
+import com.ynotlabs.cathopedia.resources.nav_home_light_gold
+import com.ynotlabs.cathopedia.resources.nav_home_light_green
+import com.ynotlabs.cathopedia.resources.nav_home_light_red
+import com.ynotlabs.cathopedia.resources.nav_home_light_rose
+import com.ynotlabs.cathopedia.resources.nav_home_light_violet
 import com.ynotlabs.cathopedia.resources.nav_home_red
 import com.ynotlabs.cathopedia.resources.nav_home_rose
 import com.ynotlabs.cathopedia.resources.nav_home_violet
 import com.ynotlabs.cathopedia.resources.nav_home_white
 import com.ynotlabs.cathopedia.resources.nav_prayers
 import com.ynotlabs.cathopedia.resources.nav_prayers_gold
+import com.ynotlabs.cathopedia.resources.nav_prayers_light_gold
+import com.ynotlabs.cathopedia.resources.nav_prayers_light_green
+import com.ynotlabs.cathopedia.resources.nav_prayers_light_red
+import com.ynotlabs.cathopedia.resources.nav_prayers_light_rose
+import com.ynotlabs.cathopedia.resources.nav_prayers_light_violet
 import com.ynotlabs.cathopedia.resources.nav_prayers_red
 import com.ynotlabs.cathopedia.resources.nav_prayers_rose
 import com.ynotlabs.cathopedia.resources.nav_prayers_violet
 import com.ynotlabs.cathopedia.resources.nav_prayers_white
 import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.resources.nav_search_gold
+import com.ynotlabs.cathopedia.resources.nav_search_light_gold
+import com.ynotlabs.cathopedia.resources.nav_search_light_green
+import com.ynotlabs.cathopedia.resources.nav_search_light_red
+import com.ynotlabs.cathopedia.resources.nav_search_light_rose
+import com.ynotlabs.cathopedia.resources.nav_search_light_violet
 import com.ynotlabs.cathopedia.resources.nav_search_red
 import com.ynotlabs.cathopedia.resources.nav_search_rose
 import com.ynotlabs.cathopedia.resources.nav_search_violet
 import com.ynotlabs.cathopedia.resources.nav_search_white
 import com.ynotlabs.cathopedia.resources.nav_settings
 import com.ynotlabs.cathopedia.resources.nav_settings_gold
+import com.ynotlabs.cathopedia.resources.nav_settings_light_gold
+import com.ynotlabs.cathopedia.resources.nav_settings_light_green
+import com.ynotlabs.cathopedia.resources.nav_settings_light_red
+import com.ynotlabs.cathopedia.resources.nav_settings_light_rose
+import com.ynotlabs.cathopedia.resources.nav_settings_light_violet
 import com.ynotlabs.cathopedia.resources.nav_settings_red
 import com.ynotlabs.cathopedia.resources.nav_settings_rose
 import com.ynotlabs.cathopedia.resources.nav_settings_violet
 import com.ynotlabs.cathopedia.resources.nav_settings_white
 import com.ynotlabs.cathopedia.resources.popes_icon
 import com.ynotlabs.cathopedia.resources.popes_icon_gold
+import com.ynotlabs.cathopedia.resources.popes_icon_light_gold
+import com.ynotlabs.cathopedia.resources.popes_icon_light_green
+import com.ynotlabs.cathopedia.resources.popes_icon_light_red
+import com.ynotlabs.cathopedia.resources.popes_icon_light_rose
+import com.ynotlabs.cathopedia.resources.popes_icon_light_violet
 import com.ynotlabs.cathopedia.resources.popes_icon_red
 import com.ynotlabs.cathopedia.resources.popes_icon_rose
 import com.ynotlabs.cathopedia.resources.popes_icon_violet
 import com.ynotlabs.cathopedia.resources.popes_icon_white
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_red
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_eucharistic_white
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_everyday_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_everyday_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_everyday_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_everyday_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_everyday_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday_red
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_everyday_white
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites_red
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites_white
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_red
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_holy_spirit_white
 import com.ynotlabs.cathopedia.resources.prayer_category_marian
 import com.ynotlabs.cathopedia.resources.prayer_category_marian_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_marian_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_marian_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_marian_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_marian_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_marian_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_marian_red
 import com.ynotlabs.cathopedia.resources.prayer_category_marian_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_marian_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_marian_white
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_occasional_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_occasional_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_occasional_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_occasional_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_occasional_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional_red
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_occasional_white
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_penitential_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_penitential_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_penitential_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_penitential_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_penitential_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential_red
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_penitential_white
 import com.ynotlabs.cathopedia.resources.prayer_category_saints
 import com.ynotlabs.cathopedia.resources.prayer_category_saints_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_saints_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_saints_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_saints_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_saints_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_saints_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_saints_red
 import com.ynotlabs.cathopedia.resources.prayer_category_saints_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_saints_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_saints_white
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_sequences_light_gold
+import com.ynotlabs.cathopedia.resources.prayer_category_sequences_light_green
+import com.ynotlabs.cathopedia.resources.prayer_category_sequences_light_red
+import com.ynotlabs.cathopedia.resources.prayer_category_sequences_light_rose
+import com.ynotlabs.cathopedia.resources.prayer_category_sequences_light_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences_red
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences_rose
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences_violet
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences_white
 import com.ynotlabs.cathopedia.resources.priesthood_icon
 import com.ynotlabs.cathopedia.resources.priesthood_icon_gold
+import com.ynotlabs.cathopedia.resources.priesthood_icon_light_gold
+import com.ynotlabs.cathopedia.resources.priesthood_icon_light_green
+import com.ynotlabs.cathopedia.resources.priesthood_icon_light_red
+import com.ynotlabs.cathopedia.resources.priesthood_icon_light_rose
+import com.ynotlabs.cathopedia.resources.priesthood_icon_light_violet
 import com.ynotlabs.cathopedia.resources.priesthood_icon_red
 import com.ynotlabs.cathopedia.resources.priesthood_icon_rose
 import com.ynotlabs.cathopedia.resources.priesthood_icon_violet
 import com.ynotlabs.cathopedia.resources.priesthood_icon_white
 import com.ynotlabs.cathopedia.resources.religious_order_icon
 import com.ynotlabs.cathopedia.resources.religious_order_icon_gold
+import com.ynotlabs.cathopedia.resources.religious_order_icon_light_gold
+import com.ynotlabs.cathopedia.resources.religious_order_icon_light_green
+import com.ynotlabs.cathopedia.resources.religious_order_icon_light_red
+import com.ynotlabs.cathopedia.resources.religious_order_icon_light_rose
+import com.ynotlabs.cathopedia.resources.religious_order_icon_light_violet
 import com.ynotlabs.cathopedia.resources.religious_order_icon_red
 import com.ynotlabs.cathopedia.resources.religious_order_icon_rose
 import com.ynotlabs.cathopedia.resources.religious_order_icon_violet
 import com.ynotlabs.cathopedia.resources.religious_order_icon_white
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_gold
+import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_light_gold
+import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_light_green
+import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_light_red
+import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_light_rose
+import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_light_violet
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_red
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_rose
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_violet
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon_white
 import com.ynotlabs.cathopedia.resources.saints_icon
 import com.ynotlabs.cathopedia.resources.saints_icon_gold
+import com.ynotlabs.cathopedia.resources.saints_icon_light_gold
+import com.ynotlabs.cathopedia.resources.saints_icon_light_green
+import com.ynotlabs.cathopedia.resources.saints_icon_light_red
+import com.ynotlabs.cathopedia.resources.saints_icon_light_rose
+import com.ynotlabs.cathopedia.resources.saints_icon_light_violet
 import com.ynotlabs.cathopedia.resources.saints_icon_red
 import com.ynotlabs.cathopedia.resources.saints_icon_rose
 import com.ynotlabs.cathopedia.resources.saints_icon_violet
@@ -356,11 +686,12 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
 /**
- * The gilded medallion icons (green enamel + gold) in the colour of the day's Mass.
- * Green days, and any image that is not one of these icons, get the original.
+ * The gilded medallion icons in the colour of the day's Mass. The dark theme uses deep enamels
+ * (green days get the original); the light theme uses pale enamels of the same colour.
+ * Any image that is not one of these icons is returned unchanged.
  */
 object ThemedIcons {
-    private val variants: Map<DrawableResource, Map<LiturgicalColor, DrawableResource>> by lazy {
+    private val dark: Map<DrawableResource, Map<LiturgicalColor, DrawableResource>> by lazy {
         mapOf(
             Res.drawable._01 to mapOf(VIOLET to Res.drawable._01_violet, ROSE to Res.drawable._01_rose, RED to Res.drawable._01_red, WHITE to Res.drawable._01_white, GOLD to Res.drawable._01_gold),
             Res.drawable._02 to mapOf(VIOLET to Res.drawable._02_violet, ROSE to Res.drawable._02_rose, RED to Res.drawable._02_red, WHITE to Res.drawable._02_white, GOLD to Res.drawable._02_gold),
@@ -393,6 +724,10 @@ object ThemedIcons {
             Res.drawable.ic_notification to mapOf(VIOLET to Res.drawable.ic_notification_violet, ROSE to Res.drawable.ic_notification_rose, RED to Res.drawable.ic_notification_red, WHITE to Res.drawable.ic_notification_white, GOLD to Res.drawable.ic_notification_gold),
             Res.drawable.ic_saved to mapOf(VIOLET to Res.drawable.ic_saved_violet, ROSE to Res.drawable.ic_saved_rose, RED to Res.drawable.ic_saved_red, WHITE to Res.drawable.ic_saved_white, GOLD to Res.drawable.ic_saved_gold),
             Res.drawable.ic_profile to mapOf(VIOLET to Res.drawable.ic_profile_violet, ROSE to Res.drawable.ic_profile_rose, RED to Res.drawable.ic_profile_red, WHITE to Res.drawable.ic_profile_white, GOLD to Res.drawable.ic_profile_gold),
+            Res.drawable.ic_filter to mapOf(VIOLET to Res.drawable.ic_filter_violet, ROSE to Res.drawable.ic_filter_rose, RED to Res.drawable.ic_filter_red, WHITE to Res.drawable.ic_filter_white, GOLD to Res.drawable.ic_filter_gold),
+            Res.drawable.ic_share to mapOf(VIOLET to Res.drawable.ic_share_violet, ROSE to Res.drawable.ic_share_rose, RED to Res.drawable.ic_share_red, WHITE to Res.drawable.ic_share_white, GOLD to Res.drawable.ic_share_gold),
+            Res.drawable.ic_related to mapOf(VIOLET to Res.drawable.ic_related_violet, ROSE to Res.drawable.ic_related_rose, RED to Res.drawable.ic_related_red, WHITE to Res.drawable.ic_related_white, GOLD to Res.drawable.ic_related_gold),
+            Res.drawable.ic_source to mapOf(VIOLET to Res.drawable.ic_source_violet, ROSE to Res.drawable.ic_source_rose, RED to Res.drawable.ic_source_red, WHITE to Res.drawable.ic_source_white, GOLD to Res.drawable.ic_source_gold),
             Res.drawable.bible_icon to mapOf(VIOLET to Res.drawable.bible_icon_violet, ROSE to Res.drawable.bible_icon_rose, RED to Res.drawable.bible_icon_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_gold),
             Res.drawable.apostles_icon to mapOf(VIOLET to Res.drawable.apostles_icon_violet, ROSE to Res.drawable.apostles_icon_rose, RED to Res.drawable.apostles_icon_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_gold),
             Res.drawable.biblical_characters_icon to mapOf(VIOLET to Res.drawable.biblical_characters_icon_violet, ROSE to Res.drawable.biblical_characters_icon_rose, RED to Res.drawable.biblical_characters_icon_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_gold),
@@ -422,11 +757,77 @@ object ThemedIcons {
         )
     }
 
-    fun forColor(base: DrawableResource, color: LiturgicalColor): DrawableResource =
-        variants[base]?.get(color) ?: base
+    private val light: Map<DrawableResource, Map<LiturgicalColor, DrawableResource>> by lazy {
+        mapOf(
+            Res.drawable._01 to mapOf(GREEN to Res.drawable._01_light_green, VIOLET to Res.drawable._01_light_violet, ROSE to Res.drawable._01_light_rose, RED to Res.drawable._01_light_red, WHITE to Res.drawable._01_white, GOLD to Res.drawable._01_light_gold),
+            Res.drawable._02 to mapOf(GREEN to Res.drawable._02_light_green, VIOLET to Res.drawable._02_light_violet, ROSE to Res.drawable._02_light_rose, RED to Res.drawable._02_light_red, WHITE to Res.drawable._02_white, GOLD to Res.drawable._02_light_gold),
+            Res.drawable._03 to mapOf(GREEN to Res.drawable._03_light_green, VIOLET to Res.drawable._03_light_violet, ROSE to Res.drawable._03_light_rose, RED to Res.drawable._03_light_red, WHITE to Res.drawable._03_white, GOLD to Res.drawable._03_light_gold),
+            Res.drawable._04 to mapOf(GREEN to Res.drawable._04_light_green, VIOLET to Res.drawable._04_light_violet, ROSE to Res.drawable._04_light_rose, RED to Res.drawable._04_light_red, WHITE to Res.drawable._04_white, GOLD to Res.drawable._04_light_gold),
+            Res.drawable._05 to mapOf(GREEN to Res.drawable._05_light_green, VIOLET to Res.drawable._05_light_violet, ROSE to Res.drawable._05_light_rose, RED to Res.drawable._05_light_red, WHITE to Res.drawable._05_white, GOLD to Res.drawable._05_light_gold),
+            Res.drawable._06 to mapOf(GREEN to Res.drawable._06_light_green, VIOLET to Res.drawable._06_light_violet, ROSE to Res.drawable._06_light_rose, RED to Res.drawable._06_light_red, WHITE to Res.drawable._06_white, GOLD to Res.drawable._06_light_gold),
+            Res.drawable._07 to mapOf(GREEN to Res.drawable._07_light_green, VIOLET to Res.drawable._07_light_violet, ROSE to Res.drawable._07_light_rose, RED to Res.drawable._07_light_red, WHITE to Res.drawable._07_white, GOLD to Res.drawable._07_light_gold),
+            Res.drawable._08 to mapOf(GREEN to Res.drawable._08_light_green, VIOLET to Res.drawable._08_light_violet, ROSE to Res.drawable._08_light_rose, RED to Res.drawable._08_light_red, WHITE to Res.drawable._08_white, GOLD to Res.drawable._08_light_gold),
+            Res.drawable._09 to mapOf(GREEN to Res.drawable._09_light_green, VIOLET to Res.drawable._09_light_violet, ROSE to Res.drawable._09_light_rose, RED to Res.drawable._09_light_red, WHITE to Res.drawable._09_white, GOLD to Res.drawable._09_light_gold),
+            Res.drawable._10 to mapOf(GREEN to Res.drawable._10_light_green, VIOLET to Res.drawable._10_light_violet, ROSE to Res.drawable._10_light_rose, RED to Res.drawable._10_light_red, WHITE to Res.drawable._10_white, GOLD to Res.drawable._10_light_gold),
+            Res.drawable._11 to mapOf(GREEN to Res.drawable._11_light_green, VIOLET to Res.drawable._11_light_violet, ROSE to Res.drawable._11_light_rose, RED to Res.drawable._11_light_red, WHITE to Res.drawable._11_white, GOLD to Res.drawable._11_light_gold),
+            Res.drawable._12 to mapOf(GREEN to Res.drawable._12_light_green, VIOLET to Res.drawable._12_light_violet, ROSE to Res.drawable._12_light_rose, RED to Res.drawable._12_light_red, WHITE to Res.drawable._12_white, GOLD to Res.drawable._12_light_gold),
+            Res.drawable._13 to mapOf(GREEN to Res.drawable._13_light_green, VIOLET to Res.drawable._13_light_violet, ROSE to Res.drawable._13_light_rose, RED to Res.drawable._13_light_red, WHITE to Res.drawable._13_white, GOLD to Res.drawable._13_light_gold),
+            Res.drawable._14 to mapOf(GREEN to Res.drawable._14_light_green, VIOLET to Res.drawable._14_light_violet, ROSE to Res.drawable._14_light_rose, RED to Res.drawable._14_light_red, WHITE to Res.drawable._14_white, GOLD to Res.drawable._14_light_gold),
+            Res.drawable._15 to mapOf(GREEN to Res.drawable._15_light_green, VIOLET to Res.drawable._15_light_violet, ROSE to Res.drawable._15_light_rose, RED to Res.drawable._15_light_red, WHITE to Res.drawable._15_white, GOLD to Res.drawable._15_light_gold),
+            Res.drawable.nav_home to mapOf(GREEN to Res.drawable.nav_home_light_green, VIOLET to Res.drawable.nav_home_light_violet, ROSE to Res.drawable.nav_home_light_rose, RED to Res.drawable.nav_home_light_red, WHITE to Res.drawable.nav_home_white, GOLD to Res.drawable.nav_home_light_gold),
+            Res.drawable.nav_explore to mapOf(GREEN to Res.drawable.nav_explore_light_green, VIOLET to Res.drawable.nav_explore_light_violet, ROSE to Res.drawable.nav_explore_light_rose, RED to Res.drawable.nav_explore_light_red, WHITE to Res.drawable.nav_explore_white, GOLD to Res.drawable.nav_explore_light_gold),
+            Res.drawable.nav_prayers to mapOf(GREEN to Res.drawable.nav_prayers_light_green, VIOLET to Res.drawable.nav_prayers_light_violet, ROSE to Res.drawable.nav_prayers_light_rose, RED to Res.drawable.nav_prayers_light_red, WHITE to Res.drawable.nav_prayers_white, GOLD to Res.drawable.nav_prayers_light_gold),
+            Res.drawable.nav_search to mapOf(GREEN to Res.drawable.nav_search_light_green, VIOLET to Res.drawable.nav_search_light_violet, ROSE to Res.drawable.nav_search_light_rose, RED to Res.drawable.nav_search_light_red, WHITE to Res.drawable.nav_search_white, GOLD to Res.drawable.nav_search_light_gold),
+            Res.drawable.nav_settings to mapOf(GREEN to Res.drawable.nav_settings_light_green, VIOLET to Res.drawable.nav_settings_light_violet, ROSE to Res.drawable.nav_settings_light_rose, RED to Res.drawable.nav_settings_light_red, WHITE to Res.drawable.nav_settings_white, GOLD to Res.drawable.nav_settings_light_gold),
+            Res.drawable.back_arrow to mapOf(GREEN to Res.drawable.back_arrow_light_green, VIOLET to Res.drawable.back_arrow_light_violet, ROSE to Res.drawable.back_arrow_light_rose, RED to Res.drawable.back_arrow_light_red, WHITE to Res.drawable.back_arrow_white, GOLD to Res.drawable.back_arrow_light_gold),
+            Res.drawable.info to mapOf(GREEN to Res.drawable.info_light_green, VIOLET to Res.drawable.info_light_violet, ROSE to Res.drawable.info_light_rose, RED to Res.drawable.info_light_red, WHITE to Res.drawable.info_white, GOLD to Res.drawable.info_light_gold),
+            Res.drawable.connected_person to mapOf(GREEN to Res.drawable.connected_person_light_green, VIOLET to Res.drawable.connected_person_light_violet, ROSE to Res.drawable.connected_person_light_rose, RED to Res.drawable.connected_person_light_red, WHITE to Res.drawable.connected_person_white, GOLD to Res.drawable.connected_person_light_gold),
+            Res.drawable.ic_about to mapOf(GREEN to Res.drawable.ic_about_light_green, VIOLET to Res.drawable.ic_about_light_violet, ROSE to Res.drawable.ic_about_light_rose, RED to Res.drawable.ic_about_light_red, WHITE to Res.drawable.ic_about_white, GOLD to Res.drawable.ic_about_light_gold),
+            Res.drawable.ic_appearance to mapOf(GREEN to Res.drawable.ic_appearance_light_green, VIOLET to Res.drawable.ic_appearance_light_violet, ROSE to Res.drawable.ic_appearance_light_rose, RED to Res.drawable.ic_appearance_light_red, WHITE to Res.drawable.ic_appearance_white, GOLD to Res.drawable.ic_appearance_light_gold),
+            Res.drawable.ic_check to mapOf(GREEN to Res.drawable.ic_check_light_green, VIOLET to Res.drawable.ic_check_light_violet, ROSE to Res.drawable.ic_check_light_rose, RED to Res.drawable.ic_check_light_red, WHITE to Res.drawable.ic_check_white, GOLD to Res.drawable.ic_check_light_gold),
+            Res.drawable.ic_feedback to mapOf(GREEN to Res.drawable.ic_feedback_light_green, VIOLET to Res.drawable.ic_feedback_light_violet, ROSE to Res.drawable.ic_feedback_light_rose, RED to Res.drawable.ic_feedback_light_red, WHITE to Res.drawable.ic_feedback_white, GOLD to Res.drawable.ic_feedback_light_gold),
+            Res.drawable.ic_language to mapOf(GREEN to Res.drawable.ic_language_light_green, VIOLET to Res.drawable.ic_language_light_violet, ROSE to Res.drawable.ic_language_light_rose, RED to Res.drawable.ic_language_light_red, WHITE to Res.drawable.ic_language_white, GOLD to Res.drawable.ic_language_light_gold),
+            Res.drawable.ic_notification to mapOf(GREEN to Res.drawable.ic_notification_light_green, VIOLET to Res.drawable.ic_notification_light_violet, ROSE to Res.drawable.ic_notification_light_rose, RED to Res.drawable.ic_notification_light_red, WHITE to Res.drawable.ic_notification_white, GOLD to Res.drawable.ic_notification_light_gold),
+            Res.drawable.ic_saved to mapOf(GREEN to Res.drawable.ic_saved_light_green, VIOLET to Res.drawable.ic_saved_light_violet, ROSE to Res.drawable.ic_saved_light_rose, RED to Res.drawable.ic_saved_light_red, WHITE to Res.drawable.ic_saved_white, GOLD to Res.drawable.ic_saved_light_gold),
+            Res.drawable.ic_profile to mapOf(GREEN to Res.drawable.ic_profile_light_green, VIOLET to Res.drawable.ic_profile_light_violet, ROSE to Res.drawable.ic_profile_light_rose, RED to Res.drawable.ic_profile_light_red, WHITE to Res.drawable.ic_profile_white, GOLD to Res.drawable.ic_profile_light_gold),
+            Res.drawable.ic_filter to mapOf(GREEN to Res.drawable.ic_filter_light_green, VIOLET to Res.drawable.ic_filter_light_violet, ROSE to Res.drawable.ic_filter_light_rose, RED to Res.drawable.ic_filter_light_red, WHITE to Res.drawable.ic_filter_white, GOLD to Res.drawable.ic_filter_light_gold),
+            Res.drawable.ic_share to mapOf(GREEN to Res.drawable.ic_share_light_green, VIOLET to Res.drawable.ic_share_light_violet, ROSE to Res.drawable.ic_share_light_rose, RED to Res.drawable.ic_share_light_red, WHITE to Res.drawable.ic_share_white, GOLD to Res.drawable.ic_share_light_gold),
+            Res.drawable.ic_related to mapOf(GREEN to Res.drawable.ic_related_light_green, VIOLET to Res.drawable.ic_related_light_violet, ROSE to Res.drawable.ic_related_light_rose, RED to Res.drawable.ic_related_light_red, WHITE to Res.drawable.ic_related_white, GOLD to Res.drawable.ic_related_light_gold),
+            Res.drawable.ic_source to mapOf(GREEN to Res.drawable.ic_source_light_green, VIOLET to Res.drawable.ic_source_light_violet, ROSE to Res.drawable.ic_source_light_rose, RED to Res.drawable.ic_source_light_red, WHITE to Res.drawable.ic_source_white, GOLD to Res.drawable.ic_source_light_gold),
+            Res.drawable.bible_icon to mapOf(GREEN to Res.drawable.bible_icon_light_green, VIOLET to Res.drawable.bible_icon_light_violet, ROSE to Res.drawable.bible_icon_light_rose, RED to Res.drawable.bible_icon_light_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_light_gold),
+            Res.drawable.apostles_icon to mapOf(GREEN to Res.drawable.apostles_icon_light_green, VIOLET to Res.drawable.apostles_icon_light_violet, ROSE to Res.drawable.apostles_icon_light_rose, RED to Res.drawable.apostles_icon_light_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_light_gold),
+            Res.drawable.biblical_characters_icon to mapOf(GREEN to Res.drawable.biblical_characters_icon_light_green, VIOLET to Res.drawable.biblical_characters_icon_light_violet, ROSE to Res.drawable.biblical_characters_icon_light_rose, RED to Res.drawable.biblical_characters_icon_light_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_light_gold),
+            Res.drawable.catechism_icon to mapOf(GREEN to Res.drawable.catechism_icon_light_green, VIOLET to Res.drawable.catechism_icon_light_violet, ROSE to Res.drawable.catechism_icon_light_rose, RED to Res.drawable.catechism_icon_light_red, WHITE to Res.drawable.catechism_icon_white, GOLD to Res.drawable.catechism_icon_light_gold),
+            Res.drawable.churches_shrines_icon to mapOf(GREEN to Res.drawable.churches_shrines_icon_light_green, VIOLET to Res.drawable.churches_shrines_icon_light_violet, ROSE to Res.drawable.churches_shrines_icon_light_rose, RED to Res.drawable.churches_shrines_icon_light_red, WHITE to Res.drawable.churches_shrines_icon_white, GOLD to Res.drawable.churches_shrines_icon_light_gold),
+            Res.drawable.eucharistic_miracles_icon to mapOf(GREEN to Res.drawable.eucharistic_miracles_icon_light_green, VIOLET to Res.drawable.eucharistic_miracles_icon_light_violet, ROSE to Res.drawable.eucharistic_miracles_icon_light_rose, RED to Res.drawable.eucharistic_miracles_icon_light_red, WHITE to Res.drawable.eucharistic_miracles_icon_white, GOLD to Res.drawable.eucharistic_miracles_icon_light_gold),
+            Res.drawable.holy_mass_icon to mapOf(GREEN to Res.drawable.holy_mass_icon_light_green, VIOLET to Res.drawable.holy_mass_icon_light_violet, ROSE to Res.drawable.holy_mass_icon_light_rose, RED to Res.drawable.holy_mass_icon_light_red, WHITE to Res.drawable.holy_mass_icon_white, GOLD to Res.drawable.holy_mass_icon_light_gold),
+            Res.drawable.holy_see_icon to mapOf(GREEN to Res.drawable.holy_see_icon_light_green, VIOLET to Res.drawable.holy_see_icon_light_violet, ROSE to Res.drawable.holy_see_icon_light_rose, RED to Res.drawable.holy_see_icon_light_red, WHITE to Res.drawable.holy_see_icon_white, GOLD to Res.drawable.holy_see_icon_light_gold),
+            Res.drawable.liturgical_feasts_icon to mapOf(GREEN to Res.drawable.liturgical_feasts_icon_light_green, VIOLET to Res.drawable.liturgical_feasts_icon_light_violet, ROSE to Res.drawable.liturgical_feasts_icon_light_rose, RED to Res.drawable.liturgical_feasts_icon_light_red, WHITE to Res.drawable.liturgical_feasts_icon_white, GOLD to Res.drawable.liturgical_feasts_icon_light_gold),
+            Res.drawable.liturgical_vestments_icon to mapOf(GREEN to Res.drawable.liturgical_vestments_icon_light_green, VIOLET to Res.drawable.liturgical_vestments_icon_light_violet, ROSE to Res.drawable.liturgical_vestments_icon_light_rose, RED to Res.drawable.liturgical_vestments_icon_light_red, WHITE to Res.drawable.liturgical_vestments_icon_white, GOLD to Res.drawable.liturgical_vestments_icon_light_gold),
+            Res.drawable.marian_apparitions_icon to mapOf(GREEN to Res.drawable.marian_apparitions_icon_light_green, VIOLET to Res.drawable.marian_apparitions_icon_light_violet, ROSE to Res.drawable.marian_apparitions_icon_light_rose, RED to Res.drawable.marian_apparitions_icon_light_red, WHITE to Res.drawable.marian_apparitions_icon_white, GOLD to Res.drawable.marian_apparitions_icon_light_gold),
+            Res.drawable.mass_calendar_icon to mapOf(GREEN to Res.drawable.mass_calendar_icon_light_green, VIOLET to Res.drawable.mass_calendar_icon_light_violet, ROSE to Res.drawable.mass_calendar_icon_light_rose, RED to Res.drawable.mass_calendar_icon_light_red, WHITE to Res.drawable.mass_calendar_icon_white, GOLD to Res.drawable.mass_calendar_icon_light_gold),
+            Res.drawable.popes_icon to mapOf(GREEN to Res.drawable.popes_icon_light_green, VIOLET to Res.drawable.popes_icon_light_violet, ROSE to Res.drawable.popes_icon_light_rose, RED to Res.drawable.popes_icon_light_red, WHITE to Res.drawable.popes_icon_white, GOLD to Res.drawable.popes_icon_light_gold),
+            Res.drawable.priesthood_icon to mapOf(GREEN to Res.drawable.priesthood_icon_light_green, VIOLET to Res.drawable.priesthood_icon_light_violet, ROSE to Res.drawable.priesthood_icon_light_rose, RED to Res.drawable.priesthood_icon_light_red, WHITE to Res.drawable.priesthood_icon_white, GOLD to Res.drawable.priesthood_icon_light_gold),
+            Res.drawable.religious_order_icon to mapOf(GREEN to Res.drawable.religious_order_icon_light_green, VIOLET to Res.drawable.religious_order_icon_light_violet, ROSE to Res.drawable.religious_order_icon_light_rose, RED to Res.drawable.religious_order_icon_light_red, WHITE to Res.drawable.religious_order_icon_white, GOLD to Res.drawable.religious_order_icon_light_gold),
+            Res.drawable.sacred_symbols_icon to mapOf(GREEN to Res.drawable.sacred_symbols_icon_light_green, VIOLET to Res.drawable.sacred_symbols_icon_light_violet, ROSE to Res.drawable.sacred_symbols_icon_light_rose, RED to Res.drawable.sacred_symbols_icon_light_red, WHITE to Res.drawable.sacred_symbols_icon_white, GOLD to Res.drawable.sacred_symbols_icon_light_gold),
+            Res.drawable.saints_icon to mapOf(GREEN to Res.drawable.saints_icon_light_green, VIOLET to Res.drawable.saints_icon_light_violet, ROSE to Res.drawable.saints_icon_light_rose, RED to Res.drawable.saints_icon_light_red, WHITE to Res.drawable.saints_icon_white, GOLD to Res.drawable.saints_icon_light_gold),
+            Res.drawable.prayer_category_eucharistic to mapOf(GREEN to Res.drawable.prayer_category_eucharistic_light_green, VIOLET to Res.drawable.prayer_category_eucharistic_light_violet, ROSE to Res.drawable.prayer_category_eucharistic_light_rose, RED to Res.drawable.prayer_category_eucharistic_light_red, WHITE to Res.drawable.prayer_category_eucharistic_white, GOLD to Res.drawable.prayer_category_eucharistic_light_gold),
+            Res.drawable.prayer_category_everyday to mapOf(GREEN to Res.drawable.prayer_category_everyday_light_green, VIOLET to Res.drawable.prayer_category_everyday_light_violet, ROSE to Res.drawable.prayer_category_everyday_light_rose, RED to Res.drawable.prayer_category_everyday_light_red, WHITE to Res.drawable.prayer_category_everyday_white, GOLD to Res.drawable.prayer_category_everyday_light_gold),
+            Res.drawable.prayer_category_favorites to mapOf(GREEN to Res.drawable.prayer_category_favorites_light_green, VIOLET to Res.drawable.prayer_category_favorites_light_violet, ROSE to Res.drawable.prayer_category_favorites_light_rose, RED to Res.drawable.prayer_category_favorites_light_red, WHITE to Res.drawable.prayer_category_favorites_white, GOLD to Res.drawable.prayer_category_favorites_light_gold),
+            Res.drawable.prayer_category_holy_spirit to mapOf(GREEN to Res.drawable.prayer_category_holy_spirit_light_green, VIOLET to Res.drawable.prayer_category_holy_spirit_light_violet, ROSE to Res.drawable.prayer_category_holy_spirit_light_rose, RED to Res.drawable.prayer_category_holy_spirit_light_red, WHITE to Res.drawable.prayer_category_holy_spirit_white, GOLD to Res.drawable.prayer_category_holy_spirit_light_gold),
+            Res.drawable.prayer_category_marian to mapOf(GREEN to Res.drawable.prayer_category_marian_light_green, VIOLET to Res.drawable.prayer_category_marian_light_violet, ROSE to Res.drawable.prayer_category_marian_light_rose, RED to Res.drawable.prayer_category_marian_light_red, WHITE to Res.drawable.prayer_category_marian_white, GOLD to Res.drawable.prayer_category_marian_light_gold),
+            Res.drawable.prayer_category_occasional to mapOf(GREEN to Res.drawable.prayer_category_occasional_light_green, VIOLET to Res.drawable.prayer_category_occasional_light_violet, ROSE to Res.drawable.prayer_category_occasional_light_rose, RED to Res.drawable.prayer_category_occasional_light_red, WHITE to Res.drawable.prayer_category_occasional_white, GOLD to Res.drawable.prayer_category_occasional_light_gold),
+            Res.drawable.prayer_category_penitential to mapOf(GREEN to Res.drawable.prayer_category_penitential_light_green, VIOLET to Res.drawable.prayer_category_penitential_light_violet, ROSE to Res.drawable.prayer_category_penitential_light_rose, RED to Res.drawable.prayer_category_penitential_light_red, WHITE to Res.drawable.prayer_category_penitential_white, GOLD to Res.drawable.prayer_category_penitential_light_gold),
+            Res.drawable.prayer_category_saints to mapOf(GREEN to Res.drawable.prayer_category_saints_light_green, VIOLET to Res.drawable.prayer_category_saints_light_violet, ROSE to Res.drawable.prayer_category_saints_light_rose, RED to Res.drawable.prayer_category_saints_light_red, WHITE to Res.drawable.prayer_category_saints_white, GOLD to Res.drawable.prayer_category_saints_light_gold),
+            Res.drawable.prayer_category_sequences to mapOf(GREEN to Res.drawable.prayer_category_sequences_light_green, VIOLET to Res.drawable.prayer_category_sequences_light_violet, ROSE to Res.drawable.prayer_category_sequences_light_rose, RED to Res.drawable.prayer_category_sequences_light_red, WHITE to Res.drawable.prayer_category_sequences_white, GOLD to Res.drawable.prayer_category_sequences_light_gold),
+        )
+    }
+
+    fun forColor(base: DrawableResource, color: LiturgicalColor, isDark: Boolean = true): DrawableResource =
+        (if (isDark) dark else light)[base]?.get(color) ?: base
 }
 
-/** [painterResource] that follows the day's liturgical colour for the medallion icons. */
+/** [painterResource] that follows the day's liturgical colour and the light/dark theme for the medallion icons. */
 @Composable
 fun themedPainter(resource: DrawableResource): Painter =
-    painterResource(ThemedIcons.forColor(resource, LiturgicalTint.color))
+    painterResource(ThemedIcons.forColor(resource, LiturgicalTint.color, LocalIsDarkTheme.current))

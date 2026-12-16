@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.resources.ic_filter
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import com.ynotlabs.cathopedia.resources.Res
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,7 +36,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -140,7 +142,7 @@ internal fun SaintsGalleryScreen(
                         fontSize = 13.sp, lineHeight = 18.sp)
                 }
                 IconButton(onClick = onFilterClick) {
-                    Icon(Icons.Default.FilterList, s.listFilterAndSortDesc, tint = colors.primary)
+                    Image(themedPainter(Res.drawable.ic_filter), s.listFilterAndSortDesc, modifier = Modifier.size(24.dp))
                 }
             }
             OutlinedTextField(

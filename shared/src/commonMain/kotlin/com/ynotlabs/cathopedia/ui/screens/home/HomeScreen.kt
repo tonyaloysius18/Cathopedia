@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import androidx.compose.material3.MaterialTheme
@@ -42,7 +44,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Icon
@@ -471,8 +472,7 @@ private fun DailyReadingsCard(
                         IconButton(onClick = {
                             openFailed = try { uriHandler.openUri(url); false } catch (_: Exception) { true }
                         }) {
-                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = t["screen.home.full_readings"],
-                                tint = HomeGold, modifier = Modifier.size(19.dp))
+                            Image(themedPainter(Res.drawable.ic_source), contentDescription = t["screen.home.full_readings"], modifier = Modifier.size(24.dp))
                         }
                     }
                 }

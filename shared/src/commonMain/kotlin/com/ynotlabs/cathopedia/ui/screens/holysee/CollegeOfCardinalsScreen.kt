@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.holysee
 
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import com.ynotlabs.cathopedia.resources.Res
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.Image
@@ -22,7 +25,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ButtonDefaults
@@ -390,6 +392,6 @@ private fun LinkButton(label: String, onClick: () -> Unit) {
         colors = ButtonDefaults.outlinedButtonColors(containerColor = CollegeCard, contentColor = CollegeText),
     ) {
         Text(label, fontFamily = FontFamily.Serif, fontSize = 15.sp)
-        Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.padding(start = 8.dp).size(18.dp))
+        Image(themedPainter(Res.drawable.ic_source), null, Modifier.padding(start = 8.dp).size(24.dp))
     }
 }

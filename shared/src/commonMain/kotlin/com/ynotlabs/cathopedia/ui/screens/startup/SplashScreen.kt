@@ -31,12 +31,14 @@ private val CathopediaSplashGreen = Color(0xFF061A13)
 fun SplashScreen(
     isFirstRun: Boolean,
     repository: CathopediaRepository,
+    playIntro: Boolean = true,
     onReady: (Boolean) -> Unit,
 ) {
     // The splash art is dark green in both themes.
     DarkSystemBars()
     var contentReady by remember { mutableStateOf(false) }
-    var videoFinished by remember { mutableStateOf(false) }
+    // Without the intro (a quick return to the app), only the content load is waited for.
+    var videoFinished by remember { mutableStateOf(!playIntro) }
     var navigationTriggered by remember { mutableStateOf(false) }
     val videoUri = Res.getUri("files/startup_cathopedia.mp4")
 
@@ -59,13 +61,15 @@ fun SplashScreen(
             .fillMaxSize()
             .background(CathopediaSplashGreen),
     ) {
-        PlatformStartupVideo(
-            uri = videoUri,
-            modifier = Modifier.fillMaxSize(),
-            onFinished = {
-                videoFinished = true
-            },
-        )
+        if (playIntro) {
+            PlatformStartupVideo(
+                uri = videoUri,
+                modifier = Modifier.fillMaxSize(),
+                onFinished = {
+                    videoFinished = true
+                },
+            )
+        }
     }
 }
 
@@ -81,3 +85,24 @@ expect fun PlatformStartupVideo(
     modifier: Modifier = Modifier,
     onFinished: () -> Unit,
 )
+
+/**
+ * Whether the startup animation should play. It plays on the first run and when the app is opened
+ * after being away for a while; it is skipped when the app comes back soon after being left
+ * (Android recreates the screen after Back, iOS may reclaim a backgrounded app's memory), which
+ * otherwise replays the same animation every time someone glances at another app.
+ */
+object StartupIntro {
+    /** Away for less than this, the app opens straight on Home. */
+    private const val SKIP_IF_AWAY_LESS_THAN_MS = 30 * 60 * 1000L
+
+    /** True once the intro has been seen in this process; survives the UI being recreated. */
+    var shownThisProcess = false
+
+    fun shouldPlay(isFirstRun: Boolean, lastBackgroundedAt: Long?, now: Long): Boolean = when {
+        isFirstRun -> true
+        shownThisProcess -> false
+        lastBackgroundedAt == null -> true
+        else -> now - lastBackgroundedAt >= SKIP_IF_AWAY_LESS_THAN_MS
+    }
+}

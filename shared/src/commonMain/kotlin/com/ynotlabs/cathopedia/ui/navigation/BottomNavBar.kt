@@ -52,6 +52,9 @@ import com.ynotlabs.cathopedia.resources.nav_settings
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
+/** Inset of the icon row inside the pill; the centre notch is placed with the same value. */
+private val BarSidePadding = 12.dp
+
 @Composable
 fun BottomNavBar(
     selected: Tab?,
@@ -101,7 +104,7 @@ fun BottomNavBar(
     }
 
     val animatedIndexFloat = (bias + 1f) / 2f * (count - 1)
-    val sidePaddingPx = with(LocalDensity.current) { 32.dp.toPx() }
+    val sidePaddingPx = with(LocalDensity.current) { BarSidePadding.toPx() }
 
     Box(
         modifier = modifier
@@ -286,7 +289,7 @@ fun BottomNavBar(
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp).height(56.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = BarSidePadding).height(56.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             items.forEachIndexed { index, tab ->
@@ -313,7 +316,9 @@ fun BottomNavBar(
                         if (isRaised) (-20).dp.toPx() else ((-3).dp * selectedness).toPx()
                     }
 
-                    val iconSize = 44.dp
+                    // The four flat icons are a little smaller than the raised Bible coin so
+                    // there is clear space between neighbours, even on a narrow phone.
+                    val iconSize = if (isRaised) 44.dp else 36.dp
 
                     if (!isRaised && selectedness > 0f) {
                         // In-place selection glow for the four flat tabs.

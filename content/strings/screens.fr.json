@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Calendrier romain général",
     "screen.mass.calendar.general_sunday": "Épiphanie, Ascension et Saint-Sacrement le dimanche",
     "screen.mass.calendar.us": "États-Unis",
+    "screen.mass.calendar.hint": "Choisissez le calendrier suivi dans votre pays. Il détermine la célébration et les lectures du jour.",
     "screen.mass.cycle": "Année {sunday} (dimanches) · Année {weekday} (semaine)",
     "screen.mass.weekday_readings": "Lectures du jour de semaine",
     "screen.mass.choose_celebration": "Célébrer plutôt",

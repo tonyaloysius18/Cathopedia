@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.BorderStroke
@@ -25,7 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Email
@@ -584,11 +585,10 @@ private fun LinkRow(
             )
         }
 
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+        Image(
+            painter = themedPainter(Res.drawable.ic_source),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.62f),
-            modifier = Modifier.size(17.dp),
+            modifier = Modifier.size(24.dp),
         )
     }
 }

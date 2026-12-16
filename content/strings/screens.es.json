@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Calendario romano general",
     "screen.mass.calendar.general_sunday": "Epifanía, Ascensión y Corpus Christi en domingo",
     "screen.mass.calendar.us": "Estados Unidos",
+    "screen.mass.calendar.hint": "Elige el calendario que sigue tu país. Determina la celebración y las lecturas del día.",
     "screen.mass.cycle": "Ciclo {sunday} (domingos) · Año {weekday} (feria)",
     "screen.mass.weekday_readings": "Lecturas de la feria",
     "screen.mass.choose_celebration": "Celebrar en su lugar",

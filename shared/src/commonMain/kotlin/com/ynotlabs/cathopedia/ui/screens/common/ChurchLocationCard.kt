@@ -1,5 +1,9 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import com.ynotlabs.cathopedia.resources.Res
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material3.AlertDialog
@@ -43,23 +46,15 @@ import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.maps.ChurchMapLocation
 import com.ynotlabs.cathopedia.maps.openAppleChurchMap
 import com.ynotlabs.cathopedia.maps.supportsAppleChurchMaps
-import com.ynotlabs.cathopedia.ui.theme.ChurchBg
-import com.ynotlabs.cathopedia.ui.theme.ChurchBorder
-import com.ynotlabs.cathopedia.ui.theme.ChurchCard
-import com.ynotlabs.cathopedia.ui.theme.ChurchCream
-import com.ynotlabs.cathopedia.ui.theme.ChurchGold
-import com.ynotlabs.cathopedia.ui.theme.ChurchMuted
-import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 
 @Composable
 internal fun ChurchLocationCard(location: ChurchMapLocation) {
     val t = LocalScreenText.current
     val uriHandler = LocalUriHandler.current
     val colors = MaterialTheme.colorScheme
-    val dark = LocalIsDarkTheme.current
-    val gold = if (dark) ChurchGold else colors.primary
-    val ink = if (dark) ChurchCream else colors.onSurface
-    val muted = if (dark) ChurchMuted else colors.onSurfaceVariant
+    val gold = colors.primary
+    val ink = colors.onSurface
+    val muted = colors.onSurfaceVariant
     var choosingDirections by remember(location) { mutableStateOf<Boolean?>(null) }
     var failed by remember(location) { mutableStateOf(false) }
 
@@ -83,8 +78,8 @@ internal fun ChurchLocationCard(location: ChurchMapLocation) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        color = if (dark) ChurchCard else colors.surfaceContainerHigh,
-        border = BorderStroke(1.dp, if (dark) ChurchBorder.copy(alpha = 0.65f) else colors.outlineVariant),
+        color = colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, colors.outlineVariant),
     ) {
         Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -108,14 +103,14 @@ internal fun ChurchLocationCard(location: ChurchMapLocation) {
                 shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, gold.copy(alpha = 0.7f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = ink),
             ) {
-                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.padding(end = 8.dp).size(18.dp))
+                Image(themedPainter(Res.drawable.ic_source), null, Modifier.padding(end = 8.dp).size(24.dp))
                 Text(t["screen.church.maps.view"], lineHeight = 20.sp, modifier = Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = { request(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = if (dark) ChurchBg else colors.onPrimary),
+                colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = colors.onPrimary),
             ) {
                 Icon(Icons.Default.NearMe, null, Modifier.padding(end = 8.dp).size(18.dp))
                 Text(t["screen.church.maps.directions"], lineHeight = 20.sp, modifier = Modifier.weight(1f))

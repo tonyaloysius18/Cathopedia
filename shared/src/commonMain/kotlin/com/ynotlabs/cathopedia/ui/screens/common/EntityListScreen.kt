@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.resources.ic_filter
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -35,7 +38,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -79,6 +81,7 @@ import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.i18n.ScreenText
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.entityBackArrow
 import com.ynotlabs.cathopedia.model.ContentSummary
 import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.ui.Portraits
@@ -354,10 +357,12 @@ fun EntityListScreen(
     CompositionLocalProvider(
         LocalMarianTheme provides (type == ContentType.APPARITION),
         LocalFeastTheme provides (type == ContentType.FEAST),
-        LocalPopeTheme provides (type == ContentType.POPE),
-        LocalApostleTheme provides (type == ContentType.APOSTLE),
+        // Popes, Apostles and Churches follow the app's main (liturgical) theme; only the
+        // Marian apparitions (blue) and Eucharistic miracles (red) keep a palette of their own.
+        LocalPopeTheme provides false,
+        LocalApostleTheme provides false,
         LocalMiracleTheme provides (type == ContentType.MIRACLE),
-        LocalChurchTheme provides (type == ContentType.CHURCH),
+        LocalChurchTheme provides false,
     ) {
     Box(
         modifier = Modifier
@@ -530,6 +535,7 @@ private fun EntityTopArea(
             CathopediaBackButton(
                 onClick = onBack,
                 contentDescription = s.back,
+                icon = entityBackArrow(),
             )
 
             Spacer(Modifier.width(8.dp))
@@ -570,10 +576,9 @@ private fun EntityTopArea(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = onFilterClick) {
-                    Icon(
-                        imageVector = Icons.Default.FilterList,
+                    Image(
+                        painter = themedPainter(Res.drawable.ic_filter),
                         contentDescription = s.listFilterAndSortDesc,
-                        tint = EntityCream,
                         modifier = Modifier.size(24.dp),
                     )
                 }

@@ -63,6 +63,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.passionBackArrow
+import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.stations.Station
 import com.ynotlabs.cathopedia.stations.StationImages
 import com.ynotlabs.cathopedia.stations.StationsData
@@ -70,14 +72,18 @@ import kotlin.math.abs
 import kotlin.math.min
 import org.jetbrains.compose.resources.painterResource
 
-// The Way of the Cross keeps its own deep-red palette in both themes (the colour of the Passion).
-private val StationsBg = Color(0xFF1A0505)
-private val StationsSurface = Color(0xFF2B0A0A)
-private val StationsSurfaceRaised = Color(0xFF3D0F0F)
-private val StationsGold = Color(0xFFD8B24C)
-private val StationsGoldSoft = Color(0xFFB08D57)
-private val StationsProgressActive = Color(0xFFE07A5F)
-private val StationsCream = Color(0xFFF4ECDD)
+// The Way of the Cross has its own Passion-red palette: deep red in the dark theme, a pale
+// red-tinted parchment with dark red text in the light theme. [StationsScreen] sets [stationsDark]
+// from the app theme before drawing, so every colour below reads the right palette.
+private var stationsDark = true
+private fun pick(dark: Long, light: Long) = Color(if (stationsDark) dark else light)
+private val StationsBg get() = pick(0xFF1A0505, 0xFFFBF2EE)
+private val StationsSurface get() = pick(0xFF2B0A0A, 0xFFF4E4DF)
+private val StationsSurfaceRaised get() = pick(0xFF3D0F0F, 0xFFEBD3CC)
+private val StationsGold get() = pick(0xFFD8B24C, 0xFF8C6A1C)
+private val StationsGoldSoft get() = pick(0xFFB08D57, 0xFF8A5A3C)
+private val StationsProgressActive get() = pick(0xFFE07A5F, 0xFFB23A26)
+private val StationsCream get() = pick(0xFFF4ECDD, 0xFF2E0A0A)
 
 private const val CARD_WIDTH_DP = 220
 private const val CARD_HEIGHT_DP = 330
@@ -96,6 +102,7 @@ fun StationsScreen(
     listState: LazyListState = rememberLazyListState(),
     scrollState: ScrollState = rememberScrollState(),
 ) {
+    stationsDark = LocalIsDarkTheme.current
     val stations = StationsData.stations
     val density = LocalDensity.current
     val cardWidthPx = with(density) { CARD_WIDTH_DP.dp.toPx() }
@@ -190,6 +197,7 @@ private fun StationsHeaderCard(
                 CathopediaBackButton(
                     onClick = onBack,
                     contentDescription = s.back,
+                    icon = passionBackArrow(),
                 )
 
                 Spacer(Modifier.width(10.dp))

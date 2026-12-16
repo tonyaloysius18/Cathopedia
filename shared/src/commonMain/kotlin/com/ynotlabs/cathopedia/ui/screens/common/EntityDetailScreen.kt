@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.resources.ic_share
+import com.ynotlabs.cathopedia.resources.ic_related
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import androidx.compose.foundation.Image
@@ -34,9 +37,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -89,13 +89,13 @@ import com.ynotlabs.cathopedia.ui.singularLabel
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.entityBackArrow
 import com.ynotlabs.cathopedia.resources.connected_basilica
 import com.ynotlabs.cathopedia.resources.connected_person
 import com.ynotlabs.cathopedia.resources.liturgical_calendar
 import com.ynotlabs.cathopedia.resources.papacy_basilica
 import com.ynotlabs.cathopedia.resources.papal_keys
 import com.ynotlabs.cathopedia.resources.regnal_crown
-import com.ynotlabs.cathopedia.resources.source_globe_book
 import com.ynotlabs.cathopedia.ui.theme.ApostleActionBar
 import com.ynotlabs.cathopedia.ui.theme.ApostleBg
 import com.ynotlabs.cathopedia.ui.theme.ApostleBorder
@@ -365,10 +365,12 @@ fun EntityDetailScreen(
     CompositionLocalProvider(
         LocalMarianTheme provides (type == ContentType.APPARITION),
         LocalFeastTheme provides (type == ContentType.FEAST),
-        LocalPopeTheme provides (type == ContentType.POPE),
-        LocalApostleTheme provides (type == ContentType.APOSTLE),
+        // Popes, Apostles and Churches follow the app's main (liturgical) theme; only the
+        // Marian apparitions (blue) and Eucharistic miracles (red) keep a palette of their own.
+        LocalPopeTheme provides false,
+        LocalApostleTheme provides false,
         LocalMiracleTheme provides (type == ContentType.MIRACLE),
-        LocalChurchTheme provides (type == ContentType.CHURCH),
+        LocalChurchTheme provides false,
     ) {
     Box(
         modifier = Modifier
@@ -546,6 +548,7 @@ private fun DetailHero(
             CathopediaBackButton(
                 onClick = onBack,
                 contentDescription = s.back,
+                icon = entityBackArrow(),
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -559,10 +562,9 @@ private fun DetailHero(
                 }
 
                 IconButton(onClick = onShare, modifier = Modifier.size(48.dp)) {
-                    Icon(
-                        imageVector = Icons.Default.Share,
+                    Image(
+                        painter = themedPainter(Res.drawable.ic_share),
                         contentDescription = s.detailShare,
-                        tint = DetailHeroCream,
                         modifier = Modifier.size(24.dp),
                     )
                 }
@@ -700,10 +702,9 @@ private fun DetailActionBar(
             ActionItem(
                 label = s.detailShare,
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.Share,
+                    Image(
+                        painter = themedPainter(Res.drawable.ic_share),
                         contentDescription = null,
-                        tint = DetailCream,
                         modifier = Modifier.size(23.dp),
                     )
                 },
@@ -716,10 +717,9 @@ private fun DetailActionBar(
                 ActionItem(
                     label = s.detailRelated,
                     icon = {
-                        Icon(
-                            imageVector = Icons.Default.Link,
+                        Image(
+                            painter = themedPainter(Res.drawable.ic_related),
                             contentDescription = null,
-                            tint = DetailCream,
                             modifier = Modifier.size(23.dp),
                         )
                     },
@@ -732,10 +732,9 @@ private fun DetailActionBar(
             ActionItem(
                 label = s.detailSourceTitle,
                 icon = {
-                    Icon(
-                        imageVector = Icons.Default.MenuBook,
+                    Image(
+                        painter = themedPainter(Res.drawable.ic_source),
                         contentDescription = null,
-                        tint = DetailCream,
                         modifier = Modifier.size(23.dp),
                     )
                 },
@@ -845,7 +844,7 @@ private fun DetailContent(
                     },
                 ) {
                     Column {
-                        SectionTitle(s.detailConnectedTitle)
+                        SectionTitle(s.detailConnectedTitle, Res.drawable.ic_related)
                         ConnectedChips(
                             items = resolvedRelated,
                             onRelatedSelected = onRelatedSelected,
@@ -1028,11 +1027,10 @@ private fun ExternalTextCard(url: String) {
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Default.Link,
+            Image(
+                painter = themedPainter(Res.drawable.ic_source),
                 contentDescription = null,
-                tint = DetailGold,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(24.dp),
             )
             Spacer(Modifier.width(10.dp))
             Text(
@@ -1067,6 +1065,7 @@ private fun PremiumSectionCard(
 @Composable
 private fun SectionTitle(
     title: String,
+    icon: DrawableResource? = null,
 ) {
     Row(
         modifier = Modifier
@@ -1074,12 +1073,16 @@ private fun SectionTitle(
             .padding(bottom = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .width(18.dp)
-                .height(1.dp)
-                .background(DetailGold),
-        )
+        if (icon != null) {
+            Image(themedPainter(icon), contentDescription = null, modifier = Modifier.size(24.dp))
+        } else {
+            Box(
+                modifier = Modifier
+                    .width(18.dp)
+                    .height(1.dp)
+                    .background(DetailGold),
+            )
+        }
         Spacer(Modifier.width(8.dp))
         Text(
             text = title.uppercase(),
@@ -1393,9 +1396,9 @@ private fun SourceCard(
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    painter = themedPainter(Res.drawable.source_globe_book),
+                    painter = themedPainter(Res.drawable.ic_source),
                     contentDescription = s.detailSourceTitle,
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier.size(28.dp),
                     contentScale = ContentScale.Fit,
                 )
             }
@@ -1446,6 +1449,7 @@ private fun CompactNoPortraitHeader(
             CathopediaBackButton(
                 onClick = onBack,
                 contentDescription = s.back,
+                icon = entityBackArrow(),
             )
 
             var resizedFontSize by remember(name) { mutableStateOf(29.sp) }
@@ -1519,6 +1523,7 @@ private fun PortraitLightbox(
             CathopediaBackButton(
                 onClick = onDismiss,
                 contentDescription = s.closeFullImage,
+                icon = entityBackArrow(),
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .statusBarsPadding()

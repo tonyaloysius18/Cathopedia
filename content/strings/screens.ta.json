@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "பொது உரோமை நாள்காட்டி",
     "screen.mass.calendar.general_sunday": "திருக்காட்சி, விண்ணேற்றம், திருவுடல் விழா ஞாயிறன்று",
     "screen.mass.calendar.us": "அமெரிக்க ஐக்கிய நாடுகள்",
+    "screen.mass.calendar.hint": "உங்கள் நாடு பின்பற்றும் நாள்காட்டியைத் தேர்ந்தெடுங்கள். அன்றைய கொண்டாட்டத்தையும் வாசகங்களையும் அதுவே தீர்மானிக்கிறது.",
     "screen.mass.cycle": "ஞாயிறு ஆண்டு {sunday} · வாரநாள் ஆண்டு {weekday}",
     "screen.mass.weekday_readings": "வாரநாள் வாசகங்கள்",
     "screen.mass.choose_celebration": "அதற்குப் பதிலாக நிறைவேற்று",

@@ -1089,9 +1089,10 @@ private fun ArtworkFadeOverlay(
     )
 
     if (includeBottomFade) {
-        // The card's title and subtitle sit on this fade, so it is a text scrim first: light mode
-        // keeps full alpha (imageFade would thin it to ~27% at mid-height) and starts higher, to
-        // cover titles that wrap to two lines (Tamil, German). Dark mode is unchanged.
+        // The card's title and subtitle sit on this fade, so it is a text scrim. In light mode it
+        // stays in the bottom band (two-line titles included: Tamil, German) so the artwork above
+        // keeps its full colour; the left-hand horizontal fade already backs the text. Dark mode
+        // is unchanged.
         val bottomFade = if (LocalIsDarkTheme.current) {
             Brush.verticalGradient(
                 0f to Color.Transparent,
@@ -1103,10 +1104,10 @@ private fun ArtworkFadeOverlay(
         } else {
             Brush.verticalGradient(
                 0f to Color.Transparent,
-                0.28f to Color.Transparent,
-                0.50f to bg.copy(alpha = 0.72f),
-                0.70f to bg.copy(alpha = 0.92f),
-                1f to bg.copy(alpha = 0.98f),
+                0.52f to Color.Transparent,
+                0.70f to bg.copy(alpha = 0.50f),
+                0.86f to bg.copy(alpha = 0.84f),
+                1f to bg.copy(alpha = 0.94f),
             )
         }
         Box(

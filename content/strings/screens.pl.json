@@ -260,6 +260,7 @@
     "screen.mass.calendar.general": "Ogólny kalendarz rzymski",
     "screen.mass.calendar.general_sunday": "Objawienie, Wniebowstąpienie i Boże Ciało w niedzielę",
     "screen.mass.calendar.us": "Stany Zjednoczone",
+    "screen.mass.calendar.hint": "Wybierz kalendarz obowiązujący w twoim kraju. Od niego zależą obchód i czytania dnia.",
     "screen.mass.cycle": "Rok {sunday} (niedziele) · Rok {weekday} (dni powszednie)",
     "screen.mass.weekday_readings": "Czytania z dnia powszedniego",
     "screen.mass.choose_celebration": "Zamiast tego odpraw",

@@ -1,0 +1,354 @@
+[
+  {
+    "file": "ic_filter.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_violet.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_violet.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_violet.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_violet.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_rose.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_rose.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_rose.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_rose.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_red.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_red.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_red.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_red.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_white.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_white.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_white.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_white.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_gold.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_gold.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_gold.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_gold.webp",
+    "size": [
+      512,
+      512
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_light_green.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_light_green.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_light_green.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_light_green.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_light_violet.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_light_violet.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_light_violet.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_light_violet.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_light_rose.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_light_rose.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_light_rose.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_light_rose.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_light_red.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_light_red.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_light_red.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_light_red.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_filter_light_gold.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_share_light_gold.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_related_light_gold.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  },
+  {
+    "file": "ic_source_light_gold.webp",
+    "size": [
+      384,
+      384
+    ],
+    "alphaPreserved": true
+  }
+]

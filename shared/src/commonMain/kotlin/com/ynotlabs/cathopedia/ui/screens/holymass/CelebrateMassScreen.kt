@@ -45,6 +45,8 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -314,15 +316,36 @@ private fun MassHeader(
                     Image(themedPainter(Res.drawable.mass_calendar_icon), t["screen.mass.calendar"],
                         modifier = Modifier.size(38.dp))
                 }
-                DropdownMenu(expanded = calendarMenu, onDismissRequest = { calendarMenu = false }) {
+                // An opaque card in the theme's surface colour, so the options never blend into
+                // the page (the menu's default container is tinted with the liturgical colour).
+                DropdownMenu(
+                    expanded = calendarMenu,
+                    onDismissRequest = { calendarMenu = false },
+                    shape = RoundedCornerShape(20.dp),
+                    containerColor = colors.surface,
+                    border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.45f)),
+                    modifier = Modifier.widthIn(max = 320.dp),
+                ) {
+                    Text(
+                        t["screen.mass.calendar.hint"],
+                        color = colors.onSurfaceVariant,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
+                    )
                     OrdoProfile.entries.forEach { option ->
+                        val selected = option == profile
                         DropdownMenuItem(
                             text = {
                                 Text(
                                     t["screen.mass.calendar.${option.name.lowercase()}"],
-                                    fontWeight = if (option == profile) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (selected) colors.primary else colors.onSurface,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                                 )
                             },
+                            trailingIcon = if (selected) {
+                                { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.primary) }
+                            } else null,
                             onClick = {
                                 calendarMenu = false
                                 onProfileChange(option)

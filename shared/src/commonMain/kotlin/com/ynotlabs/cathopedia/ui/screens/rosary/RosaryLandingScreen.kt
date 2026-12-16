@@ -86,7 +86,7 @@ import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
-import com.ynotlabs.cathopedia.resources.back_arrow_blue
+import com.ynotlabs.cathopedia.ui.components.marianBackArrow
 
 internal object RosaryStringKeys {
     const val Title = "rosary.title"
@@ -179,7 +179,7 @@ internal fun RosaryLandingScreen(
                     CathopediaBackButton(
                         onClick = onBack,
                         contentDescription = strings[RosaryStringKeys.Back].orEmpty(),
-                        icon = Res.drawable.back_arrow_blue,
+                        icon = marianBackArrow(),
                     )
                 },
             )

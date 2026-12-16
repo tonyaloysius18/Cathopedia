@@ -45,6 +45,8 @@ import com.ynotlabs.cathopedia.ui.theme.ThemeMode
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.label
 import com.ynotlabs.cathopedia.ui.theme.MetallicGold
+import com.ynotlabs.cathopedia.ui.theme.liturgical
+import com.ynotlabs.cathopedia.ui.theme.liturgicalWash
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.back_arrow
@@ -270,17 +272,17 @@ private fun ThemeChoiceCard(
     val shape = RoundedCornerShape(18.dp)
     val isItemLight = mode == ThemeMode.LIGHT
     
-    // The background of the card should be based on its type (Light/Dark/System)
-    // but the border and selection should respect the current theme.
+    // The background of the card shows its mode (light/dark) in the day's liturgical colour,
+    // so it matches what the app actually looks like; the border and selection follow the theme.
     val cardBackground = if (isItemLight) {
-        Brush.verticalGradient(listOf(Color(0xFFFFFBF2), Color(0xFFF1E8D5)))
+        Brush.verticalGradient(listOf(Color(0xFFFFFBF2).liturgicalWash(), Color(0xFFF1E8D5).liturgicalWash()))
     } else {
-        Brush.verticalGradient(listOf(Color(0xFF0D3328), Color(0xFF08251D)))
+        Brush.verticalGradient(listOf(Color(0xFF0D3328).liturgical(), Color(0xFF08251D).liturgical()))
     }
 
     val titleColor = if (isItemLight) Color(0xFF161A18) else Color(0xFFF4ECDD)
     val subtitleColor = if (isItemLight) Color(0xFF333A36) else Color(0xFFF4ECDD).copy(alpha = 0.90f)
-    val idleBorder = if (isItemLight) Color(0xFFD8CDB9) else Color(0xFF315444).copy(alpha = 0.90f)
+    val idleBorder = if (isItemLight) Color(0xFFD8CDB9) else Color(0xFF315444).liturgical().copy(alpha = 0.90f)
 
     Box(
         modifier = modifier
@@ -486,8 +488,8 @@ private fun ThemePreview(
     // System previews whichever theme the device is using right now.
     val isLightPreview = selected == ThemeMode.LIGHT || (selected == ThemeMode.SYSTEM && !LocalIsDarkTheme.current)
 
-    val cardBackground = if (isLightPreview) Color(0xFFF3EBDD) else Color(0xFF082219)
-    val primaryText = if (isLightPreview) Color(0xFF173128) else Color(0xFFF4ECDD)
+    val cardBackground = if (isLightPreview) Color(0xFFF3EBDD).liturgicalWash() else Color(0xFF082219).liturgical()
+    val primaryText = if (isLightPreview) Color(0xFF173128).liturgical() else Color(0xFFF4ECDD)
     val secondaryText = if (isLightPreview) Color(0xFF514C43) else Color(0xFFF2EEE5)
     val cardShape = RoundedCornerShape(22.dp)
 
@@ -499,7 +501,7 @@ private fun ThemePreview(
             .background(cardBackground)
             .border(
                 width = 2.dp,
-                color = if (isLightPreview) Color(0xFF9D8858).copy(alpha = 0.48f) else Color(0xFF2D715D).copy(alpha = 0.78f),
+                color = if (isLightPreview) Color(0xFF9D8858).copy(alpha = 0.48f) else Color(0xFF2D715D).liturgical().copy(alpha = 0.78f),
                 shape = cardShape,
             ),
     ) {
