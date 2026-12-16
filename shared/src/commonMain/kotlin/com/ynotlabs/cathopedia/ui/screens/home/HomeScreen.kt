@@ -133,6 +133,7 @@ fun HomeScreen(
     onReadingSelected: ((ScriptureReference) -> Unit)? = null,
     onOpenMass: (() -> Unit)? = null,
     onOpenHours: (() -> Unit)? = null,
+    onOpenFeastCalendar: (() -> Unit)? = null,
     onOpenNews: () -> Unit = {},
     onOpenNewsItem: (String) -> Unit = {},
     scrollState: ScrollState = rememberScrollState(),
@@ -170,7 +171,7 @@ fun HomeScreen(
         scrollState = scrollState,
         header = {
             Spacer(Modifier.height(12.dp))
-            HomeHero(seasonLabel = season.label(s))
+            HomeHero(seasonLabel = season.label(s), onSeasonClick = onOpenFeastCalendar)
             greetings.forEach { occasion ->
                 Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 14.dp)) {
                     ProfileGreetingCard(occasion, profile, language)
@@ -246,7 +247,7 @@ private fun HomeSections(
 }
 
 @Composable
-private fun HomeHero(seasonLabel: String) {
+private fun HomeHero(seasonLabel: String, onSeasonClick: (() -> Unit)? = null) {
     val s = LocalStrings.current
     val liturgicalAccent = LocalLiturgicalAccent.current
     Box(Modifier.fillMaxWidth()) {
@@ -279,7 +280,9 @@ private fun HomeHero(seasonLabel: String) {
                 Spacer(Modifier.width(10.dp))
                 Surface(shape = RoundedCornerShape(50), color = HomeSurface.copy(alpha = 0.8f),
                     border = BorderStroke(1.dp, liturgicalAccent.copy(alpha = 0.55f)),
-                    modifier = Modifier.widthIn(max = 126.dp)) {
+                    // The season pill opens the Feast Calendar.
+                    modifier = Modifier.widthIn(max = 126.dp).clip(RoundedCornerShape(50))
+                        .then(if (onSeasonClick != null) Modifier.clickable(onClick = onSeasonClick) else Modifier)) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).background(liturgicalAccent, CircleShape))
                         Text(seasonLabel.uppercase(), color = HomeCream, fontSize = 9.sp, lineHeight = 13.sp,

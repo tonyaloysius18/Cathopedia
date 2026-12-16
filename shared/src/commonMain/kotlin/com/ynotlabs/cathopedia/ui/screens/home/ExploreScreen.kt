@@ -60,6 +60,13 @@ import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.liturgical.FeastCalendar
+import com.ynotlabs.cathopedia.liturgical.FeastCalendarEntry
+import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
+import com.ynotlabs.cathopedia.liturgical.OrdoProfile
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.model.ContentCategory
 import com.ynotlabs.cathopedia.model.ContentType
@@ -129,6 +136,7 @@ fun ExploreScreen(
     language: String,
     onCategorySelected: (ContentType) -> Unit,
     onVestmentsSelected: () -> Unit,
+    onFeastCalendarSelected: () -> Unit = {},
     onHubSelected: (HubSummary) -> Unit,
     listState: LazyListState = rememberLazyListState(),
     initialData: ExploreData? = null,
@@ -167,6 +175,18 @@ fun ExploreScreen(
     ) {
         item {
             ExploreHero(query) { query = it }
+        }
+
+        // The Feast Calendar leads Explore: the next great feast, one tap from the top.
+        if (query.isBlank()) {
+            item(key = "feast_calendar") {
+                FeastCalendarCard(
+                    language = language,
+                    profile = OrdoProfile.entries.firstOrNull { it.name == repository.getPreference("ordo_profile") }
+                        ?: OrdoProfile.GENERAL,
+                    onClick = onFeastCalendarSelected,
+                )
+            }
         }
 
         if (hubs.isNotEmpty() && query.isBlank()) {
@@ -569,6 +589,55 @@ private fun EventsSection(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Wide card under the Feasts row: opens the year-by-year Feast Calendar, showing the next feast. */
+@Composable
+private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    val today = remember { LiturgicalCalendar.today() }
+    val next by produceState<FeastCalendarEntry?>(null, language, profile) {
+        value = FeastCalendar.year(today.year, profile, language, includeMemorials = false).firstOrNull { it.date >= today }
+            ?: FeastCalendar.year(today.year + 1, profile, language, includeMemorials = false).firstOrNull()
+    }
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RoundedCornerShape(22.dp),
+        border = BorderStroke(2.dp, CardBorder),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                painter = themedPainter(Res.drawable.liturgical_feasts_icon),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(48.dp),
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    t["screen.feastcal.title"],
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 19.sp,
+                )
+                Text(
+                    next?.let { "${t["screen.feastcal.upcoming"]}: ${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
+                        ?: t["screen.feastcal.explore_subtitle"],
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 2,
+                )
+            }
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
         }
     }
 }

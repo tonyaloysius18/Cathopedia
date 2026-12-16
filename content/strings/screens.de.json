@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "An diesem Tag hast du dein Leben mit den Ordensgelübden Gott geschenkt. Er erhalte dich in der Treue.",
     "screen.profile.years_one": "1 Jahr",
     "screen.profile.years_few": "{n} Jahre",
-    "screen.profile.years_other": "{n} Jahre"
+    "screen.profile.years_other": "{n} Jahre",
+    "screen.feastcal.title": "Festkalender",
+    "screen.feastcal.subtitle": "Die großen Feste des Kirchenjahres",
+    "screen.feastcal.explore_subtitle": "Alle großen Feste, Jahr für Jahr",
+    "screen.feastcal.major": "Hauptfeste",
+    "screen.feastcal.memorials": "Mit Gedenktagen der Heiligen",
+    "screen.feastcal.upcoming": "Kommendes Fest",
+    "screen.feastcal.pick_year": "Jahr wählen",
+    "screen.feastcal.note": "Die Daten folgen dem {calendar}. Örtliche und diözesane Feiern können abweichen.",
+    "screen.feastcal.wd.1": "Mo",
+    "screen.feastcal.wd.2": "Di",
+    "screen.feastcal.wd.3": "Mi",
+    "screen.feastcal.wd.4": "Do",
+    "screen.feastcal.wd.5": "Fr",
+    "screen.feastcal.wd.6": "Sa",
+    "screen.feastcal.wd.7": "So"
   }
 }

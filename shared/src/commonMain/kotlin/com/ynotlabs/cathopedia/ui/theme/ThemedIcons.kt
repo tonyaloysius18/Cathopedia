@@ -341,6 +341,17 @@ import com.ynotlabs.cathopedia.resources.ic_filter_red
 import com.ynotlabs.cathopedia.resources.ic_filter_rose
 import com.ynotlabs.cathopedia.resources.ic_filter_violet
 import com.ynotlabs.cathopedia.resources.ic_filter_white
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_gold
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_gold
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_green
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_red
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_rose
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_violet
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_red
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_rose
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_violet
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_white
 import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.resources.ic_language_gold
 import com.ynotlabs.cathopedia.resources.ic_language_light_gold
@@ -418,6 +429,28 @@ import com.ynotlabs.cathopedia.resources.ic_source_red
 import com.ynotlabs.cathopedia.resources.ic_source_rose
 import com.ynotlabs.cathopedia.resources.ic_source_violet
 import com.ynotlabs.cathopedia.resources.ic_source_white
+import com.ynotlabs.cathopedia.resources.ic_text_larger
+import com.ynotlabs.cathopedia.resources.ic_text_larger_gold
+import com.ynotlabs.cathopedia.resources.ic_text_larger_light_gold
+import com.ynotlabs.cathopedia.resources.ic_text_larger_light_green
+import com.ynotlabs.cathopedia.resources.ic_text_larger_light_red
+import com.ynotlabs.cathopedia.resources.ic_text_larger_light_rose
+import com.ynotlabs.cathopedia.resources.ic_text_larger_light_violet
+import com.ynotlabs.cathopedia.resources.ic_text_larger_red
+import com.ynotlabs.cathopedia.resources.ic_text_larger_rose
+import com.ynotlabs.cathopedia.resources.ic_text_larger_violet
+import com.ynotlabs.cathopedia.resources.ic_text_larger_white
+import com.ynotlabs.cathopedia.resources.ic_text_smaller
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_gold
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_light_gold
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_light_green
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_light_red
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_light_rose
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_light_violet
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_red
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_rose
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_violet
+import com.ynotlabs.cathopedia.resources.ic_text_smaller_white
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.info_gold
 import com.ynotlabs.cathopedia.resources.info_light_gold
@@ -728,6 +761,9 @@ object ThemedIcons {
             Res.drawable.ic_share to mapOf(VIOLET to Res.drawable.ic_share_violet, ROSE to Res.drawable.ic_share_rose, RED to Res.drawable.ic_share_red, WHITE to Res.drawable.ic_share_white, GOLD to Res.drawable.ic_share_gold),
             Res.drawable.ic_related to mapOf(VIOLET to Res.drawable.ic_related_violet, ROSE to Res.drawable.ic_related_rose, RED to Res.drawable.ic_related_red, WHITE to Res.drawable.ic_related_white, GOLD to Res.drawable.ic_related_gold),
             Res.drawable.ic_source to mapOf(VIOLET to Res.drawable.ic_source_violet, ROSE to Res.drawable.ic_source_rose, RED to Res.drawable.ic_source_red, WHITE to Res.drawable.ic_source_white, GOLD to Res.drawable.ic_source_gold),
+            Res.drawable.ic_text_smaller to mapOf(VIOLET to Res.drawable.ic_text_smaller_violet, ROSE to Res.drawable.ic_text_smaller_rose, RED to Res.drawable.ic_text_smaller_red, WHITE to Res.drawable.ic_text_smaller_white, GOLD to Res.drawable.ic_text_smaller_gold),
+            Res.drawable.ic_text_larger to mapOf(VIOLET to Res.drawable.ic_text_larger_violet, ROSE to Res.drawable.ic_text_larger_rose, RED to Res.drawable.ic_text_larger_red, WHITE to Res.drawable.ic_text_larger_white, GOLD to Res.drawable.ic_text_larger_gold),
+            Res.drawable.ic_keep_screen_on to mapOf(VIOLET to Res.drawable.ic_keep_screen_on_violet, ROSE to Res.drawable.ic_keep_screen_on_rose, RED to Res.drawable.ic_keep_screen_on_red, WHITE to Res.drawable.ic_keep_screen_on_white, GOLD to Res.drawable.ic_keep_screen_on_gold),
             Res.drawable.bible_icon to mapOf(VIOLET to Res.drawable.bible_icon_violet, ROSE to Res.drawable.bible_icon_rose, RED to Res.drawable.bible_icon_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_gold),
             Res.drawable.apostles_icon to mapOf(VIOLET to Res.drawable.apostles_icon_violet, ROSE to Res.drawable.apostles_icon_rose, RED to Res.drawable.apostles_icon_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_gold),
             Res.drawable.biblical_characters_icon to mapOf(VIOLET to Res.drawable.biblical_characters_icon_violet, ROSE to Res.drawable.biblical_characters_icon_rose, RED to Res.drawable.biblical_characters_icon_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_gold),
@@ -794,6 +830,9 @@ object ThemedIcons {
             Res.drawable.ic_share to mapOf(GREEN to Res.drawable.ic_share_light_green, VIOLET to Res.drawable.ic_share_light_violet, ROSE to Res.drawable.ic_share_light_rose, RED to Res.drawable.ic_share_light_red, WHITE to Res.drawable.ic_share_white, GOLD to Res.drawable.ic_share_light_gold),
             Res.drawable.ic_related to mapOf(GREEN to Res.drawable.ic_related_light_green, VIOLET to Res.drawable.ic_related_light_violet, ROSE to Res.drawable.ic_related_light_rose, RED to Res.drawable.ic_related_light_red, WHITE to Res.drawable.ic_related_white, GOLD to Res.drawable.ic_related_light_gold),
             Res.drawable.ic_source to mapOf(GREEN to Res.drawable.ic_source_light_green, VIOLET to Res.drawable.ic_source_light_violet, ROSE to Res.drawable.ic_source_light_rose, RED to Res.drawable.ic_source_light_red, WHITE to Res.drawable.ic_source_white, GOLD to Res.drawable.ic_source_light_gold),
+            Res.drawable.ic_text_smaller to mapOf(GREEN to Res.drawable.ic_text_smaller_light_green, VIOLET to Res.drawable.ic_text_smaller_light_violet, ROSE to Res.drawable.ic_text_smaller_light_rose, RED to Res.drawable.ic_text_smaller_light_red, WHITE to Res.drawable.ic_text_smaller_white, GOLD to Res.drawable.ic_text_smaller_light_gold),
+            Res.drawable.ic_text_larger to mapOf(GREEN to Res.drawable.ic_text_larger_light_green, VIOLET to Res.drawable.ic_text_larger_light_violet, ROSE to Res.drawable.ic_text_larger_light_rose, RED to Res.drawable.ic_text_larger_light_red, WHITE to Res.drawable.ic_text_larger_white, GOLD to Res.drawable.ic_text_larger_light_gold),
+            Res.drawable.ic_keep_screen_on to mapOf(GREEN to Res.drawable.ic_keep_screen_on_light_green, VIOLET to Res.drawable.ic_keep_screen_on_light_violet, ROSE to Res.drawable.ic_keep_screen_on_light_rose, RED to Res.drawable.ic_keep_screen_on_light_red, WHITE to Res.drawable.ic_keep_screen_on_white, GOLD to Res.drawable.ic_keep_screen_on_light_gold),
             Res.drawable.bible_icon to mapOf(GREEN to Res.drawable.bible_icon_light_green, VIOLET to Res.drawable.bible_icon_light_violet, ROSE to Res.drawable.bible_icon_light_rose, RED to Res.drawable.bible_icon_light_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_light_gold),
             Res.drawable.apostles_icon to mapOf(GREEN to Res.drawable.apostles_icon_light_green, VIOLET to Res.drawable.apostles_icon_light_violet, ROSE to Res.drawable.apostles_icon_light_rose, RED to Res.drawable.apostles_icon_light_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_light_gold),
             Res.drawable.biblical_characters_icon to mapOf(GREEN to Res.drawable.biblical_characters_icon_light_green, VIOLET to Res.drawable.biblical_characters_icon_light_violet, ROSE to Res.drawable.biblical_characters_icon_light_rose, RED to Res.drawable.biblical_characters_icon_light_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_light_gold),

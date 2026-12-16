@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "In questo giorno hai donato la tua vita a Dio con i voti religiosi. Egli ti mantenga fedele.",
     "screen.profile.years_one": "1 anno",
     "screen.profile.years_few": "{n} anni",
-    "screen.profile.years_other": "{n} anni"
+    "screen.profile.years_other": "{n} anni",
+    "screen.feastcal.title": "Calendario delle feste",
+    "screen.feastcal.subtitle": "Le grandi feste dell'anno liturgico",
+    "screen.feastcal.explore_subtitle": "Tutte le grandi feste, anno per anno",
+    "screen.feastcal.major": "Feste principali",
+    "screen.feastcal.memorials": "Con le memorie dei santi",
+    "screen.feastcal.upcoming": "Prossima festa",
+    "screen.feastcal.pick_year": "Scegli un anno",
+    "screen.feastcal.note": "Le date seguono il {calendar}. Le celebrazioni locali e diocesane possono variare.",
+    "screen.feastcal.wd.1": "lun",
+    "screen.feastcal.wd.2": "mar",
+    "screen.feastcal.wd.3": "mer",
+    "screen.feastcal.wd.4": "gio",
+    "screen.feastcal.wd.5": "ven",
+    "screen.feastcal.wd.6": "sab",
+    "screen.feastcal.wd.7": "dom"
   }
 }

@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "Ce jour-là, vous avez donné votre vie à Dieu par les vœux religieux. Qu’il vous garde fidèle.",
     "screen.profile.years_one": "1 an",
     "screen.profile.years_few": "{n} ans",
-    "screen.profile.years_other": "{n} ans"
+    "screen.profile.years_other": "{n} ans",
+    "screen.feastcal.title": "Calendrier des fêtes",
+    "screen.feastcal.subtitle": "Les grandes fêtes de l'année liturgique",
+    "screen.feastcal.explore_subtitle": "Toutes les grandes fêtes, année par année",
+    "screen.feastcal.major": "Grandes fêtes",
+    "screen.feastcal.memorials": "Avec les mémoires des saints",
+    "screen.feastcal.upcoming": "Fête à venir",
+    "screen.feastcal.pick_year": "Choisir une année",
+    "screen.feastcal.note": "Les dates suivent le {calendar}. Les célébrations locales et diocésaines peuvent varier.",
+    "screen.feastcal.wd.1": "lun.",
+    "screen.feastcal.wd.2": "mar.",
+    "screen.feastcal.wd.3": "mer.",
+    "screen.feastcal.wd.4": "jeu.",
+    "screen.feastcal.wd.5": "ven.",
+    "screen.feastcal.wd.6": "sam.",
+    "screen.feastcal.wd.7": "dim."
   }
 }

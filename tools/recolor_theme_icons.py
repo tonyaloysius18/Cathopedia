@@ -29,6 +29,7 @@ ICONS = (
     + ["back_arrow", "info", "connected_person"]
     + ["ic_about", "ic_appearance", "ic_check", "ic_feedback", "ic_language", "ic_notification", "ic_saved", "ic_profile"]
     + ["ic_filter", "ic_share", "ic_related", "ic_source"]
+    + ["ic_text_smaller", "ic_text_larger", "ic_keep_screen_on"]
     + [
         "bible_icon", "apostles_icon", "biblical_characters_icon", "catechism_icon",
         "churches_shrines_icon", "eucharistic_miracles_icon", "holy_mass_icon", "holy_see_icon",

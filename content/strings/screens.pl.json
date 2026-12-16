@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "Tego dnia oddałeś swoje życie Bogu przez śluby zakonne. Niech zachowa cię w wierności.",
     "screen.profile.years_one": "1 rok",
     "screen.profile.years_few": "{n} lata",
-    "screen.profile.years_other": "{n} lat"
+    "screen.profile.years_other": "{n} lat",
+    "screen.feastcal.title": "Kalendarz świąt",
+    "screen.feastcal.subtitle": "Wielkie święta roku liturgicznego",
+    "screen.feastcal.explore_subtitle": "Wszystkie główne święta, rok po roku",
+    "screen.feastcal.major": "Główne święta",
+    "screen.feastcal.memorials": "Ze wspomnieniami świętych",
+    "screen.feastcal.upcoming": "Nadchodzące święto",
+    "screen.feastcal.pick_year": "Wybierz rok",
+    "screen.feastcal.note": "Daty według: {calendar}. Obchody lokalne i diecezjalne mogą się różnić.",
+    "screen.feastcal.wd.1": "pon.",
+    "screen.feastcal.wd.2": "wt.",
+    "screen.feastcal.wd.3": "śr.",
+    "screen.feastcal.wd.4": "czw.",
+    "screen.feastcal.wd.5": "pt.",
+    "screen.feastcal.wd.6": "sob.",
+    "screen.feastcal.wd.7": "niedz."
   }
 }

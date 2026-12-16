@@ -25,6 +25,7 @@ sealed interface Destination {
     data object CelebrateMass : Destination
     data object LiturgyOfHours : Destination
     data object Vestments : Destination
+    data object FeastCalendar : Destination
     data object Search : Destination
     data object Saved : Destination
     data object Settings : Destination

@@ -94,6 +94,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.EntityListScreen
 import com.ynotlabs.cathopedia.ui.screens.holysee.DocumentIndexScreen
 import com.ynotlabs.cathopedia.ui.screens.home.ExploreData
 import com.ynotlabs.cathopedia.ui.screens.home.ExploreScreen
+import com.ynotlabs.cathopedia.ui.screens.feasts.FeastCalendarScreen
 import com.ynotlabs.cathopedia.ui.screens.home.loadExploreData
 import com.ynotlabs.cathopedia.ui.screens.settings.FeedbackScreen
 import com.ynotlabs.cathopedia.ui.screens.news.NewsDetailScreen
@@ -403,6 +404,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenRosary = { nav.navigate(Destination.RosaryScreen) },
                     onOpenMass = { nav.navigate(Destination.CelebrateMass) },
                     onOpenHours = { nav.navigate(Destination.LiturgyOfHours) },
+                    onOpenFeastCalendar = { nav.navigate(Destination.FeastCalendar) },
                     onOpenNews = { nav.navigate(Destination.News) },
                     onOpenNewsItem = { id -> nav.navigate(Destination.NewsDetail(id)) },
                     scrollState = homeScrollState,
@@ -413,10 +415,17 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     language = language,
                     onCategorySelected = { type -> nav.navigate(Destination.EntityList(type)) },
                     onVestmentsSelected = { nav.navigate(Destination.Vestments) },
+                    onFeastCalendarSelected = { nav.navigate(Destination.FeastCalendar) },
                     onHubSelected = { hub -> nav.navigate(Destination.Hub(hub.id)) },
                     listState = exploreScrollState,
                     initialData = exploreData,
                     onDataLoaded = { exploreData = it },
+                )
+
+                is Destination.FeastCalendar -> FeastCalendarScreen(
+                    language = language,
+                    profile = OrdoProfile.entries.firstOrNull { it.name == repository.getPreference("ordo_profile") } ?: OrdoProfile.GENERAL,
+                    onBack = nav::back,
                 )
 
                 is Destination.Vestments -> VestmentsScreen(

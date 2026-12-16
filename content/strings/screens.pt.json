@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "Neste dia entregou a sua vida a Deus pelos votos religiosos. Que Ele o mantenha fiel.",
     "screen.profile.years_one": "1 ano",
     "screen.profile.years_few": "{n} anos",
-    "screen.profile.years_other": "{n} anos"
+    "screen.profile.years_other": "{n} anos",
+    "screen.feastcal.title": "Calendário das festas",
+    "screen.feastcal.subtitle": "As grandes festas do ano litúrgico",
+    "screen.feastcal.explore_subtitle": "Todas as grandes festas, ano a ano",
+    "screen.feastcal.major": "Festas principais",
+    "screen.feastcal.memorials": "Com as memórias dos santos",
+    "screen.feastcal.upcoming": "Próxima festa",
+    "screen.feastcal.pick_year": "Escolha um ano",
+    "screen.feastcal.note": "As datas seguem o {calendar}. As celebrações locais e diocesanas podem variar.",
+    "screen.feastcal.wd.1": "seg",
+    "screen.feastcal.wd.2": "ter",
+    "screen.feastcal.wd.3": "qua",
+    "screen.feastcal.wd.4": "qui",
+    "screen.feastcal.wd.5": "sex",
+    "screen.feastcal.wd.6": "sáb",
+    "screen.feastcal.wd.7": "dom"
   }
 }

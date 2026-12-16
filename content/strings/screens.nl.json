@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "Op deze dag gaf je je leven aan God in de religieuze geloften. Moge Hij je trouw bewaren.",
     "screen.profile.years_one": "1 jaar",
     "screen.profile.years_few": "{n} jaar",
-    "screen.profile.years_other": "{n} jaar"
+    "screen.profile.years_other": "{n} jaar",
+    "screen.feastcal.title": "Feestkalender",
+    "screen.feastcal.subtitle": "De grote feesten van het kerkelijk jaar",
+    "screen.feastcal.explore_subtitle": "Alle grote feesten, jaar na jaar",
+    "screen.feastcal.major": "Hoogfeesten en feesten",
+    "screen.feastcal.memorials": "Met gedachtenissen van heiligen",
+    "screen.feastcal.upcoming": "Komend feest",
+    "screen.feastcal.pick_year": "Kies een jaar",
+    "screen.feastcal.note": "De data volgen de {calendar}. Plaatselijke en diocesane vieringen kunnen afwijken.",
+    "screen.feastcal.wd.1": "ma",
+    "screen.feastcal.wd.2": "di",
+    "screen.feastcal.wd.3": "wo",
+    "screen.feastcal.wd.4": "do",
+    "screen.feastcal.wd.5": "vr",
+    "screen.feastcal.wd.6": "za",
+    "screen.feastcal.wd.7": "zo"
   }
 }

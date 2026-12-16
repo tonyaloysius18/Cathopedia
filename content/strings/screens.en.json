@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "On this day you gave your life to God in religious vows. May he keep you faithful.",
     "screen.profile.years_one": "1 year",
     "screen.profile.years_few": "{n} years",
-    "screen.profile.years_other": "{n} years"
+    "screen.profile.years_other": "{n} years",
+    "screen.feastcal.title": "Feast Calendar",
+    "screen.feastcal.subtitle": "The great feasts of the Church's year",
+    "screen.feastcal.explore_subtitle": "Every major feast, year by year",
+    "screen.feastcal.major": "Major feasts",
+    "screen.feastcal.memorials": "With saints' memorials",
+    "screen.feastcal.upcoming": "Upcoming feast",
+    "screen.feastcal.pick_year": "Choose a year",
+    "screen.feastcal.note": "Dates follow the {calendar}. Local and diocesan observances may vary.",
+    "screen.feastcal.wd.1": "Mon",
+    "screen.feastcal.wd.2": "Tue",
+    "screen.feastcal.wd.3": "Wed",
+    "screen.feastcal.wd.4": "Thu",
+    "screen.feastcal.wd.5": "Fri",
+    "screen.feastcal.wd.6": "Sat",
+    "screen.feastcal.wd.7": "Sun"
   }
 }

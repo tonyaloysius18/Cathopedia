@@ -106,6 +106,9 @@ import com.ynotlabs.cathopedia.ui.getCategoryIcon
 import com.ynotlabs.cathopedia.ui.CategoryIcon
 import com.ynotlabs.cathopedia.ui.PrayerPortraits
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_text_smaller
+import com.ynotlabs.cathopedia.resources.ic_text_larger
+import com.ynotlabs.cathopedia.resources.ic_keep_screen_on
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.resources.seven_sorrows_01_prophecy
 import com.ynotlabs.cathopedia.resources.seven_sorrows_02_flight
@@ -114,7 +117,6 @@ import com.ynotlabs.cathopedia.resources.seven_sorrows_04_cross
 import com.ynotlabs.cathopedia.resources.seven_sorrows_05_calvary
 import com.ynotlabs.cathopedia.resources.seven_sorrows_06_pieta
 import com.ynotlabs.cathopedia.resources.seven_sorrows_07_burial
-import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.components.KeepScreenOn
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.PrayerBodyText
@@ -237,8 +239,6 @@ fun PrayerDetailScreen(
                             FONT_SCALE_STEPS[newIndex].toString(),
                         )
                     },
-                    keepScreenOn = keepScreenOn,
-                    onKeepScreenOnChange = { keepScreenOn = it },
                     reader = reader,
                     speechEngine = speechEngine,
                     nextPrayer = nextPrayer,
@@ -274,7 +274,14 @@ fun PrayerDetailScreen(
                     contentDescription = s.back,
                 )
 
-                if (current != null) {
+                if (current != null) Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextSizeButton(
+                        icon = Res.drawable.ic_keep_screen_on,
+                        description = s.prayerDetailKeepScreenOn,
+                        active = keepScreenOn,
+                        onClick = { keepScreenOn = !keepScreenOn },
+                    )
+                    Spacer(Modifier.width(6.dp))
                     IconButton(
                         onClick = {
                             scope.launch { isFavorite = repository.togglePrayerFavorite(prayerId) }
@@ -303,8 +310,6 @@ private fun PrayerReadingContent(
     onLanguageChange: (String) -> Unit,
     fontScale: Float,
     onFontScaleChange: (Int) -> Unit,
-    keepScreenOn: Boolean,
-    onKeepScreenOnChange: (Boolean) -> Unit,
     reader: ReadAloudController,
     speechEngine: SpeechEngine,
     nextPrayer: PrayerSummary?,
@@ -345,6 +350,8 @@ private fun PrayerReadingContent(
                 title = detail.title,
                 subtitle = detail.subtitle,
                 category = detail.category,
+                fontScale = fontScale,
+                onFontScaleChange = onFontScaleChange,
             )
         }
 
@@ -368,14 +375,14 @@ private fun PrayerReadingContent(
             }
         }
 
-        // The read-aloud pill floats over the bottom of the list; the list's bottom padding lets
-        // the last card scroll clear of it.
+        // The read-aloud card floats, fixed, at the bottom of the screen; the page scrolls behind
+        // it, and the list's bottom padding lets the last card scroll clear of it.
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
-            contentPadding = PaddingValues(bottom = 120.dp)
+            contentPadding = PaddingValues(bottom = 230.dp)
         ) {
             itemsIndexed(sections) { index, section ->
                 val sectionImage = sevenSorrowsImage(detail.id, index)
@@ -411,39 +418,27 @@ private fun PrayerReadingContent(
 
             item {
                 Box(modifier = Modifier.padding(horizontal = 20.dp)) {
-                    ReadingActionCard(
-                        fontScale = fontScale,
-                        onFontScaleChange = onFontScaleChange,
-                        keepScreenOn = keepScreenOn,
-                        onKeepScreenOnChange = onKeepScreenOnChange,
-                    )
-                }
-
-                Spacer(Modifier.height(18.dp))
-
-                Box(modifier = Modifier.padding(horizontal = 20.dp)) {
                     AboutPrayerCard(
                         detail = detail,
                     )
                 }
 
-                nextPrayer?.let { next ->
-                    Spacer(Modifier.height(18.dp))
-                    Box(modifier = Modifier.padding(horizontal = 20.dp)) {
-                        NextPrayerRow(title = next.title, onClick = { onNextPrayer(next) })
-                    }
-                }
+                Spacer(Modifier.navigationBarsPadding())
+
             }
         }
+
 
         ReadAloudBar(
             reader = reader,
             engine = speechEngine,
             languageName = nativeLanguageName(readingLanguage, LocalStrings.current),
+            nextPrayer = nextPrayer,
+            onNextPrayer = onNextPrayer,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
         )
         }
     }
@@ -454,8 +449,12 @@ private fun SacredPrayerHeader(
     title: String,
     subtitle: String?,
     category: PrayerCategory,
+    fontScale: Float,
+    onFontScaleChange: (Int) -> Unit,
 ) {
+    val s = LocalStrings.current
     val icon = getCategoryIcon(category)
+    val currentIndex = FONT_SCALE_STEPS.indexOf(fontScale).takeIf { it >= 0 } ?: DEFAULT_FONT_SCALE_INDEX
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         when (icon) {
@@ -479,14 +478,30 @@ private fun SacredPrayerHeader(
 
         Spacer(Modifier.height(10.dp))
 
-        Text(
-            text = title,
-            color = PrayerCream,
-            fontFamily = FontFamily.Serif,
-            fontSize = 34.sp,
-            lineHeight = 39.sp,
-            textAlign = TextAlign.Center,
-        )
+        // Smaller and larger text sit either side of the title.
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            TextSizeButton(
+                icon = Res.drawable.ic_text_smaller,
+                description = s.prayerDetailFontSmaller,
+                enabled = currentIndex > 0,
+                onClick = { onFontScaleChange(currentIndex - 1) },
+            )
+            Text(
+                text = title,
+                color = PrayerCream,
+                fontFamily = FontFamily.Serif,
+                fontSize = 34.sp,
+                lineHeight = 39.sp,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+            )
+            TextSizeButton(
+                icon = Res.drawable.ic_text_larger,
+                description = s.prayerDetailFontLarger,
+                enabled = currentIndex < FONT_SCALE_STEPS.lastIndex,
+                onClick = { onFontScaleChange(currentIndex + 1) },
+            )
+        }
 
         subtitle?.takeIf { it.isNotBlank() }?.let {
             Spacer(Modifier.height(8.dp))
@@ -626,111 +641,44 @@ private fun PrayerSectionCard(
     }
 }
 
+/** Themed reading medallion; disabled text controls and the inactive sun are dimmed. */
 @Composable
-private fun ReadingActionCard(
-    fontScale: Float,
-    onFontScaleChange: (Int) -> Unit,
-    keepScreenOn: Boolean,
-    onKeepScreenOnChange: (Boolean) -> Unit,
-) {
-    Card(
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        border = androidx.compose.foundation.BorderStroke(2.dp, CardBorder),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            SacredDivider(modifier = Modifier.padding(horizontal = 32.dp))
-
-            Spacer(Modifier.height(16.dp))
-
-            ReadingActionRow(
-                fontScale = fontScale,
-                onFontScaleChange = onFontScaleChange,
-                keepScreenOn = keepScreenOn,
-                onKeepScreenOnChange = onKeepScreenOnChange,
-            )
-        }
-    }
-}
-
-@Composable
-private fun ReadingActionRow(
-    fontScale: Float,
-    onFontScaleChange: (Int) -> Unit,
-    keepScreenOn: Boolean,
-    onKeepScreenOnChange: (Boolean) -> Unit,
-) {
-    val s = LocalStrings.current
-    val currentIndex = FONT_SCALE_STEPS.indexOf(fontScale).takeIf { it >= 0 } ?: DEFAULT_FONT_SCALE_INDEX
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.Top,
-    ) {
-        RoundAction(
-            label = s.prayerDetailFontSmaller,
-            icon = { Text("A−", color = PrayerCream, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) },
-            onClick = { if (currentIndex > 0) onFontScaleChange(currentIndex - 1) },
-        )
-        RoundAction(
-            label = s.prayerDetailFontLarger,
-            icon = { Text("A+", color = PrayerCream, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) },
-            onClick = { if (currentIndex < FONT_SCALE_STEPS.lastIndex) onFontScaleChange(currentIndex + 1) },
-        )
-        RoundAction(
-            label = s.prayerDetailKeepScreenOn,
-            active = keepScreenOn,
-            icon = { Text("☀", color = if (keepScreenOn) PrayerGold else PrayerCream, fontSize = 20.sp) },
-            onClick = { onKeepScreenOnChange(!keepScreenOn) },
-        )
-    }
-}
-
-@Composable
-private fun RoundAction(
-    label: String,
-    active: Boolean = false,
-    icon: @Composable () -> Unit,
+private fun TextSizeButton(
+    icon: DrawableResource,
+    description: String,
+    enabled: Boolean = true,
+    active: Boolean = true,
     onClick: () -> Unit,
 ) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.width(88.dp),
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
     ) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(Color.Transparent)
-                .border(2.dp, if (active) PrayerGold else PrayerGold.copy(alpha = 0.75f), CircleShape)
-                .clickable(onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            icon()
-        }
-        Spacer(Modifier.height(7.dp))
-        Text(
-            text = label,
-            color = if (active) PrayerGold else PrayerMuted,
-            style = MaterialTheme.typography.labelSmall,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
+        Image(
+            painter = themedPainter(icon),
+            contentDescription = null,
+            modifier = Modifier.size(40.dp),
+            alpha = if (enabled && active) 1f else 0.4f,
         )
     }
 }
 
 /**
- * The read-aloud player docked under the prayer: previous / play-pause / next and
- * the reading speed, in the language of the selected chip. Built for screen-reader
- * users too: every control has a spoken label and a 48dp target.
+ * The read-aloud card floating at the bottom of the prayer, see-through so the page shows behind it: the seek bar, previous / play-pause / next and the reading
+ * speed, in the language of the selected chip, then the next prayer. Built for
+ * screen-reader users too: every control has a spoken label and a 48dp target.
  */
 @Composable
 private fun ReadAloudBar(
     reader: ReadAloudController,
     engine: SpeechEngine,
     languageName: String,
+    nextPrayer: PrayerSummary?,
+    onNextPrayer: (PrayerSummary) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = LocalStrings.current
@@ -739,108 +687,126 @@ private fun ReadAloudBar(
     val pack = PrayerAudioPacks.states[reader.language]
     val hasVoice = pack == PackState.Ready || engine.hasVoice(reader.language)
     val downloading = pack as? PackState.Downloading
-    // See-through: the prayer's painting and text stay visible behind the controls.
-    val glass = PrayerBg.copy(alpha = 0.8f)
-    val rim = androidx.compose.foundation.BorderStroke(1.5.dp, PrayerGold.copy(alpha = 0.7f))
 
-    if (!hasVoice) {
-        Surface(shape = RoundedCornerShape(24.dp), color = glass, border = rim, modifier = modifier.fillMaxWidth()) {
-            Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
-                Text(
-                    text = s.readAloudNoVoice.replace("{language}", languageName),
-                    color = PrayerCream,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                if (engine.canInstallVoices) {
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = PrayerBg.copy(alpha = 0.82f),
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, PrayerGold.copy(alpha = 0.6f)),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(top = 6.dp, bottom = 4.dp)) {
+            if (!hasVoice) {
+                Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
                     Text(
-                        text = s.readAloudInstallVoice,
-                        color = PrayerGold,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable(role = Role.Button) { engine.openVoiceInstall() }
-                            .padding(vertical = 8.dp),
+                        text = s.readAloudNoVoice.replace("{language}", languageName),
+                        color = PrayerCream,
+                        style = MaterialTheme.typography.bodyMedium,
                     )
-                } else {
-                    Spacer(Modifier.height(4.dp))
-                    Text(s.readAloudIosVoiceHint, color = PrayerMuted, style = MaterialTheme.typography.bodySmall)
+                    if (engine.canInstallVoices) {
+                        Text(
+                            text = s.readAloudInstallVoice,
+                            color = PrayerGold,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button) { engine.openVoiceInstall() }
+                                .padding(vertical = 8.dp),
+                        )
+                    } else {
+                        Spacer(Modifier.height(4.dp))
+                        Text(s.readAloudIosVoiceHint, color = PrayerMuted, style = MaterialTheme.typography.bodySmall)
+                    }
                 }
-            }
-        }
-        return
-    }
+            } else {
+                PrayerSeekBar(reader, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+                Row(
+                    modifier = Modifier.padding(start = 20.dp, end = 10.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = s.readAloudListen.uppercase(),
+                            color = PrayerGold,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.sp,
+                        )
+                        Text(
+                            text = when {
+                                downloading != null ->
+                                    s.readAloudDownloading.replace("{percent}", (downloading.progress * 100).toInt().toString())
+                                pack == PackState.Failed && !reader.hasStarted -> s.readAloudDownloadFailed
+                                else -> languageName
+                            },
+                            color = PrayerCream,
+                            style = MaterialTheme.typography.bodySmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
 
-    val status = when {
-        downloading != null ->
-            s.readAloudDownloading.replace("{percent}", (downloading.progress * 100).toInt().toString())
-        pack == PackState.Failed && !reader.hasStarted -> s.readAloudDownloadFailed
-        else -> null
-    }
-    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        status?.let {
-            Text(
-                it,
-                color = PrayerCream,
-                style = MaterialTheme.typography.bodySmall,
-                maxLines = 1,
-                modifier = Modifier
-                    .padding(bottom = 6.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(glass)
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
-            )
-        }
-        Surface(shape = RoundedCornerShape(50), color = glass, border = rim, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(CircleShape)
-                        .background(PrayerGold)
-                        .clickable(role = Role.Button) {
-                            when {
-                                reader.isPlaying -> reader.pause()
-                                downloading != null -> Unit
-                                else -> scope.launch {
-                                    // The first play in a language fetches its recorded voice; if that
-                                    // fails (offline), the device voice reads instead.
-                                    if (PrayerAudioPacks.needsDownload(reader.language)) {
-                                        PrayerAudioPacks.ensure(reader.language)
+                    BarIconButton(Icons.Filled.SkipPrevious, s.readAloudPrevious, enabled = reader.hasStarted) { reader.previous() }
+
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 4.dp)
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(PrayerGold)
+                            .clickable(role = Role.Button) {
+                                when {
+                                    reader.isPlaying -> reader.pause()
+                                    downloading != null -> Unit
+                                    else -> scope.launch {
+                                        // The first play in a language fetches its recorded voice; if that
+                                        // fails (offline), the device voice reads instead.
+                                        if (PrayerAudioPacks.needsDownload(reader.language)) {
+                                            PrayerAudioPacks.ensure(reader.language)
+                                        }
+                                        reader.play()
                                     }
-                                    reader.play()
                                 }
                             }
+                            .semantics { contentDescription = if (reader.isPlaying) s.readAloudPause else s.readAloudPlay },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (reader.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                            contentDescription = null,
+                            tint = PrayerBg,
+                            modifier = Modifier.size(32.dp),
+                        )
+                    }
+
+                    BarIconButton(Icons.Filled.SkipNext, s.readAloudNext, enabled = reader.hasStarted) { reader.next() }
+
+                    // Balances the language label so the three buttons sit in the middle.
+                    Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                        val speed = ReadAloudController.speedLabel(reader.speedIndex)
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable(role = Role.Button) { reader.cycleSpeed() }
+                                .semantics { contentDescription = "${s.readAloudSpeed}: $speed" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(speed, color = PrayerCream, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                         }
-                        .semantics { contentDescription = if (reader.isPlaying) s.readAloudPause else s.readAloudPlay },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = if (reader.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = null,
-                        tint = PrayerBg,
-                        modifier = Modifier.size(28.dp),
-                    )
+                    }
                 }
+            }
 
-                PrayerSeekBar(reader, modifier = Modifier.weight(1f).padding(horizontal = 4.dp))
-
-                BarIconButton(Icons.Filled.SkipNext, s.readAloudNext, enabled = reader.hasStarted) { reader.next() }
-
-                val speed = ReadAloudController.speedLabel(reader.speedIndex)
+            nextPrayer?.let { next ->
                 Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .clickable(role = Role.Button) { reader.cycleSpeed() }
-                        .semantics { contentDescription = "${s.readAloudSpeed}: $speed" },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(speed, color = PrayerCream, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
-                }
+                    Modifier
+                        .padding(horizontal = 20.dp)
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(PrayerGold.copy(alpha = 0.3f)),
+                )
+                NextPrayerRow(title = next.title, onClick = { onNextPrayer(next) })
             }
         }
     }
@@ -973,16 +939,13 @@ private fun rememberGlidingProgress(reader: ReadAloudController): Float {
 @Composable
 private fun NextPrayerRow(title: String, onClick: () -> Unit) {
     val s = LocalStrings.current
-    // The last card on the page, styled like the cards above it.
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .border(2.dp, CardBorder, RoundedCornerShape(24.dp))
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { contentDescription = "${s.readAloudNextPrayer}: $title" }
             .heightIn(min = 48.dp)
-            .padding(start = 20.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
+            .padding(start = 20.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

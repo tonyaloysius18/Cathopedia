@@ -409,6 +409,21 @@
     "screen.profile.message.profession": "இந்நாளில் துறவற வார்த்தைப்பாட்டின் வழியாக உங்கள் வாழ்வை இறைவனுக்குக் கையளித்தீர்கள். அவர் உங்களைப் பிரமாணிக்கமாகக் காப்பாராக.",
     "screen.profile.years_one": "1 ஆண்டு",
     "screen.profile.years_few": "{n} ஆண்டுகள்",
-    "screen.profile.years_other": "{n} ஆண்டுகள்"
+    "screen.profile.years_other": "{n} ஆண்டுகள்",
+    "screen.feastcal.title": "திருவிழா நாள்காட்டி",
+    "screen.feastcal.subtitle": "திருவழிபாட்டு ஆண்டின் பெருவிழாக்கள்",
+    "screen.feastcal.explore_subtitle": "ஒவ்வோர் ஆண்டுக்குமான முக்கியத் திருவிழாக்கள்",
+    "screen.feastcal.major": "முக்கியத் திருவிழாக்கள்",
+    "screen.feastcal.memorials": "புனிதர்களின் நினைவுகளுடன்",
+    "screen.feastcal.upcoming": "வரவிருக்கும் திருநாள்",
+    "screen.feastcal.pick_year": "ஆண்டைத் தேர்ந்தெடுக்கவும்",
+    "screen.feastcal.note": "தேதிகள் {calendar} படி அமைந்துள்ளன. உள்ளூர், மறைமாவட்டக் கொண்டாட்டங்கள் மாறுபடலாம்.",
+    "screen.feastcal.wd.1": "திங்",
+    "screen.feastcal.wd.2": "செவ்",
+    "screen.feastcal.wd.3": "புத",
+    "screen.feastcal.wd.4": "வியா",
+    "screen.feastcal.wd.5": "வெள்",
+    "screen.feastcal.wd.6": "சனி",
+    "screen.feastcal.wd.7": "ஞாயி"
   }
 }
