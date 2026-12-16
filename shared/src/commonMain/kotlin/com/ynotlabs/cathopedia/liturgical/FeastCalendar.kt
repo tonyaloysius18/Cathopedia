@@ -116,6 +116,8 @@ object FeastCalendar {
         includeMemorials: Boolean,
     ): List<FeastCalendarEntry> {
         if (year !in years) return emptyList()
+        val cacheKey = "$year|$profile|$language|$includeMemorials"
+        cache[cacheKey]?.let { return it }
         val entries = mutableListOf<FeastCalendarEntry>()
         var date = LocalDate(year, 1, 1)
         while (date.year == year) {
@@ -140,5 +142,9 @@ object FeastCalendar {
         }
         // Highest rank first within a day (e.g. Holy Thursday before a displaced memorial).
         return entries.sortedWith(compareBy<FeastCalendarEntry> { it.date }.thenByDescending { it.rank.ordinal })
+            .also { cache[cacheKey] = it }
     }
+
+    // A year is ~50–250 rows; keeping the ones already built makes flipping back and forth instant.
+    private val cache = mutableMapOf<String, List<FeastCalendarEntry>>()
 }
