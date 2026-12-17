@@ -79,6 +79,8 @@ import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.model.DocumentKinds
 import com.ynotlabs.cathopedia.model.RelatedItem
 import com.ynotlabs.cathopedia.maps.ChurchMapLocation
+import com.ynotlabs.cathopedia.share.ShareCard
+import com.ynotlabs.cathopedia.share.ShareCardDialog
 import com.ynotlabs.cathopedia.ui.GalleryImage
 import com.ynotlabs.cathopedia.ui.MiracleGalleries
 import com.ynotlabs.cathopedia.ui.Portraits
@@ -213,6 +215,7 @@ fun EntityDetailScreen(
     var resolvedRelated by remember(type, id) { mutableStateOf<List<ResolvedRelated>>(emptyList()) }
     var bookmarked by remember(type, id) { mutableStateOf(false) }
     var lightboxOpen by remember(type, id) { mutableStateOf(false) }
+    var shareOpen by remember(type, id) { mutableStateOf(false) }
 
     val scrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -410,10 +413,7 @@ fun EntityDetailScreen(
                                 )
                             }
                         },
-                        onShare = {
-                            // Keep the action visually available. Wire this to your
-                            // platform share helper if/when one is added to the project.
-                        },
+                        onShare = { shareOpen = true },
                         onImageClick = {
                             if (fullPortrait != null) lightboxOpen = true
                         },
@@ -459,6 +459,21 @@ fun EntityDetailScreen(
                     onSourcePositioned = { sourceY = it },
                 )
             }
+        }
+
+        val shareImage = fullPortrait ?: portrait
+        if (shareOpen && current != null && shareImage != null) {
+            ShareCardDialog(
+                card = ShareCard.Page(
+                    kind = type.singularLabel(s),
+                    name = current.name,
+                    detail = current.fact("Feast day")?.let { "${s.detailFactFeastDay} · $it" },
+                    summary = current.summary,
+                    image = shareImage,
+                ),
+                language = language,
+                onDismiss = { shareOpen = false },
+            )
         }
 
         if (lightboxOpen && fullPortrait != null) {

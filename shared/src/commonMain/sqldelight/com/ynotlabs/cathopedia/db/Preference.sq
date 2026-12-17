@@ -11,3 +11,7 @@ INSERT OR REPLACE INTO AppPreference(key, value) VALUES (?, ?);
 
 getPreference:
 SELECT value FROM AppPreference WHERE key = :key;
+
+-- The reader's own settings and progress, for a backup.
+selectAllPreferences:
+SELECT * FROM AppPreference;

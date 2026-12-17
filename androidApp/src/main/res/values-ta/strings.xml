@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">இன்று</string>
+    <string name="widget_description">இன்றைய விழா, புனிதர்கள், நற்செய்தி</string>
+    <string name="widget_open_app">இன்றைய நாளைக் காண Cathopedia-வைத் திறக்கவும்</string>
+</resources>

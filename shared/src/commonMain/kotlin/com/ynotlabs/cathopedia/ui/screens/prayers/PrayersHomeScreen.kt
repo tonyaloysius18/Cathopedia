@@ -78,7 +78,9 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.i18n.LocalStrings
+import androidx.compose.ui.semantics.Role
 import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.model.PrayerCategory
 import com.ynotlabs.cathopedia.model.PrayerSummary
@@ -146,6 +148,7 @@ fun PrayersHomeScreen(
     onOpenPrayer: (slug: String) -> Unit,
     onOpenRosary: () -> Unit,
     onOpenStations: () -> Unit,
+    onOpenConfession: () -> Unit,
     quickSection: PrayerQuickSection,
     onQuickSectionChange: (PrayerQuickSection) -> Unit,
     quickSectionState: LazyListState,
@@ -219,6 +222,7 @@ fun PrayersHomeScreen(
                 onSelect = ::openPrayer,
                 onOpenRosary = onOpenRosary,
                 onOpenStations = onOpenStations,
+                onOpenConfession = onOpenConfession,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
@@ -326,6 +330,7 @@ private fun PrayerHomeBody(
     onSelect: (PrayerSummary) -> Unit,
     onOpenRosary: () -> Unit,
     onOpenStations: () -> Unit,
+    onOpenConfession: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = LocalStrings.current
@@ -351,6 +356,10 @@ private fun PrayerHomeBody(
             Spacer(Modifier.height(12.dp))
 
             WayOfTheCrossCard(onClick = onOpenStations)
+
+            Spacer(Modifier.height(12.dp))
+
+            GuidedConfessionCard(onClick = onOpenConfession)
 
             Spacer(Modifier.height(18.dp))
         }
@@ -595,6 +604,41 @@ private fun WayOfTheCrossCard(onClick: () -> Unit) {
                 fontSize = 13.sp,
             )
         }
+    }
+}
+
+@Composable
+private fun GuidedConfessionCard(onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(PrayerSurface)
+            .border(width = 2.dp, color = CardBorder, shape = shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(
+            painter = themedPainter(Res.drawable.prayer_category_penitential),
+            contentDescription = null,
+            modifier = Modifier.size(46.dp),
+        )
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = t["screen.confess.title"],
+                color = PrayerCream,
+                fontFamily = FontFamily.Serif,
+                fontSize = 19.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(text = t["screen.confess.card"], color = PrayerMuted, fontSize = 13.sp, lineHeight = 18.sp)
+        }
+        Icon(Icons.Filled.ArrowForward, contentDescription = null, tint = PrayerGold, modifier = Modifier.size(19.dp))
     }
 }
 

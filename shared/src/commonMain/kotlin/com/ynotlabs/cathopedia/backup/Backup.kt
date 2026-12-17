@@ -1,0 +1,110 @@
+package com.ynotlabs.cathopedia.backup
+
+import com.ynotlabs.cathopedia.db.CathopediaDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import kotlin.time.Clock
+
+@Serializable
+private data class BackupFile(
+    val app: String = "",
+    val format: Int = 0,
+    val savedAt: Long = 0,
+    val preferences: Map<String, String> = emptyMap(),
+    val bookmarks: List<BackupBookmark> = emptyList(),
+    val favouritePrayers: List<String> = emptyList(),
+    val rosaries: List<BackupRosary> = emptyList(),
+)
+
+@Serializable
+private data class BackupBookmark(
+    val type: String, val id: String, val name: String, val summary: String, val note: String? = null, val createdAt: Long,
+)
+
+@Serializable
+private data class BackupRosary(
+    val id: String, val mysterySet: String, val startedAt: Long, val completedAt: Long,
+    val step: Long, val decades: Long, val seconds: Long,
+)
+
+/**
+ * Writes what the reader has put into the app to a file they keep, and reads it back on another
+ * phone. Content, downloads and the phone's own state (permissions, caches) stay out of it. An
+ * examination of conscience is never stored, so it can never be in here.
+ */
+class Backup(private val database: CathopediaDatabase) {
+    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+    suspend fun export(now: Long = Clock.System.now().toEpochMilliseconds()): String = withContext(Dispatchers.Default) {
+        json.encodeToString(
+            BackupFile(
+                app = APP,
+                format = FORMAT,
+                savedAt = now,
+                preferences = database.preferenceQueries.selectAllPreferences().executeAsList()
+                    .filter { isPersonal(it.key) }.associate { it.key to it.value_ },
+                bookmarks = database.bookmarkQueries.selectAllBookmarks().executeAsList()
+                    .map { BackupBookmark(it.entityType, it.entityId, it.name, it.summary, it.note, it.createdAt) },
+                favouritePrayers = database.prayerUserStateQueries.selectFavoritePrayerIds().executeAsList(),
+                rosaries = database.rosarySessionQueries.selectCompletedSessions().executeAsList().map {
+                    BackupRosary(
+                        it.id, it.mystery_set, it.started_at, it.completed_at ?: it.started_at,
+                        it.current_step_index, it.decades_completed, it.duration_seconds,
+                    )
+                },
+            ),
+        )
+    }
+
+    /** Adds [text]'s contents to this phone. False, with nothing changed, if it is not a backup. */
+    suspend fun restore(text: String): Boolean = withContext(Dispatchers.Default) {
+        val file = runCatching { json.decodeFromString<BackupFile>(text) }.getOrNull()
+        if (file == null || file.app != APP || file.format !in 1..FORMAT) return@withContext false
+        runCatching {
+            database.transaction {
+                file.preferences.filterKeys(::isPersonal).forEach { (key, value) ->
+                    val here = database.preferenceQueries.getPreference(key).executeAsOneOrNull()
+                    database.preferenceQueries.setPreference(key, merged(key, here, value))
+                }
+                file.bookmarks.forEach {
+                    if (database.bookmarkQueries.selectBookmark(it.type, it.id).executeAsOneOrNull() == null) {
+                        database.bookmarkQueries.insertBookmark(it.type, it.id, it.name, it.summary, it.note, it.createdAt)
+                    }
+                }
+                // A prayer the app no longer has simply matches no row.
+                file.favouritePrayers.forEach { database.prayerUserStateQueries.setPrayerFavorite(1L, it) }
+                file.rosaries.forEach {
+                    database.rosarySessionQueries.restoreSession(
+                        it.id, it.mysterySet, it.startedAt, it.completedAt, it.step, it.decades, it.seconds,
+                    )
+                }
+            }
+        }.isSuccess
+    }
+
+    private companion object {
+        const val APP = "cathopedia"
+        const val FORMAT = 1
+
+        val KEYS = setOf(
+            "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "ordo_profile",
+            "mass_text_scale", "mass_view", "user_profile",
+        )
+        val PREFIXES = listOf("bible_", "quiz_best_")
+
+        fun isPersonal(key: String) = key in KEYS || PREFIXES.any(key::startsWith)
+
+        /** Lists and progress are joined with what is here; everything else takes the file's value. */
+        fun merged(key: String, here: String?, file: String): String = when {
+            here.isNullOrEmpty() -> file
+            key == "bible_bookmarks" || key == "bible_read" ->
+                (here.split('\n') + file.split('\n')).filter(String::isNotBlank).distinct().joinToString("\n")
+            key.startsWith("bible_plan_") -> (here.split(',') + file.split(',')).filter(String::isNotBlank).distinct().joinToString(",")
+            key.startsWith("quiz_best_") -> maxOf(here.toIntOrNull() ?: 0, file.toIntOrNull() ?: 0).toString()
+            else -> file
+        }
+    }
+}

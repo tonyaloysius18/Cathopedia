@@ -85,3 +85,12 @@ selectCompletedHistory:
 SELECT completed_at, mystery_set FROM rosary_session
 WHERE completed_at IS NOT NULL
 ORDER BY completed_at DESC;
+
+-- Finished Rosaries, for a backup.
+selectCompletedSessions:
+SELECT * FROM rosary_session WHERE completed_at IS NOT NULL;
+
+-- Puts a finished Rosary back from a backup; one already in the journal is left alone.
+restoreSession:
+INSERT OR IGNORE INTO rosary_session(id, mystery_set, started_at, completed_at, current_step_index, decades_completed, duration_seconds)
+VALUES (?, ?, ?, ?, ?, ?, ?);

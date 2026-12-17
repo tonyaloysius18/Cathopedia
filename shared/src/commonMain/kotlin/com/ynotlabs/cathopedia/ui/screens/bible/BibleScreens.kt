@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Event
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -98,6 +99,8 @@ import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.bible.Bible
 import com.ynotlabs.cathopedia.bible.BibleBook
 import com.ynotlabs.cathopedia.bible.BibleIndex
+import com.ynotlabs.cathopedia.bible.BiblePlanStore
+import com.ynotlabs.cathopedia.bible.BiblePlans
 import com.ynotlabs.cathopedia.bible.BibleRef
 import com.ynotlabs.cathopedia.bible.BibleSearchHit
 import com.ynotlabs.cathopedia.bible.BibleStore
@@ -160,6 +163,9 @@ fun BibleHomeScreen(
     onBack: (() -> Unit)?,
     onOpenChapter: (BibleRef) -> Unit,
     onOpenBookmarks: () -> Unit,
+    onOpenPlans: () -> Unit,
+    /** Names the books of today's reading; the Bible text itself is English. */
+    language: String,
 ) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
@@ -172,6 +178,7 @@ fun BibleHomeScreen(
     var lastRead by remember { mutableStateOf<BibleRef?>(null) }
     var resumeLine by remember { mutableStateOf("") }
     var bookmarkCount by remember { mutableIntStateOf(0) }
+    var todaysReading by remember { mutableStateOf<String?>(null) }
     var read by remember { mutableStateOf<Map<String, Set<Int>>>(emptyMap()) }
     var sheetBook by rememberSaveable { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
@@ -184,6 +191,11 @@ fun BibleHomeScreen(
         lastRead = last
         bookmarkCount = store.bookmarks().size
         read = store.allRead()
+        val plans = BiblePlanStore(repository)
+        todaysReading = plans.active().firstOrNull()?.let { plan ->
+            val all = Bible.index().books
+            plans.nextDay(plan)?.let { BiblePlans.passage(BiblePlans.schedule(plan, all)[it], all, language) }
+        }
         // Open on the testament the reader was last in, unless they have already chosen one here.
         if (testament == null) testament = last?.let { Bible.book(it.book)?.testament } ?: "ot"
         resumeLine = last?.let { Bible.chapter(it.book, it.chapter).firstOrNull()?.text }.orEmpty()
@@ -274,6 +286,7 @@ fun BibleHomeScreen(
                 ContinueCard(book, ref.chapter, resumeLine) { onOpenChapter(BibleRef(ref.book, ref.chapter)) }
             }
         }
+        row("plans") { ReadingPlansRow(todaysReading, onOpenPlans) }
         if (bookmarkCount > 0) {
             row("bookmarks") { BookmarksRow(bookmarkCount, onOpenBookmarks) }
         }
@@ -371,6 +384,30 @@ private fun ContinueCard(book: BibleBook, chapter: Int, line: String, onClick: (
 private fun ProgressLine(fraction: Float, track: Color, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(track)) {
         Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(DarkGold))
+    }
+}
+
+/** Opens the reading plans, naming the next reading when one is under way. */
+@Composable
+private fun ReadingPlansRow(next: String?, onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        Modifier.fillMaxWidth().padding(top = 10.dp).clip(shape).background(colors.surfaceContainerLow).border(1.dp, CardBorder, shape)
+            .clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.Event, null, tint = colors.primary, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(t["screen.plans.title"], color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp)
+            Text(
+                next?.let { "${t["screen.plans.next"]}: $it" } ?: t["screen.plans.subtitle"],
+                color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 17.sp,
+            )
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = colors.onSurfaceVariant)
     }
 }
 

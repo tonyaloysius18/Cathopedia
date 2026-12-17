@@ -38,6 +38,12 @@ sealed interface Destination {
     /** [verse] scrolls to and highlights that verse (from search or a bookmark). */
     data class BibleChapter(val code: String, val chapter: Int, val verse: Int? = null) : Destination
     data object BibleBookmarks : Destination
+    data object BiblePlans : Destination
+    data class BiblePlanDetail(val planId: String) : Destination
+    data object GuidedConfession : Destination
+    data object QuizHome : Destination
+    data class Quiz(val topicId: String) : Destination
+    data object Backup : Destination
     data object News : Destination
     data class NewsDetail(val id: String) : Destination
 }
@@ -57,4 +63,5 @@ enum class Tab(val label: String, val glyph: String, val destination: Destinatio
 /** All reader pages belong to the Bible tab, including links opened from another tab. */
 internal val Destination.isBibleDestination: Boolean
     get() = this == Destination.BibleHome ||
-        this is Destination.BibleChapter || this == Destination.BibleBookmarks
+        this is Destination.BibleChapter || this == Destination.BibleBookmarks ||
+        this == Destination.BiblePlans || this is Destination.BiblePlanDetail

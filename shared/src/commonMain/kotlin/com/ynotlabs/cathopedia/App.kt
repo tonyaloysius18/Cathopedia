@@ -39,6 +39,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -76,7 +77,7 @@ import com.ynotlabs.cathopedia.model.PrayerCategory
 import com.ynotlabs.cathopedia.model.PrayerSummary
 import com.ynotlabs.cathopedia.model.RelatedItem
 import com.ynotlabs.cathopedia.notifications.FeastNotificationScheduler
-import com.ynotlabs.cathopedia.notifications.UpcomingFeastNotification
+import com.ynotlabs.cathopedia.notifications.scheduledNotifications
 import com.ynotlabs.cathopedia.content.model.EntityRef
 import com.ynotlabs.cathopedia.content.model.EntityType
 import com.ynotlabs.cathopedia.ui.navigation.AppNavController
@@ -84,6 +85,8 @@ import com.ynotlabs.cathopedia.ui.navigation.NavDirection
 import com.ynotlabs.cathopedia.ui.navigation.BottomNavBar
 import com.ynotlabs.cathopedia.ui.navigation.destination
 import com.ynotlabs.cathopedia.ui.navigation.Destination
+import com.ynotlabs.cathopedia.widget.LaunchLink
+import com.ynotlabs.cathopedia.widget.WidgetPublisher
 import com.ynotlabs.cathopedia.ui.navigation.isBibleDestination
 import com.ynotlabs.cathopedia.ui.navigation.FloatingSearchButton
 import com.ynotlabs.cathopedia.ui.navigation.rememberAppNavController
@@ -94,7 +97,11 @@ import com.ynotlabs.cathopedia.ui.screens.common.EntityListScreen
 import com.ynotlabs.cathopedia.ui.screens.holysee.DocumentIndexScreen
 import com.ynotlabs.cathopedia.ui.screens.home.ExploreData
 import com.ynotlabs.cathopedia.ui.screens.home.ExploreScreen
+import com.ynotlabs.cathopedia.ui.screens.confession.GuidedConfessionScreen
 import com.ynotlabs.cathopedia.ui.screens.feasts.FeastCalendarScreen
+import com.ynotlabs.cathopedia.ui.screens.quiz.QuizHomeScreen
+import com.ynotlabs.cathopedia.ui.screens.quiz.QuizScreen
+import com.ynotlabs.cathopedia.ui.screens.settings.BackupScreen
 import com.ynotlabs.cathopedia.ui.screens.home.loadExploreData
 import com.ynotlabs.cathopedia.ui.screens.settings.FeedbackScreen
 import com.ynotlabs.cathopedia.ui.screens.news.NewsDetailScreen
@@ -116,7 +123,6 @@ import com.ynotlabs.cathopedia.ui.screens.home.SearchScreen
 import com.ynotlabs.cathopedia.ui.screens.settings.SettingsScreen
 import com.ynotlabs.cathopedia.ui.screens.settings.ProfileScreen
 import com.ynotlabs.cathopedia.profile.ProfileStore
-import com.ynotlabs.cathopedia.profile.profileGreetingNotifications
 import com.ynotlabs.cathopedia.ui.screens.startup.SplashScreen
 import com.ynotlabs.cathopedia.ui.screens.startup.StartupIntro
 import androidx.lifecycle.Lifecycle
@@ -124,11 +130,14 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlin.time.Clock
 import com.ynotlabs.cathopedia.ui.screens.holymass.CelebrateMassScreen
 import com.ynotlabs.cathopedia.ui.screens.holymass.LiturgyOfHoursScreen
+import com.ynotlabs.cathopedia.bible.BiblePlanStore
 import com.ynotlabs.cathopedia.bible.BibleRef
 import com.ynotlabs.cathopedia.bible.LocalOpenBible
 import com.ynotlabs.cathopedia.ui.screens.bible.BibleBookmarksScreen
 import com.ynotlabs.cathopedia.ui.screens.bible.BibleChapterScreen
 import com.ynotlabs.cathopedia.ui.screens.bible.BibleHomeScreen
+import com.ynotlabs.cathopedia.ui.screens.bible.BiblePlanScreen
+import com.ynotlabs.cathopedia.ui.screens.bible.BiblePlansScreen
 import com.ynotlabs.cathopedia.ui.screens.holymass.ProcessionScreen
 import com.ynotlabs.cathopedia.ui.screens.sacraments.SacramentsScreen
 import com.ynotlabs.cathopedia.ui.screens.stations.StationsScreen
@@ -144,6 +153,9 @@ private val TAB_DESTINATIONS = setOf(
     Destination.Search,
     Destination.Settings,
 )
+
+/** Lets the first screen draw before the widget feed is worked out. */
+private const val WIDGET_REFRESH_DELAY_MS = 1_500L
 
 /** Root composable, shared verbatim between the Android and iOS entry points. */
 @OptIn(ExperimentalComposeUiApi::class, kotlin.time.ExperimentalTime::class)
@@ -167,6 +179,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         repository.setPreference(PreferenceKeys.LAST_BACKGROUNDED_AT, Clock.System.now().toEpochMilliseconds().toString())
     }
+    var widgetRefresh by remember { mutableStateOf(0) }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { widgetRefresh++ }
     var themeMode by remember {
         mutableStateOf(ThemeMode.fromStorageKey(repository.getPreference(PreferenceKeys.THEME_MODE)))
     }
@@ -176,22 +190,24 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     var notificationsPermissionDenied by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    fun refreshFeastNotifications(onResult: ((Boolean) -> Unit)? = null) {
+    fun refreshFeastNotifications() {
         coroutineScope.launch {
-            val items = repository.upcomingFeasts(language).map { (date, summary) ->
-                UpcomingFeastNotification(
-                    feastId = summary.id,
-                    date = date,
-                    title = summary.name,
-                    body = summary.summary,
-                )
-            } + profileGreetingNotifications(repository, language)
-            notificationScheduler.requestPermissionAndSchedule(items) { granted ->
+            notificationScheduler.requestPermissionAndSchedule(
+                scheduledNotifications(repository, language, feasts = true),
+            ) { granted ->
                 notificationsEnabled = granted
                 notificationsPermissionDenied = !granted
                 repository.setPreference(PreferenceKeys.NOTIFICATIONS_ENABLED, granted.toString())
-                onResult?.invoke(granted)
             }
+        }
+    }
+
+    /** Re-schedules after the reading-plan reminder changed, leaving the feast setting as it is. */
+    fun refreshBibleReminder(onResult: (Boolean) -> Unit = {}) {
+        coroutineScope.launch {
+            val items = scheduledNotifications(repository, language, feasts = notificationsEnabled)
+            if (items.isEmpty() && !BiblePlanStore(repository).reminder) notificationScheduler.cancelAll()
+            else notificationScheduler.requestPermissionAndSchedule(items, onResult)
         }
     }
 
@@ -200,6 +216,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     // added to the content catalog since the feature was last turned on.
     LaunchedEffect(Unit) {
         if (notificationsEnabled) refreshFeastNotifications()
+        else if (BiblePlanStore(repository).reminder) refreshBibleReminder()
     }
 
     val nav = rememberAppNavController(Destination.Splash)
@@ -252,6 +269,20 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         exploreData = loadExploreData(repository, language)
         screenText = ScreenText(repository.resolveHubStringsWithPrefix(ScreenText.PREFIX, language))
     }
+    // Keep the home screen widgets filled: on every open, at midnight, and when the language changes.
+    // Leaving the app refreshes them too, which picks up a calendar changed on the Mass page.
+    LaunchedEffect(language, widgetRefresh) {
+        delay(WIDGET_REFRESH_DELAY_MS)
+        WidgetPublisher.refresh(repository, language)
+    }
+    val launchLink by LaunchLink.pending.collectAsState()
+    LaunchedEffect(launchLink, nav.current) {
+        val starting = nav.current is Destination.Splash || nav.current is Destination.LanguageStartup ||
+            nav.current is Destination.Intro
+        if (launchLink == null || starting) return@LaunchedEffect
+        if (launchLink == LaunchLink.MASS && nav.current != Destination.CelebrateMass) nav.navigate(Destination.CelebrateMass)
+        LaunchLink.pending.value = null
+    }
     val entityListSelectedCenturies = remember { mutableStateMapOf<Pair<ContentType, String>, String>() }
     val entityListHeaderHeights = remember { mutableStateMapOf<Pair<ContentType, String>, Int>() }
 
@@ -294,7 +325,10 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         while (true) {
             delay(60_000)
             val now = LiturgicalCalendar.today()
-            if (now != liturgicalToday) liturgicalToday = now
+            if (now != liturgicalToday) {
+                liturgicalToday = now
+                widgetRefresh++
+            }
         }
     }
     val liturgicalColor by produceState(LiturgicalCalendar.liturgicalDayFor(liturgicalToday).color, liturgicalToday, language) {
@@ -416,6 +450,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onCategorySelected = { type -> nav.navigate(Destination.EntityList(type)) },
                     onVestmentsSelected = { nav.navigate(Destination.Vestments) },
                     onFeastCalendarSelected = { nav.navigate(Destination.FeastCalendar) },
+                    onQuizSelected = { nav.navigate(Destination.QuizHome) },
                     onHubSelected = { hub -> nav.navigate(Destination.Hub(hub.id)) },
                     listState = exploreScrollState,
                     initialData = exploreData,
@@ -552,6 +587,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenPrayer = { slug -> nav.navigate(Destination.PrayerDetail(slug)) },
                     onOpenRosary = { nav.navigate(Destination.RosaryScreen) },
                     onOpenStations = { nav.navigate(Destination.StationsScreen) },
+                    onOpenConfession = { nav.navigate(Destination.GuidedConfession) },
                     quickSection = prayersQuickSection,
                     onQuickSectionChange = { prayersQuickSection = it },
                     quickSectionState = prayersQuickSectionScrollState,
@@ -598,6 +634,52 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onBack = if (nav.canGoBack) nav::back else null,
                     onOpenChapter = { ref -> nav.navigate(Destination.BibleChapter(ref.book, ref.chapter, ref.verse)) },
                     onOpenBookmarks = { nav.navigate(Destination.BibleBookmarks) },
+                    onOpenPlans = { nav.navigate(Destination.BiblePlans) },
+                    language = language,
+                )
+
+                is Destination.BiblePlans -> BiblePlansScreen(
+                    repository = repository,
+                    onOpenPlan = { plan -> nav.navigate(Destination.BiblePlanDetail(plan.id)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.BiblePlanDetail -> BiblePlanScreen(
+                    planId = current.planId,
+                    repository = repository,
+                    language = language,
+                    onOpenChapter = { ref -> nav.navigate(Destination.BibleChapter(ref.book, ref.chapter)) },
+                    onReminderChanged = { onResult -> refreshBibleReminder(onResult) },
+                    onBack = nav::back,
+                )
+
+                is Destination.GuidedConfession -> GuidedConfessionScreen(
+                    repository = repository,
+                    language = language,
+                    onBack = nav::back,
+                )
+
+                is Destination.QuizHome -> QuizHomeScreen(
+                    repository = repository,
+                    onOpenTopic = { topic -> nav.navigate(Destination.Quiz(topic.id)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.Quiz -> QuizScreen(
+                    topicId = current.topicId,
+                    repository = repository,
+                    language = language,
+                    onBack = nav::back,
+                )
+
+                is Destination.Backup -> BackupScreen(
+                    database = container.database,
+                    onRestored = {
+                        language = repository.getPreference(PreferenceKeys.LANGUAGE) ?: language
+                        themeMode = ThemeMode.fromStorageKey(repository.getPreference(PreferenceKeys.THEME_MODE))
+                        if (BiblePlanStore(repository).reminder || notificationsEnabled) refreshBibleReminder()
+                    },
+                    onBack = nav::back,
                 )
 
                 is Destination.BibleChapter -> BibleChapterScreen(
@@ -644,6 +726,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenSaved = { nav.navigate(Destination.Saved) },
                     onOpenAbout = { nav.navigate(Destination.About) },
                     onOpenFeedback = { nav.navigate(Destination.Feedback) },
+                    onOpenBackup = { nav.navigate(Destination.Backup) },
                     profileName = remember(current) {
                         ProfileStore(repository).load().let { "${it.firstName} ${it.surname}".trim().ifEmpty { null } }
                     },
@@ -666,8 +749,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                         if (enable) {
                             refreshFeastNotifications()
                         } else {
-                            notificationScheduler.cancelAll()
                             notificationsEnabled = false
+                            refreshBibleReminder()
                             notificationsPermissionDenied = false
                             repository.setPreference(PreferenceKeys.NOTIFICATIONS_ENABLED, "false")
                         }

@@ -1,0 +1,280 @@
+package com.ynotlabs.cathopedia.ui.screens.quiz
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.i18n.LocalStrings
+import com.ynotlabs.cathopedia.i18n.ScreenText
+import com.ynotlabs.cathopedia.quiz.QuizBuilder
+import com.ynotlabs.cathopedia.quiz.QuizQuestion
+import com.ynotlabs.cathopedia.quiz.QuizScores
+import com.ynotlabs.cathopedia.quiz.QuizTopic
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleCream
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleGold
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
+import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
+
+private fun ScreenText.filled(key: String, vararg pairs: Pair<String, Any>): String =
+    pairs.fold(this[key]) { text, (name, value) -> text.replace("{$name}", value.toString()) }
+
+// Right and wrong keep their own colours whatever the day's liturgical accent, and always come
+// with an icon and words, so colour is never the only sign.
+private val Right: Color @Composable get() = if (LocalIsDarkTheme.current) Color(0xFF7FD6A0) else Color(0xFF1E6B3C)
+private val Wrong: Color @Composable get() = if (LocalIsDarkTheme.current) Color(0xFFF2A199) else Color(0xFFA32A20)
+
+@Composable
+fun QuizHomeScreen(repository: CathopediaRepository, onOpenTopic: (QuizTopic) -> Unit, onBack: () -> Unit) {
+    val t = LocalScreenText.current
+    val scores = remember(repository) { QuizScores(repository) }
+    ArticleScaffold(
+        title = t["screen.quiz.title"],
+        subtitle = t["screen.quiz.subtitle"],
+        backDescription = LocalStrings.current.back,
+        onBack = onBack,
+    ) {
+        items(QuizTopic.entries, key = { it.id }) { topic ->
+            val best = scores.best(topic)
+            Surface(
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                shape = RoundedCornerShape(18.dp),
+                color = ArticleSurface,
+                border = BorderStroke(1.dp, CardBorder),
+            ) {
+                Row(
+                    Modifier.clickable(role = Role.Button) { onOpenTopic(topic) }.heightIn(min = 76.dp).padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            t["screen.quiz.topic.${topic.id}"], color = ArticleCream, fontFamily = FontFamily.Serif,
+                            fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            if (best == null) t.filled("screen.quiz.new", "total" to QuizBuilder.QUESTIONS)
+                            else t.filled("screen.quiz.best", "n" to best, "total" to QuizBuilder.QUESTIONS),
+                            color = if (best == null) ArticleMuted else ArticleGold, fontSize = 13.sp,
+                        )
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = ArticleMuted)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun QuizScreen(topicId: String, repository: CathopediaRepository, language: String, onBack: () -> Unit) {
+    val topic = QuizTopic.byId(topicId) ?: return
+    val t = LocalScreenText.current
+    val s = LocalStrings.current
+    val listState = rememberLazyListState()
+    var round by remember { mutableIntStateOf(0) }
+    var questions by remember(round) { mutableStateOf<List<QuizQuestion>>(emptyList()) }
+    var position by remember(round) { mutableIntStateOf(0) }
+    var score by remember(round) { mutableIntStateOf(0) }
+    var picked by remember(round, position) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(round, language) { questions = QuizBuilder(repository, language, t).build(topic) }
+    LaunchedEffect(round, position) { listState.scrollToItem(0) }
+
+    val question = questions.getOrNull(position)
+    val finished = questions.isNotEmpty() && position == questions.size
+    LaunchedEffect(finished) { if (finished) QuizScores(repository).record(topic, score) }
+
+    ArticleScaffold(
+        title = t["screen.quiz.topic.${topic.id}"],
+        subtitle = if (question == null) t["screen.quiz.title"]
+        else t.filled("screen.quiz.question_of", "n" to position + 1, "total" to questions.size),
+        backDescription = s.back,
+        onBack = onBack,
+        listState = listState,
+    ) {
+        if (finished) {
+            item(key = "score") { Score(score, questions.size, t, onAgain = { round++ }, onOther = onBack) }
+            return@ArticleScaffold
+        }
+        if (question == null) return@ArticleScaffold
+        item(key = "progress") {
+            LinearProgressIndicator(
+                progress = { position / questions.size.toFloat() },
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(5.dp),
+                color = ArticleGold,
+                trackColor = ArticleGold.copy(alpha = 0.2f),
+                drawStopIndicator = {},
+            )
+        }
+        item(key = "question") { QuestionCard(question) }
+        itemsIndexed(question.options, key = { i, _ -> "$position-$i" }) { i, option ->
+            OptionRow(
+                text = option,
+                state = when {
+                    picked == null -> null
+                    i == question.answer -> true
+                    i == picked -> false
+                    else -> null
+                },
+                enabled = picked == null,
+                rightLabel = t["screen.quiz.correct"],
+                wrongLabel = t.filled("screen.quiz.wrong", "answer" to question.options[question.answer]),
+            ) {
+                picked = i
+                if (i == question.answer) score++
+            }
+        }
+        if (picked != null) {
+            item(key = "verdict") {
+                val right = picked == question.answer
+                Text(
+                    if (right) t["screen.quiz.correct"]
+                    else t.filled("screen.quiz.wrong", "answer" to question.options[question.answer]),
+                    color = if (right) Right else Wrong,
+                    fontSize = 16.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+                QuizButton(
+                    t[if (position == questions.lastIndex) "screen.quiz.results" else "screen.quiz.next"],
+                    Modifier.padding(top = 14.dp),
+                ) { position++ }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuestionCard(question: QuizQuestion) {
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        val painter = question.image?.let { themedPainter(it) } ?: question.asset?.let { com.ynotlabs.cathopedia.ui.hubAssetPainter(it) }
+        if (painter != null) {
+            Image(
+                painter = painter,
+                // Names nothing: the name is the question.
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(210.dp).clip(RoundedCornerShape(20.dp)),
+            )
+            Spacer(Modifier.height(14.dp))
+        }
+        Text(
+            question.text, color = ArticleCream, fontFamily = FontFamily.Serif, fontSize = 22.sp, lineHeight = 29.sp,
+            fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** [state]: true for the right answer, false for a wrong pick, null for neither. */
+@Composable
+private fun OptionRow(text: String, state: Boolean?, enabled: Boolean, rightLabel: String, wrongLabel: String, onClick: () -> Unit) {
+    val accent = when (state) {
+        true -> Right
+        false -> Wrong
+        null -> CardBorder
+    }
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = if (state == null) ArticleSurface else accent.copy(alpha = 0.16f),
+        border = BorderStroke(if (state == null) 1.dp else 2.dp, accent),
+    ) {
+        Row(
+            Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).heightIn(min = 56.dp)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(text, color = ArticleCream, fontSize = 17.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f))
+            if (state != null) {
+                Spacer(Modifier.width(10.dp))
+                Icon(
+                    if (state) Icons.Default.Check else Icons.Default.Close, null, tint = accent,
+                    modifier = Modifier.semantics { contentDescription = if (state) rightLabel else wrongLabel },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Score(score: Int, total: Int, t: ScreenText, onAgain: () -> Unit, onOther: () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            t.filled("screen.quiz.score", "n" to score, "total" to total), color = ArticleGold,
+            fontFamily = FontFamily.Serif, fontSize = 44.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold,
+        )
+        Text(
+            t["screen.quiz.score." + when {
+                score * 10 >= total * 8 -> "high"
+                score * 10 >= total * 5 -> "mid"
+                else -> "low"
+            }],
+            color = ArticleCream, fontSize = 17.sp, lineHeight = 24.sp, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 10.dp, bottom = 26.dp),
+        )
+        QuizButton(t["screen.quiz.again"], onClick = onAgain)
+        TextButton(onClick = onOther, modifier = Modifier.padding(top = 6.dp).heightIn(min = 48.dp)) {
+            Text(t["screen.quiz.other"], color = ArticleGold)
+        }
+    }
+}
+
+@Composable
+private fun QuizButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = ArticleGold, contentColor = MaterialTheme.colorScheme.onPrimary),
+    ) { Text(label, fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+}

@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
  * `AlarmManager` alarms are cleared on reboot (and on an app update), so this
  * re-arms them from scratch — same computation [FeastNotificationScheduler] runs
  * whenever the app opens with the feature on, just triggered by the OS instead of
- * an app launch. Skips silently if the feature was never turned on; the actual
+ * an app launch. Skips silently if nothing was ever turned on; the actual
  * notification post at fire time re-checks the OS permission regardless, so
  * scheduling here is harmless even if it's since been revoked.
  */
@@ -33,17 +33,13 @@ class BootReceiver : BroadcastReceiver() {
                 val repository = CathopediaRepository(
                     CathopediaDatabase(DatabaseDriverFactory(appContext).createDriver()),
                 )
-                if (repository.getPreference(PreferenceKeys.NOTIFICATIONS_ENABLED) != "true") return@launch
-
                 val language = repository.getPreference(PreferenceKeys.LANGUAGE) ?: "en"
-                val items = repository.upcomingFeasts(language).map { (date, summary) ->
-                    UpcomingFeastNotification(
-                        feastId = summary.id,
-                        date = date,
-                        title = summary.name,
-                        body = summary.summary,
-                    )
-                }
+                val items = scheduledNotifications(
+                    repository,
+                    language,
+                    feasts = repository.getPreference(PreferenceKeys.NOTIFICATIONS_ENABLED) == "true",
+                )
+                if (items.isEmpty()) return@launch
 
                 FeastAlarms.ensureChannel(appContext)
                 FeastAlarms.scheduleAll(appContext, items)

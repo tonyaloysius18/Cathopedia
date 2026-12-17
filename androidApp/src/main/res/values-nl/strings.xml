@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Vandaag</string>
+    <string name="widget_description">Feest, heiligen en evangelie van vandaag</string>
+    <string name="widget_open_app">Open Cathopedia om vandaag te tonen</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Dzisiaj</string>
+    <string name="widget_description">Święto, święci i Ewangelia dnia</string>
+    <string name="widget_open_app">Otwórz Cathopedię, aby zobaczyć dzień</string>
+</resources>

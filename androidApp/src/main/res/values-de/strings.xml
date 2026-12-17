@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Heute</string>
+    <string name="widget_description">Fest, Heilige und Evangelium des Tages</string>
+    <string name="widget_open_app">Öffne Cathopedia, um den Tag zu sehen</string>
+</resources>

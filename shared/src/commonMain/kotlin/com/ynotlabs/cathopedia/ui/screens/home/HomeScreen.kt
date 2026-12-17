@@ -1,6 +1,9 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import com.ynotlabs.cathopedia.resources.ic_share
 import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.share.ShareCard
+import com.ynotlabs.cathopedia.share.ShareCardDialog
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.imageFade
@@ -96,6 +99,7 @@ import com.ynotlabs.cathopedia.liturgical.DailyReadingsCalendar
 import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
 import com.ynotlabs.cathopedia.liturgical.AelfTexts
 import com.ynotlabs.cathopedia.liturgical.LiturgicalSeason
+import com.ynotlabs.cathopedia.liturgical.OrdoProfile
 import com.ynotlabs.cathopedia.liturgical.ReadingKind
 import com.ynotlabs.cathopedia.liturgical.ScriptureReference
 import com.ynotlabs.cathopedia.liturgical.fullBookNameCitation
@@ -155,7 +159,9 @@ fun HomeScreen(
     var dailyReadingsLoaded by remember(today, language) { mutableStateOf(false) }
 
     LaunchedEffect(today, language) {
-        dailyReadings = DailyReadingsCalendar.readingsFor(today, language)
+        dailyReadings = DailyReadingsCalendar.readingsFor(
+            today, language, OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
+        )
         dailyReadingsLoaded = true
         feastOfTheDay = repository.feastOfToday(language, today)
         saintsOfToday = repository.saintsOfToday(language)
@@ -309,6 +315,20 @@ private fun DailyReadingsCard(
     val t = LocalScreenText.current
     val uriHandler = LocalUriHandler.current
     var openFailed by remember(readings?.date) { mutableStateOf(false) }
+    var shareOpen by remember(readings?.date) { mutableStateOf(false) }
+    val verse = readings?.featuredVerse?.takeIf { it.text.isNotBlank() }
+    if (shareOpen && verse != null) {
+        ShareCardDialog(
+            card = ShareCard.Verse(
+                text = verse.text,
+                citation = fullBookNameCitation(verse.citation, language),
+                credit = verse.translation,
+                dayTitle = readings.title,
+            ),
+            language = language,
+            onDismiss = { shareOpen = false },
+        )
+    }
     val sourceUrl = readings?.date?.let { value ->
         runCatching { fullReadingsUrl(LocalDate.parse(value)) }.getOrNull()
     }
@@ -469,6 +489,11 @@ private fun DailyReadingsCard(
                         IconButton(onClick = { onOpenHours?.invoke() }) {
                             Icon(Icons.Filled.Schedule, contentDescription = "Liturgie des Heures",
                                 tint = HomeGold, modifier = Modifier.size(21.dp))
+                        }
+                    }
+                    if (verse != null) {
+                        IconButton(onClick = { shareOpen = true }) {
+                            Image(themedPainter(Res.drawable.ic_share), contentDescription = s.detailShare, modifier = Modifier.size(22.dp))
                         }
                     }
                     sourceUrl?.let { url ->

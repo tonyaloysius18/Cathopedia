@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Oggi</string>
+    <string name="widget_description">La festa, i santi e il Vangelo di oggi</string>
+    <string name="widget_open_app">Apri Cathopedia per vedere il giorno</string>
+</resources>

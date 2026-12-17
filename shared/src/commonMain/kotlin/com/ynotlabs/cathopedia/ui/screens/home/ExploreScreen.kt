@@ -75,6 +75,7 @@ import com.ynotlabs.cathopedia.ui.displayName
 import com.ynotlabs.cathopedia.ui.label
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_check
 import com.ynotlabs.cathopedia.resources.explore_apostles
 import com.ynotlabs.cathopedia.resources.explore_churches
 import com.ynotlabs.cathopedia.resources.explore_eucharistic
@@ -137,6 +138,7 @@ fun ExploreScreen(
     onCategorySelected: (ContentType) -> Unit,
     onVestmentsSelected: () -> Unit,
     onFeastCalendarSelected: () -> Unit = {},
+    onQuizSelected: () -> Unit = {},
     onHubSelected: (HubSummary) -> Unit,
     listState: LazyListState = rememberLazyListState(),
     initialData: ExploreData? = null,
@@ -184,6 +186,14 @@ fun ExploreScreen(
                     language = language,
                     profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
                     onClick = onFeastCalendarSelected,
+                )
+            }
+            item(key = "quizzes") {
+                ExploreWideCard(
+                    icon = Res.drawable.ic_check,
+                    title = t["screen.quiz.title"],
+                    subtitle = t["screen.quiz.card"],
+                    onClick = onQuizSelected,
                 )
             }
         }
@@ -601,6 +611,18 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
         value = FeastCalendar.year(today.year, profile, language, includeMemorials = false).firstOrNull { it.date >= today }
             ?: FeastCalendar.year(today.year + 1, profile, language, includeMemorials = false).firstOrNull()
     }
+    ExploreWideCard(
+        icon = Res.drawable.liturgical_feasts_icon,
+        title = t["screen.feastcal.title"],
+        subtitle = next?.let { "${t["screen.feastcal.upcoming"]}: ${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
+            ?: t["screen.feastcal.explore_subtitle"],
+        onClick = onClick,
+    )
+}
+
+/** A full-width Explore card: a medallion, a title and one or two lines. */
+@Composable
+private fun ExploreWideCard(icon: DrawableResource, title: String, subtitle: String, onClick: () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
@@ -610,7 +632,7 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(
-                painter = themedPainter(Res.drawable.liturgical_feasts_icon),
+                painter = themedPainter(icon),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.size(48.dp),
@@ -618,14 +640,13 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    t["screen.feastcal.title"],
+                    title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = FontFamily.Serif,
                     fontSize = 19.sp,
                 )
                 Text(
-                    next?.let { "${t["screen.feastcal.upcoming"]}: ${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
-                        ?: t["screen.feastcal.explore_subtitle"],
+                    subtitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,

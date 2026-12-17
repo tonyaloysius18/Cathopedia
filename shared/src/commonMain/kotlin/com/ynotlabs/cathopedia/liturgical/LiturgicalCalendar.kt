@@ -176,7 +176,7 @@ object LiturgicalCalendar {
         return LiturgicalDay(date, LiturgicalSeason.ADVENT, color)
     }
 
-    private fun ashWednesday(year: Int) = easter(year).minusDays(46)
+    fun ashWednesday(year: Int) = easter(year).minusDays(46)
     private fun palmSunday(year: Int) = easter(year).minusDays(7)
     private fun goodFriday(year: Int) = easter(year).minusDays(2)
     private fun pentecost(year: Int) = easter(year).plusDays(49)

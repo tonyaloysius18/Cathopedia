@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Cathopedia</string>
+    <string name="app_name" translatable="false">Cathopedia</string>
+    <string name="widget_name">Today</string>
+    <string name="widget_description">Today’s feast, saints and Gospel</string>
+    <string name="widget_open_app">Open Cathopedia to show today</string>
 </resources>

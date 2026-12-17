@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,6 +9,9 @@ import com.ynotlabs.cathopedia.data.DatabaseDriverFactory
 import com.ynotlabs.cathopedia.data.RemoteCache
 import com.ynotlabs.cathopedia.di.AppContainer
 import com.ynotlabs.cathopedia.notifications.FeastNotificationScheduler
+import com.ynotlabs.cathopedia.widget.LaunchLink
+import com.ynotlabs.cathopedia.widget.TodayWidget
+import com.ynotlabs.cathopedia.widget.WidgetPublisher
 
 class MainActivity : ComponentActivity() {
     // Constructed before setContent — it registers an ActivityResultLauncher,
@@ -21,8 +25,17 @@ class MainActivity : ComponentActivity() {
         val container = AppContainer(DatabaseDriverFactory(applicationContext))
         RemoteCache.directory = java.io.File(filesDir, "remote").path
 
+        WidgetPublisher.publish = { json -> TodayWidget.store(applicationContext, json) }
+        // A rotation redelivers the launching intent; only a fresh start should follow its link.
+        if (savedInstanceState == null) LaunchLink.open(intent.getStringExtra(TodayWidget.EXTRA_OPEN))
+
         setContent {
             App(container, notificationScheduler)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        LaunchLink.open(intent.getStringExtra(TodayWidget.EXTRA_OPEN))
     }
 }

@@ -562,6 +562,15 @@ def main() -> None:
         "events": lectionary,
         "commons": commons_out,
     }, ensure_ascii=False, separators=(",", ":")))
+    # Upstream names these by the weekday they fell on in the first year fetched, which is wrong in
+    # every other year. They are dated days, so name them by date, as build_names.py does.
+    for key in names:
+        if m := re.fullmatch(r"(AdventWeekdayDec|ChristmasWeekdayJan|DayAfterEpiphanyJan)(\d+)", key):
+            names[key] = {
+                "AdventWeekdayDec": f"Advent: {m[2]} December",
+                "ChristmasWeekdayJan": f"{m[2]} January, Christmas Time",
+                "DayAfterEpiphanyJan": f"{m[2]} January, after Epiphany",
+            }[m[1]]
     (OUT_DIR / "names_en.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")))
 
     print(f"events: {len(all_keys)}, with readings: {len(lectionary)}, unmatched: {len(unmatched)}")

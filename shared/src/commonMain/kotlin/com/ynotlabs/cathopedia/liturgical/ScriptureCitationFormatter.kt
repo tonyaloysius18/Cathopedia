@@ -21,6 +21,35 @@ fun fullBookNameCitation(citation: String, language: String): String {
     return bookNames.getValue(abbreviation) + citation.removePrefix(abbreviation).replace("-", "–")
 }
 
+/**
+ * The name of the [position]-th book (0-based) of the Catholic canon in [language], on its own
+ * rather than in a citation, so Polish gets full names here. The maps below are in canon order,
+ * the same order as the bundled Bible's index.
+ */
+fun bookNameAt(position: Int, language: String): String? {
+    if (language.lowercase() == "pl") return plFullBookNames.getOrNull(position)
+    val abbreviation = englishBookNames.keys.elementAtOrNull(position) ?: return null
+    return fullBookNameCitation(abbreviation, language)
+}
+
+private val plFullBookNames = listOf(
+    "Księga Rodzaju", "Księga Wyjścia", "Księga Kapłańska", "Księga Liczb", "Księga Powtórzonego Prawa",
+    "Księga Jozuego", "Księga Sędziów", "Księga Rut", "1 Księga Samuela", "2 Księga Samuela",
+    "1 Księga Królewska", "2 Księga Królewska", "1 Księga Kronik", "2 Księga Kronik", "Księga Ezdrasza",
+    "Księga Nehemiasza", "Księga Tobiasza", "Księga Judyty", "Księga Estery", "1 Księga Machabejska",
+    "2 Księga Machabejska", "Księga Hioba", "Księga Psalmów", "Księga Przysłów", "Księga Koheleta",
+    "Pieśń nad Pieśniami", "Księga Mądrości", "Mądrość Syracha", "Księga Izajasza", "Księga Jeremiasza",
+    "Lamentacje", "Księga Barucha", "Księga Ezechiela", "Księga Daniela", "Księga Ozeasza", "Księga Joela",
+    "Księga Amosa", "Księga Abdiasza", "Księga Jonasza", "Księga Micheasza", "Księga Nahuma",
+    "Księga Habakuka", "Księga Sofoniasza", "Księga Aggeusza", "Księga Zachariasza", "Księga Malachiasza",
+    "Ewangelia Mateusza", "Ewangelia Marka", "Ewangelia Łukasza", "Ewangelia Jana", "Dzieje Apostolskie",
+    "List do Rzymian", "1 List do Koryntian", "2 List do Koryntian", "List do Galatów", "List do Efezjan",
+    "List do Filipian", "List do Kolosan", "1 List do Tesaloniczan", "2 List do Tesaloniczan",
+    "1 List do Tymoteusza", "2 List do Tymoteusza", "List do Tytusa", "List do Filemona", "List do Hebrajczyków",
+    "List Jakuba", "1 List Piotra", "2 List Piotra", "1 List Jana", "2 List Jana", "3 List Jana", "List Judy",
+    "Apokalipsa",
+)
+
 private val englishBookNames = mapOf(
     "Gn" to "Genesis",
     "Ex" to "Exodus",

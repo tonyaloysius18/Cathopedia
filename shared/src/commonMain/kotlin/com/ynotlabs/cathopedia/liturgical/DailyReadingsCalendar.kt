@@ -57,6 +57,14 @@ private data class DailyReadingsIndex(
     val titleTranslations: Map<String, Map<String, String>> = emptyMap(),
 )
 
+@Serializable
+private data class GospelVerses(
+    /** Bible name per language, credited beside the text. */
+    val translations: Map<String, String>,
+    /** `verses["Mt 2:1"][lang]`. */
+    val verses: Map<String, Map<String, String>>,
+)
+
 /**
  * Offline daily Mass references for the calendar currently bundled with the app.
  *
@@ -67,16 +75,25 @@ object DailyReadingsCalendar {
     private const val BUNDLED_YEAR = 2026
     private const val RESOURCE_PATH = "files/content/daily_readings_2026.json"
 
+    /** The opening verse of every Gospel in the lectionary, from `tools/liturgy/build_gospel_verses.py`. */
+    private const val VERSES_PATH = "files/content/ordo/gospel_verses.json"
+    private val OPENING_VERSE = Regex("""^(Mt|Mk|Lk|Jn) \d+:\d+""")
+
     private val json = Json { ignoreUnknownKeys = true }
     private var cachedIndex: DailyReadingsIndex? = null
+    private var cachedVerses: GospelVerses? = null
     private var cachedDays: Map<String, DailyMassReadings>? = null
 
     /**
      * The day's readings with the title and featured verse in [language]. English Scripture is
      * never shown in place of a missing translation: the verse text is left blank instead.
      */
-    suspend fun readingsFor(date: LocalDate, language: String = "en"): DailyMassReadings? {
-        if (date.year != BUNDLED_YEAR) return fromOrdo(date, language)
+    suspend fun readingsFor(
+        date: LocalDate,
+        language: String = "en",
+        profile: OrdoProfile = OrdoProfile.GENERAL,
+    ): DailyMassReadings? {
+        if (date.year != BUNDLED_YEAR) return fromOrdo(date, language, profile)
 
         val index = cachedIndex ?: json.decodeFromString<DailyReadingsIndex>(
             Res.readBytes(RESOURCE_PATH).decodeToString(),
@@ -96,11 +113,11 @@ object DailyReadingsCalendar {
     }
 
     /**
-     * Any year other than the bundled USCCB one comes from the offline Ordo. Titles come from the
-     * Ordo's localized names (English where a name is missing); there is no featured verse yet.
+     * Any year other than the bundled USCCB one comes from the offline Ordo, in the reader's
+     * calendar. Titles come from the Ordo's localized names (English where a name is missing).
      */
-    private suspend fun fromOrdo(date: LocalDate, language: String): DailyMassReadings? {
-        val day = OrdoCalendar.day(date, language = language) ?: return null
+    private suspend fun fromOrdo(date: LocalDate, language: String, profile: OrdoProfile): DailyMassReadings? {
+        val day = OrdoCalendar.day(date, profile, language) ?: return null
         val principal = day.principal ?: return null
         val set = OrdoCalendar.readings(day) ?: return null
         val kinds = mapOf(
@@ -113,6 +130,22 @@ object DailyReadingsCalendar {
             val option = r.options.firstOrNull { !it.short } ?: r.options.firstOrNull() ?: return@mapNotNull null
             ScriptureReference(kind, option.citation)
         }
-        return DailyMassReadings(date = date.toString(), title = principal.name, readings = readings)
+        val gospel = readings.lastOrNull { it.kind == ReadingKind.GOSPEL }
+        return DailyMassReadings(
+            date = date.toString(),
+            title = principal.name,
+            readings = readings,
+            featuredVerse = gospel?.let { openingVerse(it.citation, language) },
+        )
+    }
+
+    /** The first verse of a Gospel [citation] in [language]; null when there is no text for it. */
+    private suspend fun openingVerse(citation: String, language: String): DailyFeaturedVerse? {
+        val key = OPENING_VERSE.find(citation)?.value ?: return null
+        val verses = cachedVerses ?: runCatching {
+            json.decodeFromString<GospelVerses>(Res.readBytes(VERSES_PATH).decodeToString())
+        }.getOrNull()?.also { cachedVerses = it } ?: return null
+        val text = verses.verses[key]?.get(language) ?: return null
+        return DailyFeaturedVerse(citation = key, text = text, translation = verses.translations[language].orEmpty())
     }
 }

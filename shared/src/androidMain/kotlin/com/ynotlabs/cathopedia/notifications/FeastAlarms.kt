@@ -41,6 +41,8 @@ internal object FeastAlarms {
             val triggerAtMillis = item.date.atTime(item.hour, item.minute)
                 .toInstant(TimeZone.currentSystemDefault())
                 .toEpochMilliseconds()
+            // An alarm set for a time already gone by fires at once, on every app open that day.
+            if (triggerAtMillis <= System.currentTimeMillis()) return@forEach
 
             val intent = Intent(context, FeastNotificationReceiver::class.java).apply {
                 putExtra(EXTRA_TITLE, item.title)

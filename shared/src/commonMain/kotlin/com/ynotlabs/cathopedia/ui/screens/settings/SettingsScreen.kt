@@ -54,6 +54,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.resources.ic_profile
 import com.ynotlabs.cathopedia.resources.ic_saved
+import com.ynotlabs.cathopedia.resources.ic_source
 import com.ynotlabs.cathopedia.resources.settings_header_bg
 import com.ynotlabs.cathopedia.resources.settings_quote_bg
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
@@ -70,6 +71,7 @@ fun SettingsScreen(
     onOpenSaved: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenFeedback: () -> Unit,
+    onOpenBackup: () -> Unit,
     /** The profile's name, or null when no profile has been filled in. */
     profileName: String? = null,
     onOpenProfile: () -> Unit = {},
@@ -143,6 +145,15 @@ fun SettingsScreen(
                     label = s.settingsSavedRowLabel,
                     value = s.settingsSavedRowValue,
                     onClick = onOpenSaved,
+                )
+
+                SettingsDivider()
+
+                PremiumSettingsRow(
+                    icon = Res.drawable.ic_source,
+                    label = t["screen.backup.title"],
+                    value = t["screen.backup.value"],
+                    onClick = onOpenBackup,
                 )
 
                 SettingsDivider()
