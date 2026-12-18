@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_share
 import com.ynotlabs.cathopedia.resources.ic_source
 import com.ynotlabs.cathopedia.share.ShareCard
@@ -573,7 +574,7 @@ private fun LiturgicalSeason.label(s: Strings): String = when (this) {
 private fun HomeSectionHeader(title: String, date: String? = null) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = HomeCream, fontFamily = FontFamily.Serif, fontSize = 21.sp,
-            lineHeight = 26.sp, modifier = Modifier.weight(1f))
+            lineHeight = 26.sp, modifier = Modifier.weight(1f).semantics { heading() })
         date?.let {
             Text(it, color = HomeGold, fontFamily = FontFamily.Serif, fontSize = 13.sp,
                 lineHeight = 18.sp, modifier = Modifier.padding(start = 12.dp))
@@ -588,7 +589,7 @@ private fun HomeNewsHeader(onSeeAll: () -> Unit) {
     val t = LocalScreenText.current
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(t["screen.news.title"], color = HomeCream, fontFamily = FontFamily.Serif, fontSize = 21.sp,
-            lineHeight = 26.sp, modifier = Modifier.weight(1f))
+            lineHeight = 26.sp, modifier = Modifier.weight(1f).semantics { heading() })
         Row(Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onSeeAll)
             .padding(start = 8.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(t["screen.news.see_all"], color = HomeGold, fontFamily = FontFamily.Serif, fontSize = 13.sp,

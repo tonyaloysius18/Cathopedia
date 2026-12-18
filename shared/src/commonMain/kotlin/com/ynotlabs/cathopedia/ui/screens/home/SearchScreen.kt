@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.material3.MaterialTheme
@@ -305,6 +306,7 @@ private fun SearchHeader(
                     color = SearchMuted,
                     fontSize = 14.sp,
                     lineHeight = 18.sp,
+                    modifier = Modifier.semantics { heading() },
                 )
             }
         }
@@ -487,6 +489,7 @@ private fun SearchSectionHeader(
             fontSize = 10.5.sp,
             letterSpacing = 1.1.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
 
         Spacer(Modifier.width(10.dp))

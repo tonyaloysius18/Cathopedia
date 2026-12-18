@@ -73,8 +73,19 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Lets Play Console show readable native crash reports.
+            ndk { debugSymbolLevel = "SYMBOL_TABLE" }
             signingConfigs.findByName("release")?.let { signingConfig = it }
+        }
+        // The release code (R8 on) signed with the debug key and with the images inside, so it can be
+        // installed beside the normal app on a test phone: ./gradlew :androidApp:installR8test
+        create("r8test") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".r8test"
+            matchingFallbacks += "release"
         }
     }
 

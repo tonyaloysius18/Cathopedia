@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.ui.theme.DarkGold
 import com.ynotlabs.cathopedia.ui.theme.DarkText
@@ -248,6 +250,7 @@ private fun PrayerHeader() {
                 fontSize = 32.sp,
                 lineHeight = 36.sp,
                 fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
             )
 
             Spacer(Modifier.height(2.dp))
@@ -848,6 +851,7 @@ private fun PrayerSectionHeader(
             fontSize = 10.5.sp,
             letterSpacing = 1.1.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
 
         Spacer(Modifier.width(8.dp))

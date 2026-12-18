@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.sacraments
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.material3.MaterialTheme
@@ -194,6 +196,7 @@ private fun SacramentsHeaderCard(
                         fontFamily = FontFamily.Serif,
                         fontSize = 25.sp,
                         fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.semantics { heading() },
                     )
                     Text(
                         text = s.sacramentsIndicator.replace("{number}", (currentIndex + 1).toString()),

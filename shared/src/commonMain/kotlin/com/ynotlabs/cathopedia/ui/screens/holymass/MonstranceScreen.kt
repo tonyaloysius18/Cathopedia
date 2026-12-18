@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.holymass
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.material3.MaterialTheme
 
@@ -242,7 +244,8 @@ private fun MonstranceHeaderPanel(
                     fontSize = 29.sp,
                     lineHeight = 32.sp,
                     fontWeight = FontWeight.Medium,
-                    onTextLayout = { titleLineCount = it.lineCount }
+                    onTextLayout = { titleLineCount = it.lineCount },
+                    modifier = Modifier.semantics { heading() }
                 )
 
                 if (subtitle.isNotBlank()) {

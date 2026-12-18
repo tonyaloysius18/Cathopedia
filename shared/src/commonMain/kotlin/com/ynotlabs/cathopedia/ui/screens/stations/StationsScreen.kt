@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.stations
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.material3.MaterialTheme
 
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
@@ -209,6 +211,7 @@ private fun StationsHeaderCard(
                         fontFamily = FontFamily.Serif,
                         fontSize = 25.sp,
                         fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.semantics { heading() },
                     )
                     Text(
                         text = s.stationsIndicator.replace("{number}", (currentIndex + 1).toString()),

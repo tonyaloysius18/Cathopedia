@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.BorderStroke
@@ -157,6 +159,7 @@ private fun NotificationsHeader(
                 fontSize = 34.sp,
                 lineHeight = 38.sp,
                 fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.semantics { heading() },
             )
 
             Spacer(Modifier.height(4.dp))

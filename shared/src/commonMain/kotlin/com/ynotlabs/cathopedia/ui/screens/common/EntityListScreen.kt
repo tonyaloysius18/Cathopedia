@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_filter
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.resources.Res
@@ -752,6 +754,7 @@ private fun PremiumCenturyHeader(label: String) {
             fontSize = 12.sp,
             letterSpacing = 1.1.sp,
             fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.semantics { heading() },
         )
         Spacer(Modifier.width(12.dp))
         Box(
@@ -1162,6 +1165,7 @@ private fun FilterSectionLabel(text: String) {
         fontSize = 11.sp,
         letterSpacing = 1.sp,
         fontWeight = FontWeight.Bold,
+        modifier = Modifier.semantics { heading() },
     )
 }
 

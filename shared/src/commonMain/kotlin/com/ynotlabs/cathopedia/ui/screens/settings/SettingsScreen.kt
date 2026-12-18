@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.Image
@@ -296,6 +298,7 @@ private fun SettingsSectionLabel(
             fontSize = 11.sp,
             letterSpacing = 1.2.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
 
         Spacer(Modifier.width(10.dp))

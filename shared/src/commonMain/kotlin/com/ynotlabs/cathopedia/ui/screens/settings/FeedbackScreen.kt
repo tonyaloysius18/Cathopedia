@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -350,6 +352,7 @@ private fun FeedbackTopBar(title: String, onBack: () -> Unit) {
             fontFamily = FontFamily.Serif,
             fontSize = 24.sp,
             fontWeight = FontWeight.Medium,
+            modifier = Modifier.semantics { heading() },
         )
     }
 }

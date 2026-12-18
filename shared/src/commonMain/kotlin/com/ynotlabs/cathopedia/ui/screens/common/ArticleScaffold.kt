@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -235,7 +237,7 @@ fun ArticleSectionLabel(text: String, modifier: Modifier = Modifier) {
         fontSize = 11.sp,
         letterSpacing = 1.2.sp,
         fontWeight = FontWeight.Bold,
-        modifier = modifier.padding(bottom = 12.dp),
+        modifier = modifier.padding(bottom = 12.dp).semantics { heading() },
     )
 }
 
@@ -334,6 +336,7 @@ private fun ArticleHeaderContent(
                     lineHeight = 32.sp,
                     fontWeight = FontWeight.Medium,
                     onTextLayout = { titleLineCount = it.lineCount },
+                    modifier = Modifier.semantics { heading() },
                 )
                 if (subtitle.isNotBlank()) {
                     Spacer(Modifier.height(if (titleLineCount <= 1) 4.dp else 10.dp))

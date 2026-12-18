@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.vestments
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.material3.MaterialTheme
@@ -717,6 +719,7 @@ private fun VestmentsTitleHeader(
                     fontFamily = FontFamily.Serif,
                     fontSize = 25.sp,
                     fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.semantics { heading() },
                 )
 
                 Text(
@@ -949,6 +952,7 @@ private fun VestmentsSectionHeader(
             fontSize = 12.sp,
             letterSpacing = 1.1.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
 
         Spacer(Modifier.width(8.dp))

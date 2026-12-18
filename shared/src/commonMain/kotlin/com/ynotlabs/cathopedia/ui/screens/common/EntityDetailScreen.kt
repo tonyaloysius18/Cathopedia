@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_source
 import com.ynotlabs.cathopedia.resources.ic_share
 import com.ynotlabs.cathopedia.resources.ic_related
@@ -1106,6 +1108,7 @@ private fun SectionTitle(
             fontSize = 12.sp,
             letterSpacing = 1.2.sp,
             fontWeight = FontWeight.Bold,
+            modifier = Modifier.semantics { heading() },
         )
     }
 }
@@ -1483,7 +1486,8 @@ private fun CompactNoPortraitHeader(
                         if (it.hasVisualOverflow && resizedFontSize.value > 16f) {
                             resizedFontSize = (resizedFontSize.value * 0.92f).sp
                         }
-                    }
+                    },
+                    modifier = Modifier.semantics { heading() }
                 )
                 
                 Spacer(Modifier.height(4.dp))

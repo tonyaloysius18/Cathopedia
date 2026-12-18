@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.holymass
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.Layout
 import com.ynotlabs.cathopedia.ui.theme.liturgical
@@ -307,7 +309,7 @@ private fun MassHeader(
                 fontFamily = FontFamily.Serif,
                 // Some languages' titles ("Ordinaire de la messe") are long beside the toolbar controls.
                 fontSize = if (title.length > 20) 18.sp else 22.sp,
-                modifier = Modifier.weight(1f).padding(start = 8.dp),
+                modifier = Modifier.weight(1f).padding(start = 8.dp).semantics { heading() },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

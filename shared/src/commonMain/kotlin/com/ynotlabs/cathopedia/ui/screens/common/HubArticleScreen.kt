@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.liturgical
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.layout
@@ -1094,7 +1096,8 @@ private fun HubArticleHeaderCard(
                     fontSize = if (compact) 24.sp else if (useCompactTitle) 25.sp else 29.sp,
                     lineHeight = if (compact) 28.sp else if (useCompactTitle) 29.sp else 32.sp,
                     fontWeight = FontWeight.Medium,
-                    onTextLayout = { titleLineCount = it.lineCount }
+                    onTextLayout = { titleLineCount = it.lineCount },
+                    modifier = Modifier.semantics { heading() }
                 )
 
                 if (!compact && !lead.isNullOrBlank()) {
@@ -2488,6 +2491,7 @@ private fun HubArticleSectionLabel(text: String) {
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.3.sp,
+            modifier = Modifier.semantics { heading() },
         )
         Spacer(
             Modifier

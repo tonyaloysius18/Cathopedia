@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.holysee
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.BorderStroke
@@ -106,6 +108,7 @@ internal fun HolySeeHeaderPanel(
                     fontSize = if (useCompactTitle) 25.sp else 29.sp,
                     lineHeight = if (useCompactTitle) 29.sp else 32.sp,
                     fontWeight = FontWeight.Medium,
+                    modifier = Modifier.semantics { heading() },
                 )
                 if (!subtitle.isNullOrBlank()) {
                     Spacer(Modifier.height(7.dp))

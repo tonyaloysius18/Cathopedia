@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -360,7 +362,7 @@ private fun SectionLabel(text: String) {
         fontSize = 11.sp,
         letterSpacing = 1.2.sp,
         fontWeight = FontWeight.Bold,
-        modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = 2.dp, bottom = 8.dp).semantics { heading() },
     )
 }
 

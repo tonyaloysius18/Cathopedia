@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -493,7 +494,7 @@ private fun SacredPrayerHeader(
                 fontSize = 34.sp,
                 lineHeight = 39.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                modifier = Modifier.weight(1f).padding(horizontal = 8.dp).semantics { heading() },
             )
             TextSizeButton(
                 icon = Res.drawable.ic_text_larger,

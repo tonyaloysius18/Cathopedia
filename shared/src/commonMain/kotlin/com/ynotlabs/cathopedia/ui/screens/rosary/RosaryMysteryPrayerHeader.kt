@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.rosary
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -79,6 +81,7 @@ internal fun RosaryMysteryPrayerHeader(
                         mystery.title,
                         style = titleStyle.copy(fontSize = titleStyle.fontSize * titleScale, lineHeight = 20.sp),
                         color = RosaryMarianCard.gold,
+                        modifier = Modifier.semantics { heading() },
                     )
                     mystery.scriptureRef?.let {
                         Text(it, style = MaterialTheme.typography.bodyMedium, color = RosaryMarianCard.muted)

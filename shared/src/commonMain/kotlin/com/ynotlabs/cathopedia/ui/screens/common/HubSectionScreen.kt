@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.liturgical
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
@@ -444,6 +446,7 @@ private fun HubSectionHeaderPanel(
                     fontSize = 29.sp,
                     lineHeight = 32.sp,
                     fontWeight = FontWeight.Medium,
+                    modifier = Modifier.semantics { heading() },
                 )
             }
         }

@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.components.WordFitText
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
@@ -323,6 +325,7 @@ private fun HubHeaderPanel(
                     lineHeight = 32.sp,
                     fontWeight = FontWeight.Medium,
                     maxLines = 2,
+                    modifier = Modifier.semantics { heading() },
                 )
 
                 if (subtitle.isNotBlank()) {

@@ -20,5 +20,7 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Cathopedia saves the cards you choose to your photos.</string>
 </dict>
 </plist>

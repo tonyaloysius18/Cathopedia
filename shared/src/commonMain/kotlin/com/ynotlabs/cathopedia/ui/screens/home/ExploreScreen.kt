@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
@@ -512,6 +514,7 @@ private fun ExploreSectionHeader(title: String) {
             fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.9.sp,
+            modifier = Modifier.semantics { heading() },
         )
 
         Spacer(Modifier.size(12.dp))
