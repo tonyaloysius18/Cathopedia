@@ -33,7 +33,8 @@ struct TodayEntry: TimelineEntry {
 
 struct TodayProvider: TimelineProvider {
     private static let sample = FeedDay(
-        date: "", label: "4 October", title: "Saint Francis of Assisi", saints: "", gospel: "Matthew 11:25–30", color: "WHITE")
+        date: "", label: "Saturday · Ordinary Time", title: "Saint Francis of Assisi", saints: "",
+        gospel: "Matthew 11:25–30", verse: nil, color: "WHITE")
 
     func placeholder(in context: Context) -> TodayEntry {
         TodayEntry(date: .now, day: Self.sample, refresh: "")

@@ -6,8 +6,37 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		5C1D0000000000000000000C /* CathopediaWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5C1D00000000000000000001 /* CathopediaWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5C1D0000000000000000000D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A1C05D330A87102568E7DC44 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5C1D00000000000000000007;
+			remoteInfo = CathopediaWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		5C1D0000000000000000000B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5C1D0000000000000000000C /* CathopediaWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		3A1C0A612AA275C188E125B9 /* Cathopedia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Cathopedia.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C1D00000000000000000001 /* CathopediaWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CathopediaWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -17,6 +46,13 @@
 				Info.plist,
 			);
 			target = 3A1C0AD2591EA699D83AE771 /* iosApp */;
+		};
+		5C1D00000000000000000003 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 5C1D00000000000000000007 /* CathopediaWidgetExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -42,10 +78,29 @@
 			path = iosApp;
 			sourceTree = "<group>";
 		};
+		5C1D00000000000000000002 /* CathopediaWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				5C1D00000000000000000003 /* PBXFileSystemSynchronizedBuildFileExceptionSet */,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = CathopediaWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		3A1C0B0A45B1C57DFAF5D52C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1D00000000000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -60,6 +115,7 @@
 			children = (
 				3A1C0A74EC0510350F49A721 /* Configuration */,
 				3A1C0B24C86A600EDF69BECB /* iosApp */,
+				5C1D00000000000000000002 /* CathopediaWidget */,
 				3A1C0BDC2FDEF02B00BD029C /* Frameworks */,
 				3A1C0B6CB73550E5DD19C4E8 /* Products */,
 			);
@@ -69,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				3A1C0A612AA275C188E125B9 /* Cathopedia.app */,
+				5C1D00000000000000000001 /* CathopediaWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -91,10 +148,12 @@
 				3A1C0697FAA4F504860904A3 /* Sources */,
 				3A1C0B0A45B1C57DFAF5D52C /* Frameworks */,
 				3A1C0D780B4D592C9AB38CFCC /* Resources */,
+				5C1D0000000000000000000B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5C1D0000000000000000000E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3A1C0B24C86A600EDF69BECB /* iosApp */,
@@ -103,6 +162,26 @@
 			productName = iosApp;
 			productReference = 3A1C0A612AA275C188E125B9 /* Cathopedia.app */;
 			productType = "com.apple.product-type.application";
+		};
+		5C1D00000000000000000007 /* CathopediaWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C1D00000000000000000008 /* Build configuration list for PBXNativeTarget "CathopediaWidgetExtension" */;
+			buildPhases = (
+				5C1D00000000000000000004 /* Sources */,
+				5C1D00000000000000000005 /* Frameworks */,
+				5C1D00000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5C1D00000000000000000002 /* CathopediaWidget */,
+			);
+			name = CathopediaWidgetExtension;
+			productName = CathopediaWidgetExtension;
+			productReference = 5C1D00000000000000000001 /* CathopediaWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -116,6 +195,9 @@
 				TargetAttributes = {
 					3A1C0AD2591EA699D83AE771 = {
 						CreatedOnToolsVersion = 16.2;
+					};
+					5C1D00000000000000000007 = {
+						CreatedOnToolsVersion = 26.2;
 					};
 				};
 			};
@@ -134,12 +216,20 @@
 			projectRoot = "";
 			targets = (
 				3A1C0AD2591EA699D83AE771 /* iosApp */,
+				5C1D00000000000000000007 /* CathopediaWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		3A1C0D780B4D592C9AB38CFCC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1D00000000000000000006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -178,7 +268,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5C1D00000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C1D0000000000000000000E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5C1D00000000000000000007 /* CathopediaWidgetExtension */;
+			targetProxy = 5C1D0000000000000000000D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3A1C7AFF13002356B0A6C7290 /* Debug */ = {
@@ -254,6 +359,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
@@ -348,6 +454,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Configuration/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
@@ -376,6 +483,58 @@
 			};
 			name = Release;
 		};
+		5C1D00000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Configuration/CathopediaWidget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YJ586F8Y45;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CathopediaWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cathopedia;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ynotlabs.cathopedia.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		5C1D0000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				CODE_SIGN_ENTITLEMENTS = Configuration/CathopediaWidget.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = YJ586F8Y45;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CathopediaWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Cathopedia;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ynotlabs.cathopedia.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -393,6 +552,15 @@
 			buildConfigurations = (
 				3A1C84A7981897BE6A3771A4 /* Debug */,
 				3A1CAE230DC5ACC142EF75F72 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C1D00000000000000000008 /* Build configuration list for PBXNativeTarget "CathopediaWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5C1D00000000000000000009 /* Debug */,
+				5C1D0000000000000000000A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
