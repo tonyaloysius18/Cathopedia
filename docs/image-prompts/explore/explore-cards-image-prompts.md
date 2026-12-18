@@ -1,8 +1,14 @@
 # Explore: Feast Calendar and Quizzes card art
 
-**Status:** not generated yet. Until the images exist, the two cards borrow
-`explore_feasts` (Feast Calendar) and `explore_catechism` (Quizzes); see
-`FeastCalendarCard` and the `feast_calendar_quizzes` row in `ExploreScreen.kt`.
+**Status:** generated and applied on 18 December 2026. PNG masters are in
+`content/hub/explore/`; transparent q70 WebPs are bundled in Compose resources.
+`FeastCalendarCard` and the `feast_calendar_quizzes` row in `ExploreScreen.kt`
+now use their dedicated artwork.
+
+Generation prompts and source provenance: [generation record](explore-cards-generation.json).
+Review both card surfaces in the [preview](explore-cards/explore-cards-preview.jpg).
+Dimensions, alpha preservation and clear title regions were checked in the
+[validation report](explore-cards/validation.json).
 
 The two cards sit **side by side** at the top of Explore, in the same half-width
 layout as **Sacred Symbols** and **The Catholic Church** below them. Their art
@@ -85,3 +91,10 @@ cross** on a red ribbon.
 3. In `ExploreScreen.kt`, point the two cards at `Res.drawable.explore_feast_calendar`
    and `Res.drawable.explore_quizzes` (each needs its own named import line),
    then rebuild.
+
+**Reframed for the app (2026-12-18):** the generated subjects were small inside a
+1536×1024 canvas, so they looked tiny next to the other cards. The bundled WebPs are
+cropped to the subject and placed on a portrait canvas (1034×1300 and 1207×1300), the
+same way `explore_holymass` is framed, so they fill the card's height. The PNG masters
+in `content/hub/explore/` are untouched. The cards now sit as a pair after Religious
+Orders in Topic Hubs.

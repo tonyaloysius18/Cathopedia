@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "explore_feast_calendar",
+    "size": [
+      1536,
+      1024
+    ],
+    "quality": 70,
+    "alphaPreservedExactly": true,
+    "titleOpaqueFraction": 0.0,
+    "master": "content/hub/explore/explore_feast_calendar.png",
+    "appAsset": "shared/src/commonMain/composeResources/drawable/explore_feast_calendar.webp"
+  },
+  {
+    "asset": "explore_quizzes",
+    "size": [
+      1536,
+      1024
+    ],
+    "quality": 70,
+    "alphaPreservedExactly": true,
+    "titleOpaqueFraction": 0.0,
+    "master": "content/hub/explore/explore_quizzes.png",
+    "appAsset": "shared/src/commonMain/composeResources/drawable/explore_quizzes.webp"
+  }
+]

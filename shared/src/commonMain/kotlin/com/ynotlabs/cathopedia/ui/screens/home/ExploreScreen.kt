@@ -86,6 +86,8 @@ import com.ynotlabs.cathopedia.resources.explore_biblical
 import com.ynotlabs.cathopedia.resources.biblical_characters_icon
 import com.ynotlabs.cathopedia.resources.explore_religious_orders
 import com.ynotlabs.cathopedia.resources.explore_feasts
+import com.ynotlabs.cathopedia.resources.explore_feast_calendar
+import com.ynotlabs.cathopedia.resources.explore_quizzes
 import com.ynotlabs.cathopedia.resources.explore_bg
 import com.ynotlabs.cathopedia.resources.explore_holy_see
 import com.ynotlabs.cathopedia.resources.explore_marian
@@ -181,32 +183,6 @@ fun ExploreScreen(
             ExploreHero(query) { query = it }
         }
 
-        // The Feast Calendar leads Explore: the next great feast, one tap from the top.
-        if (query.isBlank()) {
-            item(key = "feast_calendar_quizzes") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    FeastCalendarCard(
-                        language = language,
-                        profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
-                        onClick = onFeastCalendarSelected,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                    PortraitArtCard(
-                        title = t["screen.quiz.title"],
-                        subtitle = t["screen.quiz.card"],
-                        // Stand-in until explore_quizzes is drawn (docs/image-prompts/explore/).
-                        artwork = Res.drawable.explore_catechism,
-                        icon = Res.drawable.ic_check,
-                        onClick = onQuizSelected,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                }
-            }
-        }
-
         if (hubs.isNotEmpty() && query.isBlank()) {
             item {
                 ExploreSectionHeader(s.exploreHubsHeader.uppercase())
@@ -293,6 +269,29 @@ fun ExploreScreen(
                     subtitle = hub.subtitleKey?.let { hubStrings[it] },
                     onClick = { onHubSelected(hub) },
                 )
+            }
+
+            // Closes the hubs on a pair, keeping the wide-then-pair rhythm of the cards above.
+            item(key = "feast_calendar_quizzes") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FeastCalendarCard(
+                        language = language,
+                        profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
+                        onClick = onFeastCalendarSelected,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    PortraitArtCard(
+                        title = t["screen.quiz.title"],
+                        subtitle = t["screen.quiz.card"],
+                        artwork = Res.drawable.explore_quizzes,
+                        icon = Res.drawable.ic_check,
+                        onClick = onQuizSelected,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
             }
         }
 
@@ -625,8 +624,7 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
         title = t["screen.feastcal.title"],
         subtitle = next?.let { "${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
             ?: t["screen.feastcal.explore_subtitle"],
-        // Stand-in until explore_feast_calendar is drawn (docs/image-prompts/explore/).
-        artwork = Res.drawable.explore_feasts,
+        artwork = Res.drawable.explore_feast_calendar,
         icon = Res.drawable.liturgical_feasts_icon,
         onClick = onClick,
         modifier = modifier,
