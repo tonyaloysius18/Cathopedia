@@ -4,6 +4,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_filter
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import com.ynotlabs.cathopedia.ui.components.HeaderCornerArt
+import com.ynotlabs.cathopedia.ui.components.exploreArtForType
+import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.animation.AnimatedVisibility
@@ -524,6 +527,8 @@ private fun EntityTopArea(
     onFilterClick: () -> Unit,
 ) {
     val s = LocalStrings.current
+    Box(Modifier.fillMaxWidth()) {
+    HeaderCornerArt(exploreArtForType(type), EntityHeader)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -585,11 +590,11 @@ private fun EntityTopArea(
                     )
                 }
                 IconButton(onClick = onSearchClick) {
-                    Icon(
-                        imageVector = Icons.Default.Search,
+                    // The gilded medallion of the bottom bar's search, to sit with the filter medallion.
+                    Image(
+                        painter = themedPainter(Res.drawable.nav_search),
                         contentDescription = s.searchDesc,
-                        tint = EntityCream,
-                        modifier = Modifier.size(25.dp),
+                        modifier = Modifier.size(28.dp),
                     )
                 }
             }
@@ -637,6 +642,7 @@ private fun EntityTopArea(
                     .padding(top = 12.dp),
             )
         }
+    }
     }
 }
 

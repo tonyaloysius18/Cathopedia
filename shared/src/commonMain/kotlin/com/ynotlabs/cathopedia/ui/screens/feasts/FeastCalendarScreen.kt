@@ -49,6 +49,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.window.Dialog
 import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.components.HeaderCornerArt
 import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.ui.Portraits
 import com.ynotlabs.cathopedia.resources.symbol_advent_wreath
@@ -187,27 +188,7 @@ private fun FeastCalendarHero(onBack: () -> Unit, backLabel: String) {
     val t = LocalScreenText.current
     val bg = MaterialTheme.colorScheme.background
     Box(Modifier.fillMaxWidth()) {
-        Box(Modifier.matchParentSize()) {
-            Image(
-                painter = themedPainter(Res.drawable.explore_feasts),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                alignment = Alignment.TopEnd,
-                modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(0.62f).fillMaxHeight(),
-            )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.horizontalGradient(
-                        0f to bg, 0.42f to bg.imageFade(0.96f), 0.70f to bg.imageFade(0.40f), 1f to Color.Transparent,
-                    ),
-                ),
-            )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(listOf(Color.Transparent, bg.imageFade(0.16f), bg)),
-                ),
-            )
-        }
+        HeaderCornerArt(Res.drawable.explore_feasts, bg)
         Column(Modifier.statusBarsPadding().padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CathopediaBackButton(onClick = onBack, contentDescription = backLabel)

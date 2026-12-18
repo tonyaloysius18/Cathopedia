@@ -78,6 +78,8 @@ import com.ynotlabs.cathopedia.data.compressFeedbackImage
 import com.ynotlabs.cathopedia.data.feedbackPlatformName
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.SacredDivider
+import androidx.compose.ui.graphics.Brush
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.ic_check
@@ -637,35 +639,46 @@ private fun FeedbackSuccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
+        val gold = MaterialTheme.colorScheme.primary
+        // The gilded check medallion in its own colours (a tint would flatten it to a disc),
+        // on a soft golden glow.
         Box(
             modifier = Modifier
-                .size(80.dp)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), RoundedCornerShape(24.dp)),
+                .size(168.dp)
+                .background(Brush.radialGradient(listOf(gold.copy(alpha = 0.28f), Color.Transparent))),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
+            Image(
                 painter = themedPainter(Res.drawable.ic_check),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(38.dp),
+                modifier = Modifier.size(104.dp),
             )
         }
-        Spacer(Modifier.height(22.dp))
-        Text(s.feedbackSent, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.SemiBold)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
         Text(
-            s.feedbackSentSubtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            s.feedbackSent,
+            color = gold,
+            fontFamily = FontFamily.Serif,
+            fontSize = 32.sp,
+            fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(26.dp))
+        SacredDivider(Modifier.padding(vertical = 14.dp).fillMaxWidth(0.6f))
+        Text(
+            s.feedbackSentSubtitle,
+            color = MaterialTheme.colorScheme.onBackground,
+            fontFamily = FontFamily.Serif,
+            fontSize = 17.sp,
+            lineHeight = 25.sp,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(32.dp))
         Button(
             onClick = onDone,
-            shape = RoundedCornerShape(16.dp),
-            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = RoundedCornerShape(percent = 50),
+            modifier = Modifier.fillMaxWidth(0.8f).height(54.dp),
         ) {
-            Text(s.feedbackDone)
+            Text(s.feedbackDone, fontFamily = FontFamily.Serif, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }

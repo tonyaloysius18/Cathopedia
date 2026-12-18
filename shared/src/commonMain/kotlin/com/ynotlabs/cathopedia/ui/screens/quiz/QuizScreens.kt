@@ -69,6 +69,8 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleCream
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleGold
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
+import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.explore_quizzes
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
@@ -91,6 +93,7 @@ fun QuizHomeScreen(repository: CathopediaRepository, onOpenTopic: (QuizTopic) ->
         subtitle = t["screen.quiz.subtitle"],
         backDescription = LocalStrings.current.back,
         onBack = onBack,
+        headerArt = Res.drawable.explore_quizzes,
     ) {
         items(QuizTopic.entries, key = { it.id }) { topic ->
             val best = scores.best(topic)
