@@ -693,6 +693,17 @@ import com.ynotlabs.cathopedia.resources.priesthood_icon_red
 import com.ynotlabs.cathopedia.resources.priesthood_icon_rose
 import com.ynotlabs.cathopedia.resources.priesthood_icon_violet
 import com.ynotlabs.cathopedia.resources.priesthood_icon_white
+import com.ynotlabs.cathopedia.resources.quizzes_icon
+import com.ynotlabs.cathopedia.resources.quizzes_icon_gold
+import com.ynotlabs.cathopedia.resources.quizzes_icon_light_gold
+import com.ynotlabs.cathopedia.resources.quizzes_icon_light_green
+import com.ynotlabs.cathopedia.resources.quizzes_icon_light_red
+import com.ynotlabs.cathopedia.resources.quizzes_icon_light_rose
+import com.ynotlabs.cathopedia.resources.quizzes_icon_light_violet
+import com.ynotlabs.cathopedia.resources.quizzes_icon_red
+import com.ynotlabs.cathopedia.resources.quizzes_icon_rose
+import com.ynotlabs.cathopedia.resources.quizzes_icon_violet
+import com.ynotlabs.cathopedia.resources.quizzes_icon_white
 import com.ynotlabs.cathopedia.resources.religious_order_icon
 import com.ynotlabs.cathopedia.resources.religious_order_icon_gold
 import com.ynotlabs.cathopedia.resources.religious_order_icon_light_gold
@@ -793,6 +804,7 @@ object ThemedIcons {
             Res.drawable.religious_order_icon to mapOf(VIOLET to Res.drawable.religious_order_icon_violet, ROSE to Res.drawable.religious_order_icon_rose, RED to Res.drawable.religious_order_icon_red, WHITE to Res.drawable.religious_order_icon_white, GOLD to Res.drawable.religious_order_icon_gold),
             Res.drawable.sacred_symbols_icon to mapOf(VIOLET to Res.drawable.sacred_symbols_icon_violet, ROSE to Res.drawable.sacred_symbols_icon_rose, RED to Res.drawable.sacred_symbols_icon_red, WHITE to Res.drawable.sacred_symbols_icon_white, GOLD to Res.drawable.sacred_symbols_icon_gold),
             Res.drawable.saints_icon to mapOf(VIOLET to Res.drawable.saints_icon_violet, ROSE to Res.drawable.saints_icon_rose, RED to Res.drawable.saints_icon_red, WHITE to Res.drawable.saints_icon_white, GOLD to Res.drawable.saints_icon_gold),
+            Res.drawable.quizzes_icon to mapOf(VIOLET to Res.drawable.quizzes_icon_violet, ROSE to Res.drawable.quizzes_icon_rose, RED to Res.drawable.quizzes_icon_red, WHITE to Res.drawable.quizzes_icon_white, GOLD to Res.drawable.quizzes_icon_gold),
             Res.drawable.prayer_category_eucharistic to mapOf(VIOLET to Res.drawable.prayer_category_eucharistic_violet, ROSE to Res.drawable.prayer_category_eucharistic_rose, RED to Res.drawable.prayer_category_eucharistic_red, WHITE to Res.drawable.prayer_category_eucharistic_white, GOLD to Res.drawable.prayer_category_eucharistic_gold),
             Res.drawable.prayer_category_everyday to mapOf(VIOLET to Res.drawable.prayer_category_everyday_violet, ROSE to Res.drawable.prayer_category_everyday_rose, RED to Res.drawable.prayer_category_everyday_red, WHITE to Res.drawable.prayer_category_everyday_white, GOLD to Res.drawable.prayer_category_everyday_gold),
             Res.drawable.prayer_category_favorites to mapOf(VIOLET to Res.drawable.prayer_category_favorites_violet, ROSE to Res.drawable.prayer_category_favorites_rose, RED to Res.drawable.prayer_category_favorites_red, WHITE to Res.drawable.prayer_category_favorites_white, GOLD to Res.drawable.prayer_category_favorites_gold),
@@ -863,6 +875,7 @@ object ThemedIcons {
             Res.drawable.religious_order_icon to mapOf(GREEN to Res.drawable.religious_order_icon_light_green, VIOLET to Res.drawable.religious_order_icon_light_violet, ROSE to Res.drawable.religious_order_icon_light_rose, RED to Res.drawable.religious_order_icon_light_red, WHITE to Res.drawable.religious_order_icon_white, GOLD to Res.drawable.religious_order_icon_light_gold),
             Res.drawable.sacred_symbols_icon to mapOf(GREEN to Res.drawable.sacred_symbols_icon_light_green, VIOLET to Res.drawable.sacred_symbols_icon_light_violet, ROSE to Res.drawable.sacred_symbols_icon_light_rose, RED to Res.drawable.sacred_symbols_icon_light_red, WHITE to Res.drawable.sacred_symbols_icon_white, GOLD to Res.drawable.sacred_symbols_icon_light_gold),
             Res.drawable.saints_icon to mapOf(GREEN to Res.drawable.saints_icon_light_green, VIOLET to Res.drawable.saints_icon_light_violet, ROSE to Res.drawable.saints_icon_light_rose, RED to Res.drawable.saints_icon_light_red, WHITE to Res.drawable.saints_icon_white, GOLD to Res.drawable.saints_icon_light_gold),
+            Res.drawable.quizzes_icon to mapOf(GREEN to Res.drawable.quizzes_icon_light_green, VIOLET to Res.drawable.quizzes_icon_light_violet, ROSE to Res.drawable.quizzes_icon_light_rose, RED to Res.drawable.quizzes_icon_light_red, WHITE to Res.drawable.quizzes_icon_white, GOLD to Res.drawable.quizzes_icon_light_gold),
             Res.drawable.prayer_category_eucharistic to mapOf(GREEN to Res.drawable.prayer_category_eucharistic_light_green, VIOLET to Res.drawable.prayer_category_eucharistic_light_violet, ROSE to Res.drawable.prayer_category_eucharistic_light_rose, RED to Res.drawable.prayer_category_eucharistic_light_red, WHITE to Res.drawable.prayer_category_eucharistic_white, GOLD to Res.drawable.prayer_category_eucharistic_light_gold),
             Res.drawable.prayer_category_everyday to mapOf(GREEN to Res.drawable.prayer_category_everyday_light_green, VIOLET to Res.drawable.prayer_category_everyday_light_violet, ROSE to Res.drawable.prayer_category_everyday_light_rose, RED to Res.drawable.prayer_category_everyday_light_red, WHITE to Res.drawable.prayer_category_everyday_white, GOLD to Res.drawable.prayer_category_everyday_light_gold),
             Res.drawable.prayer_category_favorites to mapOf(GREEN to Res.drawable.prayer_category_favorites_light_green, VIOLET to Res.drawable.prayer_category_favorites_light_violet, ROSE to Res.drawable.prayer_category_favorites_light_rose, RED to Res.drawable.prayer_category_favorites_light_red, WHITE to Res.drawable.prayer_category_favorites_white, GOLD to Res.drawable.prayer_category_favorites_light_gold),

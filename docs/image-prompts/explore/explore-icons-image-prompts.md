@@ -1,28 +1,30 @@
 # Explore card icons: image generation brief
 
 **Status:** generated and applied on 18 December 2026 using built-in imagegen.
-The nine transparent 1254×1254 PNG masters are in `content/hub/explore/icons/`;
+The ten transparent 1254×1254 PNG masters are in `content/hub/explore/icons/`;
 q70 WebPs replace the former icons in Compose resources. All five seasonal
 colours and five light variants have been regenerated, and Feast Calendar uses
-its own icon with seasonal theme support.
+its own icon with seasonal theme support. Quizzes now uses its own four-card
+medallion, with all ten seasonal variants.
 
-See the [preview](explore-icons/explore-icons-preview.jpg),
+See the [first nine icons](explore-icons/explore-icons-preview.jpg),
+[Quizzes icon preview](explore-icons/quizzes-icon-preview.jpg),
 [seasonal contact sheet](explore-icons/explore-icons-seasons.jpg),
 [generation prompts and provenance](explore-icons-generation.json), and
 [export validation](explore-icons/validation.json). Android and iOS compilation
 passed; see the [build check](explore-icons/build-check.json).
 
-Nine round medallion icons for the Explore cards. They replace the flat gold line
+Ten round medallion icons for the Explore cards. They replace the flat gold line
 emblems on the cards below, so that every card matches the rich, painted medallions
 already used for Holy See, Catechism, Sacred Symbols, The Catholic Church, Biblical
 Characters, Religious Orders and Liturgical Vestments. See
 `explore-icons-before.jpg`: the top row is the style to match, the bottom row is
 what is being replaced.
 
-| # | File | Card | Today |
+| # | File | Card | Previous icon |
 |---|------|------|-------|
 | 1 | `priesthood_icon` | The Priesthood | flat chalice and stole |
-| 2 | `feast_calendar_icon` | Feast Calendar | **new**: borrows the Liturgical Feasts icon today |
+| 2 | `feast_calendar_icon` | Feast Calendar | borrowed the Liturgical Feasts icon |
 | 3 | `liturgical_feasts_icon` | Liturgical Feasts | flat chalice with rays |
 | 4 | `popes_icon` | Popes | flat tiara and keys |
 | 5 | `saints_icon` | Saints | flat compass star |
@@ -30,7 +32,7 @@ what is being replaced.
 | 7 | `marian_apparitions_icon` | Marian Apparitions | flat Marian monogram |
 | 8 | `eucharistic_miracles_icon` | Eucharistic Miracles | flat monstrance |
 | 9 | `churches_shrines_icon` | Churches & Shrines | flat church outline |
-| 10 | `quizzes_icon` | Quizzes | **new, not generated yet**: plain gold check mark (`ic_check`) today |
+| 10 | `quizzes_icon` | Quizzes | plain gold check mark (`ic_check`) |
 
 ## The style to match
 
@@ -43,7 +45,7 @@ what is being replaced.
   rich reds, blues, whites and creams, and polished gold objects. Figures look
   reverent and dignified. The scene stays inside the rim and is not cropped by it.
 
-## Rules for all nine
+## Rules for all ten
 
 - **Size:** 1254×1254 px, square, PNG.
 - **Transparent background is required.** Only the medallion has pixels: no room,
@@ -59,7 +61,7 @@ what is being replaced.
   in the centre with large, simple shapes. Detail is welcome, clutter is not.
 - No watermark, signature or square frame.
 
-**Negative prompt (all nine):** `text, letters, words, numbers, monogram, initials,
+**Negative prompt (all ten):** `text, letters, words, numbers, monogram, initials,
 watermark, signature, square frame, background scenery outside the circle, drop
 shadow, cropped edges, flat vector, line art, outline icon, cartoon, low detail,
 blurry, green clothing, green leaves, distorted faces, extra fingers`

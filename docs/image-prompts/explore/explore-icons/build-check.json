@@ -5,7 +5,7 @@
     ":shared:compileAndroidMain"
   ],
   "result": "BUILD SUCCESSFUL",
-  "baseIcons": 9,
-  "seasonalVariants": 90,
+  "baseIcons": 10,
+  "seasonalVariants": 100,
   "seasonalAlphaPreservedExactly": true
 }

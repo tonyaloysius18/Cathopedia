@@ -115,5 +115,18 @@
       1254,
       1254
     ]
+  },
+  {
+    "asset": "quizzes_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
   }
 ]
