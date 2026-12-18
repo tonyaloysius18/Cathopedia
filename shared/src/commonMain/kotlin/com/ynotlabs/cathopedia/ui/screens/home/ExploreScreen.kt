@@ -104,6 +104,7 @@ import com.ynotlabs.cathopedia.resources.churches_shrines_icon
 import com.ynotlabs.cathopedia.resources.marian_apparitions_icon
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon
 import com.ynotlabs.cathopedia.resources.liturgical_feasts_icon
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon
 import com.ynotlabs.cathopedia.resources.explore_vestments
 import com.ynotlabs.cathopedia.resources.explore_sacred_symbols
 import com.ynotlabs.cathopedia.resources.sacred_symbols_icon
@@ -625,7 +626,7 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
         subtitle = next?.let { "${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
             ?: t["screen.feastcal.explore_subtitle"],
         artwork = Res.drawable.explore_feast_calendar,
-        icon = Res.drawable.liturgical_feasts_icon,
+        icon = Res.drawable.feast_calendar_icon,
         onClick = onClick,
         modifier = modifier,
     )

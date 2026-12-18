@@ -1,6 +1,16 @@
 # Explore card icons: image generation brief
 
-**Status:** not generated yet.
+**Status:** generated and applied on 18 December 2026 using built-in imagegen.
+The nine transparent 1254×1254 PNG masters are in `content/hub/explore/icons/`;
+q70 WebPs replace the former icons in Compose resources. All five seasonal
+colours and five light variants have been regenerated, and Feast Calendar uses
+its own icon with seasonal theme support.
+
+See the [preview](explore-icons/explore-icons-preview.jpg),
+[seasonal contact sheet](explore-icons/explore-icons-seasons.jpg),
+[generation prompts and provenance](explore-icons-generation.json), and
+[export validation](explore-icons/validation.json). Android and iOS compilation
+passed; see the [build check](explore-icons/build-check.json).
 
 Nine round medallion icons for the Explore cards. They replace the flat gold line
 emblems on the cards below, so that every card matches the rich, painted medallions

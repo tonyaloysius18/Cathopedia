@@ -33,7 +33,7 @@ ICONS = (
     + [
         "bible_icon", "apostles_icon", "biblical_characters_icon", "catechism_icon",
         "churches_shrines_icon", "eucharistic_miracles_icon", "holy_mass_icon", "holy_see_icon",
-        "liturgical_feasts_icon", "liturgical_vestments_icon", "marian_apparitions_icon",
+        "liturgical_feasts_icon", "feast_calendar_icon", "liturgical_vestments_icon", "marian_apparitions_icon",
         "mass_calendar_icon", "popes_icon", "priesthood_icon", "religious_order_icon",
         "sacred_symbols_icon", "saints_icon",
     ]

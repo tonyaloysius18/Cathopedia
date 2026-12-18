@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-18",
+  "targets": [
+    ":shared:compileKotlinIosSimulatorArm64",
+    ":shared:compileAndroidMain"
+  ],
+  "result": "BUILD SUCCESSFUL",
+  "baseIcons": 9,
+  "seasonalVariants": 90,
+  "seasonalAlphaPreservedExactly": true
+}

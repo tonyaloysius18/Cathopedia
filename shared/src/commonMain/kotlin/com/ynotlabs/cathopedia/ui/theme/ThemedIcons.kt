@@ -264,6 +264,17 @@ import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_red
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_rose
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_violet
 import com.ynotlabs.cathopedia.resources.eucharistic_miracles_icon_white
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_gold
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_light_gold
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_light_green
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_light_red
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_light_rose
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_light_violet
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_red
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_rose
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_violet
+import com.ynotlabs.cathopedia.resources.feast_calendar_icon_white
 import com.ynotlabs.cathopedia.resources.holy_mass_icon
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_gold
 import com.ynotlabs.cathopedia.resources.holy_mass_icon_light_gold
@@ -773,6 +784,7 @@ object ThemedIcons {
             Res.drawable.holy_mass_icon to mapOf(VIOLET to Res.drawable.holy_mass_icon_violet, ROSE to Res.drawable.holy_mass_icon_rose, RED to Res.drawable.holy_mass_icon_red, WHITE to Res.drawable.holy_mass_icon_white, GOLD to Res.drawable.holy_mass_icon_gold),
             Res.drawable.holy_see_icon to mapOf(VIOLET to Res.drawable.holy_see_icon_violet, ROSE to Res.drawable.holy_see_icon_rose, RED to Res.drawable.holy_see_icon_red, WHITE to Res.drawable.holy_see_icon_white, GOLD to Res.drawable.holy_see_icon_gold),
             Res.drawable.liturgical_feasts_icon to mapOf(VIOLET to Res.drawable.liturgical_feasts_icon_violet, ROSE to Res.drawable.liturgical_feasts_icon_rose, RED to Res.drawable.liturgical_feasts_icon_red, WHITE to Res.drawable.liturgical_feasts_icon_white, GOLD to Res.drawable.liturgical_feasts_icon_gold),
+            Res.drawable.feast_calendar_icon to mapOf(VIOLET to Res.drawable.feast_calendar_icon_violet, ROSE to Res.drawable.feast_calendar_icon_rose, RED to Res.drawable.feast_calendar_icon_red, WHITE to Res.drawable.feast_calendar_icon_white, GOLD to Res.drawable.feast_calendar_icon_gold),
             Res.drawable.liturgical_vestments_icon to mapOf(VIOLET to Res.drawable.liturgical_vestments_icon_violet, ROSE to Res.drawable.liturgical_vestments_icon_rose, RED to Res.drawable.liturgical_vestments_icon_red, WHITE to Res.drawable.liturgical_vestments_icon_white, GOLD to Res.drawable.liturgical_vestments_icon_gold),
             Res.drawable.marian_apparitions_icon to mapOf(VIOLET to Res.drawable.marian_apparitions_icon_violet, ROSE to Res.drawable.marian_apparitions_icon_rose, RED to Res.drawable.marian_apparitions_icon_red, WHITE to Res.drawable.marian_apparitions_icon_white, GOLD to Res.drawable.marian_apparitions_icon_gold),
             Res.drawable.mass_calendar_icon to mapOf(VIOLET to Res.drawable.mass_calendar_icon_violet, ROSE to Res.drawable.mass_calendar_icon_rose, RED to Res.drawable.mass_calendar_icon_red, WHITE to Res.drawable.mass_calendar_icon_white, GOLD to Res.drawable.mass_calendar_icon_gold),
@@ -842,6 +854,7 @@ object ThemedIcons {
             Res.drawable.holy_mass_icon to mapOf(GREEN to Res.drawable.holy_mass_icon_light_green, VIOLET to Res.drawable.holy_mass_icon_light_violet, ROSE to Res.drawable.holy_mass_icon_light_rose, RED to Res.drawable.holy_mass_icon_light_red, WHITE to Res.drawable.holy_mass_icon_white, GOLD to Res.drawable.holy_mass_icon_light_gold),
             Res.drawable.holy_see_icon to mapOf(GREEN to Res.drawable.holy_see_icon_light_green, VIOLET to Res.drawable.holy_see_icon_light_violet, ROSE to Res.drawable.holy_see_icon_light_rose, RED to Res.drawable.holy_see_icon_light_red, WHITE to Res.drawable.holy_see_icon_white, GOLD to Res.drawable.holy_see_icon_light_gold),
             Res.drawable.liturgical_feasts_icon to mapOf(GREEN to Res.drawable.liturgical_feasts_icon_light_green, VIOLET to Res.drawable.liturgical_feasts_icon_light_violet, ROSE to Res.drawable.liturgical_feasts_icon_light_rose, RED to Res.drawable.liturgical_feasts_icon_light_red, WHITE to Res.drawable.liturgical_feasts_icon_white, GOLD to Res.drawable.liturgical_feasts_icon_light_gold),
+            Res.drawable.feast_calendar_icon to mapOf(GREEN to Res.drawable.feast_calendar_icon_light_green, VIOLET to Res.drawable.feast_calendar_icon_light_violet, ROSE to Res.drawable.feast_calendar_icon_light_rose, RED to Res.drawable.feast_calendar_icon_light_red, WHITE to Res.drawable.feast_calendar_icon_white, GOLD to Res.drawable.feast_calendar_icon_light_gold),
             Res.drawable.liturgical_vestments_icon to mapOf(GREEN to Res.drawable.liturgical_vestments_icon_light_green, VIOLET to Res.drawable.liturgical_vestments_icon_light_violet, ROSE to Res.drawable.liturgical_vestments_icon_light_rose, RED to Res.drawable.liturgical_vestments_icon_light_red, WHITE to Res.drawable.liturgical_vestments_icon_white, GOLD to Res.drawable.liturgical_vestments_icon_light_gold),
             Res.drawable.marian_apparitions_icon to mapOf(GREEN to Res.drawable.marian_apparitions_icon_light_green, VIOLET to Res.drawable.marian_apparitions_icon_light_violet, ROSE to Res.drawable.marian_apparitions_icon_light_rose, RED to Res.drawable.marian_apparitions_icon_light_red, WHITE to Res.drawable.marian_apparitions_icon_white, GOLD to Res.drawable.marian_apparitions_icon_light_gold),
             Res.drawable.mass_calendar_icon to mapOf(GREEN to Res.drawable.mass_calendar_icon_light_green, VIOLET to Res.drawable.mass_calendar_icon_light_violet, ROSE to Res.drawable.mass_calendar_icon_light_rose, RED to Res.drawable.mass_calendar_icon_light_red, WHITE to Res.drawable.mass_calendar_icon_white, GOLD to Res.drawable.mass_calendar_icon_light_gold),

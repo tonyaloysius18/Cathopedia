@@ -1,0 +1,119 @@
+[
+  {
+    "asset": "priesthood_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "feast_calendar_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "liturgical_feasts_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "popes_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "saints_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "apostles_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "marian_apparitions_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "eucharistic_miracles_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "asset": "churches_shrines_icon",
+    "size": [
+      1254,
+      1254
+    ],
+    "webpQuality": 70,
+    "alphaPreservedExactly": true,
+    "sourceSize": [
+      1254,
+      1254
+    ]
+  }
+]
