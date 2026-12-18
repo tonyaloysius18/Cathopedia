@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A haloed cross drawn faintly behind the widget's text. Tinted per liturgical colour in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M60,8a52,52 0,1 1,0 104a52,52 0,1 1,0 -104z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.5"
+        android:pathData="M60,18a42,42 0,1 1,0 84a42,42 0,1 1,0 -84z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M54,22h12v26h26v12h-26v38h-12v-38h-26v-12h26z" />
+</vector>

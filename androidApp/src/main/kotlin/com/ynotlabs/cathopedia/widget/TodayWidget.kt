@@ -103,6 +103,9 @@ class TodayWidget : AppWidgetProvider() {
             views.setTextColor(R.id.widget_title, text)
             views.setTextColor(R.id.widget_saints, text)
             views.setTextColor(R.id.widget_gospel, accent)
+            views.setTextColor(R.id.widget_verse, text)
+            views.setInt(R.id.widget_watermark, "setColorFilter", accent)
+            views.setInt(R.id.widget_rule, "setBackgroundColor", accent)
 
             views.setTextViewText(R.id.widget_date, day?.optString("label") ?: context.getString(R.string.app_name))
             views.setTextViewText(R.id.widget_title, day?.optString("title") ?: today.refresh)
@@ -111,9 +114,14 @@ class TodayWidget : AppWidgetProvider() {
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
             val saints = day?.optString("saints").orEmpty()
             val gospel = day?.optString("gospel").orEmpty()
+            val verse = day?.optString("verse").orEmpty()
+            val showVerse = verse.isNotEmpty() && height >= 140
             views.setTextViewText(R.id.widget_saints, saints)
             views.setTextViewText(R.id.widget_gospel, gospel)
+            views.setTextViewText(R.id.widget_verse, verse)
             views.setViewVisibility(R.id.widget_saints, if (saints.isNotEmpty() && height >= 150) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.widget_verse, if (showVerse) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.widget_rule, if (showVerse || (gospel.isNotEmpty() && height >= 110)) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.widget_gospel, if (gospel.isNotEmpty() && height >= 110) View.VISIBLE else View.GONE)
 
             val open = Intent(context, MainActivity::class.java)

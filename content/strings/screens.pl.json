@@ -543,6 +543,13 @@
     "screen.backup.saved": "Kopia została zapisana.",
     "screen.backup.restored": "Twoje dane zostały przywrócone.",
     "screen.backup.invalid": "Ten plik nie jest kopią zapasową Cathopedii.",
-    "screen.backup.failed": "Nie udało się zapisać kopii. Spróbuj ponownie."
+    "screen.backup.failed": "Nie udało się zapisać kopii. Spróbuj ponownie.",
+    "screen.widget.weekday.1": "Poniedziałek",
+    "screen.widget.weekday.2": "Wtorek",
+    "screen.widget.weekday.3": "Środa",
+    "screen.widget.weekday.4": "Czwartek",
+    "screen.widget.weekday.5": "Piątek",
+    "screen.widget.weekday.6": "Sobota",
+    "screen.widget.weekday.7": "Niedziela"
   }
 }

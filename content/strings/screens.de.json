@@ -543,6 +543,13 @@
     "screen.backup.saved": "Deine Sicherung wurde gespeichert.",
     "screen.backup.restored": "Deine Daten wurden wiederhergestellt.",
     "screen.backup.invalid": "Diese Datei ist keine Cathopedia-Sicherung.",
-    "screen.backup.failed": "Die Sicherung konnte nicht gespeichert werden. Bitte versuche es erneut."
+    "screen.backup.failed": "Die Sicherung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "screen.widget.weekday.1": "Montag",
+    "screen.widget.weekday.2": "Dienstag",
+    "screen.widget.weekday.3": "Mittwoch",
+    "screen.widget.weekday.4": "Donnerstag",
+    "screen.widget.weekday.5": "Freitag",
+    "screen.widget.weekday.6": "Samstag",
+    "screen.widget.weekday.7": "Sonntag"
   }
 }

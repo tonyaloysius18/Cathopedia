@@ -441,7 +441,7 @@
     "screen.confess.list_empty": "You have not marked anything. Speak to the priest in your own words.",
     "screen.confess.priest_note": "This guide helps you prepare. If you are unsure or anxious about something, ask the priest. He is there to help you.",
     "screen.confess.next": "Continue",
-    "screen.confess.previous": "Previous step",
+    "screen.confess.previous": "Previous Step",
     "screen.confess.finish": "Finish and clear",
     "screen.confess.q.1.1": "I neglected prayer or gave God little place in my life.",
     "screen.confess.q.1.2": "I doubted or denied the faith through my own fault.",
@@ -543,6 +543,13 @@
     "screen.backup.saved": "Your backup was saved.",
     "screen.backup.restored": "Your data was restored.",
     "screen.backup.invalid": "This file is not a Cathopedia backup.",
-    "screen.backup.failed": "The backup could not be saved. Please try again."
+    "screen.backup.failed": "The backup could not be saved. Please try again.",
+    "screen.widget.weekday.1": "Monday",
+    "screen.widget.weekday.2": "Tuesday",
+    "screen.widget.weekday.3": "Wednesday",
+    "screen.widget.weekday.4": "Thursday",
+    "screen.widget.weekday.5": "Friday",
+    "screen.widget.weekday.6": "Saturday",
+    "screen.widget.weekday.7": "Sunday"
   }
 }

@@ -8,6 +8,8 @@ struct FeedDay: Decodable {
     let title: String
     let saints: String
     let gospel: String
+    /// Absent in feeds written by older app versions.
+    let verse: String?
     let color: String
 }
 
@@ -133,7 +135,8 @@ struct TodayView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 5) {
                 Image(systemName: "cross.fill").font(.caption2).accessibilityHidden(true)
-                Text(label).font(.caption).fontWeight(.semibold).lineLimit(1).minimumScaleFactor(0.8)
+                Text(label.uppercased()).font(.caption2).fontWeight(.bold).tracking(0.6)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
             .foregroundStyle(palette.accent)
             .widgetAccentable()
@@ -147,9 +150,16 @@ struct TodayView: View {
                 .minimumScaleFactor(0.75)
 
             if family != .systemSmall, let saints = entry.day?.saints, !saints.isEmpty {
-                Text(saints).font(.footnote).foregroundStyle(palette.text.opacity(0.9)).lineLimit(2)
+                Text(saints).font(.caption).foregroundStyle(palette.text.opacity(0.9)).lineLimit(1)
             }
             Spacer(minLength: 0)
+            if family != .systemSmall, let verse = entry.day?.verse, !verse.isEmpty {
+                Rectangle().fill(palette.accent.opacity(0.7)).frame(width: 30, height: 1.5)
+                Text(verse)
+                    .font(.footnote).italic().fontDesign(.serif)
+                    .foregroundStyle(palette.text)
+                    .lineLimit(2)
+            }
             if let gospel = entry.day?.gospel, !gospel.isEmpty {
                 Label(gospel, systemImage: "book.closed.fill")
                     .font(.caption)
@@ -159,6 +169,18 @@ struct TodayView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(alignment: .trailing) {
+            // A faint haloed cross behind the text, as on Android.
+            ZStack {
+                Circle().stroke(palette.accent, lineWidth: 2.5).frame(width: 104, height: 104)
+                Circle().stroke(palette.accent, lineWidth: 1).frame(width: 86, height: 86)
+                Image(systemName: "cross.fill").font(.system(size: 54))
+            }
+            .foregroundStyle(palette.accent)
+            .opacity(0.12)
+            .offset(x: 26)
+            .accessibilityHidden(true)
+        }
     }
 }
 

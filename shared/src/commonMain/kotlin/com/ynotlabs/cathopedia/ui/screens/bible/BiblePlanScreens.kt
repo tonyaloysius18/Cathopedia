@@ -1,6 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.bible
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -240,8 +241,12 @@ fun BiblePlanScreen(
         }
         if (active) {
             item(key = "stop") {
-                TextButton(onClick = { confirmStop = true }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 48.dp)) {
-                    Text(t["screen.plans.stop"], color = ArticleMuted)
+                Button(
+                    onClick = { confirmStop = true },
+                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 52.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = StopRed, contentColor = Color.White),
+                ) {
+                    Text(t["screen.plans.stop"], fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -377,3 +382,6 @@ private fun PlanButton(label: String, modifier: Modifier = Modifier, onClick: ()
         colors = ButtonDefaults.buttonColors(containerColor = ArticleGold, contentColor = MaterialTheme.colorScheme.onPrimary),
     ) { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
 }
+
+/** Liturgical red, deep enough for white text in both themes. */
+private val StopRed = Color(0xFFB02E3A)

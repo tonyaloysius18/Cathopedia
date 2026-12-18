@@ -543,6 +543,13 @@
     "screen.backup.saved": "Tu copia se ha guardado.",
     "screen.backup.restored": "Tus datos se han restaurado.",
     "screen.backup.invalid": "Este archivo no es una copia de Cathopedia.",
-    "screen.backup.failed": "No se pudo guardar la copia. Inténtalo de nuevo."
+    "screen.backup.failed": "No se pudo guardar la copia. Inténtalo de nuevo.",
+    "screen.widget.weekday.1": "Lunes",
+    "screen.widget.weekday.2": "Martes",
+    "screen.widget.weekday.3": "Miércoles",
+    "screen.widget.weekday.4": "Jueves",
+    "screen.widget.weekday.5": "Viernes",
+    "screen.widget.weekday.6": "Sábado",
+    "screen.widget.weekday.7": "Domingo"
   }
 }

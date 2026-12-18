@@ -543,6 +543,13 @@
     "screen.backup.saved": "உங்கள் காப்புப்பிரதி சேமிக்கப்பட்டது.",
     "screen.backup.restored": "உங்கள் தரவு மீட்டெடுக்கப்பட்டது.",
     "screen.backup.invalid": "இது Cathopedia காப்புப்பிரதி அல்ல.",
-    "screen.backup.failed": "காப்புப்பிரதியைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+    "screen.backup.failed": "காப்புப்பிரதியைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
+    "screen.widget.weekday.1": "திங்கள்",
+    "screen.widget.weekday.2": "செவ்வாய்",
+    "screen.widget.weekday.3": "புதன்",
+    "screen.widget.weekday.4": "வியாழன்",
+    "screen.widget.weekday.5": "வெள்ளி",
+    "screen.widget.weekday.6": "சனி",
+    "screen.widget.weekday.7": "ஞாயிறு"
   }
 }

@@ -183,20 +183,27 @@ fun ExploreScreen(
 
         // The Feast Calendar leads Explore: the next great feast, one tap from the top.
         if (query.isBlank()) {
-            item(key = "feast_calendar") {
-                FeastCalendarCard(
-                    language = language,
-                    profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
-                    onClick = onFeastCalendarSelected,
-                )
-            }
-            item(key = "quizzes") {
-                ExploreWideCard(
-                    icon = Res.drawable.ic_check,
-                    title = t["screen.quiz.title"],
-                    subtitle = t["screen.quiz.card"],
-                    onClick = onQuizSelected,
-                )
+            item(key = "feast_calendar_quizzes") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FeastCalendarCard(
+                        language = language,
+                        profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
+                        onClick = onFeastCalendarSelected,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    PortraitArtCard(
+                        title = t["screen.quiz.title"],
+                        subtitle = t["screen.quiz.card"],
+                        // Stand-in until explore_quizzes is drawn (docs/image-prompts/explore/).
+                        artwork = Res.drawable.explore_catechism,
+                        icon = Res.drawable.ic_check,
+                        onClick = onQuizSelected,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
             }
         }
 
@@ -605,64 +612,25 @@ private fun EventsSection(
     }
 }
 
-/** Wide card under the Feasts row: opens the year-by-year Feast Calendar, showing the next feast. */
+/** Opens the year-by-year Feast Calendar, showing the next great feast. */
 @Composable
-private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: () -> Unit) {
+private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val t = LocalScreenText.current
     val today = remember { LiturgicalCalendar.today() }
     val next by produceState<FeastCalendarEntry?>(null, language, profile) {
         value = FeastCalendar.year(today.year, profile, language, includeMemorials = false).firstOrNull { it.date >= today }
             ?: FeastCalendar.year(today.year + 1, profile, language, includeMemorials = false).firstOrNull()
     }
-    ExploreWideCard(
-        icon = Res.drawable.liturgical_feasts_icon,
+    PortraitArtCard(
         title = t["screen.feastcal.title"],
-        subtitle = next?.let { "${t["screen.feastcal.upcoming"]}: ${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
+        subtitle = next?.let { "${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
             ?: t["screen.feastcal.explore_subtitle"],
+        // Stand-in until explore_feast_calendar is drawn (docs/image-prompts/explore/).
+        artwork = Res.drawable.explore_feasts,
+        icon = Res.drawable.liturgical_feasts_icon,
         onClick = onClick,
+        modifier = modifier,
     )
-}
-
-/** A full-width Explore card: a medallion, a title and one or two lines. */
-@Composable
-private fun ExploreWideCard(icon: DrawableResource, title: String, subtitle: String, onClick: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
-        shape = RoundedCornerShape(22.dp),
-        border = BorderStroke(2.dp, CardBorder),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = themedPainter(icon),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(48.dp),
-            )
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    title,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 19.sp,
-                )
-                Text(
-                    subtitle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 13.sp,
-                    lineHeight = 18.sp,
-                    maxLines = 2,
-                )
-            }
-            Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
-        }
-    }
 }
 
 @Composable
@@ -963,6 +931,19 @@ private fun PortraitHubExploreCard(
         else -> null
     }
 
+    PortraitArtCard(title, subtitle, artwork, icon, onClick, modifier)
+}
+
+/** The half-width Explore card: artwork, icon top left, title and subtitle bottom left. */
+@Composable
+private fun PortraitArtCard(
+    title: String,
+    subtitle: String?,
+    artwork: DrawableResource,
+    icon: DrawableResource?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Card(
         modifier = modifier
             .aspectRatio(1.3f)

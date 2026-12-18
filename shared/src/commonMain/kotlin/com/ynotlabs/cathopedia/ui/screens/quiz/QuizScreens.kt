@@ -3,6 +3,14 @@ package com.ynotlabs.cathopedia.ui.screens.quiz
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,7 +31,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -146,15 +153,7 @@ fun QuizScreen(topicId: String, repository: CathopediaRepository, language: Stri
             return@ArticleScaffold
         }
         if (question == null) return@ArticleScaffold
-        item(key = "progress") {
-            LinearProgressIndicator(
-                progress = { position / questions.size.toFloat() },
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).height(5.dp),
-                color = ArticleGold,
-                trackColor = ArticleGold.copy(alpha = 0.2f),
-                drawStopIndicator = {},
-            )
-        }
+        item(key = "progress") { StepBar(position, questions.size) }
         item(key = "question") { QuestionCard(question) }
         itemsIndexed(question.options, key = { i, _ -> "$position-$i" }) { i, option ->
             OptionRow(
@@ -175,16 +174,11 @@ fun QuizScreen(topicId: String, repository: CathopediaRepository, language: Stri
         }
         if (picked != null) {
             item(key = "verdict") {
-                val right = picked == question.answer
-                Text(
-                    if (right) t["screen.quiz.correct"]
+                FactBanner(
+                    right = picked == question.answer,
+                    verdict = if (picked == question.answer) t["screen.quiz.correct"]
                     else t.filled("screen.quiz.wrong", "answer" to question.options[question.answer]),
-                    color = if (right) Right else Wrong,
-                    fontSize = 16.sp,
-                    lineHeight = 22.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                    fact = question.fact,
                 )
                 QuizButton(
                     t[if (position == questions.lastIndex) "screen.quiz.results" else "screen.quiz.next"],
@@ -195,24 +189,77 @@ fun QuizScreen(topicId: String, repository: CathopediaRepository, language: Stri
     }
 }
 
+/** One segment per question: gold for those answered and the one on screen. */
+@Composable
+private fun StepBar(position: Int, total: Int) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        repeat(total) { i ->
+            Box(
+                Modifier.weight(1f).height(4.dp).clip(RoundedCornerShape(2.dp))
+                    .background(if (i <= position) ArticleGold else ArticleGold.copy(alpha = 0.2f)),
+            )
+        }
+    }
+}
+
+/** A round-headed frame, like a church window. */
+private val ArchShape = RoundedCornerShape(topStartPercent = 50, topEndPercent = 50, bottomStartPercent = 6, bottomEndPercent = 6)
+
 @Composable
 private fun QuestionCard(question: QuizQuestion) {
-    Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         val painter = question.image?.let { themedPainter(it) } ?: question.asset?.let { com.ynotlabs.cathopedia.ui.hubAssetPainter(it) }
         if (painter != null) {
-            Image(
-                painter = painter,
-                // Names nothing: the name is the question.
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(210.dp).clip(RoundedCornerShape(20.dp)),
-            )
-            Spacer(Modifier.height(14.dp))
+            Box(
+                Modifier.width(200.dp).aspectRatio(0.8f)
+                    .border(BorderStroke(2.dp, ArticleGold), ArchShape)
+                    .padding(5.dp)
+                    .border(BorderStroke(1.dp, ArticleGold.copy(alpha = 0.45f)), ArchShape)
+                    .clip(ArchShape)
+                    .background(ArticleSurface),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                Image(
+                    painter = painter,
+                    // Names nothing: the name is the question.
+                    contentDescription = null,
+                    contentScale = if (question.asset != null) ContentScale.Fit else ContentScale.Crop,
+                    alignment = if (question.asset != null) Alignment.Center else Alignment.TopCenter,
+                    modifier = Modifier.fillMaxSize().padding(if (question.asset != null) 22.dp else 0.dp),
+                )
+            }
+            Spacer(Modifier.height(16.dp))
         }
         Text(
             question.text, color = ArticleCream, fontFamily = FontFamily.Serif, fontSize = 22.sp, lineHeight = 29.sp,
             fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
         )
+    }
+}
+
+/** What the reader got, with a line from the app about the answer when there is one. */
+@Composable
+private fun FactBanner(right: Boolean, verdict: String, fact: String?) {
+    val accent = if (right) Right else Wrong
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        shape = RoundedCornerShape(14.dp),
+        color = accent.copy(alpha = 0.14f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.5f)),
+    ) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Icon(if (right) Icons.Default.Check else Icons.Default.Close, null, tint = accent, modifier = Modifier.padding(top = 1.dp).size(20.dp))
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text(verdict, color = accent, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold)
+                if (fact != null) {
+                    Text(fact, color = ArticleCream, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 4.dp))
+                }
+            }
+        }
     }
 }
 
@@ -224,23 +271,25 @@ private fun OptionRow(text: String, state: Boolean?, enabled: Boolean, rightLabe
         false -> Wrong
         null -> CardBorder
     }
+    val rule = if (state == null) ArticleGold else accent
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp),
         color = if (state == null) ArticleSurface else accent.copy(alpha = 0.16f),
-        border = BorderStroke(if (state == null) 1.dp else 2.dp, accent),
     ) {
         Row(
-            Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).heightIn(min = 56.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).height(IntrinsicSize.Min).heightIn(min = 56.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(text, color = ArticleCream, fontSize = 17.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f))
+            Box(Modifier.width(if (state == null) 3.dp else 4.dp).fillMaxHeight().background(rule))
+            Text(
+                text, color = ArticleCream, fontSize = 17.sp, lineHeight = 22.sp,
+                modifier = Modifier.weight(1f).padding(start = 15.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
+            )
             if (state != null) {
-                Spacer(Modifier.width(10.dp))
                 Icon(
                     if (state) Icons.Default.Check else Icons.Default.Close, null, tint = accent,
-                    modifier = Modifier.semantics { contentDescription = if (state) rightLabel else wrongLabel },
+                    modifier = Modifier.padding(end = 14.dp).semantics { contentDescription = if (state) rightLabel else wrongLabel },
                 )
             }
         }

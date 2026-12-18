@@ -543,6 +543,13 @@
     "screen.backup.saved": "Je back-up is bewaard.",
     "screen.backup.restored": "Je gegevens zijn teruggezet.",
     "screen.backup.invalid": "Dit bestand is geen back-up van Cathopedia.",
-    "screen.backup.failed": "De back-up kon niet worden bewaard. Probeer het opnieuw."
+    "screen.backup.failed": "De back-up kon niet worden bewaard. Probeer het opnieuw.",
+    "screen.widget.weekday.1": "Maandag",
+    "screen.widget.weekday.2": "Dinsdag",
+    "screen.widget.weekday.3": "Woensdag",
+    "screen.widget.weekday.4": "Donderdag",
+    "screen.widget.weekday.5": "Vrijdag",
+    "screen.widget.weekday.6": "Zaterdag",
+    "screen.widget.weekday.7": "Zondag"
   }
 }

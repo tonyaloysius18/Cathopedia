@@ -25,6 +25,8 @@ data class QuizQuestion(
     val image: DrawableResource? = null,
     /** An image named by its place in a hub's content, for the symbols. */
     val asset: String? = null,
+    /** A line from the app's own text, shown once answered: a saint's summary, a symbol's meaning. */
+    val fact: String? = null,
 )
 
 /**
@@ -57,15 +59,20 @@ class QuizBuilder(
                     right = dayMonth(saint.feastDay!!),
                     wrong = others.map { dayMonth(it.feastDay!!) },
                     image = Portraits.forEntity(saint.type, saint.id),
+                    fact = firstSentence(saint.summary),
                 )
             } else {
-                question(fill("who", "date" to dayMonth(saint.feastDay!!)), saint.name, others.map { it.name })
+                question(
+                    fill("who", "date" to dayMonth(saint.feastDay!!)), saint.name, others.map { it.name },
+                    fact = firstSentence(saint.summary),
+                )
             }
         }
     }
 
     private suspend fun symbols(): List<QuizQuestion> {
-        val names = repository.resolveHubStringsWithPrefix("sym.", language)
+        val strings = repository.resolveHubStringsWithPrefix("sym.", language)
+        val names = strings
             .filterKeys { it.endsWith(".name") }
             .mapKeys { it.key.removePrefix("sym.").removeSuffix(".name") }
             .filterKeys { it !in AMBIGUOUS_SYMBOLS }
@@ -75,6 +82,7 @@ class QuizBuilder(
                 right = name,
                 wrong = names.filterKeys { it != id }.values.shuffled(random),
                 asset = "hub/symbols/symbol_$id.png",
+                fact = strings["sym.$id.desc"]?.let(::firstSentence),
             )
         }
     }
@@ -135,11 +143,22 @@ class QuizBuilder(
         image: DrawableResource? = null,
         asset: String? = null,
         sortNumbers: Boolean = false,
+        fact: String? = null,
     ): QuizQuestion? {
         val others = wrong.filter { it != right }.distinct().take(OPTIONS - 1)
         if (others.size < OPTIONS - 1) return null
         val options = (others + right).let { o -> if (sortNumbers) o.sortedBy { it.toInt() } else o.shuffled(random) }
-        return QuizQuestion(text, options, options.indexOf(right), image, asset)
+        return QuizQuestion(text, options, options.indexOf(right), image, asset, fact?.takeIf { it.isNotBlank() })
+    }
+
+    /**
+     * Up to the first full stop that ends a sentence, so the banner stays a line or two. Stops in
+     * the first 40 characters are skipped: they are abbreviations such as "St." more often than not.
+     */
+    private fun firstSentence(text: String): String {
+        val trimmed = text.trim()
+        val end = Regex("""[.!?।](\s|$)""").findAll(trimmed).firstOrNull { it.range.first >= 40 }?.range?.first
+        return if (end == null) trimmed else trimmed.substring(0, end + 1)
     }
 
     private fun fill(key: String, vararg pairs: Pair<String, String>): String =

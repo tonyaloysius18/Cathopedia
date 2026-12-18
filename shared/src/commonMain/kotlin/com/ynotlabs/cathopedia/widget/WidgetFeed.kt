@@ -1,7 +1,11 @@
 package com.ynotlabs.cathopedia.widget
 
 import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.i18n.Strings
+import com.ynotlabs.cathopedia.i18n.stringsFor
+import com.ynotlabs.cathopedia.liturgical.DailyReadingsCalendar
 import com.ynotlabs.cathopedia.liturgical.LectionaryKind
+import com.ynotlabs.cathopedia.liturgical.LiturgicalSeason
 import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColorOfDay
 import com.ynotlabs.cathopedia.liturgical.OrdoCalendar
@@ -12,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.plus
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -22,13 +27,15 @@ import kotlinx.serialization.json.Json
 data class WidgetDay(
     /** ISO date, e.g. "2026-12-17". */
     val date: String,
-    /** The date as shown, e.g. "17 December". */
+    /** The weekday and season, e.g. "Friday · Advent". The phone already shows the date. */
     val label: String,
     val title: String,
     /** Saints of the day, when there are any the title does not already name. */
     val saints: String = "",
     /** The Gospel of the day's Mass, e.g. "Matthew 1:1–17". */
     val gospel: String = "",
+    /** The Gospel's opening verse; blank where no public-domain Bible exists in the language. */
+    val verse: String = "",
     /** A LiturgicalColor name: GREEN, VIOLET, RED, ROSE, WHITE or GOLD. */
     val color: String,
 )
@@ -61,6 +68,7 @@ object WidgetPublisher {
             repository.ensureContentLoaded()
             val text = repository.resolveHubStringsWithPrefix("screen.", language)
             val profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language)
+            val strings = stringsFor(language)
             val days = (0 until DAYS).mapNotNull { offset ->
                 val date = from.plus(DatePeriod(days = offset))
                 val day = OrdoCalendar.day(date, profile, language) ?: return@mapNotNull null
@@ -72,18 +80,28 @@ object WidgetPublisher {
                     ?.let { options -> options.firstOrNull { !it.short } ?: options.firstOrNull() }?.citation
                 WidgetDay(
                     date = date.toString(),
-                    label = text["screen.saints.date"].orEmpty().ifEmpty { "{day} {month}" }
-                        .replace("{day}", date.day.toString())
-                        .replace("{month}", text["screen.saints.month.$month"].orEmpty()),
+                    label = listOf(
+                        text["screen.widget.weekday.${date.dayOfWeek.isoDayNumber}"].orEmpty(),
+                        seasonName(LiturgicalCalendar.liturgicalDayFor(date).season, strings),
+                    ).filter(String::isNotEmpty).joinToString(" · "),
                     title = title,
                     saints = repository.saintsByFeastDay(feastDay, language).map { it.name }
                         .filterNot { title.contains(it, ignoreCase = true) }.take(2).joinToString(" · "),
                     gospel = gospel?.let { fullBookNameCitation(it, language) }.orEmpty(),
+                    verse = DailyReadingsCalendar.readingsFor(date, language, profile)?.featuredVerse?.text.orEmpty(),
                     color = LiturgicalColorOfDay.forDate(date, profile).name,
                 )
             }
             WidgetFeed(refresh = text["screen.widget.refresh"].orEmpty(), days = days)
         }
+}
+
+private fun seasonName(season: LiturgicalSeason, s: Strings): String = when (season) {
+    LiturgicalSeason.ADVENT -> s.seasonAdvent
+    LiturgicalSeason.CHRISTMAS -> s.seasonChristmas
+    LiturgicalSeason.ORDINARY_TIME -> s.seasonOrdinaryTime
+    LiturgicalSeason.LENT -> s.seasonLent
+    LiturgicalSeason.EASTER -> s.seasonEaster
 }
 
 /** A page asked for from outside the app (a widget tap); the app opens it once the splash is over. */

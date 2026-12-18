@@ -23,6 +23,7 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -284,8 +285,12 @@ private fun StepButtons(t: ScreenText, first: Boolean, last: Boolean, onNext: ()
             Text(t[if (last) "screen.confess.finish" else "screen.confess.next"], fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
         if (!first) {
-            TextButton(onClick = onPrevious, modifier = Modifier.heightIn(min = 48.dp)) {
-                Text(t["screen.confess.previous"], color = ArticleGold)
+            OutlinedButton(
+                onClick = onPrevious,
+                border = BorderStroke(1.5.dp, ArticleGold.copy(alpha = 0.7f)),
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp),
+            ) {
+                Text(t["screen.confess.previous"], color = ArticleGold, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }

@@ -543,6 +543,13 @@
     "screen.backup.saved": "Votre sauvegarde est enregistrée.",
     "screen.backup.restored": "Vos données ont été restaurées.",
     "screen.backup.invalid": "Ce fichier n'est pas une sauvegarde de Cathopedia.",
-    "screen.backup.failed": "La sauvegarde n'a pas pu être enregistrée. Veuillez réessayer."
+    "screen.backup.failed": "La sauvegarde n'a pas pu être enregistrée. Veuillez réessayer.",
+    "screen.widget.weekday.1": "Lundi",
+    "screen.widget.weekday.2": "Mardi",
+    "screen.widget.weekday.3": "Mercredi",
+    "screen.widget.weekday.4": "Jeudi",
+    "screen.widget.weekday.5": "Vendredi",
+    "screen.widget.weekday.6": "Samedi",
+    "screen.widget.weekday.7": "Dimanche"
   }
 }
