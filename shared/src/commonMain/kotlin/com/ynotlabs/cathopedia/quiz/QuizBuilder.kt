@@ -25,7 +25,10 @@ data class QuizQuestion(
     val image: DrawableResource? = null,
     /** An image named by its place in a hub's content, for the symbols. */
     val asset: String? = null,
-    /** A line from the app's own text, shown once answered: a saint's summary, a symbol's meaning. */
+    /**
+     * A line from the app's own text, shown once answered: a saint's summary, a symbol's meaning, what a
+     * sacrament does, a commandment in full, or where a book sits in the Bible.
+     */
     val fact: String? = null,
 )
 
@@ -88,14 +91,18 @@ class QuizBuilder(
     }
 
     private suspend fun faith(): List<QuizQuestion> {
-        val names = repository.resolveHubStrings(SACRAMENTS.map { "sac.$it.label" }, language)
+        val names = repository.resolveHubStrings(
+            SACRAMENTS.flatMap { listOf("sac.$it.label", "sac.$it.value") } + (1..10).map { "cmd.$it.value" },
+            language,
+        )
         val sacraments = SACRAMENTS.mapNotNull { id ->
             val right = names["sac.$id.label"] ?: return@mapNotNull null
             question(
                 text = t["screen.quiz.q.sacrament"],
                 right = right,
-                wrong = names.values.filter { it != right }.shuffled(random),
+                wrong = SACRAMENTS.mapNotNull { names["sac.$it.label"] }.filter { it != right }.shuffled(random),
                 image = SacramentImages.forFact("sac.$id"),
+                fact = names["sac.$id.value"],
             )
         }
         val commandments = (1..10).mapNotNull { n ->
@@ -104,6 +111,7 @@ class QuizBuilder(
                 right = n.toString(),
                 wrong = (1..10).filter { it != n }.shuffled(random).map { it.toString() },
                 sortNumbers = true,
+                fact = names["cmd.$n.value"],
             )
         }
         return sacraments.shuffled(random).take(5) + commandments.shuffled(random).take(5)
@@ -112,6 +120,14 @@ class QuizBuilder(
     private suspend fun bible(): List<QuizQuestion> {
         val books = Bible.index().books
         fun name(i: Int) = bookNameAt(i, language) ?: books[i].name
+        // "Exodus · Old Testament · Pentateuch · 40 chapters": built from the index, so it is always right.
+        fun about(i: Int): String {
+            val b = books[i]
+            val testament = t[if (b.testament == "nt") "screen.bible.new_testament" else "screen.bible.old_testament"]
+            val chapters = if (b.chapterCount == 1) t["screen.bible.chapter_one"]
+            else t["screen.bible.chapters"].replace("{n}", b.chapterCount.toString())
+            return listOf(name(i), testament, t["screen.bible.group.${b.group}"], chapters).joinToString(" · ")
+        }
         // Only where every Bible keeps the same order: the Law and the New Testament.
         val ordered = books.indices.filter { i ->
             val b = books[i]
@@ -119,7 +135,10 @@ class QuizBuilder(
         }
         val next = ordered.mapNotNull { i ->
             val near = books.indices.filter { it != i && it != i + 1 && books[it].testament == books[i + 1].testament }
-            question(fill("next_book", "book" to name(i)), name(i + 1), near.shuffled(random).map(::name))
+            question(
+                fill("next_book", "book" to name(i)), name(i + 1), near.shuffled(random).map(::name),
+                fact = about(i + 1),
+            )
         }
         val groups = books.map { it.group }.distinct()
         val groupOf = books.indices
@@ -131,6 +150,7 @@ class QuizBuilder(
                     fill("group", "book" to name(i)),
                     t["screen.bible.group.$group"],
                     groups.filter { it != group }.shuffled(random).map { t["screen.bible.group.$it"] },
+                    fact = about(i),
                 )
             }
         return next.shuffled(random).take(5) + groupOf.shuffled(random).take(5)
