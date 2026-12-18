@@ -30,6 +30,7 @@ what is being replaced.
 | 7 | `marian_apparitions_icon` | Marian Apparitions | flat Marian monogram |
 | 8 | `eucharistic_miracles_icon` | Eucharistic Miracles | flat monstrance |
 | 9 | `churches_shrines_icon` | Churches & Shrines | flat church outline |
+| 10 | `quizzes_icon` | Quizzes | **new, not generated yet**: plain gold check mark (`ic_check`) today |
 
 ## The style to match
 
@@ -160,6 +161,28 @@ blurry, green clothing, green leaves, distorted faces, extra fingers`
 *Generic:* not one particular church.
 
 ---
+
+## 10 · `quizzes_icon`: Quizzes (new, added after the first nine)
+
+Uses the same shared opening, rules and negative prompt as the nine above.
+
+> …a small fan of **four gilded holy cards**, spread as if just dealt, each with
+> a cream face and a fine gold border, showing one emblem apiece: a **gold
+> halo**, a **gold chalice with a white host**, a **scallop shell** and an
+> **open book**. In front of the fan rests a **gold laurel wreath** tied with a
+> **red silk ribbon**, like a prize. Behind the cards rises a soft burst of
+> golden rays, with a few gold sparkles.
+
+*Why these emblems:* they stand for the four quiz topics: Saints (halo),
+Sacraments (chalice), Symbols (shell) and the Bible (open book), and match
+the Quizzes card art. The wreath is gold, not green, so the season
+recolouring leaves it alone. The cards carry no question marks or ticks:
+those are lettering in all but name.
+
+To apply: save as `quizzes_icon.webp`, add `"quizzes_icon"` to `ICONS` in
+`tools/recolor_theme_icons.py` and rerun it, then in `ExploreScreen.kt` swap
+`icon = Res.drawable.ic_check` on the Quizzes card for
+`Res.drawable.quizzes_icon` (with its own named import line).
 
 ## Delivering
 
