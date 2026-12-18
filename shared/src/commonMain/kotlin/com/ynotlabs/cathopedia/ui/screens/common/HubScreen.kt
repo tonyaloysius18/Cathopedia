@@ -67,8 +67,6 @@ import com.ynotlabs.cathopedia.model.HubDetail
 import com.ynotlabs.cathopedia.model.HubSectionSummary
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
-import com.ynotlabs.cathopedia.ui.components.HeaderCornerArt
-import com.ynotlabs.cathopedia.ui.components.exploreArtForHub
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
@@ -216,7 +214,6 @@ fun HubScreen(
         }
 
         HubHeaderPanel(
-            hubId = hubId,
             title = hub?.let { strings[it.summary.titleKey] }.orEmpty(),
             subtitle = hub?.summary?.subtitleKey?.let { strings[it] }.orEmpty(),
             accent = accent,
@@ -288,7 +285,6 @@ private fun HubIntroCard(text: String) {
 
 @Composable
 private fun HubHeaderPanel(
-    hubId: String,
     title: String,
     subtitle: String,
     accent: Color,
@@ -296,7 +292,7 @@ private fun HubHeaderPanel(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Box(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .shadow(
@@ -305,12 +301,7 @@ private fun HubHeaderPanel(
                 clip = false,
             )
             .clip(RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp))
-            .background(HubCardDeep),
-    ) {
-    exploreArtForHub(hubId)?.let { HeaderCornerArt(it, HubCardDeep) }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
+            .background(HubCardDeep)
             .statusBarsPadding()
             .padding(start = 18.dp, top = 6.dp, end = 18.dp, bottom = 18.dp),
     ) {
@@ -349,7 +340,6 @@ private fun HubHeaderPanel(
                 }
             }
         }
-    }
     }
 }
 

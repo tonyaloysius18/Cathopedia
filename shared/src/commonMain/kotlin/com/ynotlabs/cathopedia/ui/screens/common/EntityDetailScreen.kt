@@ -369,7 +369,8 @@ fun EntityDetailScreen(
 
     CompositionLocalProvider(
         LocalMarianTheme provides (type == ContentType.APPARITION),
-        LocalFeastTheme provides (type == ContentType.FEAST),
+        // Liturgical Feasts follow the app's main (liturgical) theme.
+        LocalFeastTheme provides false,
         // Popes, Apostles and Churches follow the app's main (liturgical) theme; only the
         // Marian apparitions (blue) and Eucharistic miracles (red) keep a palette of their own.
         LocalPopeTheme provides false,

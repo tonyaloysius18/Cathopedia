@@ -46,9 +46,6 @@ import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
-import com.ynotlabs.cathopedia.ui.components.HeaderCornerArt
-import androidx.compose.foundation.layout.Box
-import com.ynotlabs.cathopedia.resources.explore_vestments
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.arch_bishop
 import com.ynotlabs.cathopedia.resources.bishop
@@ -701,8 +698,6 @@ private fun VestmentsTitleHeader(
         shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp),
         border = BorderStroke(1.dp, CardBorder),
     ) {
-        Box(Modifier.fillMaxWidth()) {
-        HeaderCornerArt(Res.drawable.explore_vestments, VestSurface)
         Row(
             modifier = Modifier
                 .statusBarsPadding()
@@ -733,7 +728,6 @@ private fun VestmentsTitleHeader(
                     fontSize = 14.sp,
                 )
             }
-        }
         }
     }
 }

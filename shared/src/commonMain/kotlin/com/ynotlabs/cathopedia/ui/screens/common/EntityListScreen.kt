@@ -4,8 +4,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_filter
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
-import com.ynotlabs.cathopedia.ui.components.HeaderCornerArt
-import com.ynotlabs.cathopedia.ui.components.exploreArtForType
 import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
@@ -361,8 +359,8 @@ fun EntityListScreen(
 
     CompositionLocalProvider(
         LocalMarianTheme provides (type == ContentType.APPARITION),
-        LocalFeastTheme provides (type == ContentType.FEAST),
-        // Popes, Apostles and Churches follow the app's main (liturgical) theme; only the
+        LocalFeastTheme provides false,
+        // Popes, Apostles, Churches and Liturgical Feasts follow the app's main (liturgical) theme; only the
         // Marian apparitions (blue) and Eucharistic miracles (red) keep a palette of their own.
         LocalPopeTheme provides false,
         LocalApostleTheme provides false,
@@ -527,8 +525,6 @@ private fun EntityTopArea(
     onFilterClick: () -> Unit,
 ) {
     val s = LocalStrings.current
-    Box(Modifier.fillMaxWidth()) {
-    HeaderCornerArt(exploreArtForType(type), EntityHeader)
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -642,7 +638,6 @@ private fun EntityTopArea(
                     .padding(top = 12.dp),
             )
         }
-    }
     }
 }
 
