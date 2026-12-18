@@ -135,7 +135,7 @@ struct TodayView: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 5) {
-                Image(systemName: "cross.fill").font(.caption2).accessibilityHidden(true)
+                Text("✞").font(.system(size: 15, weight: .bold, design: .serif)).accessibilityHidden(true)
                 Text(label.uppercased()).font(.caption2).fontWeight(.bold).tracking(0.6)
                     .lineLimit(1).minimumScaleFactor(0.8)
             }
@@ -162,7 +162,7 @@ struct TodayView: View {
                     .lineLimit(2)
             }
             if let gospel = entry.day?.gospel, !gospel.isEmpty {
-                Label(gospel, systemImage: "book.closed.fill")
+                Label(gospel, systemImage: "book.fill")
                     .font(.caption)
                     .foregroundStyle(palette.accent)
                     .lineLimit(1)

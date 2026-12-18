@@ -98,7 +98,8 @@ class TodayWidget : AppWidgetProvider() {
 
             val text = context.getColor(if (light) R.color.widget_ink else R.color.widget_cream)
             val accent = context.getColor(if (light) R.color.widget_ink_gold else R.color.widget_gold)
-            views.setInt(R.id.widget_cross, "setColorFilter", accent)
+            views.setTextColor(R.id.widget_cross, accent)
+            views.setInt(R.id.widget_book, "setColorFilter", accent)
             views.setTextColor(R.id.widget_date, accent)
             views.setTextColor(R.id.widget_title, text)
             views.setTextColor(R.id.widget_saints, text)
@@ -121,7 +122,7 @@ class TodayWidget : AppWidgetProvider() {
             views.setViewVisibility(R.id.widget_saints, if (saints.isNotEmpty() && height >= 150) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.widget_verse, if (showVerse) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.widget_rule, if (showVerse || (gospel.isNotEmpty() && height >= 110)) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.widget_gospel, if (gospel.isNotEmpty() && height >= 110) View.VISIBLE else View.GONE)
+            views.setViewVisibility(R.id.widget_gospel_row, if (gospel.isNotEmpty() && height >= 110) View.VISIBLE else View.GONE)
 
             val open = Intent(context, MainActivity::class.java)
                 .putExtra(EXTRA_OPEN, LaunchLink.MASS)
