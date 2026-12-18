@@ -271,25 +271,23 @@ private fun OptionRow(text: String, state: Boolean?, enabled: Boolean, rightLabe
         false -> Wrong
         null -> CardBorder
     }
-    val rule = if (state == null) ArticleGold else accent
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-        shape = RoundedCornerShape(topEnd = 12.dp, bottomEnd = 12.dp),
+        shape = RoundedCornerShape(percent = 50),
         color = if (state == null) ArticleSurface else accent.copy(alpha = 0.16f),
+        border = if (state == null) BorderStroke(1.dp, ArticleGold.copy(alpha = 0.55f)) else BorderStroke(2.dp, accent),
     ) {
         Row(
-            Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).height(IntrinsicSize.Min).heightIn(min = 56.dp),
+            Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick).heightIn(min = 56.dp)
+                .padding(start = 24.dp, end = 18.dp, top = 12.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.width(if (state == null) 3.dp else 4.dp).fillMaxHeight().background(rule))
-            Text(
-                text, color = ArticleCream, fontSize = 17.sp, lineHeight = 22.sp,
-                modifier = Modifier.weight(1f).padding(start = 15.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
-            )
+            Text(text, color = ArticleCream, fontSize = 17.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f))
             if (state != null) {
+                Spacer(Modifier.width(10.dp))
                 Icon(
                     if (state) Icons.Default.Check else Icons.Default.Close, null, tint = accent,
-                    modifier = Modifier.padding(end = 14.dp).semantics { contentDescription = if (state) rightLabel else wrongLabel },
+                    modifier = Modifier.semantics { contentDescription = if (state) rightLabel else wrongLabel },
                 )
             }
         }

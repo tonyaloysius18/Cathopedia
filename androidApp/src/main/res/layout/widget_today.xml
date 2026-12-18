@@ -5,15 +5,17 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg_green">
 
+    <!-- The same Bible-and-candle art as the shared verse cards, kept faint behind the text. -->
     <ImageView
-        android:id="@+id/widget_watermark"
-        android:layout_width="130dp"
-        android:layout_height="130dp"
-        android:layout_gravity="end|center_vertical"
-        android:layout_marginEnd="-22dp"
-        android:alpha="0.13"
+        android:id="@+id/widget_art"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="bottom|end"
+        android:adjustViewBounds="true"
+        android:alpha="0.42"
         android:importantForAccessibility="no"
-        android:src="@drawable/widget_watermark" />
+        android:scaleType="fitEnd"
+        android:src="@drawable/widget_art" />
 
     <LinearLayout
         android:layout_width="match_parent"

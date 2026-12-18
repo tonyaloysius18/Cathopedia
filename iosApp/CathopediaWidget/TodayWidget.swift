@@ -169,17 +169,14 @@ struct TodayView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(alignment: .trailing) {
-            // A faint haloed cross behind the text, as on Android.
-            ZStack {
-                Circle().stroke(palette.accent, lineWidth: 2.5).frame(width: 104, height: 104)
-                Circle().stroke(palette.accent, lineWidth: 1).frame(width: 86, height: 86)
-                Image(systemName: "cross.fill").font(.system(size: 54))
-            }
-            .foregroundStyle(palette.accent)
-            .opacity(0.12)
-            .offset(x: 26)
-            .accessibilityHidden(true)
+        .background(alignment: .bottomTrailing) {
+            // The same Bible-and-candle art as the shared verse cards, kept faint behind the text.
+            Image("widget_art")
+                .resizable()
+                .scaledToFit()
+                .opacity(0.42)
+                .offset(x: 12, y: 12)
+                .accessibilityHidden(true)
         }
     }
 }

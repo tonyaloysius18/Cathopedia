@@ -57,11 +57,8 @@ import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.daily_readings_card_bg
-import com.ynotlabs.cathopedia.ui.theme.DarkBackground
 import com.ynotlabs.cathopedia.ui.theme.DarkGold
-import com.ynotlabs.cathopedia.ui.theme.DarkRaised
 import com.ynotlabs.cathopedia.ui.theme.DarkText
-import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -86,6 +83,12 @@ sealed interface ShareCard {
 private const val CARD_WIDTH = 1080
 private const val CARD_HEIGHT = 1350
 
+// Cards keep one royal black-and-gold look whatever the day's liturgical colour: a picture sent
+// to someone else should not change with the season the sender happened to share it in.
+private val RoyalInk = Color(0xFF0E0A05)
+private val RoyalBronze = Color(0xFF33260F)
+private val GoldLeaf = Color(0xFFE9CF7A)
+
 /** Shows the finished card and hands it to the phone's share sheet. */
 @Composable
 fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
@@ -105,7 +108,7 @@ fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
                 OutlinedButton(
                     onClick = onDismiss,
                     border = BorderStroke(1.dp, DarkGold.copy(alpha = 0.6f)),
-                    colors = ButtonDefaults.outlinedButtonColors(containerColor = DarkBackground, contentColor = DarkText),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = RoyalInk, contentColor = DarkText),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) { Text(s.back) }
                 Button(
@@ -156,25 +159,26 @@ private fun CardPicture(card: ShareCard, language: String, layer: GraphicsLayer)
                     layer.record(size = IntSize(CARD_WIDTH, CARD_HEIGHT)) { this@drawWithContent.drawContent() }
                     drawLayer(layer)
                 }
-                .background(DarkBackground),
+                .background(RoyalInk),
         ) {
             when (card) {
                 is ShareCard.Page -> PageCard(card)
                 is ShareCard.Verse -> VerseCard(card)
             }
-            Box(Modifier.fillMaxSize().padding(10.dp).border(1.dp, DarkGold.copy(alpha = 0.55f), RoundedCornerShape(10.dp)))
+            Box(Modifier.fillMaxSize().padding(9.dp).border(1.5.dp, DarkGold, RoundedCornerShape(10.dp)))
+            Box(Modifier.fillMaxSize().padding(14.dp).border(0.75.dp, DarkGold.copy(alpha = 0.6f), RoundedCornerShape(7.dp)))
         }
     }
 }
 
 @Composable
 private fun PageCard(card: ShareCard.Page) {
-    Image(themedPainter(card.image), null, Modifier.fillMaxSize(), alignment = Alignment.TopCenter, contentScale = ContentScale.Crop)
+    Image(painterResource(card.image), null, Modifier.fillMaxSize(), alignment = Alignment.TopCenter, contentScale = ContentScale.Crop)
     Box(
         Modifier.fillMaxSize().background(
             Brush.verticalGradient(
                 0f to Color.Transparent, 0.38f to Color.Transparent,
-                0.66f to DarkBackground.copy(alpha = 0.88f), 1f to DarkBackground,
+                0.66f to RoyalInk.copy(alpha = 0.88f), 1f to RoyalInk,
             ),
         ),
     )
@@ -199,10 +203,15 @@ private fun PageCard(card: ShareCard.Page) {
 
 @Composable
 private fun VerseCard(card: ShareCard.Verse) {
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(DarkRaised, DarkBackground))))
+    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(RoyalBronze, RoyalInk))))
+    Box(
+        Modifier.fillMaxSize().background(
+            Brush.radialGradient(listOf(GoldLeaf.copy(alpha = 0.18f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(540f, 300f), radius = 900f),
+        ),
+    )
     Image(
         painterResource(Res.drawable.daily_readings_card_bg), null, Modifier.fillMaxSize(),
-        alignment = Alignment.CenterEnd, contentScale = ContentScale.Crop, alpha = 0.22f,
+        alignment = Alignment.CenterEnd, contentScale = ContentScale.Crop, alpha = 0.3f,
     )
     Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(

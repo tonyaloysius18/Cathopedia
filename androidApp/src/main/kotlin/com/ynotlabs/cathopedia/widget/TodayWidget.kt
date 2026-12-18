@@ -104,7 +104,6 @@ class TodayWidget : AppWidgetProvider() {
             views.setTextColor(R.id.widget_saints, text)
             views.setTextColor(R.id.widget_gospel, accent)
             views.setTextColor(R.id.widget_verse, text)
-            views.setInt(R.id.widget_watermark, "setColorFilter", accent)
             views.setInt(R.id.widget_rule, "setBackgroundColor", accent)
 
             views.setTextViewText(R.id.widget_date, day?.optString("label") ?: context.getString(R.string.app_name))
