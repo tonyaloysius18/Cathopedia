@@ -20,14 +20,12 @@ import platform.UIKit.UIViewController
 import platform.UIKit.UIWindow
 import platform.UIKit.UIWindowScene
 
-private const val APP_STORE_LINK = "https://apps.apple.com/app/id6847387856"
-
 @Composable
 actual fun rememberImageSharer(): ImageSharer = remember {
-    ImageSharer { image, text ->
+    ImageSharer { image ->
         val data = withContext(Dispatchers.Default) { image.pngData() } ?: return@ImageSharer
         val picture = UIImage(data = data)
-        val sheet = UIActivityViewController(listOf(picture, "$text\n$APP_STORE_LINK"), null)
+        val sheet = UIActivityViewController(listOf(picture), null)
         topViewController()?.presentViewController(sheet, animated = true, completion = null)
     }
 }

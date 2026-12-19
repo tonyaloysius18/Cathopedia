@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -32,7 +36,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
@@ -57,6 +63,11 @@ import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.daily_readings_card_bg
+import com.ynotlabs.cathopedia.resources.share_card_manuscript
+import com.ynotlabs.cathopedia.resources.share_card_border_baroque
+import com.ynotlabs.cathopedia.resources.share_card_border_byzantine
+import com.ynotlabs.cathopedia.resources.share_card_border_celtic
+import com.ynotlabs.cathopedia.resources.share_card_border_gothic
 import com.ynotlabs.cathopedia.ui.theme.DarkGold
 import com.ynotlabs.cathopedia.ui.theme.DarkText
 import kotlinx.coroutines.launch
@@ -66,28 +77,48 @@ import kotlin.math.roundToInt
 
 /** What goes on a card made to be shared as a picture. */
 sealed interface ShareCard {
-    /** The line sent with the picture. */
-    val message: String
-
-    data class Page(val kind: String, val name: String, val detail: String?, val summary: String, val image: DrawableResource) : ShareCard {
-        override val message get() = name
-    }
+    data class Page(val kind: String, val name: String, val detail: String?, val summary: String, val image: DrawableResource) : ShareCard
 
     /** [credit] names the Bible, which some licences require to travel with the text. */
-    data class Verse(val text: String, val citation: String, val credit: String, val dayTitle: String) : ShareCard {
-        override val message get() = citation
-    }
+    data class Verse(
+        val text: String,
+        val citation: String,
+        val credit: String,
+        val dayTitle: String,
+        /** The day's saint, shown in a gold medallion in the top-right corner. */
+        val saintImage: DrawableResource? = null,
+        val saintName: String? = null,
+        /** The day the verse belongs to, as epoch days: picks that day's border. */
+        val day: Long = 0,
+    ) : ShareCard
 }
 
 // 4:5 is the tallest picture Instagram shows uncropped, and it fills a WhatsApp chat nicely.
 private const val CARD_WIDTH = 1080
 private const val CARD_HEIGHT = 1350
 
-// Cards keep one royal black-and-gold look whatever the day's liturgical colour: a picture sent
-// to someone else should not change with the season the sender happened to share it in.
+// Cards keep one look whatever the day's liturgical colour: a picture sent to someone else
+// should not change with the season the sender happened to share it in. Both carry the
+// illuminated vine border; the verse sits on royal black and gold, a page on parchment.
 private val RoyalInk = Color(0xFF0E0A05)
 private val RoyalBronze = Color(0xFF33260F)
 private val GoldLeaf = Color(0xFFE9CF7A)
+
+/** The verse card's borders, in turn: Gothic tracery, Celtic knotwork, Baroque scrolls, Byzantine jewels. */
+private val VerseBorders = listOf(
+    Res.drawable.share_card_border_gothic,
+    Res.drawable.share_card_border_celtic,
+    Res.drawable.share_card_border_baroque,
+    Res.drawable.share_card_border_byzantine,
+)
+
+private fun verseBorderFor(day: Long): DrawableResource = VerseBorders[day.mod(VerseBorders.size)]
+/** Black-brown ink for the text on the parchment. */
+private val ManuscriptInk = Color(0xFF2A1D10)
+/** The red of a missal's rubrics, for labels, citations and the name. */
+private val Rubric = Color(0xFF8E1B1B)
+/** A deeper gold than the app's, so it still reads on cream parchment. */
+private val Gilt = Color(0xFFA8761A)
 
 /** Shows the finished card and hands it to the phone's share sheet. */
 @Composable
@@ -117,7 +148,7 @@ fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
                         busy = true
                         scope.launch {
                             try {
-                                sharer.share(layer.toImageBitmap(), "${card.message} · Cathopedia")
+                                sharer.share(layer.toImageBitmap())
                             } finally {
                                 busy = false
                             }
@@ -159,44 +190,53 @@ private fun CardPicture(card: ShareCard, language: String, layer: GraphicsLayer)
                     layer.record(size = IntSize(CARD_WIDTH, CARD_HEIGHT)) { this@drawWithContent.drawContent() }
                     drawLayer(layer)
                 }
-                .background(RoyalInk),
+                .background(Color(0xFFF3E4C2)),
         ) {
             when (card) {
-                is ShareCard.Page -> PageCard(card)
-                is ShareCard.Verse -> VerseCard(card)
+                is ShareCard.Page -> {
+                    // The parchment page with its gilded vine border, drawn once without any text.
+                    Image(painterResource(Res.drawable.share_card_manuscript), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                    PageCard(card)
+                }
+                is ShareCard.Verse -> {
+                    VerseCard(card)
+                    // One of four gold borders, a different one each day.
+                    Image(painterResource(verseBorderFor(card.day)), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                }
             }
-            Box(Modifier.fillMaxSize().padding(9.dp).border(1.5.dp, DarkGold, RoundedCornerShape(10.dp)))
-            Box(Modifier.fillMaxSize().padding(14.dp).border(0.75.dp, DarkGold.copy(alpha = 0.6f), RoundedCornerShape(7.dp)))
         }
     }
 }
 
 @Composable
 private fun PageCard(card: ShareCard.Page) {
-    Image(painterResource(card.image), null, Modifier.fillMaxSize(), alignment = Alignment.TopCenter, contentScale = ContentScale.Crop)
-    Box(
-        Modifier.fillMaxSize().background(
-            Brush.verticalGradient(
-                0f to Color.Transparent, 0.38f to Color.Transparent,
-                0.66f to RoyalInk.copy(alpha = 0.88f), 1f to RoyalInk,
-            ),
-        ),
-    )
-    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 24.dp), verticalArrangement = Arrangement.Bottom) {
-        Text(card.kind.uppercase(), color = DarkGold, fontSize = 10.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 30.dp, vertical = 28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        GiltPicture(card.image, Modifier.fillMaxWidth().weight(1f), Alignment.TopCenter)
+        Spacer(Modifier.height(14.dp))
         Text(
-            card.name, color = DarkText, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold,
-            fontSize = 28.sp, lineHeight = 32.sp, maxLines = 3, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 4.dp),
+            card.kind.uppercase(), color = Rubric, fontSize = 10.sp, letterSpacing = 1.6.sp,
+            fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+        )
+        Text(
+            card.name, color = ManuscriptInk, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold,
+            fontSize = 26.sp, lineHeight = 30.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
         )
         card.detail?.let {
-            Text(it, color = DarkGold, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 4.dp))
+            Text(
+                it, color = Rubric, fontFamily = FontFamily.Serif, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp),
+            )
         }
         Text(
-            card.summary, color = DarkText.copy(alpha = 0.92f), fontSize = 13.sp, lineHeight = 18.sp,
-            maxLines = 4, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp),
+            card.summary, color = ManuscriptInk.copy(alpha = 0.9f), fontFamily = FontFamily.Serif, fontSize = 12.5.sp,
+            lineHeight = 17.sp, maxLines = 4, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp),
         )
-        Spacer(Modifier.height(14.dp))
+        GiltDivider(Modifier.padding(top = 12.dp, bottom = 10.dp))
         CardFooter()
     }
 }
@@ -206,51 +246,128 @@ private fun VerseCard(card: ShareCard.Verse) {
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(RoyalBronze, RoyalInk))))
     Box(
         Modifier.fillMaxSize().background(
-            Brush.radialGradient(listOf(GoldLeaf.copy(alpha = 0.18f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(540f, 300f), radius = 900f),
+            Brush.radialGradient(listOf(GoldLeaf.copy(alpha = 0.18f), Color.Transparent), center = Offset(540f, 300f), radius = 900f),
         ),
     )
     Image(
         painterResource(Res.drawable.daily_readings_card_bg), null, Modifier.fillMaxSize(),
         alignment = Alignment.CenterEnd, contentScale = ContentScale.Crop, alpha = 0.3f,
     )
-    Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            card.dayTitle, color = DarkGold, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 8.dp),
-        )
-        Spacer(Modifier.weight(1f))
+    Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        // The header takes whatever height the verse leaves: the saint's medallion grows to fill it
+        // (and shrinks again for a long verse), with the day's title beside it.
+        Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                // Short titles ("Advent Weekday") stand large; long feast names step down to stay whole.
+                val titleSize = when {
+                    card.dayTitle.length <= 18 -> 24f
+                    card.dayTitle.length <= 32 -> 20f
+                    else -> 16f
+                }
+                Text(
+                    card.dayTitle, color = DarkGold, fontFamily = FontFamily.Serif, fontSize = titleSize.sp,
+                    lineHeight = (titleSize * 1.2f).sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
+                    maxLines = 3, overflow = TextOverflow.Ellipsis,
+                )
+                GoldRule(Modifier.padding(top = 10.dp))
+            }
+            if (card.saintImage != null) {
+                SaintMedallion(card.saintImage, card.saintName, Modifier.padding(start = 10.dp).fillMaxHeight())
+            }
+        }
         // Long verses step down in size rather than being cut: Scripture is never shown truncated.
         val size = when (card.text.length) {
-            in 0..110 -> 25
-            in 111..190 -> 21
-            in 191..280 -> 18
-            in 281..400 -> 15
-            else -> 12
+            in 0..110 -> 24f
+            in 111..190 -> 19.5f
+            in 191..280 -> 16.5f
+            in 281..400 -> 14f
+            else -> 11.5f
         }
         Text(
             "“${card.text}”", color = DarkText, fontFamily = FontFamily.Serif, fontSize = size.sp,
-            lineHeight = (size * 1.36f).sp, textAlign = TextAlign.Center,
+            lineHeight = (size * 1.36f).sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp),
         )
         Box(Modifier.padding(vertical = 14.dp).width(44.dp).height(1.5.dp).background(DarkGold))
-        Text(card.citation, color = DarkGold, fontSize = 15.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(card.citation, color = DarkGold, fontFamily = FontFamily.Serif, fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         if (card.credit.isNotBlank()) {
             Text(
-                card.credit, color = DarkText.copy(alpha = 0.7f), fontSize = 9.sp, lineHeight = 12.sp,
+                card.credit, color = DarkText.copy(alpha = 0.7f), fontFamily = FontFamily.Serif, fontSize = 9.sp, lineHeight = 12.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp),
             )
         }
-        Spacer(Modifier.weight(1f))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { CardFooter() }
+        Box(Modifier.padding(top = 16.dp)) { CardFooter(onDark = true) }
+    }
+}
+
+/** The day's saint in a round gilt frame, as large as the height it is given allows, with the name beneath. */
+@Composable
+private fun SaintMedallion(image: DrawableResource, name: String?, modifier: Modifier) {
+    Column(modifier.widthIn(max = 116.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Box(
+            Modifier.weight(1f, fill = false).sizeIn(maxWidth = 112.dp, maxHeight = 112.dp)
+                .aspectRatio(1f, matchHeightConstraintsFirst = true)
+                .clip(CircleShape).background(GoldLeaf).padding(2.5.dp)
+                .clip(CircleShape).background(RoyalInk).padding(2.dp).clip(CircleShape),
+        ) {
+            Image(painterResource(image), null, Modifier.fillMaxSize(), alignment = Alignment.TopCenter, contentScale = ContentScale.Crop)
+        }
+        if (!name.isNullOrBlank()) {
+            Text(
+                name, color = DarkGold, fontFamily = FontFamily.Serif, fontSize = 10.sp, lineHeight = 12.sp,
+                fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 5.dp),
+            )
+        }
+    }
+}
+
+/** A short gold rule with a lozenge, under the day's title. */
+@Composable
+private fun GoldRule(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(34.dp).height(1.dp).background(DarkGold.copy(alpha = 0.8f)))
+        Box(Modifier.padding(horizontal = 5.dp).size(5.dp).rotate(45f).background(DarkGold))
+        Box(Modifier.width(34.dp).height(1.dp).background(DarkGold.copy(alpha = 0.8f)))
     }
 }
 
 @Composable
-private fun CardFooter() {
+private fun GiltPicture(image: DrawableResource, modifier: Modifier, alignment: Alignment) {
+    Box(
+        modifier
+            .border(1.5.dp, Gilt, RoundedCornerShape(8.dp))
+            .padding(3.dp)
+            .border(0.75.dp, Gilt.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
+            .padding(2.dp)
+            .clip(RoundedCornerShape(5.dp)),
+    ) {
+        Image(painterResource(image), null, Modifier.fillMaxSize(), alignment = alignment, contentScale = ContentScale.Crop)
+    }
+}
+
+/** A gold rule with a small lozenge in the middle. */
+@Composable
+private fun GiltDivider(modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(64.dp).height(1.dp).background(Gilt))
+        Box(Modifier.padding(horizontal = 6.dp).size(5.dp).rotate(45f).background(Gilt))
+        Box(Modifier.width(64.dp).height(1.dp).background(Gilt))
+    }
+}
+
+@Composable
+private fun CardFooter(onDark: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Image(painterResource(Res.drawable.cathopedia_app_logo_transparent), null, Modifier.size(26.dp))
+        Image(painterResource(Res.drawable.cathopedia_app_logo_transparent), null, Modifier.size(30.dp))
         Column(Modifier.padding(start = 8.dp)) {
-            Text("Cathopedia", color = DarkText, fontFamily = FontFamily.Serif, fontSize = 14.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
-            Text(LocalStrings.current.brandTagline, color = DarkGold, fontSize = 9.sp, lineHeight = 12.sp)
+            Text(
+                "Cathopedia", color = if (onDark) DarkText else Rubric, fontFamily = FontFamily.Serif,
+                fontSize = 16.sp, lineHeight = 18.sp, fontWeight = FontWeight.Bold,
+            )
+            Text(
+                LocalStrings.current.brandTagline, color = if (onDark) DarkGold else ManuscriptInk,
+                fontFamily = FontFamily.Serif, fontSize = 9.sp, lineHeight = 12.sp,
+            )
         }
     }
 }

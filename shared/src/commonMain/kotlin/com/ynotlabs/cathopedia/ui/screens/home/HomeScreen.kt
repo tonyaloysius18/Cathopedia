@@ -185,7 +185,7 @@ fun HomeScreen(
                 }
             }
             Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
-                DailyReadingsCard(dailyReadings, dailyReadingsLoaded, language, onReadingSelected, onOpenMass, onOpenHours)
+                DailyReadingsCard(dailyReadings, dailyReadingsLoaded, language, onReadingSelected, onOpenMass, onOpenHours, saintsOfToday.firstOrNull())
             }
         },
     ) {
@@ -311,6 +311,7 @@ private fun DailyReadingsCard(
     onReadingSelected: ((ScriptureReference) -> Unit)?,
     onOpenMass: (() -> Unit)? = null,
     onOpenHours: (() -> Unit)? = null,
+    saintOfToday: ContentSummary? = null,
 ) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
@@ -325,6 +326,9 @@ private fun DailyReadingsCard(
                 citation = fullBookNameCitation(verse.citation, language),
                 credit = verse.translation,
                 dayTitle = readings.title,
+                saintImage = saintOfToday?.let { Portraits.fullForEntity(it.type, it.id) },
+                saintName = saintOfToday?.name,
+                day = readings.date?.let { runCatching { LocalDate.parse(it).toEpochDays().toLong() }.getOrNull() } ?: 0L,
             ),
             language = language,
             onDismiss = { shareOpen = false },

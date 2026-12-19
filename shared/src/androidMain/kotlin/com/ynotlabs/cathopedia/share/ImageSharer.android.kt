@@ -16,7 +16,7 @@ import java.io.File
 actual fun rememberImageSharer(): ImageSharer {
     val context = LocalContext.current
     return remember(context) {
-        ImageSharer { image, text ->
+        ImageSharer { image ->
             // One file, overwritten each time, in the cache folder the FileProvider exposes.
             val file = withContext(Dispatchers.IO) {
                 File(context.cacheDir, "share").apply { mkdirs() }.resolve("cathopedia.png").also { file ->
@@ -27,7 +27,6 @@ actual fun rememberImageSharer(): ImageSharer {
             val send = Intent(Intent.ACTION_SEND)
                 .setType("image/png")
                 .putExtra(Intent.EXTRA_STREAM, uri)
-                .putExtra(Intent.EXTRA_TEXT, text)
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             // The chooser's preview needs the permission too, which it takes from the clip data.
             send.clipData = ClipData.newRawUri(null, uri)
