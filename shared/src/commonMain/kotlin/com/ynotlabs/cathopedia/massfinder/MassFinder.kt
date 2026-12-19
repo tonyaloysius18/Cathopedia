@@ -69,6 +69,9 @@ data class NearbyChurch(
     val serviceTimes: String?,
 )
 
+/** A town offered in the drop-down while the user types. */
+data class PlaceSuggestion(val name: String, val detail: String?, val place: FinderPlace)
+
 sealed interface FinderResult {
     /** [mapUnavailable]: the church map could not be reached; the Mass-times links still work. */
     data class Found(val place: FinderPlace, val churches: List<NearbyChurch>, val mapUnavailable: Boolean = false) : FinderResult
@@ -81,15 +84,24 @@ sealed interface FinderResult {
  *  - towns are looked up with OpenStreetMap's Nominatim, and churches come from the Overpass API
  *    (both free, with credit to OpenStreetMap; Nominatim asks apps to name themselves and to
  *    search only when the user asks, never as they type);
+ *  - the drop-down of towns while typing comes from Komoot's Photon, an OpenStreetMap geocoder
+ *    built for search-as-you-type (free, fair use: the screen waits for a pause in typing);
  *  - the Mass times themselves stay on MessesInfo, MassTimes and weekdaymasses.org.uk, which the
  *    app opens in the browser at the right place rather than copying their listings.
  */
 object MassFinder {
     private const val USER_AGENT = "Cathopedia/0.1 (+https://github.com/tonyaloysius18/Cathopedia)"
     private const val NOMINATIM = "https://nominatim.openstreetmap.org"
+    private const val PHOTON = "https://photon.komoot.io/api/"
+    /** Photon names places in these languages; anything else gets the local names. */
+    private val PHOTON_LANGUAGES = setOf("en", "de", "fr", "it")
+    private val TOWN_KINDS = setOf(
+        "city", "town", "village", "hamlet", "municipality", "suburb", "borough", "quarter", "neighbourhood", "locality",
+    )
     /** The main server is often full, so each search falls back to the public mirrors in turn. */
     private val OVERPASS = listOf(
         "https://overpass-api.de/api/interpreter",
+        "https://overpass.openstreetmap.fr/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter",
         "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     )
@@ -117,6 +129,53 @@ object MassFinder {
         val place = placeFrom(first) ?: return FinderResult.PlaceNotFound
         return churchesAround(place, exact = place.point)
     }
+
+    /** Towns that start like [query], for the drop-down under the search field. Empty when offline. */
+    suspend fun suggestTowns(query: String, language: String): List<PlaceSuggestion> {
+        val body = get(
+            URLBuilder(PHOTON).apply {
+                parameters.append("q", query.trim())
+                parameters.append("limit", "12")
+                parameters.append("osm_tag", "place")
+                if (language in PHOTON_LANGUAGES) parameters.append("lang", language)
+            }.buildString(),
+        ) ?: return emptyList()
+        return runCatching { parsePhoton(body) }.getOrDefault(emptyList())
+    }
+
+    internal fun parsePhoton(body: String): List<PlaceSuggestion> {
+        val features = json.parseToJsonElement(body).jsonObject["features"] as? JsonArray ?: return emptyList()
+        return features.mapNotNull { feature ->
+            val obj = feature.jsonObject
+            val props = obj["properties"]?.jsonObject ?: return@mapNotNull null
+            fun prop(key: String) = props[key]?.jsonPrimitive?.contentOrNull?.trim()?.takeIf { it.isNotEmpty() }
+            if (prop("osm_key") != "place" || prop("osm_value") !in TOWN_KINDS) return@mapNotNull null
+            val name = prop("name") ?: return@mapNotNull null
+            val coords = obj["geometry"]?.jsonObject?.get("coordinates") as? JsonArray ?: return@mapNotNull null
+            val lon = coords.getOrNull(0)?.jsonPrimitive?.doubleOrNull ?: return@mapNotNull null
+            val lat = coords.getOrNull(1)?.jsonPrimitive?.doubleOrNull ?: return@mapNotNull null
+            // A suburb is shown with its city ("Saint-Cyprien, Toulouse"), so it isn't mistaken for a town.
+            val city = prop("city")?.takeIf { it != name }
+            val detail = listOfNotNull(city, prop("state"), prop("country")).distinct().joinToString(", ").ifBlank { null }
+            val country = prop("country")
+            PlaceSuggestion(
+                name = name,
+                detail = detail,
+                place = FinderPlace(
+                    point = GeoPoint(lat, lon),
+                    label = listOfNotNull(name, country).distinct().joinToString(", "),
+                    countryCode = prop("countrycode")?.lowercase(),
+                    postcode = prop("postcode")?.substringBefore(';')?.trim(),
+                    city = city ?: name,
+                ),
+            )
+        }
+            .distinctBy { Triple(it.name, it.detail, it.place.countryCode) }
+            .take(6)
+    }
+
+    /** A town picked from the drop-down: no second lookup, straight to the churches. */
+    suspend fun searchPlace(place: FinderPlace): FinderResult = churchesAround(place, exact = place.point)
 
     /** [exact] stays on the phone: it only measures distances. The services get [GeoPoint.coarse]. */
     suspend fun searchNear(exact: GeoPoint, language: String): FinderResult {

@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.Search
@@ -36,6 +37,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,6 +48,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -77,12 +80,14 @@ import com.ynotlabs.cathopedia.massfinder.FinderResult
 import com.ynotlabs.cathopedia.massfinder.LocateResult
 import com.ynotlabs.cathopedia.massfinder.MassFinder
 import com.ynotlabs.cathopedia.massfinder.NearbyChurch
+import com.ynotlabs.cathopedia.massfinder.PlaceSuggestion
 import com.ynotlabs.cathopedia.massfinder.rememberDeviceLocator
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.explore_churches
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private sealed interface FinderState {
@@ -108,6 +113,20 @@ fun MassFinderScreen(language: String, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var state by remember { mutableStateOf<FinderState>(FinderState.Idle) }
     val busy = state == FinderState.Locating || state == FinderState.Searching
+    var suggestions by remember { mutableStateOf<List<PlaceSuggestion>>(emptyList()) }
+    /** The text a suggestion just filled in, so picking a town doesn't fetch suggestions for it again. */
+    var picked by remember { mutableStateOf<String?>(null) }
+
+    // Suggest towns once typing pauses (Photon's fair use: no request per keystroke).
+    LaunchedEffect(query) {
+        val typed = query.trim()
+        if (typed.length < 3 || typed == picked) {
+            suggestions = emptyList()
+            return@LaunchedEffect
+        }
+        delay(350)
+        suggestions = MassFinder.suggestTowns(typed, language)
+    }
 
     fun show(result: FinderResult) {
         state = when (result) {
@@ -120,13 +139,26 @@ fun MassFinderScreen(language: String, onBack: () -> Unit) {
     fun searchTown() {
         if (query.isBlank() || busy) return
         focus.clearFocus()
+        picked = query.trim()
+        suggestions = emptyList()
         state = FinderState.Searching
         scope.launch { show(MassFinder.searchTown(query, language)) }
+    }
+
+    fun pick(suggestion: PlaceSuggestion) {
+        if (busy) return
+        focus.clearFocus()
+        picked = suggestion.name
+        query = suggestion.name
+        suggestions = emptyList()
+        state = FinderState.Searching
+        scope.launch { show(MassFinder.searchPlace(suggestion.place)) }
     }
 
     fun searchHere() {
         if (busy) return
         focus.clearFocus()
+        suggestions = emptyList()
         state = FinderState.Locating
         scope.launch {
             when (val located = locator.locate()) {
@@ -186,6 +218,9 @@ fun MassFinderScreen(language: String, onBack: () -> Unit) {
                             unfocusedBorderColor = colors.outlineVariant,
                         ),
                     )
+                    if (suggestions.isNotEmpty() && !busy) {
+                        SuggestionList(suggestions, onPick = ::pick)
+                    }
                 }
             }
 
@@ -296,6 +331,38 @@ private fun FinderHero(onBack: () -> Unit, backLabel: String) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp, lineHeight = 19.sp,
                 modifier = Modifier.fillMaxWidth(0.62f).padding(top = 8.dp),
             )
+        }
+    }
+}
+
+/** The drop-down of towns under the search field. */
+@Composable
+private fun SuggestionList(suggestions: List<PlaceSuggestion>, onPick: (PlaceSuggestion) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = colors.surfaceContainerHigh,
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        shadowElevation = 4.dp,
+    ) {
+        Column {
+            suggestions.forEachIndexed { index, suggestion ->
+                if (index > 0) HorizontalDivider(color = colors.outlineVariant.copy(alpha = 0.6f))
+                Row(
+                    Modifier.fillMaxWidth().clickable { onPick(suggestion) }.padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Default.LocationOn, null, tint = colors.primary, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(suggestion.name, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        suggestion.detail?.let {
+                            Text(it, color = colors.onSurfaceVariant, fontSize = 12.sp, lineHeight = 16.sp)
+                        }
+                    }
+                }
+            }
         }
     }
 }
