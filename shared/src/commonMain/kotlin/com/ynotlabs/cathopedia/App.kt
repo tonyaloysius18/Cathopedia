@@ -14,6 +14,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -364,9 +365,18 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         val showBottomBar = destination in TAB_DESTINATIONS ||
             (destination.isBibleDestination && destination !is Destination.BibleChapter)
 
+        // The bar waits for the splash to finish fading into Home, then fades in itself. Shown at
+        // once, it sat over the green splash while Home was still drawing its first frame.
+        val navTransition = updateTransition(destination, label = "screenNavigation")
+        val handingOffFromSplash = navTransition.currentState is Destination.Splash
+        val barAlpha by animateFloatAsState(
+            targetValue = if (handingOffFromSplash) 0f else 1f,
+            animationSpec = tween(durationMillis = 250),
+            label = "barAlpha",
+        )
+
         Box(modifier = Modifier.fillMaxSize().nestedScroll(navBarScrollConnection)) {
-            AnimatedContent(
-                targetState = destination,
+            navTransition.AnimatedContent(
                 modifier = Modifier.fillMaxSize(),
                 transitionSpec = {
                     // One rule for the whole app rather than a list of screen pairs: any push
@@ -399,7 +409,6 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                         else -> (EnterTransition.None togetherWith ExitTransition.None) using null
                     }
                 },
-                label = "screenNavigation",
             ) { animatedDestination ->
             when (val current = animatedDestination) {
                 is Destination.Splash -> SplashScreen(
@@ -798,6 +807,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                         .padding(horizontal = 12.dp)
                         .padding(bottom = 16.dp)
                         .graphicsLayer {
+                            alpha = barAlpha
                             scaleX = animatedBarScale
                             scaleY = animatedBarScale
                             transformOrigin = TransformOrigin(0.5f, 1f)
