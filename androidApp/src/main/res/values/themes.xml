@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Cathopedia" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Launch colour: the same dark green as the in-app splash (CathopediaSplashGreen), so the
+         window shown before Compose draws is not a white flash. -->
+    <color name="launch_green">#061A13</color>
+
+    <style name="Theme.Cathopedia" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_green</item>
+    </style>
 </resources>
