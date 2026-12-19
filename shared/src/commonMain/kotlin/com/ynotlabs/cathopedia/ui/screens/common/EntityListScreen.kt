@@ -782,7 +782,7 @@ private fun PremiumEntityCard(
     val portrait = Portraits.fullForEntity(type, item.id)
     val isChurchCard = type == ContentType.CHURCH
     val isSaintPope = type == ContentType.POPE && item.isDeclaredSaint()
-    val popeTimeline = if (type == ContentType.POPE) item.papacyTimeline(s) else null
+    val popeTimeline = if (type == ContentType.POPE) item.papacyTimeline(s, LocalScreenText.current) else null
     val saintFeastDay = if (type == ContentType.SAINT) item.feastDayLabel(s, LocalScreenText.current) else null
     val titleSize = when {
         item.name.length <= 18 -> 18.sp
@@ -1249,9 +1249,10 @@ private fun centuryLabel(sortKey: Long?, s: Strings, language: String): String {
 }
 
 
-private fun ContentSummary.papacyTimeline(s: Strings): String? {
-    val start = papacyStart?.trim()?.takeIf { it.isNotEmpty() }
-    val end = papacyEnd?.trim()?.takeIf { it.isNotEmpty() }
+private fun ContentSummary.papacyTimeline(s: Strings, t: ScreenText): String? {
+    val monthName = { m: Int -> t["screen.saints.month.$m"] }
+    val start = papacyStart?.toPapacyDisplayDate(monthName)
+    val end = papacyEnd?.toPapacyDisplayDate(monthName)
 
     return when {
         start != null && end != null -> "$start – $end"

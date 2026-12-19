@@ -513,8 +513,9 @@ private fun DetailHero(
 ) {
     val s = LocalStrings.current
     val isSaintPope = type == ContentType.POPE && data.name.isSaintPopeName()
-    val papacyStart = data.fact("Papacy start")?.toPapacyDisplayDate()
-    val papacyEnd = data.fact("Papacy end")?.toPapacyDisplayDate()
+    val monthName = LocalScreenText.current.let { t -> { m: Int -> t["screen.saints.month.$m"] } }
+    val papacyStart = data.fact("Papacy start")?.toPapacyDisplayDate(monthName)
+    val papacyEnd = data.fact("Papacy end")?.toPapacyDisplayDate(monthName)
     val papacyTimeline = when {
         papacyStart != null && papacyEnd != null -> "$papacyStart – $papacyEnd"
         papacyStart != null -> "$papacyStart – ${s.detailPresent}"
@@ -1145,11 +1146,12 @@ private fun FactGrid(
     facts: List<Pair<String, String>>,
 ) {
     val s = LocalStrings.current
+    val monthName = LocalScreenText.current.let { t -> { m: Int -> t["screen.saints.month.$m"] } }
     val displayFacts = if (type == ContentType.POPE) {
         val start = facts.firstOrNull { it.first.equals("Papacy start", true) }?.second
-            ?.toPapacyDisplayDate()
+            ?.toPapacyDisplayDate(monthName)
         val end = facts.firstOrNull { it.first.equals("Papacy end", true) }?.second
-            ?.toPapacyDisplayDate()
+            ?.toPapacyDisplayDate(monthName)
         val regnal = facts.firstOrNull { it.first.equals("Regnal number", true) }?.second
 
         buildList {
@@ -1660,66 +1662,25 @@ private fun connectedIcon(type: ContentType): DrawableResource =
 private fun DetailViewData.fact(label: String): String? =
     facts.firstOrNull { it.first.equals(label, ignoreCase = true) }?.second
 
-private fun String.toPapacyDisplayDate(): String? {
+/**
+ * Content keeps reign dates as ISO-style "1958-10-28", "399-11-27" or "1294-07"
+ * (years can have fewer than four digits); shown as "28 October 1958" or
+ * "July 1294" with the month in the reader's language. Anything else
+ * ("c. 140", "67") is shown as written.
+ */
+internal fun String.toPapacyDisplayDate(monthName: (Int) -> String): String? {
     val value = trim()
     if (value.isBlank()) return null
-
-    Regex("""(\d{4})-(\d{2})-(\d{2})""").matchEntire(value)?.let {
+    Regex("""(\d{1,4})-(\d{1,2})-(\d{1,2})""").matchEntire(value)?.let {
         val (year, month, day) = it.destructured
-        return "$day-$month-$year"
+        val m = month.toInt()
+        if (m in 1..12) return "${day.toInt()} ${monthName(m)} ${year.toInt()}"
     }
-
-    Regex("""(\d{2})/(\d{2})/(\d{4})""").matchEntire(value)?.let {
-        val (day, month, year) = it.destructured
-        return "$day-$month-$year"
+    Regex("""(\d{1,4})-(\d{1,2})""").matchEntire(value)?.let {
+        val (year, month) = it.destructured
+        val m = month.toInt()
+        if (m in 1..12 && year.length >= 3) return "${monthName(m)} ${year.toInt()}"
     }
-
-    Regex("""\d{1,2}-\d{1,2}-\d{4}""").matchEntire(value)?.let {
-        val parts = value.split("-")
-        return "${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}-${parts[2]}"
-    }
-
-    val months = listOf(
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December",
-    )
-
-    Regex(
-        """(?i)(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})""",
-    ).matchEntire(value)?.let {
-        val day = it.groupValues[1].padStart(2, '0')
-        val month = (months.indexOfFirst { m -> m.equals(it.groupValues[2], true) } + 1)
-            .toString()
-            .padStart(2, '0')
-        return "$day-$month-${it.groupValues[3]}"
-    }
-
-    Regex(
-        """(?i)(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(\d{4})""",
-    ).matchEntire(value)?.let {
-        val day = it.groupValues[2].padStart(2, '0')
-        val month = (months.indexOfFirst { m -> m.equals(it.groupValues[1], true) } + 1)
-            .toString()
-            .padStart(2, '0')
-        return "$day-$month-${it.groupValues[3]}"
-    }
-
-    Regex(
-        """(?i)(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})""",
-    ).matchEntire(value)?.let {
-        val month = months.firstOrNull { m -> m.equals(it.groupValues[1], true) }
-            ?: it.groupValues[1]
-        return "$month - ${it.groupValues[2]}"
-    }
-
-    Regex("""(\d{4})-(\d{2})""").matchEntire(value)?.let {
-        val year = it.groupValues[1]
-        val monthIndex = it.groupValues[2].toIntOrNull()?.minus(1)
-        val month = monthIndex?.takeIf { index -> index in months.indices }?.let(months::get)
-            ?: return value
-        return "$month - $year"
-    }
-
     return value
 }
 
