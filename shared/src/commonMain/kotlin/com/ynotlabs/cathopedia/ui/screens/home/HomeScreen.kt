@@ -46,6 +46,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AutoStories
@@ -139,6 +140,7 @@ fun HomeScreen(
     onOpenMass: (() -> Unit)? = null,
     onOpenHours: (() -> Unit)? = null,
     onOpenFeastCalendar: (() -> Unit)? = null,
+    onOpenMassFinder: (() -> Unit)? = null,
     onOpenNews: () -> Unit = {},
     onOpenNewsItem: (String) -> Unit = {},
     scrollState: ScrollState = rememberScrollState(),
@@ -213,6 +215,10 @@ fun HomeScreen(
 
         HomePrayerStrip(onOpenPrayer = { onOpenPrayer("morning-offering") }, onOpenRosary = onOpenRosary)
         Spacer(Modifier.height(16.dp))
+        onOpenMassFinder?.let { open ->
+            HomeMassFinderStrip(open)
+            Spacer(Modifier.height(16.dp))
+        }
 
         continueReading?.let { item ->
             HomeSectionHeader(s.homeContinueReading)
@@ -784,6 +790,31 @@ private fun HomePrayerStrip(onOpenPrayer: () -> Unit, onOpenRosary: () -> Unit) 
                 HomePrayerShortcut(t["screen.home.pray_rosary"], true, onOpenRosary, Modifier.weight(1f))
             }
         }
+    }
+}
+
+/** Opens the Mass Finder: nearby churches, and the Mass-times websites at the same place. */
+@Composable
+private fun HomeMassFinderStrip(onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .background(HomeSurface.copy(alpha = 0.3f))
+            .border(1.dp, HomeGold.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+            .semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Default.LocationOn, null, tint = HomeGold, modifier = Modifier.size(26.dp))
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(t["screen.massfinder.home_title"], color = HomeCream, fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 20.sp)
+            Text(t["screen.massfinder.home_subtitle"], color = HomeCream.copy(alpha = 0.7f),
+                fontSize = 12.sp, lineHeight = 16.sp)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = HomeGold,
+            modifier = Modifier.padding(start = 4.dp).size(16.dp))
     }
 }
 

@@ -99,6 +99,7 @@ import com.ynotlabs.cathopedia.ui.screens.home.ExploreData
 import com.ynotlabs.cathopedia.ui.screens.home.ExploreScreen
 import com.ynotlabs.cathopedia.ui.screens.confession.GuidedConfessionScreen
 import com.ynotlabs.cathopedia.ui.screens.feasts.FeastCalendarScreen
+import com.ynotlabs.cathopedia.ui.screens.massfinder.MassFinderScreen
 import com.ynotlabs.cathopedia.ui.screens.quiz.QuizHomeScreen
 import com.ynotlabs.cathopedia.ui.screens.quiz.QuizScreen
 import com.ynotlabs.cathopedia.ui.screens.settings.BackupScreen
@@ -439,6 +440,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenMass = { nav.navigate(Destination.CelebrateMass) },
                     onOpenHours = { nav.navigate(Destination.LiturgyOfHours) },
                     onOpenFeastCalendar = { nav.navigate(Destination.FeastCalendar) },
+                    onOpenMassFinder = { nav.navigate(Destination.MassFinder) },
                     onOpenNews = { nav.navigate(Destination.News) },
                     onOpenNewsItem = { id -> nav.navigate(Destination.NewsDetail(id)) },
                     scrollState = homeScrollState,
@@ -462,6 +464,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
                     onBack = nav::back,
                 )
+
+                is Destination.MassFinder -> MassFinderScreen(language = language, onBack = nav::back)
 
                 is Destination.Vestments -> VestmentsScreen(
                     onBackClick = nav::back,

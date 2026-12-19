@@ -1,1 +1,2 @@
 "NSPhotoLibraryAddUsageDescription" = "Cathopedia bewaart de kaarten die je kiest bij je foto's.";
+"NSLocationWhenInUseUsageDescription" = "Cathopedia gebruikt je geschatte locatie alleen als je vraagt om kerken en mistijden in je buurt te zoeken. Ze wordt nooit bewaard.";

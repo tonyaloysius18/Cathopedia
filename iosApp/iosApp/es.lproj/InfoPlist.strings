@@ -1,1 +1,2 @@
 "NSPhotoLibraryAddUsageDescription" = "Cathopedia guarda en tus fotos las tarjetas que elijas.";
+"NSLocationWhenInUseUsageDescription" = "Cathopedia usa tu ubicación aproximada solo cuando le pides que busque iglesias y horarios de misa cerca de ti. Nunca se guarda.";

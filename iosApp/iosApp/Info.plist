@@ -20,6 +20,8 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Cathopedia uses your approximate location only when you ask it to find churches and Mass times near you. It is never saved.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Cathopedia saves the cards you choose to your photos.</string>
 </dict>

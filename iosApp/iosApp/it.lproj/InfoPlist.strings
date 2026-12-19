@@ -1,1 +1,2 @@
 "NSPhotoLibraryAddUsageDescription" = "Cathopedia salva nelle tue foto le immagini che scegli.";
+"NSLocationWhenInUseUsageDescription" = "Cathopedia usa la tua posizione approssimativa solo quando le chiedi di trovare chiese e orari delle Messe vicino a te. Non viene mai salvata.";
