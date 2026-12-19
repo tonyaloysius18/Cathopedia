@@ -661,7 +661,9 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
 
                 is Destination.QuizHome -> QuizHomeScreen(
                     repository = repository,
+                    language = language,
                     onOpenTopic = { topic -> nav.navigate(Destination.Quiz(topic.id)) },
+                    onOpenMonthly = { id -> nav.navigate(Destination.Quiz(id)) },
                     onBack = nav::back,
                 )
 

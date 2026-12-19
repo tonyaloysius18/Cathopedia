@@ -532,6 +532,7 @@
     "screen.quiz.score.low": "Un buen comienzo. Cada pregunta enseña algo nuevo.",
     "screen.quiz.again": "Jugar de nuevo",
     "screen.quiz.other": "Elegir otro cuestionario",
+    "screen.quiz.monthly.header": "Preguntas bíblicas del mes",
     "screen.backup.title": "Copia de seguridad",
     "screen.backup.value": "Guardar o restaurar tus datos",
     "screen.backup.subtitle": "Mantén tus datos a salvo",

@@ -50,9 +50,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -61,6 +63,8 @@ import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.ScreenText
+import com.ynotlabs.cathopedia.quiz.MonthlyQuizSet
+import com.ynotlabs.cathopedia.quiz.MonthlyQuizzes
 import com.ynotlabs.cathopedia.quiz.QuizBuilder
 import com.ynotlabs.cathopedia.quiz.QuizQuestion
 import com.ynotlabs.cathopedia.quiz.QuizScores
@@ -73,6 +77,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import kotlin.random.Random
 
 private fun ScreenText.filled(key: String, vararg pairs: Pair<String, Any>): String =
     pairs.fold(this[key]) { text, (name, value) -> text.replace("{$name}", value.toString()) }
@@ -83,9 +88,17 @@ private val Right: Color @Composable get() = if (LocalIsDarkTheme.current) Color
 private val Wrong: Color @Composable get() = if (LocalIsDarkTheme.current) Color(0xFFF2A199) else Color(0xFFA32A20)
 
 @Composable
-fun QuizHomeScreen(repository: CathopediaRepository, onOpenTopic: (QuizTopic) -> Unit, onBack: () -> Unit) {
+fun QuizHomeScreen(
+    repository: CathopediaRepository,
+    language: String,
+    onOpenTopic: (QuizTopic) -> Unit,
+    onOpenMonthly: (String) -> Unit,
+    onBack: () -> Unit,
+) {
     val t = LocalScreenText.current
     val scores = remember(repository) { QuizScores(repository) }
+    LaunchedEffect(Unit) { MonthlyQuizzes.load(repository) }
+    val monthly = MonthlyQuizzes.sets(language)
     ArticleScaffold(
         title = t["screen.quiz.title"],
         subtitle = t["screen.quiz.subtitle"],
@@ -93,38 +106,80 @@ fun QuizHomeScreen(repository: CathopediaRepository, onOpenTopic: (QuizTopic) ->
         onBack = onBack,
     ) {
         items(QuizTopic.entries, key = { it.id }) { topic ->
-            val best = scores.best(topic)
-            Surface(
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                shape = RoundedCornerShape(18.dp),
-                color = ArticleSurface,
-                border = BorderStroke(1.dp, CardBorder),
-            ) {
-                Row(
-                    Modifier.clickable(role = Role.Button) { onOpenTopic(topic) }.heightIn(min = 76.dp).padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            t["screen.quiz.topic.${topic.id}"], color = ArticleCream, fontFamily = FontFamily.Serif,
-                            fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold,
-                        )
-                        Text(
-                            if (best == null) t.filled("screen.quiz.new", "total" to QuizBuilder.QUESTIONS)
-                            else t.filled("screen.quiz.best", "n" to best, "total" to QuizBuilder.QUESTIONS),
-                            color = if (best == null) ArticleMuted else ArticleGold, fontSize = 13.sp,
-                        )
-                    }
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = ArticleMuted)
-                }
+            TopicCard(
+                title = t["screen.quiz.topic.${topic.id}"],
+                detail = null,
+                best = scores.best(topic),
+                total = QuizBuilder.QUESTIONS,
+                onClick = { onOpenTopic(topic) },
+            )
+        }
+        if (monthly.isNotEmpty()) {
+            item(key = "monthly_header") {
+                Text(
+                    t["screen.quiz.monthly.header"].uppercase(), color = ArticleGold, fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp,
+                    modifier = Modifier.padding(top = 28.dp, bottom = 2.dp).semantics { heading() },
+                )
             }
+            items(monthly, key = { "monthly-" + it.id }) { set ->
+                val routeId = MonthlyQuizzes.ROUTE_PREFIX + set.id
+                TopicCard(
+                    title = monthlyTitle(set, language, t),
+                    detail = set.source(language).ifBlank { null },
+                    best = scores.best(routeId),
+                    total = set.playable(language).size,
+                    onClick = { onOpenMonthly(routeId) },
+                )
+            }
+        }
+    }
+}
+
+/** The set's own title, or "January 2027". */
+private fun monthlyTitle(set: MonthlyQuizSet, language: String, t: ScreenText): String =
+    set.title(language).ifBlank {
+        val m = set.monthNumber
+        if (m == null) set.month else "${t["screen.saints.month.$m"]} ${set.year ?: ""}".trim()
+    }
+
+@Composable
+private fun TopicCard(title: String, detail: String?, best: Int?, total: Int, onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    Surface(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        shape = RoundedCornerShape(18.dp),
+        color = ArticleSurface,
+        border = BorderStroke(1.dp, CardBorder),
+    ) {
+        Row(
+            Modifier.clickable(role = Role.Button, onClick = onClick).heightIn(min = 76.dp).padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    title, color = ArticleCream, fontFamily = FontFamily.Serif,
+                    fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.SemiBold,
+                )
+                if (detail != null) {
+                    Text(detail, color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp, fontStyle = FontStyle.Italic)
+                }
+                Text(
+                    if (best == null) t.filled("screen.quiz.new", "total" to total)
+                    else t.filled("screen.quiz.best", "n" to best, "total" to total),
+                    color = if (best == null) ArticleMuted else ArticleGold, fontSize = 13.sp,
+                )
+            }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = ArticleMuted)
         }
     }
 }
 
 @Composable
 fun QuizScreen(topicId: String, repository: CathopediaRepository, language: String, onBack: () -> Unit) {
-    val topic = QuizTopic.byId(topicId) ?: return
+    val topic = QuizTopic.byId(topicId)
+    val setId = topicId.removePrefix(MonthlyQuizzes.ROUTE_PREFIX).takeIf { topicId.startsWith(MonthlyQuizzes.ROUTE_PREFIX) }
+    if (topic == null && setId == null) return
     val t = LocalScreenText.current
     val s = LocalStrings.current
     val listState = rememberLazyListState()
@@ -133,15 +188,23 @@ fun QuizScreen(topicId: String, repository: CathopediaRepository, language: Stri
     var position by remember(round) { mutableIntStateOf(0) }
     var score by remember(round) { mutableIntStateOf(0) }
     var picked by remember(round, position) { mutableStateOf<Int?>(null) }
-    LaunchedEffect(round, language) { questions = QuizBuilder(repository, language, t).build(topic) }
+    LaunchedEffect(round, language) {
+        questions = if (topic != null) QuizBuilder(repository, language, t).build(topic)
+        else {
+            MonthlyQuizzes.load(repository)
+            MonthlyQuizzes.set(setId!!)?.playable(language).orEmpty().map { it.toQuestion(language, Random.Default) }
+        }
+    }
     LaunchedEffect(round, position) { listState.scrollToItem(0) }
 
+    val title = if (topic != null) t["screen.quiz.topic.${topic.id}"]
+    else MonthlyQuizzes.set(setId!!)?.let { monthlyTitle(it, language, t) } ?: t["screen.quiz.monthly.header"]
     val question = questions.getOrNull(position)
     val finished = questions.isNotEmpty() && position == questions.size
-    LaunchedEffect(finished) { if (finished) QuizScores(repository).record(topic, score) }
+    LaunchedEffect(finished) { if (finished) QuizScores(repository).record(topicId, score) }
 
     ArticleScaffold(
-        title = t["screen.quiz.topic.${topic.id}"],
+        title = title,
         subtitle = if (question == null) t["screen.quiz.title"]
         else t.filled("screen.quiz.question_of", "n" to position + 1, "total" to questions.size),
         backDescription = s.back,

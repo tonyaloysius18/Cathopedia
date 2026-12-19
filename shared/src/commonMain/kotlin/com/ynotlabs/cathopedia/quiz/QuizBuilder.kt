@@ -219,10 +219,13 @@ class QuizBuilder(
 }
 
 class QuizScores(private val repository: CathopediaRepository) {
-    fun best(topic: QuizTopic): Int? = repository.getPreference(KEY_PREFIX + topic.id)?.toIntOrNull()
+    fun best(topic: QuizTopic): Int? = best(topic.id)
 
-    fun record(topic: QuizTopic, score: Int) {
-        if (score > (best(topic) ?: -1)) repository.setPreference(KEY_PREFIX + topic.id, score.toString())
+    /** [id]: a topic's id, or a monthly set's route id. */
+    fun best(id: String): Int? = repository.getPreference(KEY_PREFIX + id)?.toIntOrNull()
+
+    fun record(id: String, score: Int) {
+        if (score > (best(id) ?: -1)) repository.setPreference(KEY_PREFIX + id, score.toString())
     }
 
     companion object {
