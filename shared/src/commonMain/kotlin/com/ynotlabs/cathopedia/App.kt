@@ -76,7 +76,14 @@ import com.ynotlabs.cathopedia.liturgical.OrdoProfile
 import com.ynotlabs.cathopedia.liturgical.LiturgicalColorOfDay
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.produceState
-import com.ynotlabs.cathopedia.model.BookmarkItem
+import com.ynotlabs.cathopedia.data.SavedPageId
+import com.ynotlabs.cathopedia.ui.screens.prayers.HOLY_ROSARY_ID
+import com.ynotlabs.cathopedia.model.SavedItem
+import com.ynotlabs.cathopedia.model.SavedKind
+import com.ynotlabs.cathopedia.prayer.anyReminderOn
+import com.ynotlabs.cathopedia.ui.components.SaveablePage
+import com.ynotlabs.cathopedia.ui.screens.prayers.IntentionsScreen
+import com.ynotlabs.cathopedia.ui.screens.prayers.NovenasScreen
 import com.ynotlabs.cathopedia.model.ContentSummary
 import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.model.PrayerCategory
@@ -137,7 +144,6 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlin.time.Clock
 import com.ynotlabs.cathopedia.ui.screens.holymass.CelebrateMassScreen
 import com.ynotlabs.cathopedia.ui.screens.holymass.LiturgyOfHoursScreen
-import com.ynotlabs.cathopedia.bible.BiblePlanStore
 import com.ynotlabs.cathopedia.bible.BibleRef
 import com.ynotlabs.cathopedia.bible.LocalOpenBible
 import com.ynotlabs.cathopedia.ui.screens.bible.BibleBookmarksScreen
@@ -212,11 +218,14 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         }
     }
 
-    /** Re-schedules after the reading-plan reminder changed, leaving the feast setting as it is. */
-    fun refreshBibleReminder(onResult: (Boolean) -> Unit = {}) {
+    /** Re-schedules after a Bible, novena or intention reminder changed, leaving the feast setting as it is. */
+    fun refreshReminders(onResult: (Boolean) -> Unit = {}) {
         coroutineScope.launch {
             val items = scheduledNotifications(repository, language, feasts = notificationsEnabled)
-            if (items.isEmpty() && !BiblePlanStore(repository).reminder) notificationScheduler.cancelAll()
+            if (items.isEmpty() && !anyReminderOn(repository)) {
+                notificationScheduler.cancelAll()
+                onResult(true)
+            }
             else notificationScheduler.requestPermissionAndSchedule(items, onResult)
         }
     }
@@ -226,7 +235,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     // added to the content catalog since the feature was last turned on.
     LaunchedEffect(Unit) {
         if (notificationsEnabled) refreshFeastNotifications()
-        else if (BiblePlanStore(repository).reminder) refreshBibleReminder()
+        else if (anyReminderOn(repository)) refreshReminders()
     }
 
     val nav = rememberAppNavController(Destination.Splash)
@@ -291,7 +300,12 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         val starting = nav.current is Destination.Splash || nav.current is Destination.LanguageStartup ||
             nav.current is Destination.Intro
         if (launchLink == null || starting) return@LaunchedEffect
-        if (launchLink == LaunchLink.MASS && nav.current != Destination.CelebrateMass) nav.navigate(Destination.CelebrateMass)
+        val target = when (val link = launchLink) {
+            LaunchLink.MASS -> Destination.CelebrateMass
+            LaunchLink.INTENTIONS -> Destination.Intentions
+            else -> link?.let(LaunchLink::prayerSlug)?.let(Destination::PrayerDetail)
+        }
+        if (target != null && nav.current != target) nav.navigate(target)
         LaunchLink.pending.value = null
     }
     val entityListSelectedCenturies = remember { mutableStateMapOf<Pair<ContentType, String>, String>() }
@@ -527,40 +541,44 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                 }
 
                 is Destination.HubSection -> {
-                    HubSectionScreen(
-                        hubId = current.hubId,
-                        sectionId = current.sectionId,
-                        repository = repository,
-                        language = language,
-                        onBack = nav::back,
-                        onArticleSelected = { article -> nav.navigate(Destination.HubArticle(current.hubId, article.id)) },
-                        onEntityRefSelected = { ref -> navigateToHubEntityRef(nav, current.hubId, ref) },
-                        listState = hubSectionScrollStates.getOrPut(current.sectionId) { LazyListState() },
-                        initialArticles = hubSectionArticles[current.sectionId],
-                        initialStrings = hubSectionStringsCache[current.sectionId],
-                        initialHeaderHeightPx = hubSectionHeaderHeights[current.sectionId] ?: 0,
-                        onArticlesLoaded = { hubSectionArticles[current.sectionId] = it },
-                        onStringsLoaded = { hubSectionStringsCache[current.sectionId] = it },
-                        onHeaderHeightChanged = { hubSectionHeaderHeights[current.sectionId] = it },
-                    )
+                    SaveablePage(repository, SavedKind.SECTION, SavedPageId.of(current.hubId, current.sectionId)) {
+                        HubSectionScreen(
+                            hubId = current.hubId,
+                            sectionId = current.sectionId,
+                            repository = repository,
+                            language = language,
+                            onBack = nav::back,
+                            onArticleSelected = { article -> nav.navigate(Destination.HubArticle(current.hubId, article.id)) },
+                            onEntityRefSelected = { ref -> navigateToHubEntityRef(nav, current.hubId, ref) },
+                            listState = hubSectionScrollStates.getOrPut(current.sectionId) { LazyListState() },
+                            initialArticles = hubSectionArticles[current.sectionId],
+                            initialStrings = hubSectionStringsCache[current.sectionId],
+                            initialHeaderHeightPx = hubSectionHeaderHeights[current.sectionId] ?: 0,
+                            onArticlesLoaded = { hubSectionArticles[current.sectionId] = it },
+                            onStringsLoaded = { hubSectionStringsCache[current.sectionId] = it },
+                            onHeaderHeightChanged = { hubSectionHeaderHeights[current.sectionId] = it },
+                        )
+                    }
                 }
 
                 is Destination.HubArticle -> {
-                    HubArticleScreen(
-                        articleId = current.articleId,
-                        repository = repository,
-                        language = language,
-                        onBack = nav::back,
-                        onEntityRefSelected = { ref -> navigateToHubEntityRef(nav, current.hubId, ref) },
-                        onDocumentKindSelected = { kind -> nav.navigate(Destination.DocumentIndex(kind)) },
-                        listState = hubArticleScrollStates.getOrPut(current.articleId) { LazyListState() },
-                        initialArticle = hubArticleDetails[current.articleId],
-                        initialStrings = hubArticleStringsCache[current.articleId],
-                        initialHeaderHeightPx = hubArticleHeaderHeights[current.articleId] ?: 0,
-                        onArticleLoaded = { hubArticleDetails[current.articleId] = it },
-                        onStringsLoaded = { hubArticleStringsCache[current.articleId] = it },
-                        onHeaderHeightChanged = { hubArticleHeaderHeights[current.articleId] = it },
-                    )
+                    SaveablePage(repository, SavedKind.ARTICLE, SavedPageId.of(current.hubId, current.articleId)) {
+                        HubArticleScreen(
+                            articleId = current.articleId,
+                            repository = repository,
+                            language = language,
+                            onBack = nav::back,
+                            onEntityRefSelected = { ref -> navigateToHubEntityRef(nav, current.hubId, ref) },
+                            onDocumentKindSelected = { kind -> nav.navigate(Destination.DocumentIndex(kind)) },
+                            listState = hubArticleScrollStates.getOrPut(current.articleId) { LazyListState() },
+                            initialArticle = hubArticleDetails[current.articleId],
+                            initialStrings = hubArticleStringsCache[current.articleId],
+                            initialHeaderHeightPx = hubArticleHeaderHeights[current.articleId] ?: 0,
+                            onArticleLoaded = { hubArticleDetails[current.articleId] = it },
+                            onStringsLoaded = { hubArticleStringsCache[current.articleId] = it },
+                            onHeaderHeightChanged = { hubArticleHeaderHeights[current.articleId] = it },
+                        )
+                    }
                 }
 
                 is Destination.DocumentIndex -> {
@@ -622,6 +640,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenRosary = { nav.navigate(Destination.RosaryScreen) },
                     onOpenStations = { nav.navigate(Destination.StationsScreen) },
                     onOpenConfession = { nav.navigate(Destination.GuidedConfession) },
+                    onOpenNovenas = { nav.navigate(Destination.Novenas) },
+                    onOpenIntentions = { nav.navigate(Destination.Intentions) },
                     quickSection = prayersQuickSection,
                     onQuickSectionChange = { prayersQuickSection = it },
                     quickSectionState = prayersQuickSectionScrollState,
@@ -632,6 +652,20 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     slug = current.slug,
                     repository = repository,
                     language = language,
+                    onRemindersChanged = ::refreshReminders,
+                    onBack = nav::back,
+                )
+
+                is Destination.Novenas -> NovenasScreen(
+                    repository = repository,
+                    language = language,
+                    onOpenPrayer = { slug -> nav.navigate(Destination.PrayerDetail(slug)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.Intentions -> IntentionsScreen(
+                    repository = repository,
+                    onRemindersChanged = ::refreshReminders,
                     onBack = nav::back,
                 )
 
@@ -683,7 +717,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     repository = repository,
                     language = language,
                     onOpenChapter = { ref -> nav.navigate(Destination.BibleChapter(ref.book, ref.chapter)) },
-                    onReminderChanged = { onResult -> refreshBibleReminder(onResult) },
+                    onReminderChanged = ::refreshReminders,
                     onBack = nav::back,
                 )
 
@@ -713,7 +747,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onRestored = {
                         language = repository.getPreference(PreferenceKeys.LANGUAGE) ?: language
                         themeMode = ThemeMode.fromStorageKey(repository.getPreference(PreferenceKeys.THEME_MODE))
-                        if (BiblePlanStore(repository).reminder || notificationsEnabled) refreshBibleReminder()
+                        if (anyReminderOn(repository) || notificationsEnabled) refreshReminders()
                     },
                     onBack = nav::back,
                 )
@@ -748,7 +782,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     repository = repository,
                     language = language,
                     onBack = nav::back,
-                    onItemSelected = { bookmark: BookmarkItem -> nav.navigate(Destination.EntityDetail(bookmark.type, bookmark.id)) },
+                    onItemSelected = { item: SavedItem -> item.destination()?.let(nav::navigate) },
                     listState = savedScrollState,
                 )
 
@@ -787,7 +821,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                             refreshFeastNotifications()
                         } else {
                             notificationsEnabled = false
-                            refreshBibleReminder()
+                            refreshReminders()
                             notificationsPermissionDenied = false
                             repository.setPreference(PreferenceKeys.NOTIFICATIONS_ENABLED, "false")
                         }
@@ -874,6 +908,15 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         }
     }
     }
+}
+
+/** The page a saved item was saved from. */
+private fun SavedItem.destination(): Destination? = when (kind) {
+    SavedKind.PRAYER -> if (id == HOLY_ROSARY_ID) Destination.RosaryScreen else Destination.PrayerDetail(id)
+    SavedKind.VERSE -> BibleRef.parse(id)?.let { Destination.BibleChapter(it.book, it.chapter, it.verse) }
+    SavedKind.ARTICLE -> SavedPageId.parse(id).let { (hub, article) -> Destination.HubArticle(hub, article) }
+    SavedKind.SECTION -> SavedPageId.parse(id).let { (hub, section) -> Destination.HubSection(hub, section) }
+    SavedKind.ENTITY -> type?.let { Destination.EntityDetail(it, id) }
 }
 
 /**

@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyRow
+import com.ynotlabs.cathopedia.ui.components.WordFitText
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -110,6 +111,7 @@ import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.ic_text_smaller
 import com.ynotlabs.cathopedia.resources.ic_text_larger
 import com.ynotlabs.cathopedia.resources.ic_keep_screen_on
+import com.ynotlabs.cathopedia.prayer.Novena
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.resources.seven_sorrows_01_prophecy
 import com.ynotlabs.cathopedia.resources.seven_sorrows_02_flight
@@ -149,6 +151,7 @@ fun PrayerDetailScreen(
     slug: String,
     repository: CathopediaRepository,
     language: String,
+    onRemindersChanged: RefreshReminders,
     onBack: () -> Unit,
 ) {
     val s = LocalStrings.current
@@ -240,6 +243,9 @@ fun PrayerDetailScreen(
                             FONT_SCALE_STEPS[newIndex].toString(),
                         )
                     },
+                    tracker = Novena.byId(current.id)?.let { novena ->
+                        { NovenaTracker(novena, repository, onRemindersChanged) }
+                    },
                     reader = reader,
                     speechEngine = speechEngine,
                     nextPrayer = nextPrayer,
@@ -311,6 +317,8 @@ private fun PrayerReadingContent(
     onLanguageChange: (String) -> Unit,
     fontScale: Float,
     onFontScaleChange: (Int) -> Unit,
+    /** A novena's days, above its text. */
+    tracker: (@Composable () -> Unit)?,
     reader: ReadAloudController,
     speechEngine: SpeechEngine,
     nextPrayer: PrayerSummary?,
@@ -388,6 +396,10 @@ private fun PrayerReadingContent(
             itemsIndexed(sections) { index, section ->
                 val sectionImage = sevenSorrowsImage(detail.id, index)
                 Column(modifier = Modifier.padding(horizontal = 20.dp)) {
+                    if (index == 0 && tracker != null) {
+                        tracker()
+                        Spacer(Modifier.height(18.dp))
+                    }
                     sectionImage?.let { image ->
                         Image(
                             painter = themedPainter(image),
@@ -487,7 +499,7 @@ private fun SacredPrayerHeader(
                 enabled = currentIndex > 0,
                 onClick = { onFontScaleChange(currentIndex - 1) },
             )
-            Text(
+            WordFitText(
                 text = title,
                 color = PrayerCream,
                 fontFamily = FontFamily.Serif,
@@ -495,6 +507,7 @@ private fun SacredPrayerHeader(
                 lineHeight = 39.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f).padding(horizontal = 8.dp).semantics { heading() },
+                minScale = 0.55f,
             )
             TextSizeButton(
                 icon = Res.drawable.ic_text_larger,

@@ -14,6 +14,8 @@ data class UpcomingFeastNotification(
     val body: String,
     val hour: Int = 8,
     val minute: Int = 0,
+    /** The page a tap opens, as a LaunchLink; null just opens the app. */
+    val link: String? = null,
 ) {
     /** Stable per (feastId, date) so re-scheduling replaces rather than duplicates. */
     val requestId: Int

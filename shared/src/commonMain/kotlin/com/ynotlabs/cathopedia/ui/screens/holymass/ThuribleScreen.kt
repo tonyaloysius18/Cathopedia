@@ -67,6 +67,7 @@ import com.ynotlabs.cathopedia.mass.ThuribleType
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.mass_thurible
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.painterResource
@@ -568,6 +569,7 @@ private fun ThuribleHeaderPanel(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

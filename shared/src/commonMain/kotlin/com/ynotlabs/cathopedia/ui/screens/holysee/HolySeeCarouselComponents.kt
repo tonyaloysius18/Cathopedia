@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import kotlin.math.abs
 import kotlin.math.min
@@ -120,6 +121,7 @@ internal fun HolySeeHeaderPanel(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

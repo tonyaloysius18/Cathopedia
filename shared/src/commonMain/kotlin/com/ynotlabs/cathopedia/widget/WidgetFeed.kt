@@ -104,10 +104,16 @@ private fun seasonName(season: LiturgicalSeason, s: Strings): String = when (sea
     LiturgicalSeason.EASTER -> s.seasonEaster
 }
 
-/** A page asked for from outside the app (a widget tap); the app opens it once the splash is over. */
+/** A page asked for from outside the app (a widget or reminder tap); the app opens it once the splash is over. */
 object LaunchLink {
     const val MASS = "mass"
+    const val INTENTIONS = "intentions"
+    private const val PRAYER = "prayer/"
     val pending = MutableStateFlow<String?>(null)
+
+    fun prayer(slug: String) = PRAYER + slug
+
+    fun prayerSlug(link: String): String? = if (link.startsWith(PRAYER)) link.removePrefix(PRAYER) else null
 
     fun open(target: String?) {
         if (target != null) pending.value = target

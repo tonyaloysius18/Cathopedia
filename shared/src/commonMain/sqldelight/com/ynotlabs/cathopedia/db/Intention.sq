@@ -1,0 +1,29 @@
+-- The reader's private prayer intentions. They stay on the phone (and in a backup file the
+-- reader saves themselves). lastPrayedOn is an ISO date, so "prayed today" follows the local day.
+CREATE TABLE Intention (
+    id TEXT NOT NULL PRIMARY KEY,
+    body TEXT NOT NULL,
+    createdAt INTEGER NOT NULL,
+    timesPrayed INTEGER NOT NULL DEFAULT 0,
+    lastPrayedOn TEXT,
+    answeredAt INTEGER
+);
+
+selectAllIntentions:
+SELECT * FROM Intention ORDER BY createdAt DESC;
+
+insertIntention:
+INSERT OR IGNORE INTO Intention(id, body, createdAt, timesPrayed, lastPrayedOn, answeredAt)
+VALUES (?, ?, ?, ?, ?, ?);
+
+updateIntentionBody:
+UPDATE Intention SET body = :body WHERE id = :id;
+
+setIntentionPrayed:
+UPDATE Intention SET timesPrayed = :timesPrayed, lastPrayedOn = :lastPrayedOn WHERE id = :id;
+
+setIntentionAnswered:
+UPDATE Intention SET answeredAt = :answeredAt WHERE id = :id;
+
+deleteIntention:
+DELETE FROM Intention WHERE id = :id;

@@ -19,6 +19,8 @@ sealed interface Destination {
     data object PrayersHome : Destination
     data class PrayerDetail(val slug: String) : Destination
     data object RosaryScreen : Destination
+    data object Novenas : Destination
+    data object Intentions : Destination
     data object StationsScreen : Destination
     data object SacramentsScreen : Destination
     data object ProcessionScreen : Destination

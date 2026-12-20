@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.tour
 
+import com.ynotlabs.cathopedia.ui.components.DarkSystemBars
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -92,6 +93,7 @@ private val BarRoom = 136.dp
 @Composable
 fun TourOverlay(tour: TourState, language: String, onShow: suspend (TourStep) -> Unit, onFinish: () -> Unit) {
     val requested = tour.step ?: return
+    DarkSystemBars()
     val t = LocalScreenText.current
     val reduceMotion = isReduceMotionEnabled()
     val density = LocalDensity.current

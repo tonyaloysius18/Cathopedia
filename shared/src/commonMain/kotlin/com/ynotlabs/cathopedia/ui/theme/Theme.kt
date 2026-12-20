@@ -99,6 +99,7 @@ fun CathopediaTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
+    ThemedSystemBars(themeMode, useDarkTheme || AlwaysDarkPages.shown > 0)
     val tint = LiturgicalTint.color
     val scheme = remember(useDarkTheme, tint) { if (useDarkTheme) darkColors() else lightColors() }
     CompositionLocalProvider(

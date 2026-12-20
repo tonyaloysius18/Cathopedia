@@ -55,6 +55,7 @@ import com.ynotlabs.cathopedia.mass.Posture
 import com.ynotlabs.cathopedia.mass.PostureImages
 import com.ynotlabs.cathopedia.mass.PosturesData
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.painterResource
@@ -263,6 +264,7 @@ private fun PosturesHeaderPanel(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

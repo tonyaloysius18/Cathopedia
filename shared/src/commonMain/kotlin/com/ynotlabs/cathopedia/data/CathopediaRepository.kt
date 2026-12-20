@@ -3,7 +3,9 @@ package com.ynotlabs.cathopedia.data
 import com.ynotlabs.cathopedia.db.CathopediaDatabase
 import com.ynotlabs.cathopedia.model.ApostleDetail
 import com.ynotlabs.cathopedia.model.ApparitionDetail
-import com.ynotlabs.cathopedia.model.BookmarkItem
+import com.ynotlabs.cathopedia.model.Intention
+import com.ynotlabs.cathopedia.model.SavedItem
+import com.ynotlabs.cathopedia.model.SavedKind
 import com.ynotlabs.cathopedia.model.ChurchDetail
 import com.ynotlabs.cathopedia.model.ContentSummary
 import com.ynotlabs.cathopedia.model.ContentType
@@ -584,19 +586,107 @@ class CathopediaRepository(private val database: CathopediaDatabase) {
             }
         }
 
-    /**
-     * Bookmarks store the name and summary from the moment they were saved, which may be in another
-     * language; each one is re-resolved in [language] and the stored text is only a fallback.
-     */
-    suspend fun listBookmarks(language: String): List<BookmarkItem> = withContext(Dispatchers.Default) {
-        val rows = database.bookmarkQueries.selectAllBookmarks().executeAsList()
-        val byType = rows.map { ContentType.fromTag(it.entityType) }.distinct()
-            .associateWith { type -> listByType(type, language).associateBy { it.id } }
-        rows.map {
-            val type = ContentType.fromTag(it.entityType)
-            val current = byType[type]?.get(it.entityId)
-            BookmarkItem(type, it.entityId, current?.name ?: it.name, current?.summary ?: it.summary, it.note, it.createdAt)
+    suspend fun isPageSaved(kind: SavedKind, id: String): Boolean = withContext(Dispatchers.Default) {
+        database.bookmarkQueries.selectBookmark(kind.pageTag, id).executeAsOneOrNull() != null
+    }
+
+    /** Saves or forgets a hub article or section; [id] is a SavedPageId. */
+    suspend fun setPageSaved(kind: SavedKind, id: String, saved: Boolean) = withContext(Dispatchers.Default) {
+        if (saved) {
+            // The title is looked up again in the reader's language every time the list is shown.
+            database.bookmarkQueries.insertBookmark(kind.pageTag, id, "", "", null, Clock.System.now().toEpochMilliseconds())
+        } else {
+            database.bookmarkQueries.deleteBookmark(kind.pageTag, id)
         }
+        Unit
+    }
+
+    private val SavedKind.pageTag: String
+        get() = when (this) {
+            SavedKind.ARTICLE -> "article"
+            SavedKind.SECTION -> "section"
+            else -> error("$this is not a page")
+        }
+
+    /**
+     * Saints, places, articles… saved in the Bookmark table, newest first. The stored name and
+     * summary may be in another language; each one is re-resolved in [language] and the stored
+     * text is only a fallback.
+     */
+    suspend fun listBookmarks(language: String): List<SavedItem> = withContext(Dispatchers.Default) {
+        val rows = database.bookmarkQueries.selectAllBookmarks().executeAsList()
+        val types = ContentType.entries.associateBy { it.tag }
+        val byType = rows.mapNotNull { types[it.entityType] }.distinct()
+            .associateWith { type -> listByType(type, language).associateBy { it.id } }
+        rows.mapNotNull { row ->
+            val type = types[row.entityType]
+            if (type != null) {
+                val current = byType[type]?.get(row.entityId)
+                SavedItem(SavedKind.ENTITY, row.entityId, current?.name ?: row.name, current?.summary ?: row.summary, type)
+            } else {
+                savedPage(row.entityType, row.entityId, language)
+            }
+        }
+    }
+
+    /** Null when this version of the app does not have the page. */
+    private suspend fun savedPage(tag: String, id: String, language: String): SavedItem? {
+        val kind = listOf(SavedKind.ARTICLE, SavedKind.SECTION).firstOrNull { it.pageTag == tag } ?: return null
+        val (hubId, pageId) = SavedPageId.parse(id)
+        val (titleKey, summaryKey) = if (kind == SavedKind.ARTICLE) {
+            hubArticle(pageId)?.let { it.titleKey to it.leadKey }
+        } else {
+            hubDetail(hubId)?.sections?.find { it.id == pageId }?.let { it.titleKey to it.summaryKey }
+        } ?: return null
+        val text = resolveHubStrings(listOfNotNull(titleKey, summaryKey), language)
+        return SavedItem(kind, id, text[titleKey] ?: return null, summaryKey?.let(text::get).orEmpty())
+    }
+
+    // ---- Prayer intentions ----
+
+    suspend fun listIntentions(): List<Intention> = withContext(Dispatchers.Default) {
+        database.intentionQueries.selectAllIntentions().executeAsList().map {
+            Intention(
+                id = it.id,
+                body = it.body,
+                createdAt = it.createdAt,
+                timesPrayed = it.timesPrayed.toInt(),
+                lastPrayedOn = it.lastPrayedOn?.let { day -> runCatching { LocalDate.parse(day) }.getOrNull() },
+                answeredAt = it.answeredAt,
+            )
+        }
+    }
+
+    suspend fun addIntention(body: String) = withContext(Dispatchers.Default) {
+        val now = Clock.System.now().toEpochMilliseconds()
+        database.intentionQueries.insertIntention("$now-${Random.nextInt(1_000_000)}", body, now, 0, null, null)
+        Unit
+    }
+
+    suspend fun editIntention(id: String, body: String) = withContext(Dispatchers.Default) {
+        database.intentionQueries.updateIntentionBody(body, id)
+        Unit
+    }
+
+    /** Counts a prayer for [intention] today, or takes today's back. */
+    suspend fun setIntentionPrayed(intention: Intention, today: LocalDate, prayed: Boolean) = withContext(Dispatchers.Default) {
+        if ((intention.lastPrayedOn == today) == prayed) return@withContext
+        database.intentionQueries.setIntentionPrayed(
+            timesPrayed = (intention.timesPrayed + if (prayed) 1 else -1).coerceAtLeast(0).toLong(),
+            lastPrayedOn = if (prayed) today.toString() else null,
+            id = intention.id,
+        )
+        Unit
+    }
+
+    suspend fun setIntentionAnswered(id: String, answered: Boolean) = withContext(Dispatchers.Default) {
+        database.intentionQueries.setIntentionAnswered(if (answered) Clock.System.now().toEpochMilliseconds() else null, id)
+        Unit
+    }
+
+    suspend fun deleteIntention(id: String) = withContext(Dispatchers.Default) {
+        database.intentionQueries.deleteIntention(id)
+        Unit
     }
 
     // ---- Recently viewed / Discover (Home) ----

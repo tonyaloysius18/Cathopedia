@@ -2,11 +2,12 @@ package com.ynotlabs.cathopedia.notifications
 
 import com.ynotlabs.cathopedia.bible.bibleReminders
 import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.prayer.prayerReminders
 import com.ynotlabs.cathopedia.profile.profileGreetingNotifications
 
 /**
  * Everything the app wants to notify about, soonest first: feasts and the reader's own days when
- * [feasts] is on, and the Bible reading-plan reminder when that has been turned on. Soonest first
+ * [feasts] is on, and the Bible, novena and intention reminders that are turned on. Soonest first
  * matters on iOS, which keeps only 64 pending notifications.
  */
 suspend fun scheduledNotifications(
@@ -21,5 +22,5 @@ suspend fun scheduledNotifications(
             UpcomingFeastNotification(feastId = summary.id, date = date, title = summary.name, body = summary.summary)
         } + profileGreetingNotifications(repository, language)
     }
-    return (days + bibleReminders(repository, language)).sortedWith(compareBy({ it.date }, { it.hour }))
+    return (days + bibleReminders(repository, language) + prayerReminders(repository, language)).sortedWith(compareBy({ it.date }, { it.hour }))
 }

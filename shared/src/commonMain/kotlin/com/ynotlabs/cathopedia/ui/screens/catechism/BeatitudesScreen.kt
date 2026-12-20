@@ -57,6 +57,7 @@ import com.ynotlabs.cathopedia.model.HubFactSheetDetail
 import com.ynotlabs.cathopedia.model.HubSectionSummary
 import com.ynotlabs.cathopedia.resources.*
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import org.jetbrains.compose.resources.DrawableResource
@@ -317,6 +318,7 @@ private fun BeatitudesHeaderPanel(
                     modifier = Modifier.semantics { heading() },
                 )
             }
+            PageSaveButton()
         }
     }
 }

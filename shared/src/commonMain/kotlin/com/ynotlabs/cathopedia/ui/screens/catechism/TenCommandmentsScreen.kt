@@ -68,6 +68,7 @@ import com.ynotlabs.cathopedia.model.HubFactSheetDetail
 import com.ynotlabs.cathopedia.model.HubSectionSummary
 import com.ynotlabs.cathopedia.resources.*
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
@@ -519,6 +520,7 @@ private fun CommandmentsHeaderPanel(
                     letterSpacing = 1.4.sp,
                 )
             }
+            PageSaveButton()
         }
     }
 }

@@ -22,6 +22,11 @@ internal object FeastAlarms {
     const val EXTRA_TITLE = "title"
     const val EXTRA_BODY = "body"
     const val EXTRA_REQUEST_ID = "requestId"
+
+    /** Read by MainActivity, the same extra the widget uses. */
+    const val EXTRA_OPEN = "open"
+    /** The shortest window Android 12 and later allow without the exact-alarm permission. */
+    private const val WINDOW_MILLIS = 10 * 60 * 1000L
     private const val PREFS_NAME = "feast_notifications"
     private const val KEY_SCHEDULED_IDS = "scheduled_ids"
 
@@ -48,10 +53,13 @@ internal object FeastAlarms {
                 putExtra(EXTRA_TITLE, item.title)
                 putExtra(EXTRA_BODY, item.body)
                 putExtra(EXTRA_REQUEST_ID, item.requestId)
+                putExtra(EXTRA_OPEN, item.link)
             }
-            alarmManager.set(
+            // Plain set() lets Android hold an alarm this far ahead for up to an hour.
+            alarmManager.setWindow(
                 AlarmManager.RTC_WAKEUP,
                 triggerAtMillis,
+                WINDOW_MILLIS,
                 PendingIntent.getBroadcast(
                     context,
                     item.requestId,

@@ -143,6 +143,7 @@ import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.model.HubArticleDetail
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.Res
@@ -1110,6 +1111,7 @@ private fun HubArticleHeaderCard(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

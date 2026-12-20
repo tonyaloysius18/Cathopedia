@@ -375,7 +375,7 @@ private fun DayRow(title: String, passage: String, checked: Boolean, enabled: Bo
 }
 
 @Composable
-private fun PlanButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun PlanButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().heightIn(min = 50.dp),
@@ -384,4 +384,4 @@ private fun PlanButton(label: String, modifier: Modifier = Modifier, onClick: ()
 }
 
 /** Liturgical red, deep enough for white text in both themes. */
-private val StopRed = Color(0xFFB02E3A)
+internal val StopRed = Color(0xFFB02E3A)

@@ -1,6 +1,7 @@
 package com.ynotlabs.cathopedia.notifications
 
 import android.Manifest
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -23,11 +24,21 @@ class FeastNotificationReceiver : BroadcastReceiver() {
             PackageManager.PERMISSION_GRANTED
         if (!canPost) return
 
+        // Opens the app, on the page the reminder is about if it has one.
+        // An explicit intent, not the launcher's: that one would only bring a running app forward.
+        val open = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component
+            ?.let { Intent().setComponent(it).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP) }
+            ?.putExtra(FeastAlarms.EXTRA_OPEN, intent.getStringExtra(FeastAlarms.EXTRA_OPEN))
+            ?.let {
+                PendingIntent.getActivity(context, requestId, it, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            }
+
         val notification = NotificationCompat.Builder(context, FeastAlarms.CHANNEL_ID)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setSmallIcon(R.drawable.ic_notification)
+            .setContentIntent(open)
             .setAutoCancel(true)
             .build()
 

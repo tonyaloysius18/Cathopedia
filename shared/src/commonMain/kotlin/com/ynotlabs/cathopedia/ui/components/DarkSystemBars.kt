@@ -1,11 +1,18 @@
 package com.ynotlabs.cathopedia.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import com.ynotlabs.cathopedia.ui.theme.AlwaysDarkPages
 
 /**
  * While composed, draws light status- and navigation-bar icons, for a screen
- * that is always dark (the Rosary praying screen) even when the phone is in
- * light mode. Restores the previous icon colors on dispose.
+ * that is always dark (the startup, the Rosary praying screen) even in the
+ * light theme. [com.ynotlabs.cathopedia.ui.theme.CathopediaTheme] sets the bars.
  */
 @Composable
-expect fun DarkSystemBars()
+fun DarkSystemBars() {
+    DisposableEffect(Unit) {
+        AlwaysDarkPages.shown++
+        onDispose { AlwaysDarkPages.shown-- }
+    }
+}

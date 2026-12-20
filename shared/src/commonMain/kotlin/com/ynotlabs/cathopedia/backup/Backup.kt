@@ -1,6 +1,7 @@
 package com.ynotlabs.cathopedia.backup
 
 import com.ynotlabs.cathopedia.db.CathopediaDatabase
+import com.ynotlabs.cathopedia.prayer.NovenaStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -17,6 +18,7 @@ private data class BackupFile(
     val bookmarks: List<BackupBookmark> = emptyList(),
     val favouritePrayers: List<String> = emptyList(),
     val rosaries: List<BackupRosary> = emptyList(),
+    val intentions: List<BackupIntention> = emptyList(),
 )
 
 @Serializable
@@ -28,6 +30,12 @@ private data class BackupBookmark(
 private data class BackupRosary(
     val id: String, val mysterySet: String, val startedAt: Long, val completedAt: Long,
     val step: Long, val decades: Long, val seconds: Long,
+)
+
+@Serializable
+private data class BackupIntention(
+    val id: String, val body: String, val createdAt: Long, val timesPrayed: Long,
+    val lastPrayedOn: String? = null, val answeredAt: Long? = null,
 )
 
 /**
@@ -55,6 +63,8 @@ class Backup(private val database: CathopediaDatabase) {
                         it.current_step_index, it.decades_completed, it.duration_seconds,
                     )
                 },
+                intentions = database.intentionQueries.selectAllIntentions().executeAsList()
+                    .map { BackupIntention(it.id, it.body, it.createdAt, it.timesPrayed, it.lastPrayedOn, it.answeredAt) },
             ),
         )
     }
@@ -76,6 +86,10 @@ class Backup(private val database: CathopediaDatabase) {
                 }
                 // A prayer the app no longer has simply matches no row.
                 file.favouritePrayers.forEach { database.prayerUserStateQueries.setPrayerFavorite(1L, it) }
+                // An intention already here is kept as it is.
+                file.intentions.forEach {
+                    database.intentionQueries.insertIntention(it.id, it.body, it.createdAt, it.timesPrayed, it.lastPrayedOn, it.answeredAt)
+                }
                 file.rosaries.forEach {
                     database.rosarySessionQueries.restoreSession(
                         it.id, it.mysterySet, it.startedAt, it.completedAt, it.step, it.decades, it.seconds,
@@ -87,13 +101,14 @@ class Backup(private val database: CathopediaDatabase) {
 
     private companion object {
         const val APP = "cathopedia"
-        const val FORMAT = 1
+        /** 2 added saved articles and intentions, which older versions of the app cannot read. */
+        const val FORMAT = 2
 
         val KEYS = setOf(
             "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "ordo_profile",
-            "mass_text_scale", "mass_view", "user_profile",
+            "mass_text_scale", "mass_view", "user_profile", "novena_reminder", "intentions_reminder",
         )
-        val PREFIXES = listOf("bible_", "quiz_best_")
+        val PREFIXES = listOf("bible_", "quiz_best_", NovenaStore.KEY_PREFIX)
 
         fun isPersonal(key: String) = key in KEYS || PREFIXES.any(key::startsWith)
 
@@ -103,6 +118,7 @@ class Backup(private val database: CathopediaDatabase) {
             key == "bible_bookmarks" || key == "bible_read" ->
                 (here.split('\n') + file.split('\n')).filter(String::isNotBlank).distinct().joinToString("\n")
             key.startsWith("bible_plan_") -> (here.split(',') + file.split(',')).filter(String::isNotBlank).distinct().joinToString(",")
+            key.startsWith(NovenaStore.KEY_PREFIX) -> NovenaStore.merged(here, file)
             key.startsWith("quiz_best_") -> maxOf(here.toIntOrNull() ?: 0, file.toIntOrNull() ?: 0).toString()
             else -> file
         }

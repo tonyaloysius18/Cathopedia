@@ -8,9 +8,13 @@ import androidx.compose.runtime.remember
 import com.ynotlabs.cathopedia.speech.prayerParagraphs
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.ui.theme.CathopediaTypography
@@ -18,8 +22,8 @@ import com.ynotlabs.cathopedia.ui.theme.CathopediaTypography
 /**
  * Renders prayer_text.body_md per content/README.md's markdown convention:
  * blank lines separate stanzas, and a `> ` prefix marks a versicle/response
- * line, rendered in italics. Not a general markdown engine — prayer bodies
- * don't use bold/links/headings, so a full parser would be unused surface.
+ * line, rendered in italics. `**bold**` and `*italic*` are the only marks
+ * inside a line. Not a general markdown engine.
  */
 @Composable
 fun PrayerBodyText(
@@ -44,7 +48,7 @@ fun PrayerBodyText(
             val baseColor = if (isVersicle) color.copy(alpha = 0.82f) else color
 
             Text(
-                text = text,
+                text = remember(text) { inlineMarks(text) },
                 fontSize = bodySize,
                 lineHeight = lineHeight,
                 fontStyle = if (isVersicle) FontStyle.Italic else FontStyle.Normal,
@@ -54,4 +58,21 @@ fun PrayerBodyText(
             )
         }
     }
+}
+
+private val INLINE_MARK = Regex("""\*\*(.+?)\*\*|\*(.+?)\*""")
+
+internal fun inlineMarks(text: String): AnnotatedString = buildAnnotatedString {
+    var at = 0
+    INLINE_MARK.findAll(text).forEach { mark ->
+        append(text.substring(at, mark.range.first))
+        val bold = mark.groupValues[1]
+        if (bold.isNotEmpty()) {
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(bold) }
+        } else {
+            withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { append(mark.groupValues[2]) }
+        }
+        at = mark.range.last + 1
+    }
+    append(text.substring(at))
 }

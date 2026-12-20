@@ -43,6 +43,8 @@ actual class FeastNotificationScheduler {
                 setTitle(item.title)
                 setBody(item.body)
                 setSound(UNNotificationSound.defaultSound)
+                // Read by NotificationTaps in iOSApp.swift.
+                item.link?.let { setUserInfo(mapOf<Any?, Any>("link" to it)) }
             }
 
             val components = NSDateComponents().apply {

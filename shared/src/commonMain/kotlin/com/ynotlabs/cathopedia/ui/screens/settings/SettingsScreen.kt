@@ -149,7 +149,7 @@ fun SettingsScreen(
                 PremiumSettingsRow(
                     icon = Res.drawable.ic_saved,
                     label = s.settingsSavedRowLabel,
-                    value = s.settingsSavedRowValue,
+                    value = LocalScreenText.current["screen.saved.value"],
                     onClick = onOpenSaved,
                 )
 

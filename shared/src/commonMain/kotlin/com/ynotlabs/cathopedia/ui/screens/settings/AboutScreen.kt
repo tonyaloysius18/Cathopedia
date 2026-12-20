@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import com.ynotlabs.cathopedia.ui.components.appVersionName
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_source
@@ -65,7 +66,6 @@ import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.settings_header_bg
 import org.jetbrains.compose.resources.painterResource
 
-private const val APP_VERSION = "1.0.0"
 private const val GITHUB_URL = "https://github.com/tonyaloysius18"
 private const val LINKEDIN_URL = "https://www.linkedin.com/in/tony-ajay-aloysius-70195a1a4"
 private const val CONTACT_EMAIL = "ynotlabs.dev@gmail.com"
@@ -394,21 +394,13 @@ private fun AppIdentity() {
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Surface(
+        // No shadow: the logo has no background, so one would show as a grey square around it.
+        Image(
+            painter = painterResource(Res.drawable.cathopedia_app_logo_transparent),
+            contentDescription = null,
             modifier = Modifier.size(92.dp),
-            shape = RoundedCornerShape(20.dp),
-            color = Color.Transparent,
-            shadowElevation = 6.dp,
-        ) {
-            Image(
-                painter = painterResource(Res.drawable.cathopedia_app_logo_transparent),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(20.dp)),
-                contentScale = ContentScale.Fit,
-            )
-        }
+            contentScale = ContentScale.Fit,
+        )
 
         Spacer(Modifier.height(12.dp))
 
@@ -423,7 +415,7 @@ private fun AppIdentity() {
         Spacer(Modifier.height(2.dp))
 
         Text(
-            text = "${s.aboutVersionPrefix} $APP_VERSION",
+            text = "${s.aboutVersionPrefix} ${appVersionName()}",
             color = MaterialTheme.colorScheme.primary,
             fontSize = 11.5.sp,
             fontWeight = FontWeight.Medium,

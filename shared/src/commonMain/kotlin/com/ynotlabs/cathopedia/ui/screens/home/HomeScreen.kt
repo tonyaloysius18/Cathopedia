@@ -487,19 +487,22 @@ private fun DailyReadingsCard(
                         .background(HomeGoldSoft.copy(alpha = 0.3f)),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (onOpenMass != null && readings != null) {
-                        TextButton(
+                    // Takes the room the icons leave, so a long label wraps instead of pushing them out.
+                    Box(Modifier.weight(1f)) {
+                        if (onOpenMass != null && readings != null) TextButton(
                             onClick = onOpenMass,
+                            // The default pill shape would cut the corners off a label on two lines.
+                            shape = RoundedCornerShape(8.dp),
                             contentPadding = PaddingValues(0.dp),
                             modifier = Modifier.heightIn(min = 44.dp),
                         ) {
                             Text(t["screen.mass.celebrate"], color = HomeGold, fontFamily = FontFamily.Serif,
-                                fontSize = 15.sp, lineHeight = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                fontSize = 15.sp, lineHeight = 20.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false))
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = HomeGold,
                                 modifier = Modifier.padding(start = 2.dp).size(20.dp))
                         }
                     }
-                    Spacer(Modifier.weight(1f))
                     // The Liturgy of the Hours comes from AELF, in French only.
                     if (showHours) {
                         IconButton(onClick = { onOpenHours?.invoke() }) {

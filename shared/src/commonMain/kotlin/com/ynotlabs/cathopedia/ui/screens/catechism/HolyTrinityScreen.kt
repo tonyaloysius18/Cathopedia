@@ -53,6 +53,7 @@ import com.ynotlabs.cathopedia.resources.the_holysprit
 import com.ynotlabs.cathopedia.resources.the_son
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 
@@ -145,6 +146,9 @@ fun HolyTrinityScreen(
                         .align(Alignment.TopStart)
                         .statusBarsPadding()
                         .padding(start = 18.dp, top = 10.dp),
+                )
+                PageSaveButton(
+                    Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(end = 18.dp, top = 10.dp),
                 )
 
                 Column(

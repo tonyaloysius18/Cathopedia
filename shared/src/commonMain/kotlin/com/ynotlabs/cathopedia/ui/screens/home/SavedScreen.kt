@@ -17,9 +17,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -41,7 +38,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.LocalStrings
-import com.ynotlabs.cathopedia.model.BookmarkItem
+import com.ynotlabs.cathopedia.data.removeSavedItem
+import com.ynotlabs.cathopedia.data.savedItems
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.model.ContentCategory
+import com.ynotlabs.cathopedia.model.SavedItem
+import com.ynotlabs.cathopedia.model.SavedKind
+import com.ynotlabs.cathopedia.resources.nav_bible
+import com.ynotlabs.cathopedia.resources.nav_explore
+import com.ynotlabs.cathopedia.resources.prayer_category_favorites
+import com.ynotlabs.cathopedia.ui.PrayerPortraits
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.ui.Portraits
@@ -56,31 +66,47 @@ import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import org.jetbrains.compose.resources.painterResource
 
-private enum class SavedFilter { ALL, NOTES }
+/** The sections of the page, in order; each is also a filter once it holds something. */
+private enum class SavedGroup { PRAYERS, PEOPLE, ARTICLES, BIBLE, MORE }
 
-/** Stored on this device only — no account, no sync. */
+private val SavedItem.group: SavedGroup
+    get() = when (kind) {
+        SavedKind.PRAYER -> SavedGroup.PRAYERS
+        SavedKind.VERSE -> SavedGroup.BIBLE
+        SavedKind.ARTICLE, SavedKind.SECTION -> SavedGroup.ARTICLES
+        SavedKind.ENTITY ->
+            if (type != null && ContentCategory.of(type) == ContentCategory.PEOPLE) SavedGroup.PEOPLE else SavedGroup.MORE
+    }
+
+/** Everything saved in the app, in one place. Stored on this device only — no account, no sync. */
 @Composable
 fun SavedScreen(
     repository: CathopediaRepository,
     language: String,
     onBack: () -> Unit,
-    onItemSelected: (BookmarkItem) -> Unit,
+    onItemSelected: (SavedItem) -> Unit,
     listState: LazyListState = rememberLazyListState(),
 ) {
     val s = LocalStrings.current
-    var bookmarks by remember { mutableStateOf<List<BookmarkItem>>(emptyList()) }
-    var filter by remember { mutableStateOf(SavedFilter.ALL) }
+    val t = LocalScreenText.current
+    val scope = rememberCoroutineScope()
+    // Null until loaded, so the empty card does not flash first.
+    var saved by remember { mutableStateOf<List<SavedItem>?>(null) }
+    var filter by remember { mutableStateOf<SavedGroup?>(null) }
 
-    // Re-entering this branch of the nav `when` (e.g. switching back to the Saved
-    // tab after bookmarking something on a detail page) disposes and recomposes
-    // this composable, so this refetches on every visit without needing a key.
-    LaunchedEffect(language) {
-        bookmarks = repository.listBookmarks(language)
-    }
+    // Coming back to this page recomposes it, so this refetches on every visit without a key.
+    LaunchedEffect(language) { saved = savedItems(repository, language) }
 
-    val visible = when (filter) {
-        SavedFilter.ALL -> bookmarks
-        SavedFilter.NOTES -> bookmarks.filter { it.note != null }
+    val groups = saved.orEmpty().groupBy { it.group }
+    // Removing the last item of a group falls back to the whole list.
+    val shown = filter?.takeIf { it in groups }
+
+    fun label(group: SavedGroup): String = when (group) {
+        SavedGroup.PRAYERS -> s.prayersHomeTitle
+        SavedGroup.PEOPLE -> s.categoryPeople
+        SavedGroup.ARTICLES -> t["screen.saved.articles"]
+        SavedGroup.BIBLE -> t["screen.saved.verses"]
+        SavedGroup.MORE -> t["screen.saved.more"]
     }
 
     ArticleScaffold(
@@ -90,23 +116,48 @@ fun SavedScreen(
         onBack = onBack,
         listState = listState,
     ) {
-        item(key = "filters") {
-            FilterChipsRow(
-                options = listOf(s.all to SavedFilter.ALL, s.savedFilterNotes to SavedFilter.NOTES),
-                selected = filter,
-                onSelect = { filter = it },
-                modifier = Modifier.padding(top = 6.dp, bottom = 4.dp),
-            )
+        if (saved == null) return@ArticleScaffold
+        if (groups.isEmpty()) {
+            item(key = "empty") { SavedEmpty(t["screen.saved.empty"]) }
+            return@ArticleScaffold
         }
-        if (visible.isEmpty()) {
-            item(key = "empty") { SavedEmpty(s.savedNothingSavedYet) }
-        } else {
-            items(visible, key = { it.type.tag + it.id }) { bookmark ->
+        if (groups.size > 1) {
+            item(key = "filters") {
+                FilterChipsRow(
+                    options = listOf<Pair<String, SavedGroup?>>(s.all to null) +
+                        SavedGroup.entries.filter { it in groups }.map { label(it) to it },
+                    selected = shown,
+                    onSelect = { filter = it },
+                    modifier = Modifier.padding(top = 6.dp, bottom = 4.dp),
+                )
+            }
+        }
+        SavedGroup.entries.filter { it in groups && (shown == null || it == shown) }.forEach { group ->
+            val items = groups.getValue(group)
+            item(key = "title-$group") {
+                Text(
+                    "${label(group)} · ${items.size}",
+                    color = ArticleGold,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 18.sp,
+                    lineHeight = 23.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 18.dp, start = 4.dp).semantics { heading() },
+                )
+            }
+            items(items, key = { "${it.kind}${it.type?.tag.orEmpty()}${it.id}" }) { item ->
                 SavedCard(
-                    bookmark = bookmark,
-                    kind = bookmark.type.singularLabel(s),
-                    status = if (bookmark.note != null) s.savedOneNote else s.savedBookmarked,
-                    onClick = { onItemSelected(bookmark) },
+                    item = item,
+                    // The group's title already says so, except in the mixed ones.
+                    kind = item.type?.singularLabel(s),
+                    removeLabel = s.detailRemoveFromFavorites,
+                    onClick = { onItemSelected(item) },
+                    onRemove = {
+                        scope.launch {
+                            removeSavedItem(repository, item)
+                            saved = savedItems(repository, language)
+                        }
+                    },
                 )
             }
         }
@@ -141,7 +192,7 @@ private fun SavedEmpty(message: String) {
 }
 
 @Composable
-private fun SavedCard(bookmark: BookmarkItem, kind: String, status: String, onClick: () -> Unit) {
+private fun SavedCard(item: SavedItem, kind: String?, removeLabel: String, onClick: () -> Unit, onRemove: () -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp).clip(shape).clickable(onClick = onClick),
@@ -150,7 +201,11 @@ private fun SavedCard(bookmark: BookmarkItem, kind: String, status: String, onCl
         border = BorderStroke(1.dp, CardBorder),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
-            val portrait = Portraits.forEntity(bookmark.type, bookmark.id)
+            val portrait = when (item.kind) {
+                SavedKind.ENTITY -> item.type?.let { Portraits.forEntity(it, item.id) }
+                SavedKind.PRAYER -> PrayerPortraits.forPrayer(item.id)
+                else -> null
+            }
             if (portrait != null) {
                 Image(
                     painter = painterResource(portrait),
@@ -162,21 +217,27 @@ private fun SavedCard(bookmark: BookmarkItem, kind: String, status: String, onCl
                         .border(1.dp, ArticleGold.copy(alpha = 0.6f), RoundedCornerShape(12.dp)),
                 )
             } else {
-                Image(themedPainter(Res.drawable.ic_saved), contentDescription = null, modifier = Modifier.size(52.dp))
+                Image(
+                    themedPainter(if (item.kind == SavedKind.VERSE) Res.drawable.nav_bible else Res.drawable.nav_explore),
+                    contentDescription = null,
+                    modifier = Modifier.size(46.dp),
+                )
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                if (kind != null) {
+                    Text(
+                        kind.uppercase(),
+                        color = ArticleGold,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        letterSpacing = 1.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Text(
-                    "$kind · $status".uppercase(),
-                    color = ArticleGold,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 1.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    bookmark.name,
+                    item.name,
                     color = ArticleCream,
                     fontFamily = FontFamily.Serif,
                     fontSize = 19.sp,
@@ -185,25 +246,24 @@ private fun SavedCard(bookmark: BookmarkItem, kind: String, status: String, onCl
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val line = bookmark.note ?: bookmark.summary
-                if (line.isNotBlank()) {
+                if (item.summary.isNotBlank()) {
                     Text(
-                        line,
+                        item.summary,
                         color = ArticleMuted,
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
-                        fontStyle = if (bookmark.note != null) FontStyle.Italic else FontStyle.Normal,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
-            Icon(
-                Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                contentDescription = null,
-                tint = ArticleGold,
-                modifier = Modifier.padding(start = 6.dp).size(26.dp),
-            )
+            IconButton(onClick = onRemove, modifier = Modifier.size(48.dp)) {
+                Image(
+                    themedPainter(Res.drawable.prayer_category_favorites),
+                    contentDescription = removeLabel,
+                    modifier = Modifier.size(30.dp),
+                )
+            }
         }
     }
 }

@@ -67,6 +67,7 @@ import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 
 private val CreedsBackground: Color @Composable get() = MaterialTheme.colorScheme.background
 private val CreedsHeader: Color @Composable get() = MaterialTheme.colorScheme.surface
@@ -264,6 +265,7 @@ private fun CreedsHeaderPanel(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

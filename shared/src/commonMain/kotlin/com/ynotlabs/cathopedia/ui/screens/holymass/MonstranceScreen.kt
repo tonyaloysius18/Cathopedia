@@ -59,6 +59,7 @@ import com.ynotlabs.cathopedia.mass.MonstrancePart
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.mass_monstrance
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.PageSaveButton
 import com.ynotlabs.cathopedia.ui.components.GoldCardAccent
 import com.ynotlabs.cathopedia.ui.components.SacredDivider
 import com.ynotlabs.cathopedia.ui.hubAssetPainter
@@ -259,6 +260,7 @@ private fun MonstranceHeaderPanel(
                     )
                 }
             }
+            PageSaveButton()
         }
     }
 }

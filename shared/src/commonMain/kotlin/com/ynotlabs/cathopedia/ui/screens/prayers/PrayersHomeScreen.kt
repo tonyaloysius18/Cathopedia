@@ -1,5 +1,9 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import com.ynotlabs.cathopedia.prayer.NovenaStore
+import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
+import androidx.compose.foundation.layout.IntrinsicSize
+import com.ynotlabs.cathopedia.ui.components.WordFitText
 import com.ynotlabs.cathopedia.ui.tour.TourTarget
 import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.ui.semantics.semantics
@@ -107,7 +111,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val SEARCH_DEBOUNCE_MS = 300L
-private const val HOLY_ROSARY_ID = "holy-rosary"
+internal const val HOLY_ROSARY_ID = "holy-rosary"
 
 private val PrayerBg: Color @Composable get() = MaterialTheme.colorScheme.background
 private val PrayerSurface: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -153,6 +157,8 @@ fun PrayersHomeScreen(
     onOpenRosary: () -> Unit,
     onOpenStations: () -> Unit,
     onOpenConfession: () -> Unit,
+    onOpenNovenas: () -> Unit,
+    onOpenIntentions: () -> Unit,
     quickSection: PrayerQuickSection,
     onQuickSectionChange: (PrayerQuickSection) -> Unit,
     quickSectionState: LazyListState,
@@ -179,6 +185,13 @@ fun PrayersHomeScreen(
         }
         delay(SEARCH_DEBOUNCE_MS)
         searchResults = repository.searchPrayers(query, language)
+    }
+
+    // The first novena under way, so the day shows without opening the list.
+    val screenText = LocalScreenText.current
+    val novenaStatus = remember(screenText) {
+        val today = LiturgicalCalendar.today()
+        NovenaStore(repository).active().firstOrNull { !it.isOver(today) }?.let { screenText.novenaStatus(it, today) }
     }
 
     fun openPrayer(prayer: PrayerSummary) {
@@ -227,6 +240,9 @@ fun PrayersHomeScreen(
                 onOpenRosary = onOpenRosary,
                 onOpenStations = onOpenStations,
                 onOpenConfession = onOpenConfession,
+                novenaStatus = novenaStatus,
+                onOpenNovenas = onOpenNovenas,
+                onOpenIntentions = onOpenIntentions,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
@@ -336,6 +352,9 @@ private fun PrayerHomeBody(
     onOpenRosary: () -> Unit,
     onOpenStations: () -> Unit,
     onOpenConfession: () -> Unit,
+    novenaStatus: String?,
+    onOpenNovenas: () -> Unit,
+    onOpenIntentions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val s = LocalStrings.current
@@ -365,6 +384,29 @@ private fun PrayerHomeBody(
             Spacer(Modifier.height(12.dp))
 
             GuidedConfessionCard(onClick = onOpenConfession)
+
+            Spacer(Modifier.height(12.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                val t = LocalScreenText.current
+                PrayerToolCard(
+                    icon = Res.drawable.prayer_category_sequences,
+                    title = t["screen.novena.title"],
+                    text = novenaStatus ?: t["screen.novena.subtitle"],
+                    onClick = onOpenNovenas,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+                PrayerToolCard(
+                    icon = Res.drawable.prayer_category_occasional,
+                    title = t["screen.intentions.title"],
+                    text = t["screen.intentions.subtitle"],
+                    onClick = onOpenIntentions,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+            }
 
             Spacer(Modifier.height(18.dp))
         }
@@ -645,6 +687,28 @@ private fun GuidedConfessionCard(onClick: () -> Unit) {
             Text(text = t["screen.confess.card"], color = PrayerMuted, fontSize = 13.sp, lineHeight = 18.sp)
         }
         Icon(Icons.Filled.ArrowForward, contentDescription = null, tint = PrayerGold, modifier = Modifier.size(19.dp))
+    }
+}
+
+/** A half-width card for one of the reader's own lists. */
+@Composable
+private fun PrayerToolCard(icon: DrawableResource, title: String, text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(PrayerSurface)
+            .border(width = 2.dp, color = CardBorder, shape = shape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(14.dp),
+    ) {
+        Image(themedPainter(icon), contentDescription = null, modifier = Modifier.size(42.dp))
+        Spacer(Modifier.height(8.dp))
+        WordFitText(
+            title, color = PrayerCream, fontFamily = FontFamily.Serif,
+            fontSize = 18.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
+        )
+        Text(text, color = PrayerMuted, fontSize = 13.sp, lineHeight = 18.sp)
     }
 }
 
