@@ -1,0 +1,23 @@
+-- The pilgrimages the reader is planning. They stay on the phone, like the intentions. plan is
+-- the whole Pilgrimage as JSON, the same form that is shared and backed up; startDate is an ISO
+-- date repeated from it for sorting.
+CREATE TABLE Pilgrimage (
+    id TEXT NOT NULL PRIMARY KEY,
+    startDate TEXT NOT NULL,
+    plan TEXT NOT NULL
+);
+
+selectAllPilgrimages:
+SELECT * FROM Pilgrimage ORDER BY startDate ASC, id ASC;
+
+selectPilgrimage:
+SELECT plan FROM Pilgrimage WHERE id = :id;
+
+savePilgrimage:
+INSERT OR REPLACE INTO Pilgrimage(id, startDate, plan) VALUES (?, ?, ?);
+
+restorePilgrimage:
+INSERT OR IGNORE INTO Pilgrimage(id, startDate, plan) VALUES (?, ?, ?);
+
+deletePilgrimage:
+DELETE FROM Pilgrimage WHERE id = :id;

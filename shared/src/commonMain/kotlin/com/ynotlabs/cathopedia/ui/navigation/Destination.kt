@@ -1,6 +1,11 @@
 package com.ynotlabs.cathopedia.ui.navigation
 
+import com.ynotlabs.cathopedia.massfinder.GeoPoint
 import com.ynotlabs.cathopedia.model.ContentType
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
+
+/** Where to look for a Mass: by its position when the app knows it, or else by name. */
+data class MassFinderPlace(val name: String, val point: GeoPoint? = null)
 
 sealed interface Destination {
     data object Splash : Destination
@@ -28,7 +33,12 @@ sealed interface Destination {
     data object LiturgyOfHours : Destination
     data object Vestments : Destination
     data object FeastCalendar : Destination
-    data object MassFinder : Destination
+    /** [place] is searched for straight away. */
+    data class MassFinder(val place: MassFinderPlace? = null) : Destination
+    data object Pilgrimages : Destination
+    data class PilgrimagePlan(val id: String) : Destination
+    /** Makes a pilgrimage, to [place] when it was opened from that place's page, or changes the one called [id]. */
+    data class PilgrimageForm(val id: String? = null, val place: PilgrimLink? = null) : Destination
     data object Search : Destination
     data object Saved : Destination
     data object Settings : Destination

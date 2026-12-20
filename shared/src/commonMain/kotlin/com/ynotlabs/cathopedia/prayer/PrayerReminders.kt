@@ -14,9 +14,10 @@ import kotlinx.datetime.plus
 private const val REMINDER_DAYS = 21
 
 /** A daily reminder the reader can turn on, with the hour they chose. */
-enum class PrayerReminder(private val key: String) {
-    NOVENA("novena_reminder"),
-    INTENTIONS("intentions_reminder");
+enum class PrayerReminder(private val key: String, val defaultHour: Int) {
+    NOVENA("novena_reminder", 19),
+    INTENTIONS("intentions_reminder", 19),
+    PILGRIMAGE("pilgrimage_reminder", 7);
 
     /** The hour it comes at, or null while it is off. */
     fun hour(repository: CathopediaRepository): Int? = repository.getPreference(key)?.toIntOrNull()
@@ -27,7 +28,6 @@ enum class PrayerReminder(private val key: String) {
     fun set(repository: CathopediaRepository, hour: Int?) = repository.setPreference(key, hour?.toString() ?: "off")
 
     companion object {
-        const val DEFAULT_HOUR = 19
         val HOURS = listOf(7, 12, 19, 21)
     }
 }

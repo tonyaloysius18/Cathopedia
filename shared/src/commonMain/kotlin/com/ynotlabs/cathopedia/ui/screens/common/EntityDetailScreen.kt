@@ -1,5 +1,9 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_source
@@ -211,6 +215,8 @@ fun EntityDetailScreen(
     language: String,
     onBack: () -> Unit,
     onRelatedSelected: (RelatedItem) -> Unit,
+    /** Offered on the pages of holy places. */
+    onPlanPilgrimage: ((PilgrimLink) -> Unit)? = null,
 ) {
     val s = LocalStrings.current
     var data by remember(type, id) { mutableStateOf<DetailViewData?>(null) }
@@ -456,6 +462,7 @@ fun EntityDetailScreen(
                     language = language,
                     data = current,
                     resolvedRelated = resolvedRelated,
+                    onPlanPilgrimage = onPlanPilgrimage,
                     hasHero = portrait != null,
                     onRelatedSelected = onRelatedSelected,
                     onRelatedPositioned = { relatedY = it },
@@ -804,6 +811,7 @@ private fun DetailContent(
     language: String,
     data: DetailViewData,
     resolvedRelated: List<ResolvedRelated>,
+    onPlanPilgrimage: ((PilgrimLink) -> Unit)?,
     hasHero: Boolean,
     onRelatedSelected: (RelatedItem) -> Unit,
     onRelatedPositioned: (Int) -> Unit,
@@ -818,6 +826,16 @@ private fun DetailContent(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         data.churchLocation?.let { ChurchLocationCard(it) }
+
+        if (onPlanPilgrimage != null && type in PilgrimLink.PLACE_TYPES) {
+            OutlinedButton(
+                onClick = { onPlanPilgrimage(PilgrimLink(type.tag, id, data.name)) },
+                border = BorderStroke(1.dp, DetailGold.copy(alpha = 0.6f)),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+            ) {
+                Text(LocalScreenText.current["screen.pilgrimage.plan_here"], color = DetailGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
 
         PremiumSectionCard {
             SectionTitle(s.detailOverviewTitle)

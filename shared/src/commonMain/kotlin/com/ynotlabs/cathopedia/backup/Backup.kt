@@ -1,6 +1,8 @@
 package com.ynotlabs.cathopedia.backup
 
 import com.ynotlabs.cathopedia.db.CathopediaDatabase
+import com.ynotlabs.cathopedia.pilgrimage.Pilgrimage
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimagePlans
 import com.ynotlabs.cathopedia.prayer.NovenaStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,6 +21,7 @@ private data class BackupFile(
     val favouritePrayers: List<String> = emptyList(),
     val rosaries: List<BackupRosary> = emptyList(),
     val intentions: List<BackupIntention> = emptyList(),
+    val pilgrimages: List<Pilgrimage> = emptyList(),
 )
 
 @Serializable
@@ -65,6 +68,7 @@ class Backup(private val database: CathopediaDatabase) {
                 },
                 intentions = database.intentionQueries.selectAllIntentions().executeAsList()
                     .map { BackupIntention(it.id, it.body, it.createdAt, it.timesPrayed, it.lastPrayedOn, it.answeredAt) },
+                pilgrimages = database.pilgrimageQueries.selectAllPilgrimages().executeAsList().mapNotNull { PilgrimagePlans.decode(it.plan) },
             ),
         )
     }
@@ -90,6 +94,9 @@ class Backup(private val database: CathopediaDatabase) {
                 file.intentions.forEach {
                     database.intentionQueries.insertIntention(it.id, it.body, it.createdAt, it.timesPrayed, it.lastPrayedOn, it.answeredAt)
                 }
+                file.pilgrimages.forEach {
+                    database.pilgrimageQueries.restorePilgrimage(it.id, it.start.toString(), PilgrimagePlans.encode(it))
+                }
                 file.rosaries.forEach {
                     database.rosarySessionQueries.restoreSession(
                         it.id, it.mysterySet, it.startedAt, it.completedAt, it.step, it.decades, it.seconds,
@@ -101,12 +108,12 @@ class Backup(private val database: CathopediaDatabase) {
 
     private companion object {
         const val APP = "cathopedia"
-        /** 2 added saved articles and intentions, which older versions of the app cannot read. */
+        /** 2 added saved articles, intentions and pilgrimages, which older versions of the app cannot read. */
         const val FORMAT = 2
 
         val KEYS = setOf(
             "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "ordo_profile",
-            "mass_text_scale", "mass_view", "user_profile", "novena_reminder", "intentions_reminder",
+            "mass_text_scale", "mass_view", "user_profile", "novena_reminder", "intentions_reminder", "pilgrimage_reminder",
         )
         val PREFIXES = listOf("bible_", "quiz_best_", NovenaStore.KEY_PREFIX)
 

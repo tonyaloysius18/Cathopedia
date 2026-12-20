@@ -80,7 +80,11 @@ import com.ynotlabs.cathopedia.data.SavedPageId
 import com.ynotlabs.cathopedia.ui.screens.prayers.HOLY_ROSARY_ID
 import com.ynotlabs.cathopedia.model.SavedItem
 import com.ynotlabs.cathopedia.model.SavedKind
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
 import com.ynotlabs.cathopedia.prayer.anyReminderOn
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimageFormScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimageScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimagesScreen
 import com.ynotlabs.cathopedia.ui.components.SaveablePage
 import com.ynotlabs.cathopedia.ui.screens.prayers.IntentionsScreen
 import com.ynotlabs.cathopedia.ui.screens.prayers.NovenasScreen
@@ -304,6 +308,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             LaunchLink.MASS -> Destination.CelebrateMass
             LaunchLink.INTENTIONS -> Destination.Intentions
             else -> link?.let(LaunchLink::prayerSlug)?.let(Destination::PrayerDetail)
+                ?: link?.let(LaunchLink::pilgrimageId)?.let(Destination::PilgrimagePlan)
         }
         if (target != null && nav.current != target) nav.navigate(target)
         LaunchLink.pending.value = null
@@ -484,7 +489,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenMass = { nav.navigate(Destination.CelebrateMass) },
                     onOpenHours = { nav.navigate(Destination.LiturgyOfHours) },
                     onOpenFeastCalendar = { nav.navigate(Destination.FeastCalendar) },
-                    onOpenMassFinder = { nav.navigate(Destination.MassFinder) },
+                    onOpenMassFinder = { nav.navigate(Destination.MassFinder()) },
+                    onOpenPilgrimage = { id -> nav.navigate(Destination.PilgrimagePlan(id)) },
                     onOpenNews = { nav.navigate(Destination.News) },
                     onOpenNewsItem = { id -> nav.navigate(Destination.NewsDetail(id)) },
                     scrollState = homeScrollState,
@@ -497,6 +503,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onVestmentsSelected = { nav.navigate(Destination.Vestments) },
                     onFeastCalendarSelected = { nav.navigate(Destination.FeastCalendar) },
                     onQuizSelected = { nav.navigate(Destination.QuizHome) },
+                    onPilgrimagesSelected = { nav.navigate(Destination.Pilgrimages) },
                     onHubSelected = { hub -> nav.navigate(Destination.Hub(hub.id)) },
                     listState = exploreScrollState,
                     initialData = exploreData,
@@ -509,7 +516,41 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onBack = nav::back,
                 )
 
-                is Destination.MassFinder -> MassFinderScreen(language = language, onBack = nav::back)
+                is Destination.MassFinder -> MassFinderScreen(language = language, start = current.place, onBack = nav::back)
+
+                is Destination.Pilgrimages -> PilgrimagesScreen(
+                    repository = repository,
+                    language = language,
+                    onNew = { nav.navigate(Destination.PilgrimageForm()) },
+                    onOpen = { id -> nav.navigate(Destination.PilgrimagePlan(id)) },
+                    onRemindersChanged = { done -> if (anyReminderOn(repository)) refreshReminders(done) },
+                    onBack = nav::back,
+                )
+
+                is Destination.PilgrimagePlan -> PilgrimageScreen(
+                    id = current.id,
+                    repository = repository,
+                    language = language,
+                    onEdit = { nav.navigate(Destination.PilgrimageForm(id = current.id)) },
+                    onOpenLink = { link -> link.destination()?.let(nav::navigate) },
+                    onFindMass = { place -> nav.navigate(Destination.MassFinder(place)) },
+                    onRemindersChanged = ::refreshReminders,
+                    onBack = nav::back,
+                )
+
+                is Destination.PilgrimageForm -> PilgrimageFormScreen(
+                    id = current.id,
+                    startPlace = current.place,
+                    repository = repository,
+                    language = language,
+                    onSaved = { id ->
+                        // Back leads to where the form was opened from, not to the form.
+                        nav.back()
+                        if (current.id == null) nav.navigate(Destination.PilgrimagePlan(id))
+                    },
+                    onRemindersChanged = { done -> if (anyReminderOn(repository)) refreshReminders(done) },
+                    onBack = nav::back,
+                )
 
                 is Destination.Vestments -> VestmentsScreen(
                     onBackClick = nav::back,
@@ -625,6 +666,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     language = language,
                     onBack = nav::back,
                     onRelatedSelected = { related: RelatedItem -> nav.navigate(Destination.EntityDetail(related.type, related.id)) },
+                    onPlanPilgrimage = { place -> nav.navigate(Destination.PilgrimageForm(place = place)) },
                 )
 
                 is Destination.PrayersHome -> PrayersHomeScreen(
@@ -911,6 +953,13 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
 }
 
 /** The page a saved item was saved from. */
+private fun PilgrimLink.destination(): Destination? = when (kind) {
+    PilgrimLink.PRAYER -> if (id == HOLY_ROSARY_ID) Destination.RosaryScreen else Destination.PrayerDetail(id)
+    PilgrimLink.STATIONS -> Destination.StationsScreen
+    PilgrimLink.CONFESSION -> Destination.GuidedConfession
+    else -> place?.let { Destination.EntityDetail(it, id) }
+}
+
 private fun SavedItem.destination(): Destination? = when (kind) {
     SavedKind.PRAYER -> if (id == HOLY_ROSARY_ID) Destination.RosaryScreen else Destination.PrayerDetail(id)
     SavedKind.VERSE -> BibleRef.parse(id)?.let { Destination.BibleChapter(it.book, it.chapter, it.verse) }

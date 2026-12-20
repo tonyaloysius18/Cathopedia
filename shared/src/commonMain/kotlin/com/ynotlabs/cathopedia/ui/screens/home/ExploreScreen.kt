@@ -145,6 +145,7 @@ fun ExploreScreen(
     onCategorySelected: (ContentType) -> Unit,
     onVestmentsSelected: () -> Unit,
     onFeastCalendarSelected: () -> Unit = {},
+    onPilgrimagesSelected: () -> Unit = {},
     onQuizSelected: () -> Unit = {},
     onHubSelected: (HubSummary) -> Unit,
     listState: LazyListState = rememberLazyListState(),
@@ -297,6 +298,16 @@ fun ExploreScreen(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
+            }
+            item(key = "pilgrimages") {
+                ArtExploreCard(
+                    title = t["screen.pilgrimage.title"],
+                    subtitle = t["screen.pilgrimage.subtitle"],
+                    artwork = Res.drawable.explore_churches,
+                    icon = null,
+                    accent = MaterialTheme.colorScheme.primary,
+                    onClick = onPilgrimagesSelected,
+                )
             }
         }
 

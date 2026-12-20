@@ -45,6 +45,8 @@ class PrayerReminderState(
     var denied by mutableStateOf(false)
         private set
 
+    val defaultHour: Int get() = reminder.defaultHour
+
     fun change(to: Int?) {
         hour = to
         denied = false
@@ -60,7 +62,7 @@ class PrayerReminderState(
 
     /** The first time, turns the reminder on; a reader who turned it off before is left in peace. */
     fun turnOnIfUndecided() {
-        if (reminder.isUndecided(repository)) change(PrayerReminder.DEFAULT_HOUR) else update()
+        if (reminder.isUndecided(repository)) change(defaultHour) else update()
     }
 
     /** After the list of things to be reminded of changed. */
@@ -83,7 +85,7 @@ fun PrayerReminderRow(state: PrayerReminderState, modifier: Modifier = Modifier)
         Row(
             Modifier.fillMaxWidth().heightIn(min = 52.dp)
                 .toggleable(value = hour != null, role = Role.Switch) { on ->
-                    state.change(if (on) PrayerReminder.DEFAULT_HOUR else null)
+                    state.change(if (on) state.defaultHour else null)
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {

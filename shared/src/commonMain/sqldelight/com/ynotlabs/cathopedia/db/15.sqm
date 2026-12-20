@@ -1,0 +1,5 @@
+CREATE TABLE Pilgrimage (
+    id TEXT NOT NULL PRIMARY KEY,
+    startDate TEXT NOT NULL,
+    plan TEXT NOT NULL
+);

@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.statusOf
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PlaceThumbnail
+import com.ynotlabs.cathopedia.pilgrimage.Pilgrimage
 import androidx.compose.runtime.SideEffect
 import com.ynotlabs.cathopedia.ui.tour.LocalTourState
 import com.ynotlabs.cathopedia.ui.tour.TourTarget
@@ -145,6 +148,7 @@ fun HomeScreen(
     onOpenHours: (() -> Unit)? = null,
     onOpenFeastCalendar: (() -> Unit)? = null,
     onOpenMassFinder: (() -> Unit)? = null,
+    onOpenPilgrimage: (String) -> Unit = {},
     onOpenNews: () -> Unit = {},
     onOpenNewsItem: (String) -> Unit = {},
     scrollState: ScrollState = rememberScrollState(),
@@ -178,6 +182,9 @@ fun HomeScreen(
     val profile = remember { ProfileStore(repository).load() }
     val greetings = remember(profile, today) { ProfileGreetings.occasionsOn(profile, today) }
     LaunchedEffect(Unit) { CatholicNews.load(repository) }
+    // The next pilgrimage, or the one under way.
+    var pilgrimage by remember { mutableStateOf<Pilgrimage?>(null) }
+    LaunchedEffect(today) { pilgrimage = repository.listPilgrimages().firstOrNull { !it.isOver(today) } }
     val news = CatholicNews.visibleItems(today).take(HOME_NEWS_LIMIT)
 
     HomeSections(
@@ -195,6 +202,10 @@ fun HomeScreen(
             }
         },
     ) {
+        pilgrimage?.let { plan ->
+            HomePilgrimageStrip(plan, today) { onOpenPilgrimage(plan.id) }
+            Spacer(Modifier.height(16.dp))
+        }
         if (news.isNotEmpty()) {
             HomeNewsHeader(onSeeAll = onOpenNews)
             Spacer(Modifier.height(6.dp))
@@ -799,6 +810,32 @@ private fun HomePrayerStrip(onOpenPrayer: () -> Unit, onOpenRosary: () -> Unit) 
                 HomePrayerShortcut(t["screen.home.pray_rosary"], true, onOpenRosary, Modifier.weight(1f))
             }
         }
+    }
+}
+
+/** The reader's next pilgrimage: how long until it begins, or which day it is. */
+@Composable
+private fun HomePilgrimageStrip(plan: Pilgrimage, today: LocalDate, onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .background(HomeSurface.copy(alpha = 0.3f))
+            .border(1.dp, HomeGold.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+            .semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (plan.place != null) {
+            PlaceThumbnail(plan.place, Modifier.size(48.dp))
+            Spacer(Modifier.width(12.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(plan.name, color = HomeCream, fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 20.sp)
+            Text("${t["screen.pilgrimage.title"]} · ${t.statusOf(plan, today)}", color = HomeGold, fontSize = 12.sp, lineHeight = 16.sp)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = HomeGold,
+            modifier = Modifier.padding(start = 4.dp).size(16.dp))
     }
 }
 

@@ -85,6 +85,7 @@ import com.ynotlabs.cathopedia.massfinder.rememberDeviceLocator
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.explore_churches
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.navigation.MassFinderPlace
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.delay
@@ -104,18 +105,18 @@ private sealed interface FinderState {
  * never copied into the app; see [MassFinder].
  */
 @Composable
-fun MassFinderScreen(language: String, onBack: () -> Unit) {
+fun MassFinderScreen(language: String, start: MassFinderPlace?, onBack: () -> Unit) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
     val scope = rememberCoroutineScope()
     val locator = rememberDeviceLocator()
     val focus = LocalFocusManager.current
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf(start?.name.orEmpty()) }
     var state by remember { mutableStateOf<FinderState>(FinderState.Idle) }
     val busy = state == FinderState.Locating || state == FinderState.Searching
     var suggestions by remember { mutableStateOf<List<PlaceSuggestion>>(emptyList()) }
     /** The text a suggestion just filled in, so picking a town doesn't fetch suggestions for it again. */
-    var picked by remember { mutableStateOf<String?>(null) }
+    var picked by remember { mutableStateOf(start?.name) }
 
     // Suggest towns once typing pauses (Photon's fair use: no request per keystroke).
     LaunchedEffect(query) {
@@ -170,6 +171,16 @@ fun MassFinderScreen(language: String, onBack: () -> Unit) {
                 LocateResult.Unavailable -> state = FinderState.Message("screen.massfinder.no_location")
             }
         }
+    }
+
+    // Opened from a pilgrimage: the reader asked for Masses there, so search at once.
+    LaunchedEffect(start) {
+        if (start == null) return@LaunchedEffect
+        state = FinderState.Searching
+        show(
+            if (start.point == null) MassFinder.searchTown(start.name, language)
+            else MassFinder.searchNear(start.point, language),
+        )
     }
 
     val colors = MaterialTheme.colorScheme

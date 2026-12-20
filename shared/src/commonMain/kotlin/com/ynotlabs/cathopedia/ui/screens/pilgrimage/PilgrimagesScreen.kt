@@ -1,0 +1,138 @@
+package com.ynotlabs.cathopedia.ui.screens.pilgrimage
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.ynotlabs.cathopedia.backup.rememberBackupFilePicker
+import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.i18n.LocalStrings
+import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
+import com.ynotlabs.cathopedia.pilgrimage.Pilgrimage
+import com.ynotlabs.cathopedia.ui.screens.bible.PlanButton
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleCream
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleGold
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleIntroCard
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
+import com.ynotlabs.cathopedia.ui.screens.prayers.RefreshReminders
+import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
+
+/** The pilgrimages the reader is planning. They are kept on the phone and sent nowhere. */
+@Composable
+fun PilgrimagesScreen(
+    repository: CathopediaRepository,
+    language: String,
+    onNew: () -> Unit,
+    onOpen: (String) -> Unit,
+    onRemindersChanged: RefreshReminders,
+    onBack: () -> Unit,
+) {
+    val t = LocalScreenText.current
+    val scope = rememberCoroutineScope()
+    val files = rememberBackupFilePicker()
+    val today = remember { LiturgicalCalendar.today() }
+    var plans by remember { mutableStateOf<List<Pilgrimage>?>(null) }
+    var openFailed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { plans = repository.listPilgrimages() }
+
+    ArticleScaffold(
+        title = t["screen.pilgrimage.title"],
+        subtitle = t["screen.pilgrimage.subtitle"],
+        backDescription = LocalStrings.current.back,
+        onBack = onBack,
+    ) {
+        item(key = "intro") { ArticleIntroCard(t["screen.pilgrimage.intro"]) }
+        item(key = "new") { PlanButton(t["screen.pilgrimage.new"], Modifier.padding(top = 14.dp), onClick = onNew) }
+        val all = plans ?: return@ArticleScaffold
+        val (past, coming) = all.partition { it.isOver(today) }
+        if (all.isEmpty()) {
+            item(key = "empty") {
+                Text(t["screen.pilgrimage.empty"], color = ArticleMuted, fontSize = 15.sp, modifier = Modifier.padding(top = 18.dp, start = 4.dp))
+            }
+        }
+        if (coming.isNotEmpty()) {
+            item(key = "coming") { PlanHeading(t["screen.pilgrimage.upcoming"]) }
+            items(coming, key = { it.id }) { PlanCard(it, today) { onOpen(it.id) } }
+        }
+        if (past.isNotEmpty()) {
+            item(key = "past") { PlanHeading(t["screen.pilgrimage.past"]) }
+            items(past.asReversed(), key = { it.id }) { PlanCard(it, today) { onOpen(it.id) } }
+        }
+        item(key = "open") {
+            Column(Modifier.padding(top = 28.dp)) {
+                OutlinedButton(
+                    onClick = {
+                        openFailed = false
+                        files.open { text ->
+                            scope.launch {
+                                val plan = text?.let { repository.importPilgrimage(it, language) }
+                                if (plan == null) openFailed = true else {
+                                    onRemindersChanged {}
+                                    onOpen(plan.id)
+                                }
+                            }
+                        }
+                    },
+                    border = BorderStroke(1.dp, ArticleGold.copy(alpha = 0.6f)),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+                ) { Text(t["screen.pilgrimage.open_plan"], color = ArticleGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
+                Text(
+                    t[if (openFailed) "screen.pilgrimage.open_failed" else "screen.pilgrimage.open_hint"],
+                    color = if (openFailed) ArticleGold else ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp,
+                    modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanCard(plan: Pilgrimage, today: LocalDate, onClick: () -> Unit) {
+    val t = LocalScreenText.current
+    Surface(
+        modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        color = ArticleSurface,
+        border = BorderStroke(1.dp, CardBorder),
+    ) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            PlaceThumbnail(plan.place, Modifier.size(72.dp))
+            Column(Modifier.weight(1f)) {
+                Text(plan.name, color = ArticleCream, fontFamily = FontFamily.Serif, fontSize = 19.sp, lineHeight = 24.sp)
+                Text(t.datesOf(plan), color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 3.dp))
+                Text(t.statusOf(plan, today), color = ArticleGold, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 3.dp))
+            }
+        }
+    }
+}

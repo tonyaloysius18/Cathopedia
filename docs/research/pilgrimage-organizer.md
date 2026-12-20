@@ -1,6 +1,6 @@
 # Pilgrimage organizer: idea and build plan
 
-Written 20 December 2026. Nothing here is built yet.
+Written 20 December 2026. Stage 1 is built (Explore → Pilgrimages). Stages 2 and 3 are not.
 
 ## The idea
 
@@ -50,12 +50,24 @@ Invite-only. No strangers, no public content.
 - **No open chat at first.** Announcements with short replies need far less moderation. Groups already have WhatsApp.
 - **Offline:** the phone keeps the last copy and updates when there is a connection.
 
-Suggested service: **Supabase** (a ready-made database with sign-in). The app already has the network library it
-needs. The free plan pauses after a week of little use, so the real cost is the **Pro plan, from about $25 a month**.
-Push notifications need a Firebase key (Android) and an Apple key (iOS).
+Service: **Firebase (Firestore and sign-in)**, under the Google account already used for Itinera, so there is no
+$25 a month to pay. Cathopedia gets **its own Firebase project**, not Itinera's:
 
-Main tables: `profile`, `pilgrimage`, `member` (role, coming or not), `stop`, `announcement`, `intention`, `report`.
-The rule on every table: only members of a pilgrimage can read it, and only its leader can change it.
+- The free quota counts per project, so neither app uses up the other's.
+- Belonging to a pilgrimage reveals belief, so this data should not sit beside travel data.
+- Access rules, users and account deletion stay simple: one project, one app.
+
+Free each day, per project: 50,000 reads, 20,000 writes, 20,000 deletes. Also 1 GiB stored, 10 GiB sent out a
+month, sign-in for up to 50,000 people a month, and unlimited push messages. Past those limits the free plan stops
+serving until the next day; it does not send a bill. Choose an EU location when creating the database: it cannot be
+changed later.
+
+Sending a push when the leader posts needs a small server. Firebase's own (Cloud Functions) needs the paid-as-used
+plan; Itinera's Cloudflare worker shows a way that does not. Code to reuse from Itinera: the Firebase library, Google
+sign-in, invite links, and the owner / editor / viewer access rules.
+
+Main collections: `profile`, `pilgrimage`, `member` (role, coming or not), `stop`, `announcement`, `intention`, `report`.
+The rule on every one: only members of a pilgrimage can read it, and only its leader can change it.
 
 ### Stage 3: Public pilgrimages
 
@@ -78,14 +90,13 @@ The rule on every table: only members of a pilgrimage can read it, and only its 
 
 ## Recommendation
 
-Build **stage 1** first, after 0.1.4. It costs nothing, keeps the "nothing leaves your phone" promise, and shows
-whether people want this. Try it with one real parish group. If they ask to plan together, build stage 2 with them.
+Let one real parish group try **stage 1**. If they ask to plan together, build stage 2 with them.
 Leave stage 3 until a parish or diocese agrees to help with checking organisers.
 
 ## Decisions for you
 
-1. Start with stage 1, or go straight to groups?
-2. Is about $25 a month acceptable for stage 2?
+1. Create the Firebase project for Cathopedia (you accept Google's terms), free plan, EU location.
+2. Groups in 0.1.4, or in a later version? They change the privacy policy and both store privacy forms.
 3. Who would check organisers and handle reports in stage 3?
 4. Which parish could test it?
 
@@ -98,4 +109,5 @@ Leave stage 3 until a parish or diocese agrees to help with checking organisers.
 - Apple: [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/),
   [account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/)
 - GDPR: [Article 9](https://www.legislation.gov.uk/eur/2016/679/article/9/adopted/data.html)
-- Server cost: [Supabase pricing](https://supabase.com/pricing)
+- Server cost, read 20 December 2026: [Firebase pricing](https://firebase.google.com/pricing),
+  [Firestore quotas](https://firebase.google.com/docs/firestore/quotas)

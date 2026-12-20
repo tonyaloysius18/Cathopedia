@@ -109,11 +109,16 @@ object LaunchLink {
     const val MASS = "mass"
     const val INTENTIONS = "intentions"
     private const val PRAYER = "prayer/"
+    private const val PILGRIMAGE = "pilgrimage/"
     val pending = MutableStateFlow<String?>(null)
 
     fun prayer(slug: String) = PRAYER + slug
 
     fun prayerSlug(link: String): String? = if (link.startsWith(PRAYER)) link.removePrefix(PRAYER) else null
+
+    fun pilgrimage(id: String) = PILGRIMAGE + id
+
+    fun pilgrimageId(link: String): String? = if (link.startsWith(PILGRIMAGE)) link.removePrefix(PILGRIMAGE) else null
 
     fun open(target: String?) {
         if (target != null) pending.value = target

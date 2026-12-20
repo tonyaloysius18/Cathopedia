@@ -4,6 +4,9 @@ import com.ynotlabs.cathopedia.db.CathopediaDatabase
 import com.ynotlabs.cathopedia.model.ApostleDetail
 import com.ynotlabs.cathopedia.model.ApparitionDetail
 import com.ynotlabs.cathopedia.model.Intention
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
+import com.ynotlabs.cathopedia.pilgrimage.Pilgrimage
+import com.ynotlabs.cathopedia.pilgrimage.PilgrimagePlans
 import com.ynotlabs.cathopedia.model.SavedItem
 import com.ynotlabs.cathopedia.model.SavedKind
 import com.ynotlabs.cathopedia.model.ChurchDetail
@@ -688,6 +691,46 @@ class CathopediaRepository(private val database: CathopediaDatabase) {
         database.intentionQueries.deleteIntention(id)
         Unit
     }
+
+    // ---- Pilgrimages ----
+
+    suspend fun listPilgrimages(): List<Pilgrimage> = withContext(Dispatchers.Default) {
+        database.pilgrimageQueries.selectAllPilgrimages().executeAsList().mapNotNull { PilgrimagePlans.decode(it.plan) }
+    }
+
+    suspend fun pilgrimage(id: String): Pilgrimage? = withContext(Dispatchers.Default) {
+        database.pilgrimageQueries.selectPilgrimage(id).executeAsOneOrNull()?.let(PilgrimagePlans::decode)
+    }
+
+    suspend fun savePilgrimage(plan: Pilgrimage) = withContext(Dispatchers.Default) {
+        database.pilgrimageQueries.savePilgrimage(plan.id, plan.start.toString(), PilgrimagePlans.encode(plan))
+        Unit
+    }
+
+    /** Adds a plan someone sent. Null if [text] is not one. Links to pages this app does not have are dropped. */
+    suspend fun importPilgrimage(text: String, language: String): Pilgrimage? {
+        val plan = PilgrimagePlans.fromShared(text, newId()) ?: return null
+        val known = plan.copy(
+            place = plan.place?.takeIf { exists(it, language) },
+            stops = plan.stops.map { stop -> stop.copy(link = stop.link?.takeIf { exists(it, language) }) },
+        )
+        savePilgrimage(known)
+        return known
+    }
+
+    private suspend fun exists(link: PilgrimLink, language: String): Boolean = when (link.kind) {
+        PilgrimLink.STATIONS, PilgrimLink.CONFESSION -> true
+        PilgrimLink.PRAYER -> prayerDetail(link.id, language) != null
+        else -> link.place?.let { summaryOf(it, link.id, language) } != null
+    }
+
+    suspend fun deletePilgrimage(id: String) = withContext(Dispatchers.Default) {
+        database.pilgrimageQueries.deletePilgrimage(id)
+        Unit
+    }
+
+    /** An id for something the reader makes: a pilgrimage, a stop, a thing to pack. */
+    fun newId(): String = "${Clock.System.now().toEpochMilliseconds()}-${Random.nextInt(1_000_000)}"
 
     // ---- Recently viewed / Discover (Home) ----
 
