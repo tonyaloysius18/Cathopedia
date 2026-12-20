@@ -711,6 +711,7 @@ fun HubArticleScreen(
                 articleId == "art.mass.garments" ||
                 articleId == "art.mass.traditions" ||
                 articleId == "art.mass.burial" ||
+                articleId == "art.mass.o_antiphons" ||
                 articleId == "art.cat.exorcism" ||
                 articleId == "art.holy_see.fascia"
             ) {
