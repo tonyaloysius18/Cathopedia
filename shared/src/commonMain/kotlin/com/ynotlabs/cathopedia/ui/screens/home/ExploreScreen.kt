@@ -80,6 +80,7 @@ import com.ynotlabs.cathopedia.ui.label
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.quizzes_icon
+import com.ynotlabs.cathopedia.resources.pilgrimage_icon
 import com.ynotlabs.cathopedia.resources.explore_apostles
 import com.ynotlabs.cathopedia.resources.explore_churches
 import com.ynotlabs.cathopedia.resources.explore_eucharistic
@@ -304,7 +305,7 @@ fun ExploreScreen(
                     title = t["screen.pilgrimage.title"],
                     subtitle = t["screen.pilgrimage.subtitle"],
                     artwork = Res.drawable.explore_churches,
-                    icon = null,
+                    icon = Res.drawable.pilgrimage_icon,
                     accent = MaterialTheme.colorScheme.primary,
                     onClick = onPilgrimagesSelected,
                 )
