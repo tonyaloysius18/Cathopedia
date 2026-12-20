@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Android 12+ draws its own launch screen from these: dark green instead of white,
-         then the in-app splash continues in the same colour. -->
+         then the in-app splash continues in the same colour. No icon: Android crops it to a
+         circle, and the startup animation shows the logo straight after. -->
     <style name="Theme.Cathopedia" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/launch_green</item>
         <item name="android:windowSplashScreenBackground">@color/launch_green</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/launch_icon_none</item>
     </style>
 </resources>

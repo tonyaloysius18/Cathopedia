@@ -12,9 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.ynotlabs.cathopedia.data.CathopediaRepository
-import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.ui.components.DarkSystemBars
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 
 private val CathopediaSplashGreen = Color(0xFF061A13)
 
@@ -24,9 +22,8 @@ private val CathopediaSplashGreen = Color(0xFF061A13)
  *
  * Navigation continues only after BOTH:
  * 1. repository.ensureContentLoaded() has finished, and
- * 2. startup_cathopedia.mp4 has finished playing.
+ * 2. [StartupAnimation] has finished.
  */
-@OptIn(ExperimentalResourceApi::class)
 @Composable
 fun SplashScreen(
     isFirstRun: Boolean,
@@ -38,19 +35,18 @@ fun SplashScreen(
     DarkSystemBars()
     var contentReady by remember { mutableStateOf(false) }
     // Without the intro (a quick return to the app), only the content load is waited for.
-    var videoFinished by remember { mutableStateOf(!playIntro) }
+    var introFinished by remember { mutableStateOf(!playIntro) }
     var navigationTriggered by remember { mutableStateOf(false) }
-    val videoUri = Res.getUri("files/startup_cathopedia.mp4")
 
-    // Load/prepare Cathopedia data while the video is playing.
+    // Load/prepare Cathopedia data while the animation is playing.
     LaunchedEffect(repository) {
         repository.ensureContentLoaded()
         contentReady = true
     }
 
     // Continue only when initialization AND the startup animation are complete.
-    LaunchedEffect(contentReady, videoFinished) {
-        if (contentReady && videoFinished && !navigationTriggered) {
+    LaunchedEffect(contentReady, introFinished) {
+        if (contentReady && introFinished && !navigationTriggered) {
             navigationTriggered = true
             onReady(isFirstRun)
         }
@@ -62,29 +58,15 @@ fun SplashScreen(
             .background(CathopediaSplashGreen),
     ) {
         if (playIntro) {
-            PlatformStartupVideo(
-                uri = videoUri,
+            StartupAnimation(
                 modifier = Modifier.fillMaxSize(),
                 onFinished = {
-                    videoFinished = true
+                    introFinished = true
                 },
             )
         }
     }
 }
-
-/**
- * Platform implementation of the startup video.
- *
- * Android implementation:
- * androidMain/.../ui/screens/PlatformStartupVideo.android.kt
- */
-@Composable
-expect fun PlatformStartupVideo(
-    uri: String,
-    modifier: Modifier = Modifier,
-    onFinished: () -> Unit,
-)
 
 /**
  * Whether the startup animation should play. It plays on the first run and when the app is opened
