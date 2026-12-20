@@ -57,6 +57,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
 import com.ynotlabs.cathopedia.i18n.AppLanguages
 import com.ynotlabs.cathopedia.i18n.LocalStrings
@@ -104,15 +106,27 @@ private val RoyalInk = Color(0xFF0E0A05)
 private val RoyalBronze = Color(0xFF33260F)
 private val GoldLeaf = Color(0xFFE9CF7A)
 
+/**
+ * A border and how far its straight outer edge sits inside the picture, in card pixels. The
+ * background stops there, so nothing shows around the frame; crosses and corners may reach past it.
+ */
+private class VerseBorder(val art: DrawableResource, val left: Int, val top: Int, val right: Int, val bottom: Int)
+
 /** The verse card's borders, in turn: Gothic tracery, Celtic knotwork, Baroque scrolls, Byzantine jewels. */
+// New art needs its insets here and in tools/fill_border_ornaments.py.
 private val VerseBorders = listOf(
-    Res.drawable.share_card_border_gothic,
-    Res.drawable.share_card_border_celtic,
-    Res.drawable.share_card_border_baroque,
-    Res.drawable.share_card_border_byzantine,
+    VerseBorder(Res.drawable.share_card_border_gothic, 16, 36, 16, 35),
+    VerseBorder(Res.drawable.share_card_border_celtic, 30, 30, 30, 31),
+    VerseBorder(Res.drawable.share_card_border_baroque, 15, 17, 15, 21),
+    VerseBorder(Res.drawable.share_card_border_byzantine, 23, 28, 22, 27),
 )
 
-private fun verseBorderFor(day: Long): DrawableResource = VerseBorders[day.mod(VerseBorders.size)]
+private fun verseBorderFor(day: Long): VerseBorder = VerseBorders[day.mod(VerseBorders.size)]
+
+/** Rounds a parchment page's corners on screen; a verse card keeps the outline of its frame. */
+private fun Modifier.cardCorners(card: ShareCard, radius: Dp): Modifier =
+    if (card is ShareCard.Page) clip(RoundedCornerShape(radius)) else this
+
 /** Black-brown ink for the text on the parchment. */
 private val ManuscriptInk = Color(0xFF2A1D10)
 /** The red of a missal's rubrics, for labels, citations and the name. */
@@ -131,7 +145,7 @@ fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
 
     Dialog(onDismissRequest = onDismiss) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.weight(1f, fill = false).widthIn(max = 340.dp).clip(RoundedCornerShape(16.dp))) {
+            Box(Modifier.weight(1f, fill = false).widthIn(max = 340.dp).cardCorners(card, 16.dp)) {
                 CardPicture(card, language, layer)
             }
             Spacer(Modifier.height(16.dp))
@@ -162,6 +176,14 @@ fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
     }
 }
 
+/** The finished picture, as large as the space allows, without the share screen around it. */
+@Composable
+fun ShareCardPreview(card: ShareCard, language: String, modifier: Modifier = Modifier) {
+    Box(modifier.widthIn(max = 340.dp).cardCorners(card, 14.dp)) {
+        CardPicture(card, language, rememberGraphicsLayer())
+    }
+}
+
 /**
  * Lays the card out at its full 1080×1350 whatever the phone, with its own density so the text
  * ignores the system font size, and only scales it down to fit the preview.
@@ -189,19 +211,19 @@ private fun CardPicture(card: ShareCard, language: String, layer: GraphicsLayer)
                 .drawWithContent {
                     layer.record(size = IntSize(CARD_WIDTH, CARD_HEIGHT)) { this@drawWithContent.drawContent() }
                     drawLayer(layer)
-                }
-                .background(Color(0xFFF3E4C2)),
+                },
         ) {
             when (card) {
                 is ShareCard.Page -> {
                     // The parchment page with its gilded vine border, drawn once without any text.
-                    Image(painterResource(Res.drawable.share_card_manuscript), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                    Image(painterResource(Res.drawable.share_card_manuscript), null, Modifier.fillMaxSize().background(Color(0xFFF3E4C2)), contentScale = ContentScale.FillBounds)
                     PageCard(card)
                 }
                 is ShareCard.Verse -> {
-                    VerseCard(card)
                     // One of four gold borders, a different one each day.
-                    Image(painterResource(verseBorderFor(card.day)), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                    val border = verseBorderFor(card.day)
+                    VerseCard(card, border)
+                    Image(painterResource(border.art), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
                 }
             }
         }
@@ -242,17 +264,21 @@ private fun PageCard(card: ShareCard.Page) {
 }
 
 @Composable
-private fun VerseCard(card: ShareCard.Verse) {
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(RoyalBronze, RoyalInk))))
-    Box(
-        Modifier.fillMaxSize().background(
-            Brush.radialGradient(listOf(GoldLeaf.copy(alpha = 0.18f), Color.Transparent), center = Offset(540f, 300f), radius = 900f),
-        ),
-    )
-    Image(
-        painterResource(Res.drawable.daily_readings_card_bg), null, Modifier.fillMaxSize(),
-        alignment = Alignment.CenterEnd, contentScale = ContentScale.Crop, alpha = 0.3f,
-    )
+private fun VerseCard(card: ShareCard.Verse, border: VerseBorder) {
+    val insets = with(LocalDensity.current) {
+        PaddingValues(border.left.toDp(), border.top.toDp(), border.right.toDp(), border.bottom.toDp())
+    }
+    Box(Modifier.fillMaxSize().padding(insets).background(Brush.verticalGradient(listOf(RoyalBronze, RoyalInk)))) {
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.radialGradient(listOf(GoldLeaf.copy(alpha = 0.18f), Color.Transparent), center = Offset(540f, 300f), radius = 900f),
+            ),
+        )
+        Image(
+            painterResource(Res.drawable.daily_readings_card_bg), null, Modifier.fillMaxSize(),
+            alignment = Alignment.CenterEnd, contentScale = ContentScale.Crop, alpha = 0.3f,
+        )
+    }
     Column(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         // The header takes whatever height the verse leaves: the saint's medallion grows to fill it
         // (and shrinks again for a long verse), with the day's title beside it.
