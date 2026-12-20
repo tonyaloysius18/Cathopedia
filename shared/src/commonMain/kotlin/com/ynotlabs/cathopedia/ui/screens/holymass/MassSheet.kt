@@ -167,18 +167,13 @@ internal fun MassSheet(
                                 } else {
                                     Speaker(t["screen.mass.celebrant_short"], pof.invitation, scale)
                                     Spacer(Modifier.height(6.dp))
-                                    Text(
-                                        buildAnnotatedString {
-                                            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("${t["screen.mass.response"]}: ") }
-                                            append(pof.response)
-                                        },
-                                        color = colors.onSurface, fontSize = body, lineHeight = bodyLine,
-                                    )
                                     pof.intentions.forEachIndexed { i, intention ->
-                                        Spacer(Modifier.height(6.dp))
+                                        Spacer(Modifier.height(8.dp))
                                         Text("${i + 1}. $intention", color = colors.onSurface, fontSize = body, lineHeight = bodyLine)
+                                        // The people answer every intention, so the response is printed each time.
+                                        PeoplesResponse(t["screen.mass.response"], pof.response, scale)
                                     }
-                                    Spacer(Modifier.height(6.dp))
+                                    Spacer(Modifier.height(8.dp))
                                     Speaker(t["screen.mass.celebrant_short"], pof.conclusion, scale)
                                 }
                             }
@@ -324,6 +319,19 @@ private fun Speaker(who: String, line: String, scale: Float) {
             append(line)
         },
         color = MaterialTheme.colorScheme.onSurface, fontSize = (17 * scale).sp, lineHeight = (26 * scale).sp,
+    )
+}
+
+/** "Response: Lord, hear our prayer." after an intention, with the people's words in bold. */
+@Composable
+private fun PeoplesResponse(label: String, response: String, scale: Float) {
+    Text(
+        buildAnnotatedString {
+            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)) { append("$label: ") }
+            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(response) }
+        },
+        color = MaterialTheme.colorScheme.onSurface, fontSize = (17 * scale).sp, lineHeight = (26 * scale).sp,
+        modifier = Modifier.padding(top = 2.dp),
     )
 }
 
