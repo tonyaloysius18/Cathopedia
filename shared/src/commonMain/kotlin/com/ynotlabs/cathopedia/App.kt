@@ -16,6 +16,11 @@ import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import com.ynotlabs.cathopedia.ui.tour.LocalTourState
+import com.ynotlabs.cathopedia.ui.tour.TourOverlay
+import com.ynotlabs.cathopedia.ui.tour.TourState
+import com.ynotlabs.cathopedia.ui.navigation.Tab
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -156,6 +161,9 @@ private val TAB_DESTINATIONS = setOf(
     Destination.Settings,
 )
 
+/** A moment to see Home before the first-time tour dims it. */
+private const val TOUR_START_DELAY_MS = 900L
+
 /** Lets the first screen draw before the widget feed is worked out. */
 private const val WIDGET_REFRESH_DELAY_MS = 1_500L
 
@@ -222,6 +230,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     }
 
     val nav = rememberAppNavController(Destination.Splash)
+    val tour = remember { TourState() }
 
     // Tab-level scroll states, hoisted so they persist across tab switches.
     val homeScrollState = rememberScrollState()
@@ -375,9 +384,21 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             label = "barAlpha",
         )
 
+        // The tour opens by itself once, as soon as Home has settled after the splash or the intro.
+        val homeSettled = navTransition.currentState == Destination.Home && destination == Destination.Home
+        LaunchedEffect(homeSettled, launchLink) {
+            if (!homeSettled || launchLink != null || tour.isActive) return@LaunchedEffect
+            if (repository.getPreference(PreferenceKeys.TOUR_SEEN) == "true") return@LaunchedEffect
+            delay(TOUR_START_DELAY_MS)
+            tour.start()
+        }
+        // While the tour explains the app, screen readers should only meet the tour's own card.
+        val behindTour = if (tour.isActive) Modifier.clearAndSetSemantics { } else Modifier
+
+        CompositionLocalProvider(LocalTourState provides tour) {
         Box(modifier = Modifier.fillMaxSize().nestedScroll(navBarScrollConnection)) {
             navTransition.AnimatedContent(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(behindTour),
                 transitionSpec = {
                     // One rule for the whole app rather than a list of screen pairs: any push
                     // (a card with a chevron, a list row, a hub section) brings the new page in
@@ -742,6 +763,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenAbout = { nav.navigate(Destination.About) },
                     onOpenFeedback = { nav.navigate(Destination.Feedback) },
                     onOpenBackup = { nav.navigate(Destination.Backup) },
+                    onStartTour = tour::start,
                     profileName = remember(current) {
                         ProfileStore(repository).load().let { "${it.firstName} ${it.surname}".trim().ifEmpty { null } }
                     },
@@ -811,7 +833,8 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                             scaleX = animatedBarScale
                             scaleY = animatedBarScale
                             transformOrigin = TransformOrigin(0.5f, 1f)
-                        },
+                        }
+                        .then(behindTour),
                     verticalAlignment = Alignment.Bottom,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -827,6 +850,27 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     )
                 }
             }
+
+            TourOverlay(
+                tour = tour,
+                language = language,
+                onShow = { step ->
+                    if (nav.current != step.screen.destination) nav.selectTab(step.screen)
+                    when (step.screen) {
+                        Tab.HOME -> homeScrollState.scrollTo(0)
+                        Tab.EXPLORE -> exploreScrollState.scrollToItem(0)
+                        Tab.PRAYERS -> prayersHomeScrollState.scrollToItem(0)
+                        Tab.BIBLE, Tab.SETTINGS -> Unit // Both open at their top.
+                    }
+                },
+                onFinish = {
+                    repository.setPreference(PreferenceKeys.TOUR_SEEN, "true")
+                    tour.close()
+                    coroutineScope.launch { homeScrollState.scrollTo(0) }
+                    nav.selectTab(Tab.HOME)
+                },
+            )
+        }
         }
     }
     }

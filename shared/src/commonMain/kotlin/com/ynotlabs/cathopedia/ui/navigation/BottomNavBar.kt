@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.navigation
 
+import com.ynotlabs.cathopedia.ui.tour.TourTarget
+import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -346,7 +348,7 @@ fun BottomNavBar(
                             scaleX = scale
                             scaleY = scale
                             alpha = if (isRaised) 1f else 0.74f + 0.26f * selectedness
-                        },
+                        }.tourTarget(TourTarget.of(tab)),
                     ) {
                         Image(
                             painter = themedPainter(bottomNavIcon(tab)),
@@ -387,6 +389,7 @@ fun FloatingSearchButton(
     Box(
         modifier = modifier
             .size(56.dp)
+            .tourTarget(TourTarget.SEARCH_BUTTON)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale

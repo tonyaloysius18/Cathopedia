@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import com.ynotlabs.cathopedia.ui.tour.TourTarget
+import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
@@ -57,6 +59,7 @@ import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.resources.ic_profile
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.resources.nav_explore
 import com.ynotlabs.cathopedia.resources.settings_header_bg
 import com.ynotlabs.cathopedia.resources.settings_quote_bg
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
@@ -74,6 +77,7 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit,
     onOpenFeedback: () -> Unit,
     onOpenBackup: () -> Unit,
+    onStartTour: () -> Unit,
     /** The profile's name, or null when no profile has been filled in. */
     profileName: String? = null,
     onOpenProfile: () -> Unit = {},
@@ -110,7 +114,7 @@ fun SettingsScreen(
 
             SettingsSectionLabel(s.settingsPreferencesSectionTitle)
 
-            SettingsGroup {
+            SettingsGroup(Modifier.tourTarget(TourTarget.SETTINGS_PREFERENCES)) {
                 PremiumSettingsRow(
                     icon = Res.drawable.ic_language,
                     label = s.settingsLanguageRowLabel,
@@ -156,6 +160,15 @@ fun SettingsScreen(
                     label = t["screen.backup.title"],
                     value = t["screen.backup.value"],
                     onClick = onOpenBackup,
+                )
+
+                SettingsDivider()
+
+                PremiumSettingsRow(
+                    icon = Res.drawable.nav_explore,
+                    label = t["screen.tour.settings_title"],
+                    value = t["screen.tour.settings_value"],
+                    onClick = onStartTour,
                 )
 
                 SettingsDivider()
@@ -321,10 +334,11 @@ private fun SettingsSectionLabel(
 
 @Composable
 private fun SettingsGroup(
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
             .background(MaterialTheme.colorScheme.surface)

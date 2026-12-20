@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.bible
 
+import com.ynotlabs.cathopedia.ui.tour.TourTarget
+import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -248,7 +250,7 @@ fun BibleHomeScreen(
                     unfocusedTextColor = colors.onBackground,
                     cursorColor = colors.primary,
                 ),
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp).tourTarget(TourTarget.BIBLE_SEARCH),
             )
         }
 
@@ -394,7 +396,8 @@ private fun ReadingPlansRow(next: String?, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(14.dp)
     Row(
-        Modifier.fillMaxWidth().padding(top = 10.dp).clip(shape).background(colors.surfaceContainerLow).border(1.dp, CardBorder, shape)
+        Modifier.fillMaxWidth().padding(top = 10.dp).tourTarget(TourTarget.BIBLE_PLANS)
+            .clip(shape).background(colors.surfaceContainerLow).border(1.dp, CardBorder, shape)
             .clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

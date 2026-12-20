@@ -2,6 +2,8 @@ package com.ynotlabs.cathopedia.data
 
 object PreferenceKeys {
     const val ONBOARDING_COMPLETE = "onboarding_complete"
+    /** "true" once the guided tour was finished or skipped, so it opens by itself only once. */
+    const val TOUR_SEEN = "tour_seen"
     /** Epoch millis when the app last went to the background; decides whether to replay the intro. */
     const val LAST_BACKGROUNDED_AT = "last_backgrounded_at"
     const val LANGUAGE = "language"

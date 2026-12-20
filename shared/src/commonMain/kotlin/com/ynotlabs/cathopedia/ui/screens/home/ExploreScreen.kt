@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import com.ynotlabs.cathopedia.ui.tour.TourTarget
+import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
@@ -199,12 +201,14 @@ fun ExploreScreen(
 
             holySee?.let { hub ->
                 item(key = hub.id) {
-                    HubExploreCard(
-                        hub = hub,
-                        title = hubStrings[hub.titleKey].orEmpty(),
-                        subtitle = hub.subtitleKey?.let { hubStrings[it] },
-                        onClick = { onHubSelected(hub) },
-                    )
+                    Box(Modifier.tourTarget(TourTarget.EXPLORE_HUB)) {
+                        HubExploreCard(
+                            hub = hub,
+                            title = hubStrings[hub.titleKey].orEmpty(),
+                            subtitle = hub.subtitleKey?.let { hubStrings[it] },
+                            onClick = { onHubSelected(hub) },
+                        )
+                    }
                 }
             }
 

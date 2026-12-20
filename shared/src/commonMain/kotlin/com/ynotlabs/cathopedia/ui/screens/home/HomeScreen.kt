@@ -1,5 +1,9 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import androidx.compose.runtime.SideEffect
+import com.ynotlabs.cathopedia.ui.tour.LocalTourState
+import com.ynotlabs.cathopedia.ui.tour.TourTarget
+import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.resources.ic_share
 import com.ynotlabs.cathopedia.resources.ic_source
@@ -186,7 +190,7 @@ fun HomeScreen(
                     ProfileGreetingCard(occasion, profile, language)
                 }
             }
-            Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp).tourTarget(TourTarget.READINGS)) {
                 DailyReadingsCard(dailyReadings, dailyReadingsLoaded, language, onReadingSelected, onOpenMass, onOpenHours, saintsOfToday.firstOrNull())
             }
         },
@@ -294,7 +298,7 @@ private fun HomeHero(seasonLabel: String, onSeasonClick: (() -> Unit)? = null) {
                 Surface(shape = RoundedCornerShape(50), color = HomeSurface.copy(alpha = 0.8f),
                     border = BorderStroke(1.dp, liturgicalAccent.copy(alpha = 0.55f)),
                     // The season pill opens the Feast Calendar.
-                    modifier = Modifier.widthIn(max = 126.dp).clip(RoundedCornerShape(50))
+                    modifier = Modifier.widthIn(max = 126.dp).tourTarget(TourTarget.SEASON).clip(RoundedCornerShape(50))
                         .then(if (onSeasonClick != null) Modifier.clickable(onClick = onSeasonClick) else Modifier)) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).background(liturgicalAccent, CircleShape))
@@ -325,20 +329,21 @@ private fun DailyReadingsCard(
     var openFailed by remember(readings?.date) { mutableStateOf(false) }
     var shareOpen by remember(readings?.date) { mutableStateOf(false) }
     val verse = readings?.featuredVerse?.takeIf { it.text.isNotBlank() }
-    if (shareOpen && verse != null) {
-        ShareCardDialog(
-            card = ShareCard.Verse(
-                text = verse.text,
-                citation = fullBookNameCitation(verse.citation, language),
-                credit = verse.translation,
-                dayTitle = readings.title,
-                saintImage = saintOfToday?.let { Portraits.fullForEntity(it.type, it.id) },
-                saintName = saintOfToday?.name,
-                day = readings.date?.let { runCatching { LocalDate.parse(it).toEpochDays().toLong() }.getOrNull() } ?: 0L,
-            ),
-            language = language,
-            onDismiss = { shareOpen = false },
+    val shareCard = verse?.let {
+        ShareCard.Verse(
+            text = it.text,
+            citation = fullBookNameCitation(it.citation, language),
+            credit = it.translation,
+            dayTitle = readings.title,
+            saintImage = saintOfToday?.let { saint -> Portraits.fullForEntity(saint.type, saint.id) },
+            saintName = saintOfToday?.name,
+            day = readings.date?.let { date -> runCatching { LocalDate.parse(date).toEpochDays().toLong() }.getOrNull() } ?: 0L,
         )
+    }
+    // The tour's share step shows this very picture.
+    LocalTourState.current?.takeIf { it.isActive }?.let { tour -> SideEffect { tour.shareCard = shareCard } }
+    if (shareOpen && shareCard != null) {
+        ShareCardDialog(card = shareCard, language = language, onDismiss = { shareOpen = false })
     }
     val sourceUrl = readings?.date?.let { value ->
         runCatching { fullReadingsUrl(LocalDate.parse(value)) }.getOrNull()
@@ -504,7 +509,8 @@ private fun DailyReadingsCard(
                     }
                     if (verse != null) {
                         IconButton(onClick = { shareOpen = true }) {
-                            Image(themedPainter(Res.drawable.ic_share), contentDescription = s.detailShare, modifier = Modifier.size(22.dp))
+                            Image(themedPainter(Res.drawable.ic_share), contentDescription = s.detailShare,
+                                modifier = Modifier.tourTarget(TourTarget.SHARE_BUTTON).size(22.dp))
                         }
                     }
                     sourceUrl?.let { url ->
@@ -798,7 +804,7 @@ private fun HomePrayerStrip(onOpenPrayer: () -> Unit, onOpenRosary: () -> Unit) 
 private fun HomeMassFinderStrip(onClick: () -> Unit) {
     val t = LocalScreenText.current
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+        Modifier.fillMaxWidth().tourTarget(TourTarget.MASS_FINDER).clip(RoundedCornerShape(12.dp))
             .background(HomeSurface.copy(alpha = 0.3f))
             .border(1.dp, HomeGold.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
             .semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClick = onClick)
