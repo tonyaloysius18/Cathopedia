@@ -1,5 +1,11 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -113,7 +119,9 @@ internal fun PlanField(
 }
 
 @Composable
-private fun planFieldColors() = OutlinedTextFieldDefaults.colors(
+private fun planFieldColors(container: Color = Color.Transparent) = OutlinedTextFieldDefaults.colors(
+    focusedContainerColor = container,
+    unfocusedContainerColor = container,
     focusedBorderColor = ArticleGold,
     unfocusedBorderColor = CardBorder,
     focusedLabelColor = ArticleGold,
@@ -195,8 +203,36 @@ internal fun LinkPicker(
         }.filter { it.second.isNotEmpty() }
     }
     Dialog(onDismissRequest = onDismiss, properties = fullScreenDialogProperties()) {
-        Column(Modifier.fillMaxSize().background(ArticleBackground).statusBarsPadding().imePadding()) {
-            Row(Modifier.padding(start = 14.dp, end = 18.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        val list = rememberKeyboardClosingListState()
+        // A new search starts at its best match.
+        LaunchedEffect(query) { list.scrollToItem(0) }
+        var barHeightPx by remember { mutableIntStateOf(0) }
+        Box(Modifier.fillMaxSize().background(ArticleBackground).imePadding()) {
+            LazyColumn(
+                Modifier.fillMaxSize(),
+                state = list,
+                contentPadding = PaddingValues(
+                    start = 18.dp, end = 18.dp, bottom = 40.dp,
+                    top = with(LocalDensity.current) { barHeightPx.toDp() },
+                ),
+            ) {
+                shown.forEach { (title, items) ->
+                    item(key = "title-$title") { PlanHeading(title, Modifier.padding(bottom = 8.dp)) }
+                    items(items, key = { it.link.kind + "/" + it.link.id }) { ChoiceRow(it) { onPick(it.link) } }
+                }
+                if (choices != null && shown.isEmpty()) {
+                    item(key = "none") {
+                        Text(t["screen.pilgrimage.none_found"], color = ArticleMuted, fontSize = 15.sp, modifier = Modifier.padding(top = 24.dp))
+                    }
+                }
+            }
+            // The list passes under the search bar, fading out at its lower edge.
+            Row(
+                Modifier.fillMaxWidth().onSizeChanged { barHeightPx = it.height }
+                    .background(Brush.verticalGradient(0f to ArticleBackground, 0.8f to ArticleBackground, 1f to ArticleBackground.copy(alpha = 0f)))
+                    .statusBarsPadding().padding(start = 14.dp, end = 18.dp, top = 6.dp, bottom = 18.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 CathopediaBackButton(onClick = onDismiss, contentDescription = LocalStrings.current.back)
                 OutlinedTextField(
                     value = query,
@@ -205,23 +241,9 @@ internal fun LinkPicker(
                     leadingIcon = { Icon(Icons.Default.Search, null, tint = ArticleGold) },
                     singleLine = true,
                     shape = RoundedCornerShape(24.dp),
-                    colors = planFieldColors(),
+                    colors = planFieldColors(container = ArticleSurface.compositeOver(ArticleBackground)),
                     modifier = Modifier.weight(1f).padding(start = 10.dp),
                 )
-            }
-            LazyColumn(
-                Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 40.dp),
-            ) {
-                shown.forEach { (title, items) ->
-                    item(key = "title-$title") { PlanHeading(title, Modifier.padding(bottom = 4.dp)) }
-                    items(items, key = { it.link.kind + "/" + it.link.id }) { ChoiceRow(it) { onPick(it.link) } }
-                }
-                if (choices != null && shown.isEmpty()) {
-                    item(key = "none") {
-                        Text(t["screen.pilgrimage.none_found"], color = ArticleMuted, fontSize = 15.sp, modifier = Modifier.padding(top = 24.dp))
-                    }
-                }
             }
         }
     }

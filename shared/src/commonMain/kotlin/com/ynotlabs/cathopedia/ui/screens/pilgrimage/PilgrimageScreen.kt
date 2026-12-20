@@ -1,5 +1,14 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Button
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -81,6 +90,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 private const val TRAVEL_PRAYER = "for-travel"
+
+/** Dark enough for white text in both themes. */
+private val DeleteRed = Color(0xFFB3261E)
 
 /** One pilgrimage: its programme day by day, what to pack, how to prepare, and the reader's notes. */
 @Composable
@@ -195,13 +207,7 @@ fun PilgrimageScreen(
         item(key = "packing") {
             Column {
                 PlanHeading(t["screen.pilgrimage.packing"])
-                if (shown.packing.isNotEmpty()) {
-                    Text(
-                        t["screen.pilgrimage.packed"].replace("{n}", shown.packing.count { it.packed }.toString())
-                            .replace("{total}", shown.packing.size.toString()),
-                        color = ArticleMuted, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp, top = 2.dp),
-                    )
-                }
+                if (shown.packing.isNotEmpty()) PackingMeter(shown.packing.count { it.packed }, shown.packing.size)
             }
         }
         items(shown.packing, key = { "pack-${it.id}" }) { item ->
@@ -223,8 +229,12 @@ fun PilgrimageScreen(
             }
         }
         item(key = "delete") {
-            TextButton(onClick = { deleting = true }, modifier = Modifier.padding(top = 18.dp)) {
-                Text(t["screen.pilgrimage.delete"], color = ArticleGold, fontSize = 15.sp)
+            Button(
+                onClick = { deleting = true },
+                colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
+                modifier = Modifier.padding(top = 28.dp).fillMaxWidth().heightIn(min = 52.dp),
+            ) {
+                Text(t["screen.pilgrimage.delete"], fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -408,6 +418,27 @@ private fun StopCard(stop: PilgrimStop, onEdit: () -> Unit, onOpenLink: (Pilgrim
                 }
             }
         }
+    }
+}
+
+/** "3 of 10 packed", and a line that fills as things are ticked. */
+@Composable
+private fun PackingMeter(packed: Int, total: Int) {
+    val filled by animateFloatAsState(packed.toFloat() / total, tween(400))
+    Column(Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            LocalScreenText.current["screen.pilgrimage.packed"].replace("{n}", packed.toString()).replace("{total}", total.toString()),
+            color = if (packed == total) ArticleGold else ArticleMuted, fontSize = 13.sp,
+        )
+        LinearProgressIndicator(
+            progress = { filled },
+            color = ArticleGold,
+            trackColor = ArticleGold.copy(alpha = 0.2f),
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+            modifier = Modifier.fillMaxWidth().height(6.dp).clearAndSetSemantics {},
+        )
     }
 }
 

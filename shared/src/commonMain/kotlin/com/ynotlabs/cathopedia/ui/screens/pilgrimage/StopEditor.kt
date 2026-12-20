@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import com.ynotlabs.cathopedia.ui.screens.common.WheelTimeDialog
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,15 +11,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,7 +48,7 @@ private val IDEAS = listOf(
 )
 
 /** Adds or changes one thing on the programme. [onDelete] is null for a new one. */
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StopEditor(
     stop: PilgrimStop,
@@ -76,17 +74,17 @@ internal fun StopEditor(
     }
     if (pickingTime) {
         val (hour, minute) = (draft.time ?: "09:00").split(':').map { it.toInt() }
-        val clock = rememberTimePickerState(hour, minute, is24Hour = true)
-        AlertDialog(
-            onDismissRequest = { pickingTime = false },
-            text = { TimePicker(clock) },
-            confirmButton = {
-                TextButton(onClick = {
-                    draft = draft.copy(time = "${clock.hour.toString().padStart(2, '0')}:${clock.minute.toString().padStart(2, '0')}")
-                    pickingTime = false
-                }) { Text(t["screen.profile.ok"]) }
+        WheelTimeDialog(
+            hour = hour,
+            minute = minute,
+            title = t["screen.pilgrimage.time"],
+            confirmLabel = t["screen.profile.ok"],
+            cancelLabel = t["screen.profile.cancel"],
+            onDismiss = { pickingTime = false },
+            onConfirm = { h, m ->
+                draft = draft.copy(time = "${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}")
+                pickingTime = false
             },
-            dismissButton = { TextButton(onClick = { pickingTime = false }) { Text(t["screen.profile.cancel"]) } },
         )
         return
     }

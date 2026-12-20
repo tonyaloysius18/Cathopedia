@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
@@ -91,6 +92,65 @@ fun WheelDateDialog(
     }
     val selected = LocalDate(year, month, day)
 
+    WheelDialog(title, headline(selected), confirmLabel, cancelLabel, onDismiss, onConfirm = { onConfirm(selected) }) {
+        WheelColumn(
+            count = maxDay,
+            selectedIndex = day - 1,
+            label = { (it + 1).toString().padStart(2, '0') },
+            onSelect = { day = it + 1 },
+            modifier = Modifier.weight(0.8f),
+        )
+        WheelColumn(
+            count = 12,
+            selectedIndex = month - 1,
+            label = { monthName(it + 1) },
+            onSelect = { month = it + 1 },
+            modifier = Modifier.weight(1.6f),
+        )
+        if (showYear) {
+            WheelColumn(
+                count = maxDate.year - minYear + 1,
+                selectedIndex = year - minYear,
+                label = { (minYear + it).toString() },
+                onSelect = { year = minYear + it },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+/** The same dialog for a time of day: Hours · Minutes, on a 24-hour clock. */
+@Composable
+fun WheelTimeDialog(
+    hour: Int,
+    minute: Int,
+    title: String?,
+    confirmLabel: String,
+    cancelLabel: String,
+    onDismiss: () -> Unit,
+    onConfirm: (hour: Int, minute: Int) -> Unit,
+) {
+    var h by remember { mutableIntStateOf(hour) }
+    var m by remember { mutableIntStateOf(minute) }
+    WheelDialog(title, "${twoDigits(h)}:${twoDigits(m)}", confirmLabel, cancelLabel, onDismiss, onConfirm = { onConfirm(h, m) }) {
+        WheelColumn(count = 24, selectedIndex = h, label = ::twoDigits, onSelect = { h = it }, modifier = Modifier.weight(1f))
+        WheelColumn(count = 60, selectedIndex = m, label = ::twoDigits, onSelect = { m = it }, modifier = Modifier.weight(1f))
+    }
+}
+
+private fun twoDigits(n: Int) = n.toString().padStart(2, '0')
+
+/** The dialog around the wheels: title, the chosen value, the wheels, and the buttons. */
+@Composable
+private fun WheelDialog(
+    title: String?,
+    headline: String,
+    confirmLabel: String,
+    cancelLabel: String,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+    wheels: @Composable RowScope.() -> Unit,
+) {
     Dialog(onDismissRequest = onDismiss) {
         Surface(
             shape = RoundedCornerShape(28.dp),
@@ -108,7 +168,7 @@ fun WheelDateDialog(
                     Spacer(Modifier.height(8.dp))
                 }
                 Text(
-                    headline(selected),
+                    headline,
                     fontFamily = FontFamily.Serif,
                     fontSize = 30.sp,
                     color = MaterialTheme.colorScheme.primary,
@@ -126,29 +186,7 @@ fun WheelDateDialog(
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f), RoundedCornerShape(12.dp)),
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        WheelColumn(
-                            count = maxDay,
-                            selectedIndex = day - 1,
-                            label = { (it + 1).toString().padStart(2, '0') },
-                            onSelect = { day = it + 1 },
-                            modifier = Modifier.weight(0.8f),
-                        )
-                        WheelColumn(
-                            count = 12,
-                            selectedIndex = month - 1,
-                            label = { monthName(it + 1) },
-                            onSelect = { month = it + 1 },
-                            modifier = Modifier.weight(1.6f),
-                        )
-                        if (showYear) {
-                            WheelColumn(
-                                count = maxDate.year - minYear + 1,
-                                selectedIndex = year - minYear,
-                                label = { (minYear + it).toString() },
-                                onSelect = { year = minYear + it },
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
+                        wheels()
                     }
                     // Soft fades at the top and bottom, as on iOS.
                     val bg = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -166,7 +204,7 @@ fun WheelDateDialog(
                     horizontalArrangement = Arrangement.End,
                 ) {
                     TextButton(onClick = onDismiss) { Text(cancelLabel) }
-                    TextButton(onClick = { onConfirm(selected) }) { Text(confirmLabel, fontWeight = FontWeight.SemiBold) }
+                    TextButton(onClick = onConfirm) { Text(confirmLabel, fontWeight = FontWeight.SemiBold) }
                 }
             }
         }
