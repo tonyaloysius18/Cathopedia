@@ -118,6 +118,7 @@ fun GroupSignInScreen(language: String, onReady: () -> Unit, onBack: () -> Unit)
                 GroupNote(t["screen.group.faith_note"])
                 GroupNote(t["screen.group.where_stored"])
                 GroupNote(t["screen.group.adults"])
+                GroupNote(t["screen.group.rules"])
                 PrivacyLink(language)
             }
         }
