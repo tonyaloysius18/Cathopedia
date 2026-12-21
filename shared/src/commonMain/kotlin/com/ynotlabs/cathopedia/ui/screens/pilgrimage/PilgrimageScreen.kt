@@ -381,7 +381,7 @@ private fun GroupRowFor(plan: Pilgrimage, onMakeGroup: () -> Unit, onOpenGroup: 
 }
 
 @Composable
-internal fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLink) -> Unit) {
+internal fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLink) -> Unit, dates: String? = null) {
     val place = plan.place
     Surface(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
@@ -396,6 +396,7 @@ internal fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLin
                 Text(status, color = ArticleGold, fontFamily = FontFamily.Serif, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold)
                 val where = place?.name ?: plan.town
                 if (where.isNotEmpty()) Text(where, color = ArticleCream, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 2.dp))
+                if (dates != null) Text(dates, color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 4.dp))
             }
         }
     }

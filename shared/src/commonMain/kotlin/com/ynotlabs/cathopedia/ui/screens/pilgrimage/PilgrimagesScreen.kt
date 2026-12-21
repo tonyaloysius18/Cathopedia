@@ -5,11 +5,18 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.GroupAdd
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -25,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -107,15 +116,16 @@ fun PilgrimagesScreen(
         }
         items(groups, key = { "g-${it.id}" }) { group ->
             val plan = remember(group.plan) { group.planOrNull() }
-            PlanRow(
-                t["screen.group.role.${group.roleOf(PilgrimAccount.uid)}"] + (plan?.let { " · " + t.datesOf(it) } ?: ""),
-                group.name, Modifier.padding(top = 10.dp),
-            ) { onOpenGroup(group.id) }
+            val role = t["screen.group.role.${group.roleOf(PilgrimAccount.uid)}"]
+            if (plan != null) PlanCard(plan, today, title = group.name, badge = role) { onOpenGroup(group.id) }
+            else PlanRow(role, group.name, Modifier.padding(top = 10.dp)) { onOpenGroup(group.id) }
         }
         item(key = "group-actions") {
-            Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                GroupOutline(t["screen.group.join"], onJoin)
-                GroupOutline(t["screen.group.public_title"], onPublic)
+            Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                    GroupTile(Icons.Default.GroupAdd, t["screen.group.join"], Modifier.weight(1f).fillMaxHeight(), onJoin)
+                    GroupTile(Icons.Default.Public, t["screen.group.public_title"], Modifier.weight(1f).fillMaxHeight(), onPublic)
+                }
                 if (admin) GroupOutline(t["screen.group.review_title"], onReview)
                 if (PilgrimAccount.signedIn) TextButton(onClick = onAccount) { Text(t["screen.group.account_title"] + " ›", color = ArticleMuted, fontSize = 14.sp) }
             }
@@ -157,8 +167,28 @@ private fun GroupOutline(label: String, onClick: () -> Unit) {
     ) { Text(label, color = ArticleGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
 }
 
+/** A square-ish button with an icon above its label, two to a row. */
 @Composable
-private fun PlanCard(plan: Pilgrimage, today: LocalDate, onClick: () -> Unit) {
+private fun GroupTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
+    Surface(
+        modifier = modifier.clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        color = ArticleSurface,
+        border = BorderStroke(1.dp, ArticleGold.copy(alpha = 0.6f)),
+    ) {
+        Column(
+            Modifier.padding(horizontal = 10.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+        ) {
+            Icon(icon, null, tint = ArticleGold, modifier = Modifier.size(30.dp))
+            Text(label, color = ArticleGold, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun PlanCard(plan: Pilgrimage, today: LocalDate, title: String = plan.name, badge: String? = null, onClick: () -> Unit) {
     val t = LocalScreenText.current
     Surface(
         modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick),
@@ -169,7 +199,9 @@ private fun PlanCard(plan: Pilgrimage, today: LocalDate, onClick: () -> Unit) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             PlaceThumbnail(plan.place, Modifier.size(72.dp))
             Column(Modifier.weight(1f)) {
-                Text(plan.name, color = ArticleCream, fontFamily = FontFamily.Serif, fontSize = 19.sp, lineHeight = 24.sp)
+                if (badge != null) Text(badge.uppercase(), color = ArticleGold, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp,
+                    modifier = Modifier.padding(bottom = 3.dp))
+                Text(title, color = ArticleCream, fontFamily = FontFamily.Serif, fontSize = 19.sp, lineHeight = 24.sp)
                 Text(t.datesOf(plan), color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 3.dp))
                 Text(t.statusOf(plan, today), color = ArticleGold, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(top = 3.dp))

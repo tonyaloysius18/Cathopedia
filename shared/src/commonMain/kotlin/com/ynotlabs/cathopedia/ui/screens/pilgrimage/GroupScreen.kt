@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
@@ -40,6 +42,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,6 +75,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.screens.prayers.date
 import io.github.alexzhirkevich.qrose.rememberQrCodePainter
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -148,8 +153,7 @@ fun GroupScreen(
 
         item(key = "top") {
             Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                PlaceCard(plan, t.statusOf(plan, today), onOpenLink)
-                GroupNote(t.datesOf(plan))
+                PlaceCard(plan, t.statusOf(plan, today), onOpenLink, dates = t.datesOf(plan))
                 val here = plan.place?.name ?: plan.town
                 if (here.isNotEmpty()) {
                     ActionButton(Icons.Default.LocationOn, t["screen.massfinder.title"], Modifier.fillMaxWidth()) {
@@ -159,23 +163,8 @@ fun GroupScreen(
             }
         }
 
-        item(key = "meeting") {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                PlanHeading(t["screen.group.meeting"])
-                GroupSurface {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        if (doc.meetingPoint.isBlank() && doc.meetingTime.isBlank()) {
-                            Text(t["screen.group.meeting_none"], color = ArticleMuted, fontSize = 14.sp, lineHeight = 20.sp)
-                        } else {
-                            if (doc.meetingTime.isNotBlank()) Text(doc.meetingTime, color = ArticleGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                            SelectionContainer { Text(doc.meetingPoint, color = ArticleCream, fontSize = 16.sp, lineHeight = 22.sp) }
-                        }
-                        if (canAnnounce) TextButton(onClick = { editingMeeting = true }) {
-                            Text(t["screen.group.meeting_edit"], color = ArticleGold, fontSize = 14.sp)
-                        }
-                    }
-                }
-            }
+        if (leader) item(key = "invite-strip") {
+            InviteStrip(doc.joinCode, onShare = { sharer.text(t.inviteMessage(doc)) })
         }
 
         if (mine != null) item(key = "coming") {
@@ -208,8 +197,30 @@ fun GroupScreen(
             )
         }
 
+        if (canAnnounce || doc.meetingPoint.isNotBlank() || doc.meetingTime.isNotBlank()) item(key = "meeting") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                PlanHeading(t["screen.group.meeting"])
+                GroupSurface {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (doc.meetingPoint.isBlank() && doc.meetingTime.isBlank()) {
+                            Text(t["screen.group.meeting_none"], color = ArticleMuted, fontSize = 14.sp, lineHeight = 20.sp)
+                        } else {
+                            if (doc.meetingTime.isNotBlank()) Text(doc.meetingTime, color = ArticleGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                            SelectionContainer { Text(doc.meetingPoint, color = ArticleCream, fontSize = 16.sp, lineHeight = 22.sp) }
+                        }
+                        if (canAnnounce) TextButton(onClick = { editingMeeting = true }) {
+                            Text(t["screen.group.meeting_edit"], color = ArticleGold, fontSize = 14.sp)
+                        }
+                    }
+                }
+            }
+        }
+
         item(key = "programme") { PlanHeading(t["screen.pilgrimage.programme"]) }
-        (1..plan.days).forEach { day ->
+        // Only the days with something planned; a row of empty days says nothing.
+        val days = (1..plan.days).map { it to plan.programme(it) }.filter { it.second.isNotEmpty() }
+        if (days.isEmpty()) item(key = "programme-none") { GroupNote(t["screen.group.programme_none"], Modifier.padding(top = 6.dp)) }
+        days.forEach { (day, stops) ->
             item(key = "day-$day") {
                 DayHeader(
                     title = t["screen.plans.day"].replace("{n}", day.toString()),
@@ -219,7 +230,7 @@ fun GroupScreen(
                     onAdd = null,
                 )
             }
-            items(plan.programme(day), key = { "stop-${it.id}" }) { stop -> StopCard(stop, onEdit = null, onOpenLink = onOpenLink) }
+            items(stops, key = { "stop-${it.id}" }) { stop -> StopCard(stop, onEdit = null, onOpenLink = onOpenLink) }
         }
         if (leader) item(key = "edit-plan") {
             GroupNote(t["screen.group.leader_edits"], Modifier.padding(top = 6.dp))
@@ -469,13 +480,47 @@ private fun InviteCard(doc: GroupDoc, onShare: () -> Unit, onNewCode: () -> Unit
                 Box(Modifier.clip(RoundedCornerShape(12.dp)).background(Color.White).padding(12.dp)) {
                     Image(qr, t["screen.group.qr"], Modifier.size(200.dp))
                 }
-                SelectionContainer {
-                    Text(doc.joinCode, color = ArticleGold, fontFamily = FontFamily.Monospace, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
-                }
+                CodeWithCopy(doc.joinCode)
                 ActionButton(Icons.Default.Share, t["screen.group.invite_share"], Modifier.fillMaxWidth(), onShare)
                 TextButton(onClick = onNewCode) { Text(t["screen.group.invite_new"], color = ArticleMuted, fontSize = 14.sp) }
             }
         }
+    }
+}
+
+/** The leader's invitation code where it is easy to find: copy it, or send the whole invitation. */
+@Composable
+private fun InviteStrip(code: String, onShare: () -> Unit) {
+    val t = LocalScreenText.current
+    GroupSurface(Modifier.padding(top = 14.dp)) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)) {
+            Text(t["screen.group.join_code"], color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { CodeWithCopy(code, centered = false) }
+                IconButton(onClick = onShare) { Icon(Icons.Default.Share, t["screen.group.invite_share"], tint = ArticleGold) }
+            }
+        }
+    }
+}
+
+/** The code in large letters with a copy button; says so for a moment once copied. */
+@Suppress("DEPRECATION")
+@Composable
+private fun CodeWithCopy(code: String, centered: Boolean = true) {
+    val t = LocalScreenText.current
+    val clipboard = LocalClipboardManager.current
+    var copied by remember { mutableStateOf(false) }
+    LaunchedEffect(copied) { if (copied) { delay(2500); copied = false } }
+    Column(horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SelectionContainer {
+                Text(code, color = ArticleGold, fontFamily = FontFamily.Monospace, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
+            }
+            IconButton(onClick = { clipboard.setText(AnnotatedString(code)); copied = true }) {
+                Icon(Icons.Default.ContentCopy, t["screen.group.copy_code"], tint = ArticleGold)
+            }
+        }
+        if (copied) Text(t["screen.group.copied"], color = ArticleCream, fontSize = 13.sp, lineHeight = 18.sp)
     }
 }
 
@@ -526,6 +571,7 @@ fun CreateGroupScreen(planId: String, repository: CathopediaRepository, onCreate
 @Composable
 fun JoinGroupScreen(code: String?, onJoined: (String) -> Unit, onBack: () -> Unit) {
     val t = LocalScreenText.current
+    val readClipboard = com.ynotlabs.cathopedia.groups.rememberClipboardReader()
     val scope = rememberCoroutineScope()
     var typed by remember { mutableStateOf(code.orEmpty()) }
     var invite by remember { mutableStateOf<com.ynotlabs.cathopedia.groups.InviteDoc?>(null) }
@@ -558,6 +604,15 @@ fun JoinGroupScreen(code: String?, onJoined: (String) -> Unit, onBack: () -> Uni
                 PlanField(typed, t["screen.group.join_code"], 60, plain = true) { typed = it; invite = null; notFound = false }
                 val found = invite
                 if (found == null) {
+                    // Takes a code, a link or the whole invitation message as it was sent.
+                    ActionButton(Icons.Default.ContentPaste, t["screen.group.paste_code"], Modifier.fillMaxWidth()) {
+                        val pasted = readClipboard().orEmpty()
+                        if (pasted.isNotBlank()) {
+                            typed = JoinLinks.codeOf(pasted) ?: pasted.trim().take(60)
+                            invite = null
+                            find()
+                        }
+                    }
                     GroupButton(t["screen.group.join_find"], enabled = typed.isNotBlank() && !busy) { find() }
                 } else {
                     GroupSurface {

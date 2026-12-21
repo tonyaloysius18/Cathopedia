@@ -143,8 +143,12 @@ object JoinLinks {
 
     /** The code in an invite link, a cathopedia://join/ link, or typed on its own. */
     fun codeOf(text: String): String? {
+        // A pasted invitation message holds the link and the code; take the code from the link.
+        LINK_CODE.find(text)?.let { return it.groupValues[1].uppercase() }
         val raw = text.trim().substringAfterLast("/j/").substringAfterLast("join/").substringBefore("?").trim()
         val code = raw.uppercase().filter { it.isLetterOrDigit() }
         return code.takeIf { it.length in 6..16 }
     }
+
+    private val LINK_CODE = Regex("(?:/j/|join/)([A-Za-z0-9]{6,16})")
 }
