@@ -208,6 +208,8 @@ class Strings {
     var exploreNoResultsFound: String = "No results found"
     var exploreTryAnotherCategory: String = "Try another category or keyword."
     var exploreHubsHeader: String = "Topic Hubs"
+    var exploreFaithHeader: String = "Faith & Scripture"
+    var exploreChurchHeader: String = "The Church"
     var hubSectionComingSoon: String = "Coming soon"
     var exploreVestmentsTitle: String = "Sacred Vestments"
     var exploreVestmentsSubtitle: String = "Liturgical garments"

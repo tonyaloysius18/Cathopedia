@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
@@ -50,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -81,6 +83,7 @@ import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.quizzes_icon
 import com.ynotlabs.cathopedia.resources.pilgrimage_icon
+import com.ynotlabs.cathopedia.resources.explore_pilgrimages
 import com.ynotlabs.cathopedia.resources.explore_apostles
 import com.ynotlabs.cathopedia.resources.explore_churches
 import com.ynotlabs.cathopedia.resources.explore_eucharistic
@@ -188,131 +191,58 @@ fun ExploreScreen(
             ExploreHero(query) { query = it }
         }
 
-        if (hubs.isNotEmpty() && query.isBlank()) {
-            item {
-                ExploreSectionHeader(s.exploreHubsHeader.uppercase())
-            }
+        // Explore is grouped by topic: the Church, what we believe, then the people, feasts,
+        // events and places. The hub and feature cards only show when not searching.
+        val hubById = hubs.associateBy { it.id }
+        val showFeatures = hubs.isNotEmpty() && query.isBlank()
+        val hubTitle: (HubSummary) -> String = { hub ->
+            if (hub.id == "mass") t["screen.explore.catholic_church"] else hubStrings[hub.titleKey].orEmpty()
+        }
+        // The Mass hub is shown as "The Catholic Church" here, so it needs its own subtitle.
+        val hubSubtitle: (HubSummary) -> String? = { hub ->
+            if (hub.id == "mass") t["screen.explore.catholic_church.subtitle"]
+            else hub.subtitleKey?.let { hubStrings[it] }
+        }
 
-            val holySee = hubs.find { it.id == "holy_see" }
-            val firstGrid = hubs.filter { it.id == "symbols" || it.id == "mass" }
-            val secondGrid = hubs.filter { it.id == "priesthood" || it.id == "biblical" }
-            val catechism = hubs.find { it.id == "catechism" }
-            val remainingHubs = hubs.filterNot {
-                it.id in setOf("holy_see", "catechism", "symbols", "mass", "biblical", "priesthood")
-            }
-
-            holySee?.let { hub ->
+        if (showFeatures) {
+            item { ExploreSectionHeader(s.exploreChurchHeader.uppercase()) }
+            hubById["holy_see"]?.let { hub ->
                 item(key = hub.id) {
                     Box(Modifier.tourTarget(TourTarget.EXPLORE_HUB)) {
-                        HubExploreCard(
-                            hub = hub,
-                            title = hubStrings[hub.titleKey].orEmpty(),
-                            subtitle = hub.subtitleKey?.let { hubStrings[it] },
-                            onClick = { onHubSelected(hub) },
-                        )
+                        HubExploreCard(hub = hub, title = hubTitle(hub), subtitle = hubSubtitle(hub), onClick = { onHubSelected(hub) })
                     }
                 }
             }
-
-            if (firstGrid.isNotEmpty()) {
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        firstGrid.sortedBy { it.id != "symbols" }.forEach { hub ->
-                            PortraitHubExploreCard(
-                                hub = hub,
-                                title = if (hub.id == "mass") t["screen.explore.catholic_church"]
-                                    else hubStrings[hub.titleKey].orEmpty(),
-                                // The Mass hub is shown as "The Catholic Church" here, so
-                                // it needs its own subtitle, not the Mass hub's.
-                                subtitle = if (hub.id == "mass") t["screen.explore.catholic_church.subtitle"]
-                                    else hub.subtitleKey?.let { hubStrings[it] },
-                                onClick = { onHubSelected(hub) },
-                                modifier = Modifier.weight(1f).fillMaxHeight()
-                            )
-                        }
-                        if (firstGrid.size == 1) Spacer(Modifier.weight(1f).fillMaxHeight())
-                    }
-                }
+            hubPairItem("church_pair", listOfNotNull(hubById["mass"], hubById["priesthood"]), hubTitle, hubSubtitle, onHubSelected)
+            val placed = setOf("catechism", "biblical", "symbols", "holy_see", "mass", "priesthood")
+            items(hubs.filterNot { it.id in placed }, key = { it.id }) { hub ->
+                HubExploreCard(hub = hub, title = hubTitle(hub), subtitle = hubSubtitle(hub), onClick = { onHubSelected(hub) })
             }
 
-            catechism?.let { hub ->
+            item { ExploreSectionHeader(s.exploreFaithHeader.uppercase()) }
+            hubById["catechism"]?.let { hub ->
                 item(key = hub.id) {
-                    HubExploreCard(
-                        hub = hub,
-                        title = hubStrings[hub.titleKey].orEmpty(),
-                        subtitle = hub.subtitleKey?.let { hubStrings[it] },
-                        onClick = { onHubSelected(hub) },
-                    )
+                    HubExploreCard(hub = hub, title = hubTitle(hub), subtitle = hubSubtitle(hub), onClick = { onHubSelected(hub) })
                 }
             }
-
-            if (secondGrid.isNotEmpty()) {
-                item {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        secondGrid.sortedBy { it.id != "priesthood" }.forEach { hub ->
-                            PortraitHubExploreCard(
-                                hub = hub,
-                                title = hubStrings[hub.titleKey].orEmpty(),
-                                subtitle = hub.subtitleKey?.let { hubStrings[it] },
-                                onClick = { onHubSelected(hub) },
-                                modifier = Modifier.weight(1f).fillMaxHeight()
-                            )
-                        }
-                        if (secondGrid.size == 1) Spacer(Modifier.weight(1f).fillMaxHeight())
-                    }
-                }
-            }
-
-            items(remainingHubs, key = { it.id }) { hub ->
-                HubExploreCard(
-                    hub = hub,
-                    title = hubStrings[hub.titleKey].orEmpty(),
-                    subtitle = hub.subtitleKey?.let { hubStrings[it] },
-                    onClick = { onHubSelected(hub) },
-                )
-            }
-
-            // Closes the hubs on a pair, keeping the wide-then-pair rhythm of the cards above.
-            item(key = "feast_calendar_quizzes") {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    FeastCalendarCard(
-                        language = language,
-                        profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
-                        onClick = onFeastCalendarSelected,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                    PortraitArtCard(
-                        title = t["screen.quiz.title"],
-                        subtitle = t["screen.quiz.card"],
-                        artwork = Res.drawable.explore_quizzes,
-                        icon = Res.drawable.quizzes_icon,
-                        onClick = onQuizSelected,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                }
-            }
-            item(key = "pilgrimages") {
+            hubPairItem("faith_pair", listOfNotNull(hubById["biblical"], hubById["symbols"]), hubTitle, hubSubtitle, onHubSelected)
+            item(key = "quizzes") {
                 ArtExploreCard(
-                    title = t["screen.pilgrimage.title"],
-                    subtitle = t["screen.pilgrimage.subtitle"],
-                    artwork = Res.drawable.explore_churches,
-                    icon = Res.drawable.pilgrimage_icon,
+                    title = t["screen.quiz.title"],
+                    subtitle = t["screen.quiz.card"],
+                    artwork = Res.drawable.explore_quizzes,
+                    icon = Res.drawable.quizzes_icon,
                     accent = MaterialTheme.colorScheme.primary,
-                    onClick = onPilgrimagesSelected,
+                    onClick = onQuizSelected,
+                    fadeStrength = 0.5f,
                 )
             }
         }
 
-        ContentCategory.browsable.forEach { category ->
+        val categoryOrder = listOf(ContentCategory.PEOPLE, ContentCategory.FEASTS, ContentCategory.EVENTS, ContentCategory.PLACES)
+        val categories = categoryOrder.filter { it in ContentCategory.browsable } +
+            ContentCategory.browsable.filterNot { it in categoryOrder }
+        categories.forEach { category ->
             val visibleTypes = category.types.filter { type ->
                 query.isBlank() || type.displayName(s).contains(query, ignoreCase = true)
             }
@@ -345,6 +275,15 @@ fun ExploreScreen(
                     }
 
                     ContentCategory.FEASTS -> {
+                        if (showFeatures) {
+                            item(key = "feast_calendar") {
+                                FeastCalendarCard(
+                                    language = language,
+                                    profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
+                                    onClick = onFeastCalendarSelected,
+                                )
+                            }
+                        }
                         item {
                             EventsSection(
                                 types = visibleTypes,
@@ -362,6 +301,20 @@ fun ExploreScreen(
                                     type = type,
                                     count = counts[type] ?: 0,
                                     onClick = { onCategorySelected(type) },
+                                )
+                            }
+                        }
+                        if (category == ContentCategory.PLACES && showFeatures) {
+                            item(key = "pilgrimages") {
+                                ArtExploreCard(
+                                    title = t["screen.pilgrimage.title"],
+                                    subtitle = t["screen.pilgrimage.subtitle"],
+                                    artwork = Res.drawable.explore_pilgrimages,
+                                    icon = Res.drawable.pilgrimage_icon,
+                                    accent = MaterialTheme.colorScheme.primary,
+                                    onClick = onPilgrimagesSelected,
+                                    // The wide pilgrims scene runs under the title, so a lighter fade keeps it visible.
+                                    fadeStrength = 0.5f,
                                 )
                             }
                         }
@@ -523,6 +476,34 @@ private fun ExploreHero(
     }
 }
 
+/** Two hub cards side by side (or one beside an empty half). */
+private fun LazyListScope.hubPairItem(
+    key: String,
+    pair: List<HubSummary>,
+    title: (HubSummary) -> String,
+    subtitle: (HubSummary) -> String?,
+    onHubSelected: (HubSummary) -> Unit,
+) {
+    if (pair.isEmpty()) return
+    item(key = key) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            pair.forEach { hub ->
+                PortraitHubExploreCard(
+                    hub = hub,
+                    title = title(hub),
+                    subtitle = subtitle(hub),
+                    onClick = { onHubSelected(hub) },
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+            }
+            if (pair.size == 1) Spacer(Modifier.weight(1f).fillMaxHeight())
+        }
+    }
+}
+
 @Composable
 private fun ExploreSectionHeader(title: String) {
     Row(
@@ -630,21 +611,23 @@ private fun EventsSection(
 
 /** Opens the year-by-year Feast Calendar, showing the next great feast. */
 @Composable
-private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: () -> Unit) {
     val t = LocalScreenText.current
     val today = remember { LiturgicalCalendar.today() }
     val next by produceState<FeastCalendarEntry?>(null, language, profile) {
         value = FeastCalendar.year(today.year, profile, language, includeMemorials = false).firstOrNull { it.date >= today }
             ?: FeastCalendar.year(today.year + 1, profile, language, includeMemorials = false).firstOrNull()
     }
-    PortraitArtCard(
+    ArtExploreCard(
         title = t["screen.feastcal.title"],
         subtitle = next?.let { "${it.name} · ${it.date.day} ${t["screen.saints.month.${it.date.month.ordinal + 1}"]}" }
             ?: t["screen.feastcal.explore_subtitle"],
         artwork = Res.drawable.explore_feast_calendar,
         icon = Res.drawable.feast_calendar_icon,
+        accent = MaterialTheme.colorScheme.primary,
         onClick = onClick,
-        modifier = modifier,
+        // Wide art runs under the title, as on the Pilgrimages card.
+        fadeStrength = 0.5f,
     )
 }
 
@@ -1073,6 +1056,8 @@ private fun ArtExploreCard(
     icon: DrawableResource?,
     accent: Color,
     onClick: () -> Unit,
+    /** How strong the left/bottom fade over the artwork is (1 = the usual). */
+    fadeStrength: Float = 1f,
 ) {
     Card(
         modifier = Modifier
@@ -1098,7 +1083,9 @@ private fun ArtExploreCard(
                 alignment = Alignment.CenterEnd,
             )
 
-            ArtworkFadeOverlay(includeBottomFade = true)
+            Box(Modifier.fillMaxSize().alpha(fadeStrength)) {
+                ArtworkFadeOverlay(includeBottomFade = true)
+            }
 
             if (icon != null) {
                 Image(
