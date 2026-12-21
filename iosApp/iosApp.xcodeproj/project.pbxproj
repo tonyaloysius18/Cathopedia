@@ -8,6 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		5C1D0000000000000000000C /* CathopediaWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5C1D00000000000000000001 /* CathopediaWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7FB1C0DE0000000000000011 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7FB1C0DE0000000000000021 /* FirebaseCore */; };
+		7FB1C0DE0000000000000012 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 7FB1C0DE0000000000000022 /* FirebaseAuth */; };
+		7FB1C0DE0000000000000013 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 7FB1C0DE0000000000000023 /* FirebaseFirestore */; };
+		7FB1C0DE0000000000000014 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 7FB1C0DE0000000000000024 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -97,6 +101,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7FB1C0DE0000000000000011 /* FirebaseCore in Frameworks */,
+				7FB1C0DE0000000000000012 /* FirebaseAuth in Frameworks */,
+				7FB1C0DE0000000000000013 /* FirebaseFirestore in Frameworks */,
+				7FB1C0DE0000000000000014 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +167,12 @@
 				3A1C0B24C86A600EDF69BECB /* iosApp */,
 			);
 			name = iosApp;
+			packageProductDependencies = (
+				7FB1C0DE0000000000000021 /* FirebaseCore */,
+				7FB1C0DE0000000000000022 /* FirebaseAuth */,
+				7FB1C0DE0000000000000023 /* FirebaseFirestore */,
+				7FB1C0DE0000000000000024 /* GoogleSignIn */,
+			);
 			productName = iosApp;
 			productReference = 3A1C0A612AA275C188E125B9 /* Cathopedia.app */;
 			productType = "com.apple.product-type.application";
@@ -210,6 +224,10 @@
 			);
 			mainGroup = 3A1C0B2B08CA88A13A4A51CB01AA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7FB1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				7FB1C0DE0000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3A1C0B6CB73550E5DD19C4E8 /* Products */;
 			projectDirPath = "";
@@ -566,6 +584,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7FB1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.14.0;
+			};
+		};
+		7FB1C0DE0000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7FB1C0DE0000000000000021 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7FB1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		7FB1C0DE0000000000000022 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7FB1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		7FB1C0DE0000000000000023 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7FB1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		7FB1C0DE0000000000000024 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7FB1C0DE0000000000000002 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3A1C05D330A87102568E7DC44 /* Project object */;
 }

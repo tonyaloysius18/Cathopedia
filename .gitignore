@@ -45,3 +45,10 @@ imagepack/src/main/assets/
 keystore.properties
 *.jks
 *.keystore
+
+# Firebase app config for the cathopedia-app project (kept out of the public repo)
+androidApp/google-services.json
+iosApp/iosApp/GoogleService-Info.plist
+
+# Firebase CLI deploy cache
+.firebase/

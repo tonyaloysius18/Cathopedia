@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import com.ynotlabs.cathopedia.data.DatabaseDriverFactory
 import com.ynotlabs.cathopedia.data.RemoteCache
 import com.ynotlabs.cathopedia.di.AppContainer
+import com.ynotlabs.cathopedia.groups.JoinLinks
 import com.ynotlabs.cathopedia.notifications.FeastNotificationScheduler
 import com.ynotlabs.cathopedia.widget.LaunchLink
 import com.ynotlabs.cathopedia.widget.TodayWidget
@@ -27,7 +28,7 @@ class MainActivity : ComponentActivity() {
 
         WidgetPublisher.publish = { json -> TodayWidget.store(applicationContext, json) }
         // A rotation redelivers the launching intent; only a fresh start should follow its link.
-        if (savedInstanceState == null) LaunchLink.open(intent.getStringExtra(TodayWidget.EXTRA_OPEN))
+        if (savedInstanceState == null) LaunchLink.open(linkOf(intent))
 
         setContent {
             App(container, notificationScheduler)
@@ -36,6 +37,11 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        LaunchLink.open(intent.getStringExtra(TodayWidget.EXTRA_OPEN))
+        LaunchLink.open(linkOf(intent))
     }
+
+    /** A widget or reminder tap, or a pilgrimage group invite link. */
+    private fun linkOf(intent: Intent): String? =
+        intent.getStringExtra(TodayWidget.EXTRA_OPEN)
+            ?: intent.dataString?.let(JoinLinks::codeOf)?.let(LaunchLink::join)
 }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a pilgrimage · Cathopedia</title>
+<style>
+body{font-family:-apple-system,Roboto,sans-serif;background:#14110d;color:#efe6d2;text-align:center;padding:10vh 24px;line-height:1.5}
+h1{font-family:Georgia,serif;font-weight:normal;color:#d9b25f}
+.code{font:600 26px ui-monospace,monospace;letter-spacing:4px;background:#241e16;border:1px solid #4a3d2a;border-radius:12px;padding:14px 18px;display:inline-block;margin:12px 0}
+a.btn{display:block;max-width:320px;margin:12px auto;padding:14px;border-radius:12px;background:#d9b25f;color:#14110d;text-decoration:none;font-weight:600}
+a.alt{background:none;border:1px solid #d9b25f;color:#d9b25f}
+p.small{color:#a89a80;font-size:14px}
+</style></head><body>
+<h1>Join a pilgrimage</h1>
+<p id="lead">You have been invited to a pilgrimage group in Cathopedia.</p>
+<div class="code" id="code"></div>
+<a class="btn" id="open" href="#">Open in Cathopedia</a>
+<a class="btn alt" href="https://apps.apple.com/app/id6847387856">Get it on the App Store</a>
+<a class="btn alt" href="https://play.google.com/store/apps/details?id=com.ynotlabs.cathopedia">Get it on Google Play</a>
+<p class="small">Already have the app? In Pilgrimages, tap “Join a group” and type the code above.</p>
+<script>
+  // The code is the last part of /j/<code>. Nothing is sent anywhere from this page.
+  var code = (location.pathname.split('/j/')[1] || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 16);
+  document.getElementById('code').textContent = code || '—';
+  document.getElementById('open').href = 'cathopedia://join/' + code;
+</script>
+</body></html>

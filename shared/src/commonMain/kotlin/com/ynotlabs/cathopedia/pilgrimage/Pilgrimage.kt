@@ -56,6 +56,8 @@ data class Pilgrimage(
     val notes: String = "",
     /** The novena being prayed to prepare for it, as a prayer slug. */
     val novena: String? = null,
+    /** The pilgrimage group this plan is shared with, when its owner made one (see groups/Groups.kt). */
+    val groupId: String? = null,
 ) {
     val end: LocalDate get() = dateOf(days)
 
@@ -105,7 +107,7 @@ object PilgrimagePlans {
     fun toShare(plan: Pilgrimage): String = json.encodeToString(
         SharedPlan(
             APP, FORMAT,
-            plan.copy(notes = "", novena = null, packing = plan.packing.map { it.copy(packed = false) }),
+            plan.copy(notes = "", novena = null, groupId = null, packing = plan.packing.map { it.copy(packed = false) }),
         ),
     )
 

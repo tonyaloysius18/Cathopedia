@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ynotlabs.cathopedia",
+      "sha256_cert_fingerprints": [
+        "19:F1:FA:44:75:1E:52:DF:75:09:36:30:16:95:41:A9:81:EB:BC:E1:9C:08:DB:DF:91:03:5E:E1:F7:11:97:A4",
+        "8B:02:33:D3:72:38:F9:1A:06:F0:DD:65:5D:B7:CC:E8:C0:18:61:19:90:7D:9C:EB:7D:49:8D:4F:55:47:12:12"
+      ]
+    }
+  }
+]

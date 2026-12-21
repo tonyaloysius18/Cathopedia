@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -102,6 +103,8 @@ internal fun PlanField(
     modifier: Modifier = Modifier,
     lines: Int = 1,
     supporting: String? = null,
+    /** For a web address or an email: no capitals, the keyboard with @ and . at hand. */
+    plain: Boolean = false,
     onChange: (String) -> Unit,
 ) {
     OutlinedTextField(
@@ -112,7 +115,8 @@ internal fun PlanField(
         singleLine = lines == 1,
         maxLines = lines,
         shape = RoundedCornerShape(16.dp),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+        keyboardOptions = if (plain) KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Email)
+        else KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         colors = planFieldColors(),
         modifier = modifier.fillMaxWidth(),
     )

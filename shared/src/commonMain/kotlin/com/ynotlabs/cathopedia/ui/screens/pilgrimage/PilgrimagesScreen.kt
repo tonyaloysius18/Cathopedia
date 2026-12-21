@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.backup.rememberBackupFilePicker
 import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.groups.Listings
+import com.ynotlabs.cathopedia.groups.PilgrimAccount
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
@@ -54,6 +57,11 @@ fun PilgrimagesScreen(
     language: String,
     onNew: () -> Unit,
     onOpen: (String) -> Unit,
+    onOpenGroup: (String) -> Unit,
+    onJoin: () -> Unit,
+    onPublic: () -> Unit,
+    onReview: () -> Unit,
+    onAccount: () -> Unit,
     onRemindersChanged: RefreshReminders,
     onBack: () -> Unit,
 ) {
@@ -64,6 +72,9 @@ fun PilgrimagesScreen(
     var plans by remember { mutableStateOf<List<Pilgrimage>?>(null) }
     var openFailed by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { plans = repository.listPilgrimages() }
+    val groups = rememberMyGroups()
+    var admin by remember { mutableStateOf(false) }
+    LaunchedEffect(groups) { admin = PilgrimAccount.signedIn && Listings.isAdmin() }
 
     ArticleScaffold(
         title = t["screen.pilgrimage.title"],
@@ -87,6 +98,27 @@ fun PilgrimagesScreen(
         if (past.isNotEmpty()) {
             item(key = "past") { PlanHeading(t["screen.pilgrimage.past"]) }
             items(past.asReversed(), key = { it.id }) { PlanCard(it, today) { onOpen(it.id) } }
+        }
+        item(key = "groups") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                PlanHeading(t["screen.group.groups"])
+                GroupNote(t["screen.group.groups_desc"])
+            }
+        }
+        items(groups, key = { "g-${it.id}" }) { group ->
+            val plan = remember(group.plan) { group.planOrNull() }
+            PlanRow(
+                t["screen.group.role.${group.roleOf(PilgrimAccount.uid)}"] + (plan?.let { " · " + t.datesOf(it) } ?: ""),
+                group.name, Modifier.padding(top = 10.dp),
+            ) { onOpenGroup(group.id) }
+        }
+        item(key = "group-actions") {
+            Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                GroupOutline(t["screen.group.join"], onJoin)
+                GroupOutline(t["screen.group.public_title"], onPublic)
+                if (admin) GroupOutline(t["screen.group.review_title"], onReview)
+                if (PilgrimAccount.signedIn) TextButton(onClick = onAccount) { Text(t["screen.group.account_title"] + " ›", color = ArticleMuted, fontSize = 14.sp) }
+            }
         }
         item(key = "open") {
             Column(Modifier.padding(top = 28.dp)) {
@@ -114,6 +146,15 @@ fun PilgrimagesScreen(
             }
         }
     }
+}
+
+@Composable
+private fun GroupOutline(label: String, onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        border = BorderStroke(1.dp, ArticleGold.copy(alpha = 0.6f)),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
+    ) { Text(label, color = ArticleGold, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) }
 }
 
 @Composable

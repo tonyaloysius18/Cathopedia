@@ -39,6 +39,16 @@ sealed interface Destination {
     data class PilgrimagePlan(val id: String) : Destination
     /** Makes a pilgrimage, to [place] when it was opened from that place's page, or changes the one called [id]. */
     data class PilgrimageForm(val id: String? = null, val place: PilgrimLink? = null) : Destination
+    /** Sign-in and consent for pilgrimage groups; goes on to [next] once the reader has an account and agreed. */
+    data class GroupSignIn(val next: Destination) : Destination
+    data class Group(val id: String) : Destination
+    /** Makes a group from the reader's plan called [planId]. */
+    data class CreateGroup(val planId: String) : Destination
+    data class JoinGroup(val code: String? = null) : Destination
+    data object GroupAccount : Destination
+    data object PublicPilgrimages : Destination
+    data class ListingForm(val groupId: String) : Destination
+    data object ListingReview : Destination
     data object Search : Destination
     data object Saved : Destination
     data object Settings : Destination
@@ -78,3 +88,9 @@ internal val Destination.isBibleDestination: Boolean
     get() = this == Destination.BibleHome ||
         this is Destination.BibleChapter || this == Destination.BibleBookmarks ||
         this == Destination.BiblePlans || this is Destination.BiblePlanDetail
+
+/** Pages that need a group account, left behind when the account is deleted. */
+internal val Destination.isGroupPage: Boolean
+    get() = this is Destination.Group || this is Destination.GroupAccount || this is Destination.ListingForm ||
+        this == Destination.ListingReview || this is Destination.GroupSignIn || this is Destination.JoinGroup ||
+        this is Destination.CreateGroup

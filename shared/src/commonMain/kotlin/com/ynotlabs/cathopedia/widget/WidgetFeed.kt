@@ -120,6 +120,13 @@ object LaunchLink {
 
     fun pilgrimageId(link: String): String? = if (link.startsWith(PILGRIMAGE)) link.removePrefix(PILGRIMAGE) else null
 
+    private const val JOIN = "join/"
+
+    /** A pilgrimage group invite. */
+    fun join(code: String) = JOIN + code
+
+    fun joinCode(link: String): String? = if (link.startsWith(JOIN)) link.removePrefix(JOIN) else null
+
     fun open(target: String?) {
         if (target != null) pending.value = target
     }

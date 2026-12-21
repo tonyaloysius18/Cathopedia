@@ -1,0 +1,123 @@
+rules_version = '2';
+// Cathopedia pilgrimage groups and public pilgrimages (project cathopedia-app).
+// The app's side of this is shared/src/commonMain/kotlin/com/ynotlabs/cathopedia/groups/.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function groupPath(gid) { return /databases/$(database)/documents/groups/$(gid); }
+    function group(gid) { return get(groupPath(gid)).data; }
+    function isMember(gid) { return signedIn() && me() in group(gid).memberIds; }
+    function isLeader(gid) { return signedIn() && group(gid).ownerId == me(); }
+    function canAnnounce(gid) { return isMember(gid) && group(gid).members[me()] in ['leader', 'helper']; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function shortText(field, max) { return request.resource.data[field] is string && request.resource.data[field].size() <= max; }
+
+    match /users/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'agreedAt']) && shortText('name', 40);
+    }
+
+    // Set by hand in the Firebase console. A person may only check their own entry.
+    match /admins/{uid} {
+      allow get: if signedIn() && me() == uid;
+    }
+
+    match /groups/{gid} {
+      allow read: if signedIn() && me() in resource.data.memberIds;
+
+      allow create: if signedIn()
+        && request.resource.data.ownerId == me()
+        && request.resource.data.members == {(me()): 'leader'}
+        && request.resource.data.memberIds == [me()]
+        && shortText('name', 80) && shortText('plan', 60000);
+
+      allow update: if signedIn() && (
+        // The leader changes anything but who owns the group.
+        (resource.data.ownerId == me() && request.resource.data.ownerId == resource.data.ownerId
+          && shortText('plan', 60000) && request.resource.data.memberIds.size() <= 200)
+        // A helper moves the meeting point.
+        || (resource.data.members[me()] == 'helper' && onlyChanges(['meetingPoint', 'meetingTime', 'updatedAt']))
+        // Someone joins with the group's current code, as a pilgrim.
+        || (!(me() in resource.data.memberIds)
+          && onlyChanges(['members', 'memberIds'])
+          && request.resource.data.members.diff(resource.data.members).addedKeys() == [me()].toSet()
+          && request.resource.data.members.diff(resource.data.members).changedKeys().size() == 0
+          && request.resource.data.members.diff(resource.data.members).removedKeys().size() == 0
+          && request.resource.data.members[me()] == 'pilgrim'
+          && request.resource.data.memberIds.hasAll(resource.data.memberIds)
+          && request.resource.data.memberIds.removeAll(resource.data.memberIds) == [me()]
+          && resource.data.memberIds.size() < 200
+          && getAfter(/databases/$(database)/documents/groups/$(gid)/members/$(me())).data.code == resource.data.joinCode)
+        // A member leaves.
+        || (me() in resource.data.memberIds && me() != resource.data.ownerId
+          && onlyChanges(['members', 'memberIds'])
+          && request.resource.data.members.diff(resource.data.members).removedKeys() == [me()].toSet()
+          && request.resource.data.members.diff(resource.data.members).addedKeys().size() == 0
+          && request.resource.data.members.diff(resource.data.members).changedKeys().size() == 0
+          && request.resource.data.memberIds == resource.data.memberIds.removeAll([me()]))
+      );
+
+      allow delete: if signedIn() && resource.data.ownerId == me();
+
+      match /members/{uid} {
+        allow read: if isMember(gid);
+        allow create: if signedIn() && me() == uid && (
+          // The leader, in the same write that makes the group.
+          (!exists(groupPath(gid)) && getAfter(groupPath(gid)).data.ownerId == me() && request.resource.data.role == 'leader')
+          // Anyone else, as a pilgrim, with the group's current code.
+          || (exists(groupPath(gid)) && request.resource.data.role == 'pilgrim'
+            && request.resource.data.code == group(gid).joinCode)
+        ) && request.resource.data.uid == me() && shortText('name', 40);
+        allow update: if signedIn() && (
+          (me() == uid && onlyChanges(['name', 'coming']) && shortText('name', 40)
+            && request.resource.data.coming in ['yes', 'maybe', 'no'])
+          || (isLeader(gid) && uid != me() && onlyChanges(['role'])
+            && request.resource.data.role in ['helper', 'pilgrim'])
+        );
+        allow delete: if signedIn() && (me() == uid || isLeader(gid));
+      }
+
+      match /announcements/{pid} {
+        allow read: if isMember(gid);
+        allow create: if canAnnounce(gid) && request.resource.data.authorId == me() && shortText('text', 1000);
+        allow delete: if signedIn() && (resource.data.authorId == me() || isLeader(gid) || isAdmin());
+      }
+
+      match /intentions/{pid} {
+        allow read: if isMember(gid);
+        allow create: if isMember(gid) && request.resource.data.authorId == me() && shortText('text', 1000);
+        allow delete: if signedIn() && (resource.data.authorId == me() || isLeader(gid) || isAdmin());
+      }
+    }
+
+    // A join code. Looked up one at a time, never listed.
+    match /invites/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.createdBy == me()
+        && getAfter(groupPath(request.resource.data.groupId)).data.ownerId == me();
+      allow delete: if signedIn() && resource.data.createdBy == me();
+    }
+
+    // Public pilgrimages. Everyone sees approved ones; the leader sees their own; administrators see all.
+    match /listings/{gid} {
+      allow read: if resource.data.status == 'approved'
+        || (signedIn() && resource.data.ownerId == me()) || isAdmin();
+      allow create, update: if (isLeader(gid) && request.resource.data.ownerId == me()
+          && request.resource.data.status == 'pending' && request.resource.data.reviewedAt == 0
+          && shortText('description', 1200) && shortText('contact', 200) && shortText('organiser', 120))
+        || (isAdmin() && resource != null && onlyChanges(['status', 'note', 'reviewedAt'])
+          && request.resource.data.status in ['approved', 'rejected']);
+      allow delete: if (signedIn() && resource.data.ownerId == me()) || isAdmin();
+    }
+
+    // Reports about a listing or a post. Anyone signed in may send one; only administrators read them.
+    match /reports/{rid} {
+      allow create: if signedIn() && request.resource.data.reporterId == me() && shortText('reason', 500);
+      allow read, delete: if isAdmin();
+    }
+  }
+}

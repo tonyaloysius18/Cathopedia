@@ -18,6 +18,25 @@
 		<string>pl</string>
 		<string>ta</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.ynotlabs.cathopedia</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>cathopedia</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>google-sign-in</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.89085652832-j69kn1gqbv75oh4pdsj84ganhmcoiqtg</string>
+			</array>
+		</dict>
+	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSLocationWhenInUseUsageDescription</key>

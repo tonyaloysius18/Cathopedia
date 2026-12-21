@@ -1,6 +1,8 @@
 import SwiftUI
 import Shared
 import UserNotifications
+import FirebaseCore
+import GoogleSignIn
 
 @main
 struct iOSApp: App {
@@ -8,6 +10,9 @@ struct iOSApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = notificationTaps
+        // Pilgrimage groups (Firebase project cathopedia-app). The rest of the app never talks to Firebase.
+        FirebaseApp.configure()
+        SignInSheets.install()
     }
 
     var body: some Scene {

@@ -48,6 +48,12 @@ class AppNavController(startDestination: Destination) {
         backStack.removeAt(backStack.lastIndex)
     }
 
+    /** Swaps the page on top for [destination], so back skips it (a sign-in page once it is done, say). */
+    fun replace(destination: Destination) {
+        lastDirection = NavDirection.PUSH
+        backStack[backStack.lastIndex] = destination
+    }
+
     /** Tapping a tab always returns to that tab's root, dropping any pushed detail pages. */
     fun selectTab(tab: Tab) {
         lastDirection = NavDirection.NONE

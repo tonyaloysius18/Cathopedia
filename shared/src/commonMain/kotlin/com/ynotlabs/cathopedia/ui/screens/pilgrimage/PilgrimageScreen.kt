@@ -101,6 +101,8 @@ fun PilgrimageScreen(
     repository: CathopediaRepository,
     language: String,
     onEdit: () -> Unit,
+    onMakeGroup: () -> Unit,
+    onOpenGroup: (String) -> Unit,
     onOpenLink: (PilgrimLink) -> Unit,
     onFindMass: (MassFinderPlace) -> Unit,
     onRemindersChanged: RefreshReminders,
@@ -166,6 +168,7 @@ fun PilgrimageScreen(
                     ActionButton(Icons.Default.Share, t["screen.pilgrimage.share"], Modifier.weight(1f)) { sharing = true }
                     ActionButton(Icons.Default.Edit, t["screen.intentions.edit"], Modifier.weight(1f), onEdit)
                 }
+                GroupRowFor(shown, onMakeGroup, onOpenGroup)
             }
         }
 
@@ -354,8 +357,31 @@ private fun ScreenText.messageOf(plan: Pilgrimage): String = buildString {
     append(get("screen.pilgrimage.message_footer"))
 }
 
+/** "Make it a group" for a plan of one's own, or, once it is one, open the group and send it the latest changes. */
 @Composable
-private fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLink) -> Unit) {
+private fun GroupRowFor(plan: Pilgrimage, onMakeGroup: () -> Unit, onOpenGroup: (String) -> Unit) {
+    val t = LocalScreenText.current
+    val scope = rememberCoroutineScope()
+    var sent by remember(plan.id) { mutableStateOf<String?>(null) }
+    val groupId = plan.groupId
+    if (groupId == null) {
+        PlanRow(t["screen.group.make_group_desc"], t["screen.group.make_group"], onClick = onMakeGroup)
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PlanRow(t["screen.group.title"], t["screen.group.open_group"]) { onOpenGroup(groupId) }
+        TextButton(onClick = {
+            scope.launch {
+                sent = runCatching { com.ynotlabs.cathopedia.groups.Groups.updatePlan(groupId, plan) }
+                    .fold({ t["screen.group.plan_sent"] }, { t["screen.group.error"] })
+            }
+        }) { Text(t["screen.group.update_plan"], color = ArticleGold, fontSize = 14.sp, fontWeight = FontWeight.SemiBold) }
+        sent?.let { Text(it, color = ArticleMuted, fontSize = 13.sp, modifier = Modifier.padding(start = 4.dp)) }
+    }
+}
+
+@Composable
+internal fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLink) -> Unit) {
     val place = plan.place
     Surface(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
@@ -376,7 +402,7 @@ private fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLink
 }
 
 @Composable
-private fun ActionButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ActionButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         border = BorderStroke(1.dp, ArticleGold.copy(alpha = 0.6f)),
@@ -387,21 +413,23 @@ private fun ActionButton(icon: ImageVector, label: String, modifier: Modifier = 
     }
 }
 
+/** A day of the programme. [onAdd] is null where the reader cannot change it (a group they do not lead). */
 @Composable
-private fun DayHeader(title: String, date: String, isToday: Boolean, addLabel: String, onAdd: () -> Unit) {
+internal fun DayHeader(title: String, date: String, isToday: Boolean, addLabel: String, onAdd: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             "$title · $date", color = if (isToday) ArticleGold else ArticleCream, fontSize = 15.sp, lineHeight = 20.sp,
             fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f),
         )
-        IconButton(onClick = onAdd) { Icon(Icons.Default.Add, "$addLabel: $title", tint = ArticleGold) }
+        if (onAdd != null) IconButton(onClick = onAdd) { Icon(Icons.Default.Add, "$addLabel: $title", tint = ArticleGold) }
     }
 }
 
 @Composable
-private fun StopCard(stop: PilgrimStop, onEdit: () -> Unit, onOpenLink: (PilgrimLink) -> Unit) {
+internal fun StopCard(stop: PilgrimStop, onEdit: (() -> Unit)?, onOpenLink: (PilgrimLink) -> Unit) {
     Surface(
-        modifier = Modifier.padding(bottom = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = onEdit),
+        modifier = Modifier.padding(bottom = 8.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
+            .then(if (onEdit != null) Modifier.clickable(role = Role.Button, onClick = onEdit) else Modifier),
         shape = RoundedCornerShape(14.dp),
         color = ArticleSurface,
         border = BorderStroke(1.dp, CardBorder),

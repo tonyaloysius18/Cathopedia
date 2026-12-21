@@ -82,7 +82,15 @@ import com.ynotlabs.cathopedia.model.SavedItem
 import com.ynotlabs.cathopedia.model.SavedKind
 import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
 import com.ynotlabs.cathopedia.prayer.anyReminderOn
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.CreateGroupScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.GroupAccountScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.GroupScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.GroupSignInScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.JoinGroupScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.ListingFormScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.ListingReviewScreen
 import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimageFormScreen
+import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PublicPilgrimagesScreen
 import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimageScreen
 import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PilgrimagesScreen
 import com.ynotlabs.cathopedia.ui.components.SaveablePage
@@ -102,6 +110,7 @@ import com.ynotlabs.cathopedia.ui.navigation.NavDirection
 import com.ynotlabs.cathopedia.ui.navigation.BottomNavBar
 import com.ynotlabs.cathopedia.ui.navigation.destination
 import com.ynotlabs.cathopedia.ui.navigation.Destination
+import com.ynotlabs.cathopedia.ui.navigation.isGroupPage
 import com.ynotlabs.cathopedia.widget.LaunchLink
 import com.ynotlabs.cathopedia.widget.WidgetPublisher
 import com.ynotlabs.cathopedia.ui.navigation.isBibleDestination
@@ -309,6 +318,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             LaunchLink.INTENTIONS -> Destination.Intentions
             else -> link?.let(LaunchLink::prayerSlug)?.let(Destination::PrayerDetail)
                 ?: link?.let(LaunchLink::pilgrimageId)?.let(Destination::PilgrimagePlan)
+                ?: link?.let(LaunchLink::joinCode)?.let { Destination.GroupSignIn(Destination.JoinGroup(it)) }
         }
         if (target != null && nav.current != target) nav.navigate(target)
         LaunchLink.pending.value = null
@@ -523,6 +533,11 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     language = language,
                     onNew = { nav.navigate(Destination.PilgrimageForm()) },
                     onOpen = { id -> nav.navigate(Destination.PilgrimagePlan(id)) },
+                    onOpenGroup = { gid -> nav.navigate(Destination.GroupSignIn(Destination.Group(gid))) },
+                    onJoin = { nav.navigate(Destination.GroupSignIn(Destination.JoinGroup())) },
+                    onPublic = { nav.navigate(Destination.PublicPilgrimages) },
+                    onReview = { nav.navigate(Destination.ListingReview) },
+                    onAccount = { nav.navigate(Destination.GroupSignIn(Destination.GroupAccount)) },
                     onRemindersChanged = { done -> if (anyReminderOn(repository)) refreshReminders(done) },
                     onBack = nav::back,
                 )
@@ -532,11 +547,61 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     repository = repository,
                     language = language,
                     onEdit = { nav.navigate(Destination.PilgrimageForm(id = current.id)) },
+                    onMakeGroup = { nav.navigate(Destination.GroupSignIn(Destination.CreateGroup(current.id))) },
+                    onOpenGroup = { gid -> nav.navigate(Destination.GroupSignIn(Destination.Group(gid))) },
                     onOpenLink = { link -> link.destination()?.let(nav::navigate) },
                     onFindMass = { place -> nav.navigate(Destination.MassFinder(place)) },
                     onRemindersChanged = ::refreshReminders,
                     onBack = nav::back,
                 )
+
+                is Destination.GroupSignIn -> GroupSignInScreen(
+                    language = language,
+                    onReady = { nav.replace(current.next) },
+                    onBack = nav::back,
+                )
+
+                is Destination.Group -> GroupScreen(
+                    id = current.id,
+                    repository = repository,
+                    language = language,
+                    onOpenLink = { link -> link.destination()?.let(nav::navigate) },
+                    onFindMass = { place -> nav.navigate(Destination.MassFinder(place)) },
+                    onOpenPlan = { id -> nav.navigate(Destination.PilgrimagePlan(id)) },
+                    onListing = { nav.navigate(Destination.ListingForm(current.id)) },
+                    onAccount = { nav.navigate(Destination.GroupAccount) },
+                    onGone = nav::back,
+                    onBack = nav::back,
+                )
+
+                is Destination.CreateGroup -> CreateGroupScreen(
+                    planId = current.planId,
+                    repository = repository,
+                    onCreated = { gid -> nav.replace(Destination.Group(gid)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.JoinGroup -> JoinGroupScreen(
+                    code = current.code,
+                    onJoined = { gid -> nav.replace(Destination.Group(gid)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.GroupAccount -> GroupAccountScreen(
+                    language = language,
+                    onDeleted = { while (nav.canGoBack && nav.current.isGroupPage) nav.back() },
+                    onBack = nav::back,
+                )
+
+                is Destination.PublicPilgrimages -> PublicPilgrimagesScreen(
+                    language = language,
+                    onSignIn = { nav.navigate(Destination.GroupSignIn(Destination.PublicPilgrimages)) },
+                    onBack = nav::back,
+                )
+
+                is Destination.ListingForm -> ListingFormScreen(groupId = current.groupId, language = language, onBack = nav::back)
+
+                is Destination.ListingReview -> ListingReviewScreen(onBack = nav::back)
 
                 is Destination.PilgrimageForm -> PilgrimageFormScreen(
                     id = current.id,
