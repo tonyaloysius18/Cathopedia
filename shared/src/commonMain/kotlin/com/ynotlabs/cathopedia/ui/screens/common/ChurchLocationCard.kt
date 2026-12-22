@@ -1,8 +1,10 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
-import com.ynotlabs.cathopedia.resources.ic_source
+import com.ynotlabs.cathopedia.resources.ic_open_link
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_directions
+import com.ynotlabs.cathopedia.resources.ic_find_mass
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -18,13 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -84,7 +82,7 @@ internal fun ChurchLocationCard(location: ChurchMapLocation) {
         Column(Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(Modifier.size(44.dp).background(gold.copy(alpha = 0.12f), CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.LocationOn, null, tint = gold, modifier = Modifier.size(24.dp))
+                    Image(themedPainter(Res.drawable.ic_find_mass), null, modifier = Modifier.size(24.dp))
                 }
                 Text(t["screen.church.maps.title"], color = gold, fontFamily = FontFamily.Serif,
                     fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold,
@@ -103,7 +101,7 @@ internal fun ChurchLocationCard(location: ChurchMapLocation) {
                 shape = RoundedCornerShape(12.dp), border = BorderStroke(1.dp, gold.copy(alpha = 0.7f)),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = ink),
             ) {
-                Image(themedPainter(Res.drawable.ic_source), null, Modifier.padding(end = 8.dp).size(24.dp))
+                Image(themedPainter(Res.drawable.ic_open_link), null, Modifier.padding(end = 8.dp).size(24.dp))
                 Text(t["screen.church.maps.view"], lineHeight = 20.sp, modifier = Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
@@ -112,7 +110,7 @@ internal fun ChurchLocationCard(location: ChurchMapLocation) {
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = gold, contentColor = colors.onPrimary),
             ) {
-                Icon(Icons.Default.NearMe, null, Modifier.padding(end = 8.dp).size(18.dp))
+                Image(themedPainter(Res.drawable.ic_directions), null, Modifier.padding(end = 8.dp).size(24.dp))
                 Text(t["screen.church.maps.directions"], lineHeight = 20.sp, modifier = Modifier.weight(1f))
             }
             if (failed) {

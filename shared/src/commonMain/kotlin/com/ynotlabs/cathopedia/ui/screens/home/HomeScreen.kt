@@ -19,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -53,11 +52,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -78,8 +74,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -119,13 +113,15 @@ import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.daily_readings_card_bg
 import com.ynotlabs.cathopedia.resources.settings_header_bg
+import com.ynotlabs.cathopedia.resources.ic_clock
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.ic_morning_offering
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.ic_rosary
 import com.ynotlabs.cathopedia.ui.Portraits
 import com.ynotlabs.cathopedia.ui.singularLabel
 import com.ynotlabs.cathopedia.ui.theme.LocalLiturgicalAccent
 import kotlinx.datetime.LocalDate
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.PI
 import org.jetbrains.compose.resources.painterResource
 
 private val HomeBg: Color @Composable get() = MaterialTheme.colorScheme.background
@@ -403,11 +399,10 @@ private fun DailyReadingsCard(
                 .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Filled.AutoStories,
+                Image(
+                    themedPainter(Res.drawable.ic_readings),
                     contentDescription = null,
-                    tint = HomeGold,
-                    modifier = Modifier.size(15.dp),
+                    modifier = Modifier.size(24.dp),
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
@@ -517,8 +512,7 @@ private fun DailyReadingsCard(
                     // The Liturgy of the Hours comes from AELF, in French only.
                     if (showHours) {
                         IconButton(onClick = { onOpenHours?.invoke() }) {
-                            Icon(Icons.Filled.Schedule, contentDescription = "Liturgie des Heures",
-                                tint = HomeGold, modifier = Modifier.size(21.dp))
+                            Image(themedPainter(Res.drawable.ic_clock), contentDescription = "Liturgie des Heures", modifier = Modifier.size(24.dp))
                         }
                     }
                     if (verse != null) {
@@ -730,7 +724,7 @@ private fun HomeSaintPortraitCard(saint: ContentSummary, cardHeight: Dp, styles:
                     contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
             } else {
                 Box(Modifier.fillMaxWidth(0.42f).fillMaxHeight(), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Filled.AutoStories, null, tint = HomeGold, modifier = Modifier.size(44.dp))
+                    Image(themedPainter(Res.drawable.ic_readings), null, modifier = Modifier.size(44.dp))
                 }
             }
             Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
@@ -774,7 +768,7 @@ private fun CompactHomeItem(
             .border(1.dp, HomeGold.copy(alpha = 0.55f), portraitShape), contentAlignment = Alignment.Center) {
             if (portrait != null) Image(painterResource(portrait), null, Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
-            else Icon(Icons.Filled.AutoStories, null, tint = HomeGold, modifier = Modifier.size(24.dp))
+            else Image(themedPainter(Res.drawable.ic_readings), null, modifier = Modifier.size(24.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -851,7 +845,7 @@ private fun HomeMassFinderStrip(onClick: () -> Unit) {
             .heightIn(min = 56.dp).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Default.LocationOn, null, tint = HomeGold, modifier = Modifier.size(26.dp))
+        Image(themedPainter(Res.drawable.ic_find_mass), null, modifier = Modifier.size(26.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(t["screen.massfinder.home_title"], color = HomeCream, fontFamily = FontFamily.Serif,
@@ -870,34 +864,11 @@ private fun HomePrayerShortcut(title: String, rosary: Boolean, onClick: () -> Un
     Row(modifier.heightIn(min = 56.dp)
         .semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClick = onClick)
         .padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Canvas(Modifier.size(30.dp)) {
-            val stroke = 1.5.dp.toPx()
-            if (rosary) {
-                val center = Offset(size.width * 0.5f, size.height * 0.36f)
-                val radius = size.width * 0.28f
-                for (index in 0 until 12) {
-                    val angle = index * 2.0 * PI / 12
-                    drawCircle(gold, radius = size.width * 0.047f,
-                        center = Offset(center.x + cos(angle).toFloat() * radius,
-                            center.y + sin(angle).toFloat() * radius))
-                }
-                drawLine(gold, Offset(center.x, size.height * 0.66f), Offset(center.x, size.height * 0.96f), stroke)
-                drawLine(gold, Offset(size.width * 0.39f, size.height * 0.82f), Offset(size.width * 0.61f, size.height * 0.82f), stroke)
-            } else {
-                drawArc(gold, 180f, 180f, useCenter = true, topLeft = Offset(size.width * 0.28f, size.height * 0.36f),
-                    size = Size(size.width * 0.44f, size.height * 0.44f))
-                drawLine(gold, Offset(size.width * 0.08f, size.height * 0.60f), Offset(size.width * 0.92f, size.height * 0.60f), stroke)
-                drawLine(gold, Offset(size.width * 0.20f, size.height * 0.77f), Offset(size.width * 0.80f, size.height * 0.77f), stroke)
-                for (degrees in listOf(210, 240, 270, 300, 330)) {
-                    val angle = degrees * PI / 180
-                    drawLine(gold,
-                        Offset(size.width * 0.5f + cos(angle).toFloat() * size.width * 0.32f,
-                            size.height * 0.58f + sin(angle).toFloat() * size.height * 0.32f),
-                        Offset(size.width * 0.5f + cos(angle).toFloat() * size.width * 0.44f,
-                            size.height * 0.58f + sin(angle).toFloat() * size.height * 0.44f), stroke)
-                }
-            }
-        }
+        Image(
+            themedPainter(if (rosary) Res.drawable.ic_rosary else Res.drawable.ic_morning_offering),
+            contentDescription = null,
+            modifier = Modifier.size(30.dp),
+        )
         Spacer(Modifier.width(8.dp))
         WordFitText(title, color = HomeCream, fontFamily = FontFamily.Serif, fontWeight = FontWeight.Medium,
             fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.weight(1f))

@@ -3,6 +3,7 @@ package com.ynotlabs.cathopedia.ui.screens.home
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -32,14 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Church
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.DeleteOutline
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -58,7 +52,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -86,6 +79,9 @@ import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.settings_header_bg
 import com.ynotlabs.cathopedia.resources.papal_document_cover
+import com.ynotlabs.cathopedia.resources.ic_history
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.ui.Portraits
 import com.ynotlabs.cathopedia.ui.components.FilterChipsRow
 import com.ynotlabs.cathopedia.ui.label
@@ -323,10 +319,9 @@ private fun SearchHeader(
                 )
             },
             leadingIcon = {
-                Icon(
-                    imageVector = Icons.Filled.Search,
+                Image(
+                    themedPainter(Res.drawable.nav_search),
                     contentDescription = null,
-                    tint = SearchGold,
                     modifier = Modifier.size(23.dp),
                 )
             },
@@ -439,10 +434,9 @@ private fun SearchInitialState() {
             ),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
+                Image(
+                    themedPainter(Res.drawable.nav_search),
                     contentDescription = null,
-                    tint = SearchGold.copy(alpha = 0.6f),
                     modifier = Modifier.size(36.dp),
                 )
             }
@@ -556,11 +550,10 @@ private fun RecentSearchCard(
                         ),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Filled.History,
+                            Image(
+                                themedPainter(Res.drawable.ic_history),
                                 contentDescription = null,
-                                tint = SearchGold,
-                                modifier = Modifier.size(17.dp),
+                                modifier = Modifier.size(24.dp),
                             )
                         }
                     }
@@ -635,11 +628,10 @@ private fun SearchTipsCard() {
                 ),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.Search,
+                    Image(
+                        themedPainter(Res.drawable.nav_search),
                         contentDescription = null,
-                        tint = SearchGold,
-                        modifier = Modifier.size(21.dp),
+                        modifier = Modifier.size(24.dp),
                     )
                 }
             }
@@ -800,7 +792,7 @@ private fun SearchResultCard(
         }
 
         if (painter == null && entity == null) {
-            Icon(Icons.Filled.AutoStories, contentDescription = null, tint = SearchGold,
+            Image(themedPainter(Res.drawable.ic_readings), contentDescription = null,
                 modifier = Modifier.size(38.dp).padding(4.dp))
             Spacer(Modifier.width(12.dp))
         }
@@ -863,10 +855,9 @@ private fun SearchEmptyState() {
             ),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
+                Image(
+                    themedPainter(Res.drawable.nav_search),
                     contentDescription = null,
-                    tint = SearchGold,
                     modifier = Modifier.size(34.dp),
                 )
             }

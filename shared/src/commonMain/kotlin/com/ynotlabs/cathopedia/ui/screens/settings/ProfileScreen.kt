@@ -24,8 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -68,6 +66,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.Image
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
@@ -86,9 +85,13 @@ import com.ynotlabs.cathopedia.profile.StateOfLife
 import com.ynotlabs.cathopedia.profile.UserProfile
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.ui.screens.common.WheelDateDialog
 import com.ynotlabs.cathopedia.ui.screens.common.toDdMmYyyy
 import kotlinx.datetime.LocalDate
+import com.ynotlabs.cathopedia.resources.ic_privacy
+import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.nav_search
 
 
 /** A sacramental date shown on the profile form, in form order. */
@@ -151,7 +154,7 @@ fun ProfileScreen(
                     .padding(horizontal = 14.dp, vertical = 11.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Icons.Default.Lock, null, tint = colors.primary, modifier = Modifier.size(18.dp))
+                Image(themedPainter(Res.drawable.ic_privacy), null, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(10.dp))
                 Text(t["screen.profile.privacy"], color = colors.onSurfaceVariant, fontSize = 12.5.sp, lineHeight = 17.sp)
             }
@@ -507,7 +510,7 @@ private fun SaintPickerSheet(
                 onValueChange = { query = it },
                 singleLine = true,
                 placeholder = { Text(t["screen.profile.search_saints"], fontSize = 14.sp) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = colors.primary) },
+                leadingIcon = { Image(themedPainter(Res.drawable.nav_search), null, modifier = Modifier.size(24.dp)) },
                 shape = RoundedCornerShape(24.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = colors.surfaceContainer,

@@ -13,11 +13,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GroupAdd
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material3.Icon
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -32,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -56,8 +52,13 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.screens.prayers.RefreshReminders
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import com.ynotlabs.cathopedia.resources.ic_group_join
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages
+import com.ynotlabs.cathopedia.resources.Res
+import org.jetbrains.compose.resources.DrawableResource
 
 /** The pilgrimages the reader is planning. They are kept on the phone and sent nowhere. */
 @Composable
@@ -123,8 +124,8 @@ fun PilgrimagesScreen(
         item(key = "group-actions") {
             Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
-                    GroupTile(Icons.Default.GroupAdd, t["screen.group.join"], Modifier.weight(1f).fillMaxHeight(), onJoin)
-                    GroupTile(Icons.Default.Public, t["screen.group.public_title"], Modifier.weight(1f).fillMaxHeight(), onPublic)
+                    GroupTile(Res.drawable.ic_group_join, t["screen.group.join"], Modifier.weight(1f).fillMaxHeight(), onJoin)
+                    GroupTile(Res.drawable.ic_public_pilgrimages, t["screen.group.public_title"], Modifier.weight(1f).fillMaxHeight(), onPublic)
                 }
                 if (admin) GroupOutline(t["screen.group.review_title"], onReview)
                 if (PilgrimAccount.signedIn) TextButton(onClick = onAccount) { Text(t["screen.group.account_title"] + " ›", color = ArticleMuted, fontSize = 14.sp) }
@@ -169,7 +170,7 @@ private fun GroupOutline(label: String, onClick: () -> Unit) {
 
 /** A square-ish button with an icon above its label, two to a row. */
 @Composable
-private fun GroupTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
+private fun GroupTile(icon: DrawableResource, label: String, modifier: Modifier, onClick: () -> Unit) {
     Surface(
         modifier = modifier.clip(RoundedCornerShape(18.dp)).clickable(role = Role.Button, onClick = onClick),
         shape = RoundedCornerShape(18.dp),
@@ -181,7 +182,7 @@ private fun GroupTile(icon: ImageVector, label: String, modifier: Modifier, onCl
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
         ) {
-            Icon(icon, null, tint = ArticleGold, modifier = Modifier.size(30.dp))
+            Image(themedPainter(icon), null, modifier = Modifier.size(30.dp))
             Text(label, color = ArticleGold, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         }
     }

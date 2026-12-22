@@ -23,6 +23,16 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 DRAWABLE = ROOT / "shared/src/commonMain/composeResources/drawable"
 
+APP_ACTION_ICONS = [
+    "ic_readings", "ic_morning_offering", "ic_rosary", "ic_find_mass", "ic_clock",
+    "ic_my_location", "ic_directions", "ic_open_link", "ic_group_join", "ic_public_pilgrimages",
+    "ic_edit", "ic_copy", "ic_paste", "ic_history", "ic_mass_parts",
+    "ic_news_journey", "ic_news_mission", "ic_news_document", "ic_news", "ic_bug",
+    "ic_idea", "ic_send", "ic_add_photo", "ic_offline", "ic_privacy",
+    "ic_code", "ic_email", "ic_play", "ic_pause", "ic_previous",
+    "ic_next",
+]
+
 ICONS = (
     [f"{n:02d}" for n in range(1, 16)]
     + ["nav_home", "nav_explore", "nav_prayers", "nav_search", "nav_settings"]
@@ -30,6 +40,7 @@ ICONS = (
     + ["ic_about", "ic_appearance", "ic_check", "ic_feedback", "ic_language", "ic_notification", "ic_saved", "ic_profile"]
     + ["ic_filter", "ic_share", "ic_related", "ic_source"]
     + ["ic_text_smaller", "ic_text_larger", "ic_keep_screen_on"]
+    + APP_ACTION_ICONS
     + [
         "bible_icon", "apostles_icon", "biblical_characters_icon", "catechism_icon",
         "churches_shrines_icon", "eucharistic_miracles_icon", "holy_mass_icon", "holy_see_icon",
@@ -210,7 +221,7 @@ def write_kotlin():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--only", nargs="*", help="icon names (default: all 53)")
+    p.add_argument("--only", nargs="*", help="icon names (default: all registered icons)")
     p.add_argument("--colors", nargs="*", default=LITURGICAL)
     p.add_argument("--out", type=Path, default=DRAWABLE)
     # The app shows these icons at 90 dp at most; 512 px covers that on any screen

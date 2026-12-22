@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.CompositionLocalProvider
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,7 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -54,6 +54,7 @@ import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.check
+import com.ynotlabs.cathopedia.resources.ic_language
 import org.jetbrains.compose.resources.painterResource
 
 private data class StartupLanguageOption(
@@ -216,10 +217,9 @@ private fun LanguageStartupContent(
                 ),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.Language,
+                    Image(
+                        themedPainter(Res.drawable.ic_language),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(13.dp),
                     )
                 }
@@ -289,11 +289,10 @@ private fun StartupLanguageRow(
             ),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Filled.Language,
+                Image(
+                    themedPainter(Res.drawable.ic_language),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(24.dp),
                 )
             }
         }

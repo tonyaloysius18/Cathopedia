@@ -3,6 +3,7 @@ package com.ynotlabs.cathopedia.ui.screens.common
 import com.ynotlabs.cathopedia.resources.ic_filter
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.nav_search
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -148,7 +149,7 @@ internal fun SaintsGalleryScreen(
             OutlinedTextField(
                 value = query, onValueChange = onQueryChange, singleLine = true,
                 placeholder = { Text(labels[SaintsGalleryKeys.Search].orEmpty(), fontSize = 14.sp) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = colors.onSurfaceVariant) },
+                leadingIcon = { Image(themedPainter(Res.drawable.nav_search), null, modifier = Modifier.size(24.dp)) },
                 trailingIcon = if (query.isNotEmpty()) {{
                     IconButton(onClick = { onQueryChange("") }) { Icon(Icons.Default.Close, s.closeSearch) }
                 }} else null,

@@ -25,20 +25,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.AccessTime
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.MyLocation
-import androidx.compose.material.icons.filled.NearMe
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -59,7 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
@@ -84,12 +75,19 @@ import com.ynotlabs.cathopedia.massfinder.PlaceSuggestion
 import com.ynotlabs.cathopedia.massfinder.rememberDeviceLocator
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.explore_churches
+import com.ynotlabs.cathopedia.resources.ic_clock
+import com.ynotlabs.cathopedia.resources.ic_directions
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.ic_my_location
+import com.ynotlabs.cathopedia.resources.ic_open_link
+import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.navigation.MassFinderPlace
 import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.DrawableResource
 
 private sealed interface FinderState {
     data object Idle : FinderState
@@ -200,7 +198,7 @@ fun MassFinderScreen(language: String, start: MassFinderPlace?, onBack: () -> Un
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                     ) {
-                        Icon(Icons.Default.MyLocation, null, Modifier.size(20.dp))
+                        Image(themedPainter(Res.drawable.ic_my_location), null, Modifier.size(24.dp))
                         Spacer(Modifier.width(10.dp))
                         Text(t["screen.massfinder.use_location"], fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     }
@@ -221,7 +219,7 @@ fun MassFinderScreen(language: String, start: MassFinderPlace?, onBack: () -> Un
                         keyboardActions = KeyboardActions(onSearch = { searchTown() }),
                         trailingIcon = {
                             IconButton(onClick = ::searchTown, enabled = query.isNotBlank() && !busy) {
-                                Icon(Icons.Default.Search, t["screen.massfinder.search"], tint = colors.primary)
+                                Image(themedPainter(Res.drawable.nav_search), t["screen.massfinder.search"], modifier = Modifier.size(24.dp))
                             }
                         },
                         colors = OutlinedTextFieldDefaults.colors(
@@ -364,7 +362,7 @@ private fun SuggestionList(suggestions: List<PlaceSuggestion>, onPick: (PlaceSug
                     Modifier.fillMaxWidth().clickable { onPick(suggestion) }.padding(horizontal = 14.dp, vertical = 11.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Default.LocationOn, null, tint = colors.primary, modifier = Modifier.size(20.dp))
+                    Image(themedPainter(Res.drawable.ic_find_mass), null, modifier = Modifier.size(24.dp))
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(suggestion.name, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -405,13 +403,13 @@ private fun SiteLink(name: String, description: String, url: String, highlighted
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).background(colors.primary.copy(alpha = 0.12f), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.AccessTime, null, tint = colors.primary, modifier = Modifier.size(22.dp))
+                Image(themedPainter(Res.drawable.ic_clock), null, modifier = Modifier.size(24.dp))
             }
             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                 Text(name, color = colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                 Text(description, color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp)
             }
-            Icon(Icons.AutoMirrored.Filled.OpenInNew, null, tint = colors.primary, modifier = Modifier.size(20.dp))
+            Image(themedPainter(Res.drawable.ic_open_link), null, modifier = Modifier.size(24.dp))
         }
     }
 }
@@ -453,12 +451,19 @@ private fun ChurchRow(church: NearbyChurch) {
                     fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 10.dp, top = 2.dp),
                 )
             }
-            church.address?.let {
-                Text(it, color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 3.dp))
+            church.address?.let { address ->
+                Row(
+                    Modifier.padding(top = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(themedPainter(Res.drawable.ic_find_mass), null, modifier = Modifier.size(24.dp))
+                    Text(address, color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 18.sp)
+                }
             }
             church.serviceTimes?.let { times ->
                 Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.Top) {
-                    Icon(Icons.Default.AccessTime, null, tint = colors.primary, modifier = Modifier.size(16.dp).padding(top = 2.dp))
+                    Image(themedPainter(Res.drawable.ic_clock), null, modifier = Modifier.size(24.dp).padding(top = 2.dp))
                     Text(
                         t["screen.massfinder.listed_times"].replace("{times}", times),
                         color = colors.onSurface, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(start = 6.dp),
@@ -467,12 +472,12 @@ private fun ChurchRow(church: NearbyChurch) {
             }
             Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (location != null) {
-                    SmallAction(Icons.Default.NearMe, t["screen.massfinder.directions"]) {
+                    SmallAction(Res.drawable.ic_directions, t["screen.massfinder.directions"]) {
                         if (supportsAppleChurchMaps) choosingMap = true else openMap(apple = false)
                     }
                 }
                 church.website?.let { site ->
-                    SmallAction(Icons.Default.Language, t["screen.massfinder.website"]) { runCatching { uriHandler.openUri(site) } }
+                    SmallAction(Res.drawable.ic_open_link, t["screen.massfinder.website"]) { runCatching { uriHandler.openUri(site) } }
                 }
             }
         }
@@ -496,7 +501,7 @@ private fun ChurchRow(church: NearbyChurch) {
 }
 
 @Composable
-private fun SmallAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun SmallAction(icon: DrawableResource, label: String, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     OutlinedButton(
         onClick = onClick,
@@ -505,7 +510,7 @@ private fun SmallAction(icon: ImageVector, label: String, onClick: () -> Unit) {
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.onSurface),
     ) {
-        Icon(icon, null, tint = colors.primary, modifier = Modifier.size(16.dp))
+        Image(themedPainter(icon), null, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(6.dp))
         Text(label, fontSize = 13.sp)
     }

@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.rosary
 
+import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.components.marianBackArrow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -13,8 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -129,7 +131,7 @@ internal fun RosaryOverview(
                         shape = RoundedCornerShape(18.dp),
                         modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 52.dp),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Image(painterResource(marianBackArrow()), contentDescription = null, modifier = Modifier.size(24.dp))
                         Text(
                             strings[RosaryPrayingStringKeys.OverviewReturnToPrayer].orEmpty(),
                             modifier = Modifier.padding(start = 10.dp),

@@ -45,7 +45,7 @@ import com.ynotlabs.cathopedia.model.ContentCategory
 import com.ynotlabs.cathopedia.model.SavedItem
 import com.ynotlabs.cathopedia.model.SavedKind
 import com.ynotlabs.cathopedia.resources.nav_bible
-import com.ynotlabs.cathopedia.resources.nav_explore
+import com.ynotlabs.cathopedia.resources.ic_readings
 import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.ui.PrayerPortraits
 import kotlinx.coroutines.launch
@@ -218,7 +218,7 @@ private fun SavedCard(item: SavedItem, kind: String?, removeLabel: String, onCli
                 )
             } else {
                 Image(
-                    themedPainter(if (item.kind == SavedKind.VERSE) Res.drawable.nav_bible else Res.drawable.nav_explore),
+                    themedPainter(if (item.kind == SavedKind.VERSE) Res.drawable.nav_bible else Res.drawable.ic_readings),
                     contentDescription = null,
                     modifier = Modifier.size(46.dp),
                 )

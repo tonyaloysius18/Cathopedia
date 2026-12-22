@@ -25,9 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -52,6 +49,7 @@ import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.check
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.resources.settings_header_bg
+import com.ynotlabs.cathopedia.resources.ic_language
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private data class SettingsLanguageOption(
@@ -283,10 +281,9 @@ private fun SettingsLanguageRow(
             ),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = Icons.Filled.Language,
+                Image(
+                    themedPainter(Res.drawable.ic_language),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(23.dp),
                 )
             }

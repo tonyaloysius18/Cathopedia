@@ -15,11 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.ContentPaste
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -80,6 +76,12 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
+import com.ynotlabs.cathopedia.resources.ic_copy
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.ic_paste
+import com.ynotlabs.cathopedia.resources.ic_share
+import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private const val HIDDEN_KEY = "groups.hidden_people"
 
@@ -156,7 +158,7 @@ fun GroupScreen(
                 PlaceCard(plan, t.statusOf(plan, today), onOpenLink, dates = t.datesOf(plan))
                 val here = plan.place?.name ?: plan.town
                 if (here.isNotEmpty()) {
-                    ActionButton(Icons.Default.LocationOn, t["screen.massfinder.title"], Modifier.fillMaxWidth()) {
+                    ActionButton(Res.drawable.ic_find_mass, t["screen.massfinder.title"], Modifier.fillMaxWidth()) {
                         onFindMass(MassFinderPlace(here))
                     }
                 }
@@ -481,7 +483,7 @@ private fun InviteCard(doc: GroupDoc, onShare: () -> Unit, onNewCode: () -> Unit
                     Image(qr, t["screen.group.qr"], Modifier.size(200.dp))
                 }
                 CodeWithCopy(doc.joinCode)
-                ActionButton(Icons.Default.Share, t["screen.group.invite_share"], Modifier.fillMaxWidth(), onShare)
+                ActionButton(Res.drawable.ic_share, t["screen.group.invite_share"], Modifier.fillMaxWidth(), onShare)
                 TextButton(onClick = onNewCode) { Text(t["screen.group.invite_new"], color = ArticleMuted, fontSize = 14.sp) }
             }
         }
@@ -497,7 +499,7 @@ private fun InviteStrip(code: String, onShare: () -> Unit) {
             Text(t["screen.group.join_code"], color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { CodeWithCopy(code, centered = false) }
-                IconButton(onClick = onShare) { Icon(Icons.Default.Share, t["screen.group.invite_share"], tint = ArticleGold) }
+                IconButton(onClick = onShare) { Image(themedPainter(Res.drawable.ic_share), t["screen.group.invite_share"], modifier = Modifier.size(24.dp)) }
             }
         }
     }
@@ -517,7 +519,7 @@ private fun CodeWithCopy(code: String, centered: Boolean = true) {
                 Text(code, color = ArticleGold, fontFamily = FontFamily.Monospace, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
             }
             IconButton(onClick = { clipboard.setText(AnnotatedString(code)); copied = true }) {
-                Icon(Icons.Default.ContentCopy, t["screen.group.copy_code"], tint = ArticleGold)
+                Image(themedPainter(Res.drawable.ic_copy), t["screen.group.copy_code"], modifier = Modifier.size(24.dp))
             }
         }
         if (copied) Text(t["screen.group.copied"], color = ArticleCream, fontSize = 13.sp, lineHeight = 18.sp)
@@ -605,7 +607,7 @@ fun JoinGroupScreen(code: String?, onJoined: (String) -> Unit, onBack: () -> Uni
                 val found = invite
                 if (found == null) {
                     // Takes a code, a link or the whole invitation message as it was sent.
-                    ActionButton(Icons.Default.ContentPaste, t["screen.group.paste_code"], Modifier.fillMaxWidth()) {
+                    ActionButton(Res.drawable.ic_paste, t["screen.group.paste_code"], Modifier.fillMaxWidth()) {
                         val pasted = readClipboard().orEmpty()
                         if (pasted.isNotBlank()) {
                             typed = JoinLinks.codeOf(pasted) ?: pasted.trim().take(60)

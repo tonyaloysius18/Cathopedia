@@ -16,6 +16,7 @@ with a **Status** line saying whether their images have been generated.
 | `biblical/` | Biblical Characters |
 | `bible/` | The Holy Bible reader: Explore card art and icon |
 | `prayers/` | Prayers, novenas, category icons, the Rosary screens |
+| `app-icons/` | The flat icons on Home and other screens, as gilded medallions: book, map pin, rosary, morning sun and more |
 | `stations/` | Stations of the Cross |
 
 `mass/monstrance-parts-image-prompts.md` and `-v2.md` are two versions of the

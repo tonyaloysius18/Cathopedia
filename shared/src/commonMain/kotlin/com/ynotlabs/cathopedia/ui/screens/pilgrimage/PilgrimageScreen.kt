@@ -23,12 +23,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -49,7 +47,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -85,9 +82,15 @@ import com.ynotlabs.cathopedia.ui.screens.prayers.RefreshReminders
 import com.ynotlabs.cathopedia.ui.screens.prayers.date
 import com.ynotlabs.cathopedia.ui.screens.prayers.rememberPrayerReminder
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import com.ynotlabs.cathopedia.resources.ic_edit
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.ic_share
+import com.ynotlabs.cathopedia.resources.Res
+import org.jetbrains.compose.resources.DrawableResource
 
 private const val TRAVEL_PRAYER = "for-travel"
 
@@ -160,13 +163,13 @@ fun PilgrimageScreen(
                 PlaceCard(shown, t.statusOf(shown, today), onOpenLink)
                 val here = shown.place?.name ?: shown.town
                 if (here.isNotEmpty()) {
-                    ActionButton(Icons.Default.LocationOn, t["screen.massfinder.title"], Modifier.fillMaxWidth()) {
+                    ActionButton(Res.drawable.ic_find_mass, t["screen.massfinder.title"], Modifier.fillMaxWidth()) {
                         scope.launch { onFindMass(repository.massPlace(shown, language)) }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    ActionButton(Icons.Default.Share, t["screen.pilgrimage.share"], Modifier.weight(1f)) { sharing = true }
-                    ActionButton(Icons.Default.Edit, t["screen.intentions.edit"], Modifier.weight(1f), onEdit)
+                    ActionButton(Res.drawable.ic_share, t["screen.pilgrimage.share"], Modifier.weight(1f)) { sharing = true }
+                    ActionButton(Res.drawable.ic_edit, t["screen.intentions.edit"], Modifier.weight(1f), onEdit)
                 }
                 GroupRowFor(shown, onMakeGroup, onOpenGroup)
             }
@@ -403,13 +406,13 @@ internal fun PlaceCard(plan: Pilgrimage, status: String, onOpenLink: (PilgrimLin
 }
 
 @Composable
-internal fun ActionButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ActionButton(icon: DrawableResource, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         border = BorderStroke(1.dp, ArticleGold.copy(alpha = 0.6f)),
         modifier = modifier.heightIn(min = 48.dp),
     ) {
-        Icon(icon, null, tint = ArticleGold, modifier = Modifier.size(18.dp))
+        Image(themedPainter(icon), null, modifier = Modifier.size(24.dp))
         Text(label, color = ArticleGold, fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp))
     }
 }

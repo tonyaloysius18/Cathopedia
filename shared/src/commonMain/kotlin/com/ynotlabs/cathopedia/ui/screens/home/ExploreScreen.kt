@@ -34,11 +34,8 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -52,7 +49,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
@@ -72,7 +68,6 @@ import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
 import com.ynotlabs.cathopedia.liturgical.OrdoProfile
 import androidx.compose.runtime.produceState
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.model.ContentCategory
 import com.ynotlabs.cathopedia.model.ContentType
@@ -118,6 +113,7 @@ import com.ynotlabs.cathopedia.resources.explore_holymass
 import com.ynotlabs.cathopedia.resources.holy_mass_icon
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon
 import com.ynotlabs.cathopedia.resources.religious_order_icon
+import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 /** Everything the Explore screen loads once: the hub cards and the per-type tile counts. */
@@ -453,10 +449,10 @@ private fun ExploreHero(
                 )
             },
             leadingIcon = {
-                Icon(
-                    imageVector = Icons.Default.Search,
+                Image(
+                    themedPainter(Res.drawable.nav_search),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp),
                 )
             },
             shape = RoundedCornerShape(26.dp),

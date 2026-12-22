@@ -32,15 +32,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Message
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.TipsAndUpdates
-import androidx.compose.material.icons.outlined.AddPhotoAlternate
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -61,7 +55,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
@@ -84,10 +77,16 @@ import androidx.compose.ui.graphics.Brush
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.ic_check
+import com.ynotlabs.cathopedia.resources.ic_add_photo
+import com.ynotlabs.cathopedia.resources.ic_bug
+import com.ynotlabs.cathopedia.resources.ic_feedback
+import com.ynotlabs.cathopedia.resources.ic_idea
+import com.ynotlabs.cathopedia.resources.ic_send
 import com.preat.peekaboo.image.picker.SelectionMode
 import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
 import kotlinx.coroutines.launch
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import org.jetbrains.compose.resources.DrawableResource
 
 private const val FeedbackMessageLimit = 1000
 private const val FeedbackImageLimit = 3
@@ -217,21 +216,21 @@ fun FeedbackScreen(
                         ) {
                             FeedbackCategoryCard(
                                 label = s.feedbackProblem,
-                                icon = Icons.Filled.BugReport,
+                                icon = Res.drawable.ic_bug,
                                 selected = category == FeedbackCategory.PROBLEM,
                                 onClick = { category = FeedbackCategory.PROBLEM },
                                 modifier = Modifier.weight(1f),
                             )
                             FeedbackCategoryCard(
                                 label = s.feedbackSuggestion,
-                                icon = Icons.Filled.Lightbulb,
+                                icon = Res.drawable.ic_idea,
                                 selected = category == FeedbackCategory.SUGGESTION,
                                 onClick = { category = FeedbackCategory.SUGGESTION },
                                 modifier = Modifier.weight(1f),
                             )
                             FeedbackCategoryCard(
                                 label = s.feedbackGeneral,
-                                icon = Icons.AutoMirrored.Filled.Message,
+                                icon = Res.drawable.ic_feedback,
                                 selected = category == FeedbackCategory.GENERAL,
                                 onClick = { category = FeedbackCategory.GENERAL },
                                 modifier = Modifier.weight(1f),
@@ -309,7 +308,7 @@ fun FeedbackScreen(
                                 color = MaterialTheme.colorScheme.onPrimary,
                             )
                         } else {
-                            Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
+                            Image(themedPainter(Res.drawable.ic_send), contentDescription = null, modifier = Modifier.size(24.dp))
                             Spacer(Modifier.size(9.dp))
                             Text(s.feedbackReviewAndSend, fontWeight = FontWeight.SemiBold)
                         }
@@ -379,7 +378,7 @@ private fun FeedbackIntro() {
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f), RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.TipsAndUpdates, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Image(themedPainter(Res.drawable.ic_idea), contentDescription = null, modifier = Modifier.size(24.dp))
             }
             Spacer(Modifier.size(12.dp))
             Column(Modifier.weight(1f)) {
@@ -417,7 +416,7 @@ private fun FeedbackFieldLabel(label: String, required: Boolean) {
 @Composable
 private fun FeedbackCategoryCard(
     label: String,
-    icon: ImageVector,
+    icon: DrawableResource,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -442,12 +441,11 @@ private fun FeedbackCategoryCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
-            Icon(
-                imageVector = if (selected) Icons.Filled.Check else icon,
-                contentDescription = null,
-                tint = if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (selected) {
+                Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            } else {
+                Image(themedPainter(icon), contentDescription = null, modifier = Modifier.size(24.dp))
+            }
             Text(
                 label,
                 style = MaterialTheme.typography.labelMedium,
@@ -543,8 +541,8 @@ private fun FeedbackAttachments(
                                     color = MaterialTheme.colorScheme.onPrimary,
                                 )
                             } else {
-                                Icon(
-                                    Icons.Outlined.AddPhotoAlternate,
+                                Image(
+                                    themedPainter(Res.drawable.ic_add_photo),
                                     contentDescription = null,
                                     modifier = Modifier.size(24.dp),
                                 )

@@ -29,16 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -49,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
@@ -64,7 +54,15 @@ import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.back_arrow
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.settings_header_bg
+import com.ynotlabs.cathopedia.resources.ic_code
+import com.ynotlabs.cathopedia.resources.ic_email
+import com.ynotlabs.cathopedia.resources.ic_offline
+import com.ynotlabs.cathopedia.resources.ic_privacy
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.ic_related
+import com.ynotlabs.cathopedia.resources.info
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.DrawableResource
 
 private const val GITHUB_URL = "https://github.com/tonyaloysius18"
 private const val LINKEDIN_URL = "https://www.linkedin.com/in/tony-ajay-aloysius-70195a1a4"
@@ -126,7 +124,7 @@ fun AboutScreen(
             SectionTitle(s.aboutAppDataSectionTitle)
             AboutCard {
                 InfoRow(
-                    icon = Icons.Filled.Storage,
+                    icon = Res.drawable.ic_offline,
                     title = s.aboutOfflineFirstTitle,
                     subtitle = s.aboutOfflineFirstSubtitle,
                 )
@@ -134,7 +132,7 @@ fun AboutScreen(
                 ThinDivider()
 
                 InfoRow(
-                    icon = Icons.Filled.Lock,
+                    icon = Res.drawable.ic_privacy,
                     title = s.aboutPrivacyTitle,
                     subtitle = s.aboutPrivacySubtitle,
                 )
@@ -142,7 +140,7 @@ fun AboutScreen(
                 ThinDivider()
 
                 InfoRow(
-                    icon = Icons.Filled.AutoStories,
+                    icon = Res.drawable.ic_readings,
                     title = s.aboutSavedEntriesTitle,
                     subtitle = s.aboutSavedEntriesSubtitle,
                 )
@@ -177,7 +175,7 @@ fun AboutScreen(
                 ThinDivider()
 
                 LinkRow(
-                    icon = Icons.Filled.Code,
+                    icon = Res.drawable.ic_code,
                     title = s.aboutGithubTitle,
                     subtitle = s.aboutGithubSubtitle,
                 ) {
@@ -187,7 +185,7 @@ fun AboutScreen(
                 ThinDivider()
 
                 LinkRow(
-                    icon = Icons.Filled.Link,
+                    icon = Res.drawable.ic_related,
                     title = s.aboutLinkedinTitle,
                     subtitle = s.aboutLinkedinSubtitle,
                 ) {
@@ -197,7 +195,7 @@ fun AboutScreen(
                 ThinDivider()
 
                 LinkRow(
-                    icon = Icons.Filled.Email,
+                    icon = Res.drawable.ic_email,
                     title = s.aboutContactTitle,
                     subtitle = CONTACT_EMAIL,
                 ) {
@@ -257,11 +255,10 @@ fun AboutScreen(
                         .padding(16.dp),
                     verticalAlignment = Alignment.Top,
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.Info,
+                    Image(
+                        themedPainter(Res.drawable.info),
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(21.dp),
+                        modifier = Modifier.size(24.dp),
                     )
 
                     Spacer(Modifier.width(12.dp))
@@ -492,7 +489,7 @@ private fun AboutCard(
 
 @Composable
 private fun InfoRow(
-    icon: ImageVector,
+    icon: DrawableResource,
     title: String,
     subtitle: String,
 ) {
@@ -512,11 +509,10 @@ private fun InfoRow(
             ),
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    imageVector = icon,
+                Image(
+                    themedPainter(icon),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(19.dp),
+                    modifier = Modifier.size(30.dp),
                 )
             }
         }
@@ -543,7 +539,7 @@ private fun InfoRow(
 
 @Composable
 private fun LinkRow(
-    icon: ImageVector,
+    icon: DrawableResource,
     title: String,
     subtitle: String,
     onClick: () -> Unit,
@@ -555,11 +551,10 @@ private fun LinkRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            imageVector = icon,
+        Image(
+            themedPainter(icon),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(21.dp),
+            modifier = Modifier.size(24.dp),
         )
 
         Spacer(Modifier.width(14.dp))

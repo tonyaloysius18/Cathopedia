@@ -22,11 +22,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.Image
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
@@ -71,6 +70,9 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
+import com.ynotlabs.cathopedia.resources.ic_mass_parts
+import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 /** One day of the week-ahead list at the foot of the sheet. */
 private data class WeekDay(val date: LocalDate, val name: String, val color: String?, val readings: String)
@@ -275,7 +277,7 @@ internal fun MassSheet(
             horizontalArrangement = Arrangement.Center,
         ) {
             TextButton(onClick = { showParts = true }, enabled = plan.parts.isNotEmpty()) {
-                Icon(Icons.AutoMirrored.Filled.List, null, modifier = Modifier.size(20.dp))
+                Image(themedPainter(Res.drawable.ic_mass_parts), null, modifier = Modifier.size(24.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(t["screen.mass.parts"], color = colors.onSurface)
             }

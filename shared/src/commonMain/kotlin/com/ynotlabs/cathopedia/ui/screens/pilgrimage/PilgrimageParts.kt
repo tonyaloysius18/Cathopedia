@@ -32,9 +32,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -76,8 +73,11 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleSurface
 import com.ynotlabs.cathopedia.ui.screens.common.fullScreenDialogProperties
 import com.ynotlabs.cathopedia.ui.screens.prayers.date
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.resources.nav_search
+import com.ynotlabs.cathopedia.resources.Res
 
 /** "12 May – 15 May 2027", or one date for a single day. */
 internal fun ScreenText.datesOf(plan: Pilgrimage): String =
@@ -242,7 +242,7 @@ internal fun LinkPicker(
                     value = query,
                     onValueChange = { query = it },
                     placeholder = { Text(t["screen.massfinder.search"], color = ArticleMuted) },
-                    leadingIcon = { Icon(Icons.Default.Search, null, tint = ArticleGold) },
+                    leadingIcon = { Image(themedPainter(Res.drawable.nav_search), null, modifier = Modifier.size(24.dp)) },
                     singleLine = true,
                     shape = RoundedCornerShape(24.dp),
                     colors = planFieldColors(container = ArticleSurface.compositeOver(ArticleBackground)),

@@ -88,6 +88,7 @@ import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.mass_calendar_icon
+import com.ynotlabs.cathopedia.resources.ic_mass_parts
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.bible.BibleRef
 import com.ynotlabs.cathopedia.bible.LocalOpenBible
@@ -599,7 +600,7 @@ private fun PagedMass(
                         .clickable(enabled = plan.parts.isNotEmpty()) { showParts = true }
                         .padding(vertical = 8.dp),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.List, t["screen.mass.parts"], tint = colors.primary, modifier = Modifier.size(18.dp))
+                    Image(themedPainter(Res.drawable.ic_mass_parts), t["screen.mass.parts"], modifier = Modifier.size(24.dp))
                     Spacer(Modifier.width(6.dp))
                     Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(t["screen.mass.parts"], color = colors.onSurface, fontSize = 11.sp,

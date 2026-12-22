@@ -17,12 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Newspaper
-import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.FlightTakeoff
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,11 +46,17 @@ import com.ynotlabs.cathopedia.data.NewsItem
 import com.ynotlabs.cathopedia.i18n.ScreenText
 import com.ynotlabs.cathopedia.ui.theme.DarkGold
 import com.ynotlabs.cathopedia.ui.theme.DarkText
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import com.ynotlabs.cathopedia.resources.ic_news
+import com.ynotlabs.cathopedia.resources.ic_news_document
+import com.ynotlabs.cathopedia.resources.ic_news_journey
+import com.ynotlabs.cathopedia.resources.ic_news_mission
+import com.ynotlabs.cathopedia.resources.Res
 
 private val WydYouthBlue = Color(0xFF0047BB)
 private val WydCrossRed = Color(0xFFF32735)
@@ -186,21 +186,21 @@ private fun NewsArtBackground(item: NewsItem, modifier: Modifier, glyphSize: Dp 
         if (image != null) {
             Image(rememberAsyncImagePainter(image), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alpha = imageAlpha)
         } else if (showGlyph) {
-            NewsGlyph(item, theme, Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 18.dp).size(glyphSize))
+            NewsGlyph(theme, Modifier.align(Alignment.TopEnd).padding(top = 40.dp, end = 18.dp).size(glyphSize))
         }
     }
 }
 
 @Composable
-private fun NewsGlyph(item: NewsItem, theme: NewsTheme, modifier: Modifier) {
+private fun NewsGlyph(theme: NewsTheme, modifier: Modifier) {
     when (theme) {
         NewsTheme.WYD -> Canvas(modifier) { drawBrushCross() }
         NewsTheme.PAPAL -> Canvas(modifier) { drawCrossedKeys(DarkGold) }
         NewsTheme.CARDINAL -> Canvas(modifier) { drawGalero(DarkGold) }
-        NewsTheme.JOURNEY -> Icon(Icons.Filled.FlightTakeoff, null, tint = DarkGold.copy(alpha = 0.85f), modifier = modifier)
-        NewsTheme.MISSION -> Icon(Icons.Filled.Public, null, tint = DarkGold.copy(alpha = 0.85f), modifier = modifier)
-        NewsTheme.DOCUMENT -> Icon(Icons.Filled.AutoStories, null, tint = DarkGold.copy(alpha = 0.85f), modifier = modifier)
-        NewsTheme.DEFAULT -> Icon(Icons.Filled.Newspaper, null, tint = DarkGold.copy(alpha = 0.8f), modifier = modifier)
+        NewsTheme.JOURNEY -> Image(themedPainter(Res.drawable.ic_news_journey), null, modifier = modifier)
+        NewsTheme.MISSION -> Image(themedPainter(Res.drawable.ic_news_mission), null, modifier = modifier)
+        NewsTheme.DOCUMENT -> Image(themedPainter(Res.drawable.ic_news_document), null, modifier = modifier)
+        NewsTheme.DEFAULT -> Image(themedPainter(Res.drawable.ic_news), null, modifier = modifier)
     }
 }
 

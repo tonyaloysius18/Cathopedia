@@ -308,6 +308,17 @@ import com.ynotlabs.cathopedia.resources.ic_about_red
 import com.ynotlabs.cathopedia.resources.ic_about_rose
 import com.ynotlabs.cathopedia.resources.ic_about_violet
 import com.ynotlabs.cathopedia.resources.ic_about_white
+import com.ynotlabs.cathopedia.resources.ic_add_photo
+import com.ynotlabs.cathopedia.resources.ic_add_photo_gold
+import com.ynotlabs.cathopedia.resources.ic_add_photo_light_gold
+import com.ynotlabs.cathopedia.resources.ic_add_photo_light_green
+import com.ynotlabs.cathopedia.resources.ic_add_photo_light_red
+import com.ynotlabs.cathopedia.resources.ic_add_photo_light_rose
+import com.ynotlabs.cathopedia.resources.ic_add_photo_light_violet
+import com.ynotlabs.cathopedia.resources.ic_add_photo_red
+import com.ynotlabs.cathopedia.resources.ic_add_photo_rose
+import com.ynotlabs.cathopedia.resources.ic_add_photo_violet
+import com.ynotlabs.cathopedia.resources.ic_add_photo_white
 import com.ynotlabs.cathopedia.resources.ic_appearance
 import com.ynotlabs.cathopedia.resources.ic_appearance_gold
 import com.ynotlabs.cathopedia.resources.ic_appearance_light_gold
@@ -319,6 +330,17 @@ import com.ynotlabs.cathopedia.resources.ic_appearance_red
 import com.ynotlabs.cathopedia.resources.ic_appearance_rose
 import com.ynotlabs.cathopedia.resources.ic_appearance_violet
 import com.ynotlabs.cathopedia.resources.ic_appearance_white
+import com.ynotlabs.cathopedia.resources.ic_bug
+import com.ynotlabs.cathopedia.resources.ic_bug_gold
+import com.ynotlabs.cathopedia.resources.ic_bug_light_gold
+import com.ynotlabs.cathopedia.resources.ic_bug_light_green
+import com.ynotlabs.cathopedia.resources.ic_bug_light_red
+import com.ynotlabs.cathopedia.resources.ic_bug_light_rose
+import com.ynotlabs.cathopedia.resources.ic_bug_light_violet
+import com.ynotlabs.cathopedia.resources.ic_bug_red
+import com.ynotlabs.cathopedia.resources.ic_bug_rose
+import com.ynotlabs.cathopedia.resources.ic_bug_violet
+import com.ynotlabs.cathopedia.resources.ic_bug_white
 import com.ynotlabs.cathopedia.resources.ic_check
 import com.ynotlabs.cathopedia.resources.ic_check_gold
 import com.ynotlabs.cathopedia.resources.ic_check_light_gold
@@ -330,6 +352,72 @@ import com.ynotlabs.cathopedia.resources.ic_check_red
 import com.ynotlabs.cathopedia.resources.ic_check_rose
 import com.ynotlabs.cathopedia.resources.ic_check_violet
 import com.ynotlabs.cathopedia.resources.ic_check_white
+import com.ynotlabs.cathopedia.resources.ic_clock
+import com.ynotlabs.cathopedia.resources.ic_clock_gold
+import com.ynotlabs.cathopedia.resources.ic_clock_light_gold
+import com.ynotlabs.cathopedia.resources.ic_clock_light_green
+import com.ynotlabs.cathopedia.resources.ic_clock_light_red
+import com.ynotlabs.cathopedia.resources.ic_clock_light_rose
+import com.ynotlabs.cathopedia.resources.ic_clock_light_violet
+import com.ynotlabs.cathopedia.resources.ic_clock_red
+import com.ynotlabs.cathopedia.resources.ic_clock_rose
+import com.ynotlabs.cathopedia.resources.ic_clock_violet
+import com.ynotlabs.cathopedia.resources.ic_clock_white
+import com.ynotlabs.cathopedia.resources.ic_code
+import com.ynotlabs.cathopedia.resources.ic_code_gold
+import com.ynotlabs.cathopedia.resources.ic_code_light_gold
+import com.ynotlabs.cathopedia.resources.ic_code_light_green
+import com.ynotlabs.cathopedia.resources.ic_code_light_red
+import com.ynotlabs.cathopedia.resources.ic_code_light_rose
+import com.ynotlabs.cathopedia.resources.ic_code_light_violet
+import com.ynotlabs.cathopedia.resources.ic_code_red
+import com.ynotlabs.cathopedia.resources.ic_code_rose
+import com.ynotlabs.cathopedia.resources.ic_code_violet
+import com.ynotlabs.cathopedia.resources.ic_code_white
+import com.ynotlabs.cathopedia.resources.ic_copy
+import com.ynotlabs.cathopedia.resources.ic_copy_gold
+import com.ynotlabs.cathopedia.resources.ic_copy_light_gold
+import com.ynotlabs.cathopedia.resources.ic_copy_light_green
+import com.ynotlabs.cathopedia.resources.ic_copy_light_red
+import com.ynotlabs.cathopedia.resources.ic_copy_light_rose
+import com.ynotlabs.cathopedia.resources.ic_copy_light_violet
+import com.ynotlabs.cathopedia.resources.ic_copy_red
+import com.ynotlabs.cathopedia.resources.ic_copy_rose
+import com.ynotlabs.cathopedia.resources.ic_copy_violet
+import com.ynotlabs.cathopedia.resources.ic_copy_white
+import com.ynotlabs.cathopedia.resources.ic_directions
+import com.ynotlabs.cathopedia.resources.ic_directions_gold
+import com.ynotlabs.cathopedia.resources.ic_directions_light_gold
+import com.ynotlabs.cathopedia.resources.ic_directions_light_green
+import com.ynotlabs.cathopedia.resources.ic_directions_light_red
+import com.ynotlabs.cathopedia.resources.ic_directions_light_rose
+import com.ynotlabs.cathopedia.resources.ic_directions_light_violet
+import com.ynotlabs.cathopedia.resources.ic_directions_red
+import com.ynotlabs.cathopedia.resources.ic_directions_rose
+import com.ynotlabs.cathopedia.resources.ic_directions_violet
+import com.ynotlabs.cathopedia.resources.ic_directions_white
+import com.ynotlabs.cathopedia.resources.ic_edit
+import com.ynotlabs.cathopedia.resources.ic_edit_gold
+import com.ynotlabs.cathopedia.resources.ic_edit_light_gold
+import com.ynotlabs.cathopedia.resources.ic_edit_light_green
+import com.ynotlabs.cathopedia.resources.ic_edit_light_red
+import com.ynotlabs.cathopedia.resources.ic_edit_light_rose
+import com.ynotlabs.cathopedia.resources.ic_edit_light_violet
+import com.ynotlabs.cathopedia.resources.ic_edit_red
+import com.ynotlabs.cathopedia.resources.ic_edit_rose
+import com.ynotlabs.cathopedia.resources.ic_edit_violet
+import com.ynotlabs.cathopedia.resources.ic_edit_white
+import com.ynotlabs.cathopedia.resources.ic_email
+import com.ynotlabs.cathopedia.resources.ic_email_gold
+import com.ynotlabs.cathopedia.resources.ic_email_light_gold
+import com.ynotlabs.cathopedia.resources.ic_email_light_green
+import com.ynotlabs.cathopedia.resources.ic_email_light_red
+import com.ynotlabs.cathopedia.resources.ic_email_light_rose
+import com.ynotlabs.cathopedia.resources.ic_email_light_violet
+import com.ynotlabs.cathopedia.resources.ic_email_red
+import com.ynotlabs.cathopedia.resources.ic_email_rose
+import com.ynotlabs.cathopedia.resources.ic_email_violet
+import com.ynotlabs.cathopedia.resources.ic_email_white
 import com.ynotlabs.cathopedia.resources.ic_feedback
 import com.ynotlabs.cathopedia.resources.ic_feedback_gold
 import com.ynotlabs.cathopedia.resources.ic_feedback_light_gold
@@ -352,6 +440,50 @@ import com.ynotlabs.cathopedia.resources.ic_filter_red
 import com.ynotlabs.cathopedia.resources.ic_filter_rose
 import com.ynotlabs.cathopedia.resources.ic_filter_violet
 import com.ynotlabs.cathopedia.resources.ic_filter_white
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.ic_find_mass_gold
+import com.ynotlabs.cathopedia.resources.ic_find_mass_light_gold
+import com.ynotlabs.cathopedia.resources.ic_find_mass_light_green
+import com.ynotlabs.cathopedia.resources.ic_find_mass_light_red
+import com.ynotlabs.cathopedia.resources.ic_find_mass_light_rose
+import com.ynotlabs.cathopedia.resources.ic_find_mass_light_violet
+import com.ynotlabs.cathopedia.resources.ic_find_mass_red
+import com.ynotlabs.cathopedia.resources.ic_find_mass_rose
+import com.ynotlabs.cathopedia.resources.ic_find_mass_violet
+import com.ynotlabs.cathopedia.resources.ic_find_mass_white
+import com.ynotlabs.cathopedia.resources.ic_group_join
+import com.ynotlabs.cathopedia.resources.ic_group_join_gold
+import com.ynotlabs.cathopedia.resources.ic_group_join_light_gold
+import com.ynotlabs.cathopedia.resources.ic_group_join_light_green
+import com.ynotlabs.cathopedia.resources.ic_group_join_light_red
+import com.ynotlabs.cathopedia.resources.ic_group_join_light_rose
+import com.ynotlabs.cathopedia.resources.ic_group_join_light_violet
+import com.ynotlabs.cathopedia.resources.ic_group_join_red
+import com.ynotlabs.cathopedia.resources.ic_group_join_rose
+import com.ynotlabs.cathopedia.resources.ic_group_join_violet
+import com.ynotlabs.cathopedia.resources.ic_group_join_white
+import com.ynotlabs.cathopedia.resources.ic_history
+import com.ynotlabs.cathopedia.resources.ic_history_gold
+import com.ynotlabs.cathopedia.resources.ic_history_light_gold
+import com.ynotlabs.cathopedia.resources.ic_history_light_green
+import com.ynotlabs.cathopedia.resources.ic_history_light_red
+import com.ynotlabs.cathopedia.resources.ic_history_light_rose
+import com.ynotlabs.cathopedia.resources.ic_history_light_violet
+import com.ynotlabs.cathopedia.resources.ic_history_red
+import com.ynotlabs.cathopedia.resources.ic_history_rose
+import com.ynotlabs.cathopedia.resources.ic_history_violet
+import com.ynotlabs.cathopedia.resources.ic_history_white
+import com.ynotlabs.cathopedia.resources.ic_idea
+import com.ynotlabs.cathopedia.resources.ic_idea_gold
+import com.ynotlabs.cathopedia.resources.ic_idea_light_gold
+import com.ynotlabs.cathopedia.resources.ic_idea_light_green
+import com.ynotlabs.cathopedia.resources.ic_idea_light_red
+import com.ynotlabs.cathopedia.resources.ic_idea_light_rose
+import com.ynotlabs.cathopedia.resources.ic_idea_light_violet
+import com.ynotlabs.cathopedia.resources.ic_idea_red
+import com.ynotlabs.cathopedia.resources.ic_idea_rose
+import com.ynotlabs.cathopedia.resources.ic_idea_violet
+import com.ynotlabs.cathopedia.resources.ic_idea_white
 import com.ynotlabs.cathopedia.resources.ic_keep_screen_on
 import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_gold
 import com.ynotlabs.cathopedia.resources.ic_keep_screen_on_light_gold
@@ -374,6 +506,94 @@ import com.ynotlabs.cathopedia.resources.ic_language_red
 import com.ynotlabs.cathopedia.resources.ic_language_rose
 import com.ynotlabs.cathopedia.resources.ic_language_violet
 import com.ynotlabs.cathopedia.resources.ic_language_white
+import com.ynotlabs.cathopedia.resources.ic_mass_parts
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_gold
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_light_gold
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_light_green
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_light_red
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_light_rose
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_light_violet
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_red
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_rose
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_violet
+import com.ynotlabs.cathopedia.resources.ic_mass_parts_white
+import com.ynotlabs.cathopedia.resources.ic_morning_offering
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_gold
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_light_gold
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_light_green
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_light_red
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_light_rose
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_light_violet
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_red
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_rose
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_violet
+import com.ynotlabs.cathopedia.resources.ic_morning_offering_white
+import com.ynotlabs.cathopedia.resources.ic_my_location
+import com.ynotlabs.cathopedia.resources.ic_my_location_gold
+import com.ynotlabs.cathopedia.resources.ic_my_location_light_gold
+import com.ynotlabs.cathopedia.resources.ic_my_location_light_green
+import com.ynotlabs.cathopedia.resources.ic_my_location_light_red
+import com.ynotlabs.cathopedia.resources.ic_my_location_light_rose
+import com.ynotlabs.cathopedia.resources.ic_my_location_light_violet
+import com.ynotlabs.cathopedia.resources.ic_my_location_red
+import com.ynotlabs.cathopedia.resources.ic_my_location_rose
+import com.ynotlabs.cathopedia.resources.ic_my_location_violet
+import com.ynotlabs.cathopedia.resources.ic_my_location_white
+import com.ynotlabs.cathopedia.resources.ic_news
+import com.ynotlabs.cathopedia.resources.ic_news_document
+import com.ynotlabs.cathopedia.resources.ic_news_document_gold
+import com.ynotlabs.cathopedia.resources.ic_news_document_light_gold
+import com.ynotlabs.cathopedia.resources.ic_news_document_light_green
+import com.ynotlabs.cathopedia.resources.ic_news_document_light_red
+import com.ynotlabs.cathopedia.resources.ic_news_document_light_rose
+import com.ynotlabs.cathopedia.resources.ic_news_document_light_violet
+import com.ynotlabs.cathopedia.resources.ic_news_document_red
+import com.ynotlabs.cathopedia.resources.ic_news_document_rose
+import com.ynotlabs.cathopedia.resources.ic_news_document_violet
+import com.ynotlabs.cathopedia.resources.ic_news_document_white
+import com.ynotlabs.cathopedia.resources.ic_news_gold
+import com.ynotlabs.cathopedia.resources.ic_news_journey
+import com.ynotlabs.cathopedia.resources.ic_news_journey_gold
+import com.ynotlabs.cathopedia.resources.ic_news_journey_light_gold
+import com.ynotlabs.cathopedia.resources.ic_news_journey_light_green
+import com.ynotlabs.cathopedia.resources.ic_news_journey_light_red
+import com.ynotlabs.cathopedia.resources.ic_news_journey_light_rose
+import com.ynotlabs.cathopedia.resources.ic_news_journey_light_violet
+import com.ynotlabs.cathopedia.resources.ic_news_journey_red
+import com.ynotlabs.cathopedia.resources.ic_news_journey_rose
+import com.ynotlabs.cathopedia.resources.ic_news_journey_violet
+import com.ynotlabs.cathopedia.resources.ic_news_journey_white
+import com.ynotlabs.cathopedia.resources.ic_news_light_gold
+import com.ynotlabs.cathopedia.resources.ic_news_light_green
+import com.ynotlabs.cathopedia.resources.ic_news_light_red
+import com.ynotlabs.cathopedia.resources.ic_news_light_rose
+import com.ynotlabs.cathopedia.resources.ic_news_light_violet
+import com.ynotlabs.cathopedia.resources.ic_news_mission
+import com.ynotlabs.cathopedia.resources.ic_news_mission_gold
+import com.ynotlabs.cathopedia.resources.ic_news_mission_light_gold
+import com.ynotlabs.cathopedia.resources.ic_news_mission_light_green
+import com.ynotlabs.cathopedia.resources.ic_news_mission_light_red
+import com.ynotlabs.cathopedia.resources.ic_news_mission_light_rose
+import com.ynotlabs.cathopedia.resources.ic_news_mission_light_violet
+import com.ynotlabs.cathopedia.resources.ic_news_mission_red
+import com.ynotlabs.cathopedia.resources.ic_news_mission_rose
+import com.ynotlabs.cathopedia.resources.ic_news_mission_violet
+import com.ynotlabs.cathopedia.resources.ic_news_mission_white
+import com.ynotlabs.cathopedia.resources.ic_news_red
+import com.ynotlabs.cathopedia.resources.ic_news_rose
+import com.ynotlabs.cathopedia.resources.ic_news_violet
+import com.ynotlabs.cathopedia.resources.ic_news_white
+import com.ynotlabs.cathopedia.resources.ic_next
+import com.ynotlabs.cathopedia.resources.ic_next_gold
+import com.ynotlabs.cathopedia.resources.ic_next_light_gold
+import com.ynotlabs.cathopedia.resources.ic_next_light_green
+import com.ynotlabs.cathopedia.resources.ic_next_light_red
+import com.ynotlabs.cathopedia.resources.ic_next_light_rose
+import com.ynotlabs.cathopedia.resources.ic_next_light_violet
+import com.ynotlabs.cathopedia.resources.ic_next_red
+import com.ynotlabs.cathopedia.resources.ic_next_rose
+import com.ynotlabs.cathopedia.resources.ic_next_violet
+import com.ynotlabs.cathopedia.resources.ic_next_white
 import com.ynotlabs.cathopedia.resources.ic_notification
 import com.ynotlabs.cathopedia.resources.ic_notification_gold
 import com.ynotlabs.cathopedia.resources.ic_notification_light_gold
@@ -385,6 +605,83 @@ import com.ynotlabs.cathopedia.resources.ic_notification_red
 import com.ynotlabs.cathopedia.resources.ic_notification_rose
 import com.ynotlabs.cathopedia.resources.ic_notification_violet
 import com.ynotlabs.cathopedia.resources.ic_notification_white
+import com.ynotlabs.cathopedia.resources.ic_offline
+import com.ynotlabs.cathopedia.resources.ic_offline_gold
+import com.ynotlabs.cathopedia.resources.ic_offline_light_gold
+import com.ynotlabs.cathopedia.resources.ic_offline_light_green
+import com.ynotlabs.cathopedia.resources.ic_offline_light_red
+import com.ynotlabs.cathopedia.resources.ic_offline_light_rose
+import com.ynotlabs.cathopedia.resources.ic_offline_light_violet
+import com.ynotlabs.cathopedia.resources.ic_offline_red
+import com.ynotlabs.cathopedia.resources.ic_offline_rose
+import com.ynotlabs.cathopedia.resources.ic_offline_violet
+import com.ynotlabs.cathopedia.resources.ic_offline_white
+import com.ynotlabs.cathopedia.resources.ic_open_link
+import com.ynotlabs.cathopedia.resources.ic_open_link_gold
+import com.ynotlabs.cathopedia.resources.ic_open_link_light_gold
+import com.ynotlabs.cathopedia.resources.ic_open_link_light_green
+import com.ynotlabs.cathopedia.resources.ic_open_link_light_red
+import com.ynotlabs.cathopedia.resources.ic_open_link_light_rose
+import com.ynotlabs.cathopedia.resources.ic_open_link_light_violet
+import com.ynotlabs.cathopedia.resources.ic_open_link_red
+import com.ynotlabs.cathopedia.resources.ic_open_link_rose
+import com.ynotlabs.cathopedia.resources.ic_open_link_violet
+import com.ynotlabs.cathopedia.resources.ic_open_link_white
+import com.ynotlabs.cathopedia.resources.ic_paste
+import com.ynotlabs.cathopedia.resources.ic_paste_gold
+import com.ynotlabs.cathopedia.resources.ic_paste_light_gold
+import com.ynotlabs.cathopedia.resources.ic_paste_light_green
+import com.ynotlabs.cathopedia.resources.ic_paste_light_red
+import com.ynotlabs.cathopedia.resources.ic_paste_light_rose
+import com.ynotlabs.cathopedia.resources.ic_paste_light_violet
+import com.ynotlabs.cathopedia.resources.ic_paste_red
+import com.ynotlabs.cathopedia.resources.ic_paste_rose
+import com.ynotlabs.cathopedia.resources.ic_paste_violet
+import com.ynotlabs.cathopedia.resources.ic_paste_white
+import com.ynotlabs.cathopedia.resources.ic_pause
+import com.ynotlabs.cathopedia.resources.ic_pause_gold
+import com.ynotlabs.cathopedia.resources.ic_pause_light_gold
+import com.ynotlabs.cathopedia.resources.ic_pause_light_green
+import com.ynotlabs.cathopedia.resources.ic_pause_light_red
+import com.ynotlabs.cathopedia.resources.ic_pause_light_rose
+import com.ynotlabs.cathopedia.resources.ic_pause_light_violet
+import com.ynotlabs.cathopedia.resources.ic_pause_red
+import com.ynotlabs.cathopedia.resources.ic_pause_rose
+import com.ynotlabs.cathopedia.resources.ic_pause_violet
+import com.ynotlabs.cathopedia.resources.ic_pause_white
+import com.ynotlabs.cathopedia.resources.ic_play
+import com.ynotlabs.cathopedia.resources.ic_play_gold
+import com.ynotlabs.cathopedia.resources.ic_play_light_gold
+import com.ynotlabs.cathopedia.resources.ic_play_light_green
+import com.ynotlabs.cathopedia.resources.ic_play_light_red
+import com.ynotlabs.cathopedia.resources.ic_play_light_rose
+import com.ynotlabs.cathopedia.resources.ic_play_light_violet
+import com.ynotlabs.cathopedia.resources.ic_play_red
+import com.ynotlabs.cathopedia.resources.ic_play_rose
+import com.ynotlabs.cathopedia.resources.ic_play_violet
+import com.ynotlabs.cathopedia.resources.ic_play_white
+import com.ynotlabs.cathopedia.resources.ic_previous
+import com.ynotlabs.cathopedia.resources.ic_previous_gold
+import com.ynotlabs.cathopedia.resources.ic_previous_light_gold
+import com.ynotlabs.cathopedia.resources.ic_previous_light_green
+import com.ynotlabs.cathopedia.resources.ic_previous_light_red
+import com.ynotlabs.cathopedia.resources.ic_previous_light_rose
+import com.ynotlabs.cathopedia.resources.ic_previous_light_violet
+import com.ynotlabs.cathopedia.resources.ic_previous_red
+import com.ynotlabs.cathopedia.resources.ic_previous_rose
+import com.ynotlabs.cathopedia.resources.ic_previous_violet
+import com.ynotlabs.cathopedia.resources.ic_previous_white
+import com.ynotlabs.cathopedia.resources.ic_privacy
+import com.ynotlabs.cathopedia.resources.ic_privacy_gold
+import com.ynotlabs.cathopedia.resources.ic_privacy_light_gold
+import com.ynotlabs.cathopedia.resources.ic_privacy_light_green
+import com.ynotlabs.cathopedia.resources.ic_privacy_light_red
+import com.ynotlabs.cathopedia.resources.ic_privacy_light_rose
+import com.ynotlabs.cathopedia.resources.ic_privacy_light_violet
+import com.ynotlabs.cathopedia.resources.ic_privacy_red
+import com.ynotlabs.cathopedia.resources.ic_privacy_rose
+import com.ynotlabs.cathopedia.resources.ic_privacy_violet
+import com.ynotlabs.cathopedia.resources.ic_privacy_white
 import com.ynotlabs.cathopedia.resources.ic_profile
 import com.ynotlabs.cathopedia.resources.ic_profile_gold
 import com.ynotlabs.cathopedia.resources.ic_profile_light_gold
@@ -396,6 +693,28 @@ import com.ynotlabs.cathopedia.resources.ic_profile_red
 import com.ynotlabs.cathopedia.resources.ic_profile_rose
 import com.ynotlabs.cathopedia.resources.ic_profile_violet
 import com.ynotlabs.cathopedia.resources.ic_profile_white
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_gold
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_light_gold
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_light_green
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_light_red
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_light_rose
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_light_violet
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_red
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_rose
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_violet
+import com.ynotlabs.cathopedia.resources.ic_public_pilgrimages_white
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.ic_readings_gold
+import com.ynotlabs.cathopedia.resources.ic_readings_light_gold
+import com.ynotlabs.cathopedia.resources.ic_readings_light_green
+import com.ynotlabs.cathopedia.resources.ic_readings_light_red
+import com.ynotlabs.cathopedia.resources.ic_readings_light_rose
+import com.ynotlabs.cathopedia.resources.ic_readings_light_violet
+import com.ynotlabs.cathopedia.resources.ic_readings_red
+import com.ynotlabs.cathopedia.resources.ic_readings_rose
+import com.ynotlabs.cathopedia.resources.ic_readings_violet
+import com.ynotlabs.cathopedia.resources.ic_readings_white
 import com.ynotlabs.cathopedia.resources.ic_related
 import com.ynotlabs.cathopedia.resources.ic_related_gold
 import com.ynotlabs.cathopedia.resources.ic_related_light_gold
@@ -407,6 +726,17 @@ import com.ynotlabs.cathopedia.resources.ic_related_red
 import com.ynotlabs.cathopedia.resources.ic_related_rose
 import com.ynotlabs.cathopedia.resources.ic_related_violet
 import com.ynotlabs.cathopedia.resources.ic_related_white
+import com.ynotlabs.cathopedia.resources.ic_rosary
+import com.ynotlabs.cathopedia.resources.ic_rosary_gold
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_gold
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_green
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_red
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_rose
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_violet
+import com.ynotlabs.cathopedia.resources.ic_rosary_red
+import com.ynotlabs.cathopedia.resources.ic_rosary_rose
+import com.ynotlabs.cathopedia.resources.ic_rosary_violet
+import com.ynotlabs.cathopedia.resources.ic_rosary_white
 import com.ynotlabs.cathopedia.resources.ic_saved
 import com.ynotlabs.cathopedia.resources.ic_saved_gold
 import com.ynotlabs.cathopedia.resources.ic_saved_light_gold
@@ -418,6 +748,17 @@ import com.ynotlabs.cathopedia.resources.ic_saved_red
 import com.ynotlabs.cathopedia.resources.ic_saved_rose
 import com.ynotlabs.cathopedia.resources.ic_saved_violet
 import com.ynotlabs.cathopedia.resources.ic_saved_white
+import com.ynotlabs.cathopedia.resources.ic_send
+import com.ynotlabs.cathopedia.resources.ic_send_gold
+import com.ynotlabs.cathopedia.resources.ic_send_light_gold
+import com.ynotlabs.cathopedia.resources.ic_send_light_green
+import com.ynotlabs.cathopedia.resources.ic_send_light_red
+import com.ynotlabs.cathopedia.resources.ic_send_light_rose
+import com.ynotlabs.cathopedia.resources.ic_send_light_violet
+import com.ynotlabs.cathopedia.resources.ic_send_red
+import com.ynotlabs.cathopedia.resources.ic_send_rose
+import com.ynotlabs.cathopedia.resources.ic_send_violet
+import com.ynotlabs.cathopedia.resources.ic_send_white
 import com.ynotlabs.cathopedia.resources.ic_share
 import com.ynotlabs.cathopedia.resources.ic_share_gold
 import com.ynotlabs.cathopedia.resources.ic_share_light_gold
@@ -797,6 +1138,37 @@ object ThemedIcons {
             Res.drawable.ic_text_smaller to mapOf(VIOLET to Res.drawable.ic_text_smaller_violet, ROSE to Res.drawable.ic_text_smaller_rose, RED to Res.drawable.ic_text_smaller_red, WHITE to Res.drawable.ic_text_smaller_white, GOLD to Res.drawable.ic_text_smaller_gold),
             Res.drawable.ic_text_larger to mapOf(VIOLET to Res.drawable.ic_text_larger_violet, ROSE to Res.drawable.ic_text_larger_rose, RED to Res.drawable.ic_text_larger_red, WHITE to Res.drawable.ic_text_larger_white, GOLD to Res.drawable.ic_text_larger_gold),
             Res.drawable.ic_keep_screen_on to mapOf(VIOLET to Res.drawable.ic_keep_screen_on_violet, ROSE to Res.drawable.ic_keep_screen_on_rose, RED to Res.drawable.ic_keep_screen_on_red, WHITE to Res.drawable.ic_keep_screen_on_white, GOLD to Res.drawable.ic_keep_screen_on_gold),
+            Res.drawable.ic_readings to mapOf(VIOLET to Res.drawable.ic_readings_violet, ROSE to Res.drawable.ic_readings_rose, RED to Res.drawable.ic_readings_red, WHITE to Res.drawable.ic_readings_white, GOLD to Res.drawable.ic_readings_gold),
+            Res.drawable.ic_morning_offering to mapOf(VIOLET to Res.drawable.ic_morning_offering_violet, ROSE to Res.drawable.ic_morning_offering_rose, RED to Res.drawable.ic_morning_offering_red, WHITE to Res.drawable.ic_morning_offering_white, GOLD to Res.drawable.ic_morning_offering_gold),
+            Res.drawable.ic_rosary to mapOf(VIOLET to Res.drawable.ic_rosary_violet, ROSE to Res.drawable.ic_rosary_rose, RED to Res.drawable.ic_rosary_red, WHITE to Res.drawable.ic_rosary_white, GOLD to Res.drawable.ic_rosary_gold),
+            Res.drawable.ic_find_mass to mapOf(VIOLET to Res.drawable.ic_find_mass_violet, ROSE to Res.drawable.ic_find_mass_rose, RED to Res.drawable.ic_find_mass_red, WHITE to Res.drawable.ic_find_mass_white, GOLD to Res.drawable.ic_find_mass_gold),
+            Res.drawable.ic_clock to mapOf(VIOLET to Res.drawable.ic_clock_violet, ROSE to Res.drawable.ic_clock_rose, RED to Res.drawable.ic_clock_red, WHITE to Res.drawable.ic_clock_white, GOLD to Res.drawable.ic_clock_gold),
+            Res.drawable.ic_my_location to mapOf(VIOLET to Res.drawable.ic_my_location_violet, ROSE to Res.drawable.ic_my_location_rose, RED to Res.drawable.ic_my_location_red, WHITE to Res.drawable.ic_my_location_white, GOLD to Res.drawable.ic_my_location_gold),
+            Res.drawable.ic_directions to mapOf(VIOLET to Res.drawable.ic_directions_violet, ROSE to Res.drawable.ic_directions_rose, RED to Res.drawable.ic_directions_red, WHITE to Res.drawable.ic_directions_white, GOLD to Res.drawable.ic_directions_gold),
+            Res.drawable.ic_open_link to mapOf(VIOLET to Res.drawable.ic_open_link_violet, ROSE to Res.drawable.ic_open_link_rose, RED to Res.drawable.ic_open_link_red, WHITE to Res.drawable.ic_open_link_white, GOLD to Res.drawable.ic_open_link_gold),
+            Res.drawable.ic_group_join to mapOf(VIOLET to Res.drawable.ic_group_join_violet, ROSE to Res.drawable.ic_group_join_rose, RED to Res.drawable.ic_group_join_red, WHITE to Res.drawable.ic_group_join_white, GOLD to Res.drawable.ic_group_join_gold),
+            Res.drawable.ic_public_pilgrimages to mapOf(VIOLET to Res.drawable.ic_public_pilgrimages_violet, ROSE to Res.drawable.ic_public_pilgrimages_rose, RED to Res.drawable.ic_public_pilgrimages_red, WHITE to Res.drawable.ic_public_pilgrimages_white, GOLD to Res.drawable.ic_public_pilgrimages_gold),
+            Res.drawable.ic_edit to mapOf(VIOLET to Res.drawable.ic_edit_violet, ROSE to Res.drawable.ic_edit_rose, RED to Res.drawable.ic_edit_red, WHITE to Res.drawable.ic_edit_white, GOLD to Res.drawable.ic_edit_gold),
+            Res.drawable.ic_copy to mapOf(VIOLET to Res.drawable.ic_copy_violet, ROSE to Res.drawable.ic_copy_rose, RED to Res.drawable.ic_copy_red, WHITE to Res.drawable.ic_copy_white, GOLD to Res.drawable.ic_copy_gold),
+            Res.drawable.ic_paste to mapOf(VIOLET to Res.drawable.ic_paste_violet, ROSE to Res.drawable.ic_paste_rose, RED to Res.drawable.ic_paste_red, WHITE to Res.drawable.ic_paste_white, GOLD to Res.drawable.ic_paste_gold),
+            Res.drawable.ic_history to mapOf(VIOLET to Res.drawable.ic_history_violet, ROSE to Res.drawable.ic_history_rose, RED to Res.drawable.ic_history_red, WHITE to Res.drawable.ic_history_white, GOLD to Res.drawable.ic_history_gold),
+            Res.drawable.ic_mass_parts to mapOf(VIOLET to Res.drawable.ic_mass_parts_violet, ROSE to Res.drawable.ic_mass_parts_rose, RED to Res.drawable.ic_mass_parts_red, WHITE to Res.drawable.ic_mass_parts_white, GOLD to Res.drawable.ic_mass_parts_gold),
+            Res.drawable.ic_news_journey to mapOf(VIOLET to Res.drawable.ic_news_journey_violet, ROSE to Res.drawable.ic_news_journey_rose, RED to Res.drawable.ic_news_journey_red, WHITE to Res.drawable.ic_news_journey_white, GOLD to Res.drawable.ic_news_journey_gold),
+            Res.drawable.ic_news_mission to mapOf(VIOLET to Res.drawable.ic_news_mission_violet, ROSE to Res.drawable.ic_news_mission_rose, RED to Res.drawable.ic_news_mission_red, WHITE to Res.drawable.ic_news_mission_white, GOLD to Res.drawable.ic_news_mission_gold),
+            Res.drawable.ic_news_document to mapOf(VIOLET to Res.drawable.ic_news_document_violet, ROSE to Res.drawable.ic_news_document_rose, RED to Res.drawable.ic_news_document_red, WHITE to Res.drawable.ic_news_document_white, GOLD to Res.drawable.ic_news_document_gold),
+            Res.drawable.ic_news to mapOf(VIOLET to Res.drawable.ic_news_violet, ROSE to Res.drawable.ic_news_rose, RED to Res.drawable.ic_news_red, WHITE to Res.drawable.ic_news_white, GOLD to Res.drawable.ic_news_gold),
+            Res.drawable.ic_bug to mapOf(VIOLET to Res.drawable.ic_bug_violet, ROSE to Res.drawable.ic_bug_rose, RED to Res.drawable.ic_bug_red, WHITE to Res.drawable.ic_bug_white, GOLD to Res.drawable.ic_bug_gold),
+            Res.drawable.ic_idea to mapOf(VIOLET to Res.drawable.ic_idea_violet, ROSE to Res.drawable.ic_idea_rose, RED to Res.drawable.ic_idea_red, WHITE to Res.drawable.ic_idea_white, GOLD to Res.drawable.ic_idea_gold),
+            Res.drawable.ic_send to mapOf(VIOLET to Res.drawable.ic_send_violet, ROSE to Res.drawable.ic_send_rose, RED to Res.drawable.ic_send_red, WHITE to Res.drawable.ic_send_white, GOLD to Res.drawable.ic_send_gold),
+            Res.drawable.ic_add_photo to mapOf(VIOLET to Res.drawable.ic_add_photo_violet, ROSE to Res.drawable.ic_add_photo_rose, RED to Res.drawable.ic_add_photo_red, WHITE to Res.drawable.ic_add_photo_white, GOLD to Res.drawable.ic_add_photo_gold),
+            Res.drawable.ic_offline to mapOf(VIOLET to Res.drawable.ic_offline_violet, ROSE to Res.drawable.ic_offline_rose, RED to Res.drawable.ic_offline_red, WHITE to Res.drawable.ic_offline_white, GOLD to Res.drawable.ic_offline_gold),
+            Res.drawable.ic_privacy to mapOf(VIOLET to Res.drawable.ic_privacy_violet, ROSE to Res.drawable.ic_privacy_rose, RED to Res.drawable.ic_privacy_red, WHITE to Res.drawable.ic_privacy_white, GOLD to Res.drawable.ic_privacy_gold),
+            Res.drawable.ic_code to mapOf(VIOLET to Res.drawable.ic_code_violet, ROSE to Res.drawable.ic_code_rose, RED to Res.drawable.ic_code_red, WHITE to Res.drawable.ic_code_white, GOLD to Res.drawable.ic_code_gold),
+            Res.drawable.ic_email to mapOf(VIOLET to Res.drawable.ic_email_violet, ROSE to Res.drawable.ic_email_rose, RED to Res.drawable.ic_email_red, WHITE to Res.drawable.ic_email_white, GOLD to Res.drawable.ic_email_gold),
+            Res.drawable.ic_play to mapOf(VIOLET to Res.drawable.ic_play_violet, ROSE to Res.drawable.ic_play_rose, RED to Res.drawable.ic_play_red, WHITE to Res.drawable.ic_play_white, GOLD to Res.drawable.ic_play_gold),
+            Res.drawable.ic_pause to mapOf(VIOLET to Res.drawable.ic_pause_violet, ROSE to Res.drawable.ic_pause_rose, RED to Res.drawable.ic_pause_red, WHITE to Res.drawable.ic_pause_white, GOLD to Res.drawable.ic_pause_gold),
+            Res.drawable.ic_previous to mapOf(VIOLET to Res.drawable.ic_previous_violet, ROSE to Res.drawable.ic_previous_rose, RED to Res.drawable.ic_previous_red, WHITE to Res.drawable.ic_previous_white, GOLD to Res.drawable.ic_previous_gold),
+            Res.drawable.ic_next to mapOf(VIOLET to Res.drawable.ic_next_violet, ROSE to Res.drawable.ic_next_rose, RED to Res.drawable.ic_next_red, WHITE to Res.drawable.ic_next_white, GOLD to Res.drawable.ic_next_gold),
             Res.drawable.bible_icon to mapOf(VIOLET to Res.drawable.bible_icon_violet, ROSE to Res.drawable.bible_icon_rose, RED to Res.drawable.bible_icon_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_gold),
             Res.drawable.apostles_icon to mapOf(VIOLET to Res.drawable.apostles_icon_violet, ROSE to Res.drawable.apostles_icon_rose, RED to Res.drawable.apostles_icon_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_gold),
             Res.drawable.biblical_characters_icon to mapOf(VIOLET to Res.drawable.biblical_characters_icon_violet, ROSE to Res.drawable.biblical_characters_icon_rose, RED to Res.drawable.biblical_characters_icon_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_gold),
@@ -869,6 +1241,37 @@ object ThemedIcons {
             Res.drawable.ic_text_smaller to mapOf(GREEN to Res.drawable.ic_text_smaller_light_green, VIOLET to Res.drawable.ic_text_smaller_light_violet, ROSE to Res.drawable.ic_text_smaller_light_rose, RED to Res.drawable.ic_text_smaller_light_red, WHITE to Res.drawable.ic_text_smaller_white, GOLD to Res.drawable.ic_text_smaller_light_gold),
             Res.drawable.ic_text_larger to mapOf(GREEN to Res.drawable.ic_text_larger_light_green, VIOLET to Res.drawable.ic_text_larger_light_violet, ROSE to Res.drawable.ic_text_larger_light_rose, RED to Res.drawable.ic_text_larger_light_red, WHITE to Res.drawable.ic_text_larger_white, GOLD to Res.drawable.ic_text_larger_light_gold),
             Res.drawable.ic_keep_screen_on to mapOf(GREEN to Res.drawable.ic_keep_screen_on_light_green, VIOLET to Res.drawable.ic_keep_screen_on_light_violet, ROSE to Res.drawable.ic_keep_screen_on_light_rose, RED to Res.drawable.ic_keep_screen_on_light_red, WHITE to Res.drawable.ic_keep_screen_on_white, GOLD to Res.drawable.ic_keep_screen_on_light_gold),
+            Res.drawable.ic_readings to mapOf(GREEN to Res.drawable.ic_readings_light_green, VIOLET to Res.drawable.ic_readings_light_violet, ROSE to Res.drawable.ic_readings_light_rose, RED to Res.drawable.ic_readings_light_red, WHITE to Res.drawable.ic_readings_white, GOLD to Res.drawable.ic_readings_light_gold),
+            Res.drawable.ic_morning_offering to mapOf(GREEN to Res.drawable.ic_morning_offering_light_green, VIOLET to Res.drawable.ic_morning_offering_light_violet, ROSE to Res.drawable.ic_morning_offering_light_rose, RED to Res.drawable.ic_morning_offering_light_red, WHITE to Res.drawable.ic_morning_offering_white, GOLD to Res.drawable.ic_morning_offering_light_gold),
+            Res.drawable.ic_rosary to mapOf(GREEN to Res.drawable.ic_rosary_light_green, VIOLET to Res.drawable.ic_rosary_light_violet, ROSE to Res.drawable.ic_rosary_light_rose, RED to Res.drawable.ic_rosary_light_red, WHITE to Res.drawable.ic_rosary_white, GOLD to Res.drawable.ic_rosary_light_gold),
+            Res.drawable.ic_find_mass to mapOf(GREEN to Res.drawable.ic_find_mass_light_green, VIOLET to Res.drawable.ic_find_mass_light_violet, ROSE to Res.drawable.ic_find_mass_light_rose, RED to Res.drawable.ic_find_mass_light_red, WHITE to Res.drawable.ic_find_mass_white, GOLD to Res.drawable.ic_find_mass_light_gold),
+            Res.drawable.ic_clock to mapOf(GREEN to Res.drawable.ic_clock_light_green, VIOLET to Res.drawable.ic_clock_light_violet, ROSE to Res.drawable.ic_clock_light_rose, RED to Res.drawable.ic_clock_light_red, WHITE to Res.drawable.ic_clock_white, GOLD to Res.drawable.ic_clock_light_gold),
+            Res.drawable.ic_my_location to mapOf(GREEN to Res.drawable.ic_my_location_light_green, VIOLET to Res.drawable.ic_my_location_light_violet, ROSE to Res.drawable.ic_my_location_light_rose, RED to Res.drawable.ic_my_location_light_red, WHITE to Res.drawable.ic_my_location_white, GOLD to Res.drawable.ic_my_location_light_gold),
+            Res.drawable.ic_directions to mapOf(GREEN to Res.drawable.ic_directions_light_green, VIOLET to Res.drawable.ic_directions_light_violet, ROSE to Res.drawable.ic_directions_light_rose, RED to Res.drawable.ic_directions_light_red, WHITE to Res.drawable.ic_directions_white, GOLD to Res.drawable.ic_directions_light_gold),
+            Res.drawable.ic_open_link to mapOf(GREEN to Res.drawable.ic_open_link_light_green, VIOLET to Res.drawable.ic_open_link_light_violet, ROSE to Res.drawable.ic_open_link_light_rose, RED to Res.drawable.ic_open_link_light_red, WHITE to Res.drawable.ic_open_link_white, GOLD to Res.drawable.ic_open_link_light_gold),
+            Res.drawable.ic_group_join to mapOf(GREEN to Res.drawable.ic_group_join_light_green, VIOLET to Res.drawable.ic_group_join_light_violet, ROSE to Res.drawable.ic_group_join_light_rose, RED to Res.drawable.ic_group_join_light_red, WHITE to Res.drawable.ic_group_join_white, GOLD to Res.drawable.ic_group_join_light_gold),
+            Res.drawable.ic_public_pilgrimages to mapOf(GREEN to Res.drawable.ic_public_pilgrimages_light_green, VIOLET to Res.drawable.ic_public_pilgrimages_light_violet, ROSE to Res.drawable.ic_public_pilgrimages_light_rose, RED to Res.drawable.ic_public_pilgrimages_light_red, WHITE to Res.drawable.ic_public_pilgrimages_white, GOLD to Res.drawable.ic_public_pilgrimages_light_gold),
+            Res.drawable.ic_edit to mapOf(GREEN to Res.drawable.ic_edit_light_green, VIOLET to Res.drawable.ic_edit_light_violet, ROSE to Res.drawable.ic_edit_light_rose, RED to Res.drawable.ic_edit_light_red, WHITE to Res.drawable.ic_edit_white, GOLD to Res.drawable.ic_edit_light_gold),
+            Res.drawable.ic_copy to mapOf(GREEN to Res.drawable.ic_copy_light_green, VIOLET to Res.drawable.ic_copy_light_violet, ROSE to Res.drawable.ic_copy_light_rose, RED to Res.drawable.ic_copy_light_red, WHITE to Res.drawable.ic_copy_white, GOLD to Res.drawable.ic_copy_light_gold),
+            Res.drawable.ic_paste to mapOf(GREEN to Res.drawable.ic_paste_light_green, VIOLET to Res.drawable.ic_paste_light_violet, ROSE to Res.drawable.ic_paste_light_rose, RED to Res.drawable.ic_paste_light_red, WHITE to Res.drawable.ic_paste_white, GOLD to Res.drawable.ic_paste_light_gold),
+            Res.drawable.ic_history to mapOf(GREEN to Res.drawable.ic_history_light_green, VIOLET to Res.drawable.ic_history_light_violet, ROSE to Res.drawable.ic_history_light_rose, RED to Res.drawable.ic_history_light_red, WHITE to Res.drawable.ic_history_white, GOLD to Res.drawable.ic_history_light_gold),
+            Res.drawable.ic_mass_parts to mapOf(GREEN to Res.drawable.ic_mass_parts_light_green, VIOLET to Res.drawable.ic_mass_parts_light_violet, ROSE to Res.drawable.ic_mass_parts_light_rose, RED to Res.drawable.ic_mass_parts_light_red, WHITE to Res.drawable.ic_mass_parts_white, GOLD to Res.drawable.ic_mass_parts_light_gold),
+            Res.drawable.ic_news_journey to mapOf(GREEN to Res.drawable.ic_news_journey_light_green, VIOLET to Res.drawable.ic_news_journey_light_violet, ROSE to Res.drawable.ic_news_journey_light_rose, RED to Res.drawable.ic_news_journey_light_red, WHITE to Res.drawable.ic_news_journey_white, GOLD to Res.drawable.ic_news_journey_light_gold),
+            Res.drawable.ic_news_mission to mapOf(GREEN to Res.drawable.ic_news_mission_light_green, VIOLET to Res.drawable.ic_news_mission_light_violet, ROSE to Res.drawable.ic_news_mission_light_rose, RED to Res.drawable.ic_news_mission_light_red, WHITE to Res.drawable.ic_news_mission_white, GOLD to Res.drawable.ic_news_mission_light_gold),
+            Res.drawable.ic_news_document to mapOf(GREEN to Res.drawable.ic_news_document_light_green, VIOLET to Res.drawable.ic_news_document_light_violet, ROSE to Res.drawable.ic_news_document_light_rose, RED to Res.drawable.ic_news_document_light_red, WHITE to Res.drawable.ic_news_document_white, GOLD to Res.drawable.ic_news_document_light_gold),
+            Res.drawable.ic_news to mapOf(GREEN to Res.drawable.ic_news_light_green, VIOLET to Res.drawable.ic_news_light_violet, ROSE to Res.drawable.ic_news_light_rose, RED to Res.drawable.ic_news_light_red, WHITE to Res.drawable.ic_news_white, GOLD to Res.drawable.ic_news_light_gold),
+            Res.drawable.ic_bug to mapOf(GREEN to Res.drawable.ic_bug_light_green, VIOLET to Res.drawable.ic_bug_light_violet, ROSE to Res.drawable.ic_bug_light_rose, RED to Res.drawable.ic_bug_light_red, WHITE to Res.drawable.ic_bug_white, GOLD to Res.drawable.ic_bug_light_gold),
+            Res.drawable.ic_idea to mapOf(GREEN to Res.drawable.ic_idea_light_green, VIOLET to Res.drawable.ic_idea_light_violet, ROSE to Res.drawable.ic_idea_light_rose, RED to Res.drawable.ic_idea_light_red, WHITE to Res.drawable.ic_idea_white, GOLD to Res.drawable.ic_idea_light_gold),
+            Res.drawable.ic_send to mapOf(GREEN to Res.drawable.ic_send_light_green, VIOLET to Res.drawable.ic_send_light_violet, ROSE to Res.drawable.ic_send_light_rose, RED to Res.drawable.ic_send_light_red, WHITE to Res.drawable.ic_send_white, GOLD to Res.drawable.ic_send_light_gold),
+            Res.drawable.ic_add_photo to mapOf(GREEN to Res.drawable.ic_add_photo_light_green, VIOLET to Res.drawable.ic_add_photo_light_violet, ROSE to Res.drawable.ic_add_photo_light_rose, RED to Res.drawable.ic_add_photo_light_red, WHITE to Res.drawable.ic_add_photo_white, GOLD to Res.drawable.ic_add_photo_light_gold),
+            Res.drawable.ic_offline to mapOf(GREEN to Res.drawable.ic_offline_light_green, VIOLET to Res.drawable.ic_offline_light_violet, ROSE to Res.drawable.ic_offline_light_rose, RED to Res.drawable.ic_offline_light_red, WHITE to Res.drawable.ic_offline_white, GOLD to Res.drawable.ic_offline_light_gold),
+            Res.drawable.ic_privacy to mapOf(GREEN to Res.drawable.ic_privacy_light_green, VIOLET to Res.drawable.ic_privacy_light_violet, ROSE to Res.drawable.ic_privacy_light_rose, RED to Res.drawable.ic_privacy_light_red, WHITE to Res.drawable.ic_privacy_white, GOLD to Res.drawable.ic_privacy_light_gold),
+            Res.drawable.ic_code to mapOf(GREEN to Res.drawable.ic_code_light_green, VIOLET to Res.drawable.ic_code_light_violet, ROSE to Res.drawable.ic_code_light_rose, RED to Res.drawable.ic_code_light_red, WHITE to Res.drawable.ic_code_white, GOLD to Res.drawable.ic_code_light_gold),
+            Res.drawable.ic_email to mapOf(GREEN to Res.drawable.ic_email_light_green, VIOLET to Res.drawable.ic_email_light_violet, ROSE to Res.drawable.ic_email_light_rose, RED to Res.drawable.ic_email_light_red, WHITE to Res.drawable.ic_email_white, GOLD to Res.drawable.ic_email_light_gold),
+            Res.drawable.ic_play to mapOf(GREEN to Res.drawable.ic_play_light_green, VIOLET to Res.drawable.ic_play_light_violet, ROSE to Res.drawable.ic_play_light_rose, RED to Res.drawable.ic_play_light_red, WHITE to Res.drawable.ic_play_white, GOLD to Res.drawable.ic_play_light_gold),
+            Res.drawable.ic_pause to mapOf(GREEN to Res.drawable.ic_pause_light_green, VIOLET to Res.drawable.ic_pause_light_violet, ROSE to Res.drawable.ic_pause_light_rose, RED to Res.drawable.ic_pause_light_red, WHITE to Res.drawable.ic_pause_white, GOLD to Res.drawable.ic_pause_light_gold),
+            Res.drawable.ic_previous to mapOf(GREEN to Res.drawable.ic_previous_light_green, VIOLET to Res.drawable.ic_previous_light_violet, ROSE to Res.drawable.ic_previous_light_rose, RED to Res.drawable.ic_previous_light_red, WHITE to Res.drawable.ic_previous_white, GOLD to Res.drawable.ic_previous_light_gold),
+            Res.drawable.ic_next to mapOf(GREEN to Res.drawable.ic_next_light_green, VIOLET to Res.drawable.ic_next_light_violet, ROSE to Res.drawable.ic_next_light_rose, RED to Res.drawable.ic_next_light_red, WHITE to Res.drawable.ic_next_white, GOLD to Res.drawable.ic_next_light_gold),
             Res.drawable.bible_icon to mapOf(GREEN to Res.drawable.bible_icon_light_green, VIOLET to Res.drawable.bible_icon_light_violet, ROSE to Res.drawable.bible_icon_light_rose, RED to Res.drawable.bible_icon_light_red, WHITE to Res.drawable.bible_icon_white, GOLD to Res.drawable.bible_icon_light_gold),
             Res.drawable.apostles_icon to mapOf(GREEN to Res.drawable.apostles_icon_light_green, VIOLET to Res.drawable.apostles_icon_light_violet, ROSE to Res.drawable.apostles_icon_light_rose, RED to Res.drawable.apostles_icon_light_red, WHITE to Res.drawable.apostles_icon_white, GOLD to Res.drawable.apostles_icon_light_gold),
             Res.drawable.biblical_characters_icon to mapOf(GREEN to Res.drawable.biblical_characters_icon_light_green, VIOLET to Res.drawable.biblical_characters_icon_light_violet, ROSE to Res.drawable.biblical_characters_icon_light_rose, RED to Res.drawable.biblical_characters_icon_light_red, WHITE to Res.drawable.biblical_characters_icon_white, GOLD to Res.drawable.biblical_characters_icon_light_gold),

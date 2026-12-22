@@ -3,6 +3,8 @@ package com.ynotlabs.cathopedia.ui.screens.holysee
 import com.ynotlabs.cathopedia.resources.ic_source
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_profile
+import com.ynotlabs.cathopedia.resources.nav_search
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,11 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -179,7 +177,7 @@ fun ApostolicNunciosScreen(
                 onValueChange = { query = it },
                 singleLine = true,
                 placeholder = { Text(str("search_hint"), color = NMuted) },
-                leadingIcon = { Icon(Icons.Filled.Search, null, tint = NAccent) },
+                leadingIcon = { Image(themedPainter(Res.drawable.nav_search), null, modifier = Modifier.size(24.dp)) },
                 shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = NAccent, unfocusedBorderColor = CardBorder,
@@ -254,7 +252,7 @@ private fun EnvoyPhoto(envoy: Envoy, modifier: Modifier) {
         if (image != null) {
             Image(rememberAsyncImagePainter(image), envoy.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         } else {
-            Icon(Icons.Filled.Person, null, tint = Color(0xFFD4AF37).copy(alpha = 0.45f), modifier = Modifier.size(48.dp))
+            Image(themedPainter(Res.drawable.ic_profile), null, modifier = Modifier.size(48.dp))
         }
     }
 }

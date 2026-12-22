@@ -43,11 +43,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -74,7 +70,6 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -106,6 +101,7 @@ import com.ynotlabs.cathopedia.resources.prayer_category_saints
 import com.ynotlabs.cathopedia.resources.prayer_category_sequences
 import com.ynotlabs.cathopedia.resources.rosary_background
 import com.ynotlabs.cathopedia.resources.way_of_the_cross_background
+import com.ynotlabs.cathopedia.resources.nav_search
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
@@ -304,10 +300,9 @@ private fun PrayerSearchBar(
             )
         },
         leadingIcon = {
-            Icon(
-                imageVector = Icons.Filled.Search,
+            Image(
+                themedPainter(Res.drawable.nav_search),
                 contentDescription = searchDescription,
-                tint = PrayerGold,
                 modifier = Modifier.size(23.dp),
             )
         },
@@ -1046,10 +1041,9 @@ private fun PrayerSearchResults(
                 ),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.Search,
+                    Image(
+                        themedPainter(Res.drawable.nav_search),
                         contentDescription = null,
-                        tint = PrayerGold,
                         modifier = Modifier.size(32.dp),
                     )
                 }

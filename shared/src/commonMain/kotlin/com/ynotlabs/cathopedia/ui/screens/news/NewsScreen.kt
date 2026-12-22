@@ -3,6 +3,8 @@ package com.ynotlabs.cathopedia.ui.screens.news
 import com.ynotlabs.cathopedia.resources.ic_source
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_find_mass
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -16,10 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Place
-import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -36,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -52,6 +49,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleCream
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleGold
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
+import org.jetbrains.compose.resources.DrawableResource
 
 private enum class NewsFilter { LATEST, UPCOMING, NOW, PAST }
 
@@ -174,8 +172,8 @@ fun NewsDetailScreen(
                 // Skip what the banner already shows in large type.
                 val bannerHasDate = item.tagline(language).isEmpty()
                 val bannerHasPlace = bannerHasDate && t.newsCountdown(item, today) == null
-                if (!bannerHasDate) t.newsDateLine(item)?.let { NewsMetaRow(Icons.Filled.CalendarMonth, it) }
-                if (!bannerHasPlace) item.location(language).takeIf { it.isNotEmpty() }?.let { NewsMetaRow(Icons.Filled.Place, it) }
+                if (!bannerHasDate) t.newsDateLine(item)?.let { NewsMetaRow(Res.drawable.mass_calendar_icon, it) }
+                if (!bannerHasPlace) item.location(language).takeIf { it.isNotEmpty() }?.let { NewsMetaRow(Res.drawable.ic_find_mass, it) }
             }
             Spacer(Modifier.height(16.dp))
             Text(item.summary(language), color = ArticleCream, fontFamily = FontFamily.Serif,
@@ -228,9 +226,9 @@ fun NewsDetailScreen(
 }
 
 @Composable
-private fun NewsMetaRow(icon: ImageVector, text: String) {
+private fun NewsMetaRow(icon: DrawableResource, text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, null, tint = ArticleGold, modifier = Modifier.size(16.dp))
+        Image(themedPainter(icon), null, modifier = Modifier.size(24.dp))
         Text(text, color = ArticleGold, fontSize = 13.sp, modifier = Modifier.padding(start = 8.dp))
     }
 }

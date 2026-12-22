@@ -1,0 +1,285 @@
+{
+  "generator": "Built-in imagegen",
+  "reference": "docs/image-prompts/app-icons/style-reference.jpg",
+  "assets": [
+    {
+      "asset": "ic_readings",
+      "source": "exec-b0c765a8-38bd-47af-9a47-48a8537a5cb5.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a wide open book lying flat, seen from the front, with thick curved pages, a few simple engraved lines on each page and one ribbon marker hanging from the spine. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_morning_offering",
+      "source": "exec-2c7f2da1-6f56-46fa-82a1-dae4a00370c6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a half sun rising above a straight horizon line, with seven thick, evenly spaced rays fanning out above it and one shorter gentle wave line below the horizon. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_rosary",
+      "source": "exec-4477cfee-aa8e-4d4d-a0c4-ff89734db9e1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a rosary with twelve large round beads forming a closed circle, a short strand of two beads hanging from the bottom, and a plain bold Latin cross at its end. Few, large beads, clearly separated, no thin chain. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_find_mass",
+      "source": "exec-be1f1bed-f7af-42c8-ab39-30f654c27b2e.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a classic rounded map pin pointing down, and in the pin's round head a cut-out Latin cross showing the green enamel through it. A thin flat oval ring under the tip marks the spot. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_clock",
+      "source": "exec-f0ce4ec0-b149-478a-a99b-1a7b6808ce67.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a round clock face with a bold ring, twelve simple hour marks without numerals, two thick hands showing ten past ten, and a small cross on top of the ring. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_my_location",
+      "source": "exec-dcf2ed42-bc37-42c9-a543-ebca0910b7e8.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a location target: a bold ring with a solid round dot in the middle and four short thick bars pointing out at the top, bottom, left and right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_directions",
+      "source": "exec-477b36e8-ec23-4fa6-a2ab-4688b6d8bf0a.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a bold navigation arrowhead, a sharp four-point dart with a notch at its base, pointing to the upper right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_open_link",
+      "source": "exec-5ba3d956-c7f4-4ac0-b974-c8ce6441b7a5.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a rounded square frame open at its upper right corner, with a thick arrow leaving through the opening towards the upper right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_group_join",
+      "source": "exec-5afabcfc-709f-42e3-a218-6d61b83fa61e.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: three faceless busts standing close together, the middle one slightly taller, with a bold plus sign at the lower right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_public_pilgrimages",
+      "source": "exec-cf210a8b-8c87-41fe-96fc-cfaaf15c2d3c.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a globe with a few bold continent shapes in relief, and a pilgrim's scallop shell resting in front of its lower half. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_edit",
+      "source": "exec-4f0ab91c-7933-4acb-ad00-1a6e403da073.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a feather quill pen held diagonally with its nib at the lower left, drawing one short curved line. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_copy",
+      "source": "exec-39bd4066-4a16-4d93-8d6b-97ab3bbbe8c1.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: two overlapping blank sheets with rounded corners, the front one slightly lower and to the right, with a clear dark gap between them. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_paste",
+      "source": "exec-d22c16e7-9ca9-419b-a9de-241b504104ac.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a clipboard with a bold clip at the top and one blank sheet on it, with a short thick arrow pointing down onto the sheet. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_history",
+      "source": "exec-e7eba66a-8a49-4ee9-b323-35d6004df9ab.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a round clock dial without numerals, two thick hands, its ring open on the left and ending in an arrowhead that curls anticlockwise. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_mass_parts",
+      "source": "exec-a71584b2-7762-4333-9e0a-e0794244f8cf.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: three thick horizontal bars stacked evenly, each with a small bold cross in front of it on the left. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_news_journey",
+      "source": "exec-2e81000b-fb5f-4992-a908-7edeeb0612b7.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: an aeroplane seen from the side, climbing to the upper right, with one bold curved trail behind it. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_news_mission",
+      "source": "exec-f5938560-c19a-43d1-b7ea-8f04c5b34640.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a globe with a few bold continent shapes, topped by a Latin cross, with a plain band around its middle. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_news_document",
+      "source": "exec-3734acfe-1b6e-4b39-bc8e-e067f1130ce6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a partly unrolled parchment scroll with three engraved lines, and a round wax seal with a small cross hanging from a short ribbon at its foot. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_news",
+      "source": "exec-b82e5bce-0388-471a-a72b-d1ffb8a783b7.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a folded newspaper seen from the front, with a square picture panel showing a small church and four bold blank lines for the columns. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_bug",
+      "source": "exec-3674a958-7b1d-4f3b-89ff-5a4c45a9ac12.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a simple rounded beetle seen from above, with six short thick legs, two small antennae and a line down its back. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_idea",
+      "source": "exec-0de4b9c8-d116-4f0d-9014-b84d3802c037.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a light bulb with a simple looped filament and a ridged base, with five short thick rays around the top. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_send",
+      "source": "exec-cdd7cdc4-cccb-4fd3-84dd-1de07f153422.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a folded paper plane pointing to the upper right, with one clear fold line. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_add_photo",
+      "source": "exec-eb131931-29b2-4b12-b8f8-50557905cb21.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a picture frame showing two simple hills and a round sun, with a bold plus sign at the upper right corner. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_offline",
+      "source": "exec-078b4d1d-709a-40f7-be2f-869c1cede467.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a phone standing upright with a bold open book on its screen, and a small tick in a circle at the lower right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_privacy",
+      "source": "exec-3b5c9c02-b5de-48d9-a579-9bf6072a70e9.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a closed padlock with a thick rounded shackle and a small cross-shaped keyhole. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_code",
+      "source": "exec-a1d6ba1c-0794-456b-bca8-d7c441fb6fd2.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: two bold angle brackets facing outwards, one on the left and one on the right, with a thick slanted bar between them. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_email",
+      "source": "exec-03702bb3-0608-4213-ba96-b5d78f255d4b.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a closed envelope with a bold V-shaped flap, sealed by a round wax seal with a small cross. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_play",
+      "source": "exec-e71e1fb4-8108-4d99-a614-25142db94754.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: one large solid triangle with softly rounded corners, pointing right and optically centred. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_pause",
+      "source": "exec-d934830f-0904-4285-8767-a97a19aeffd7.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: two thick upright bars with softly rounded ends, side by side. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_previous",
+      "source": "exec-69555032-3d73-4879-a3c4-da47f3c05bf5.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a solid triangle pointing left with a thick upright bar touching its tip on the left. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    },
+    {
+      "asset": "ic_next",
+      "source": "exec-6669cf3f-7091-4d26-83e4-760b0640dad6.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A premium Catholic app icon: a perfectly round medallion seen straight on, filling the square frame with a small even margin. A thick, polished, high-relief gold rim with a bright highlight on the upper left and a soft inner bevel. Inside, a smooth glossy enamel disc in deep emerald green, #002013 at the edges to #0B3A2A near the centre. In the centre, sculpted in raised polished gold with crisp edges and warm reflections: a solid triangle pointing right with a thick upright bar touching its tip on the right. The symbol fills about 60% of the disc, centred, with clear green enamel all around it. Large, simple, bold shapes that stay readable at 24 pixels. Everything on the disc is gold; nothing except the enamel is green. Elegant and reverent, light from the upper left, matching a set of gilded medallion icons. No text, letters or numbers. Transparent background outside the circle, no drop shadow, no square backdrop. Square, 1254 x 1254 px, PNG with alpha."
+    }
+  ]
+}

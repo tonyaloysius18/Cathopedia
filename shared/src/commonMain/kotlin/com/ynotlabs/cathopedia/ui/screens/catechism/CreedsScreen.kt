@@ -3,6 +3,7 @@ package com.ynotlabs.cathopedia.ui.screens.catechism
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import androidx.compose.material3.MaterialTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -32,8 +33,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Church
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -50,7 +49,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontFamily
@@ -59,7 +57,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.resources.Res
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.nav_home
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.DrawableResource
 import com.ynotlabs.cathopedia.content.model.EntityRef
 import com.ynotlabs.cathopedia.content.model.EntityType
 import com.ynotlabs.cathopedia.data.CathopediaRepository
@@ -98,7 +99,7 @@ private data class CreedCardData(
     val descriptionKey: String,
     val periodKey: String,
     val prayerId: String,
-    val icon: ImageVector,
+    val icon: DrawableResource,
 )
 
 @Composable
@@ -161,14 +162,14 @@ fun CreedsScreen(
                     descriptionKey = "art.creeds.apostles.description",
                     periodKey = "art.creeds.apostles.period",
                     prayerId = "apostles-creed",
-                    icon = Icons.Filled.AutoStories,
+                    icon = Res.drawable.ic_readings,
                 ),
                 CreedCardData(
                     titleKey = "art.creeds.ref.nicene",
                     descriptionKey = "art.creeds.nicene.description",
                     periodKey = "art.creeds.nicene.period",
                     prayerId = "nicene-creed",
-                    icon = Icons.Filled.Church,
+                    icon = Res.drawable.nav_home,
                 ),
             )
 
@@ -177,6 +178,7 @@ fun CreedsScreen(
                 CreedPrayerCard(
                     title = text(card.titleKey),
                     description = text(card.descriptionKey),
+                    icon = card.icon,
                     onClick = {
                         onEntityRefSelected(
                             EntityRef(
@@ -295,6 +297,7 @@ private fun CreedsIntroductionCard(body: String) {
 private fun CreedPrayerCard(
     title: String,
     description: String,
+    icon: DrawableResource,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(22.dp)
@@ -313,6 +316,8 @@ private fun CreedPrayerCard(
                 modifier = Modifier.padding(start = 18.dp, top = 8.dp, end = 16.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                Image(themedPainter(icon), contentDescription = null, modifier = Modifier.size(28.dp))
+                Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
@@ -358,10 +363,9 @@ private fun CreedsHistoryCard(
             modifier = Modifier.padding(18.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            Icon(
-                imageVector = Icons.Filled.AutoStories,
+            Image(
+                themedPainter(Res.drawable.ic_readings),
                 contentDescription = null,
-                tint = CreedsGold,
                 modifier = Modifier.size(28.dp),
             )
             Spacer(Modifier.width(14.dp))

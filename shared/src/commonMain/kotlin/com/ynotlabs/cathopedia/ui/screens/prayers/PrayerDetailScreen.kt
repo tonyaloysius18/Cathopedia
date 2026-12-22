@@ -34,14 +34,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.lazy.LazyListState
@@ -120,6 +113,11 @@ import com.ynotlabs.cathopedia.resources.seven_sorrows_04_cross
 import com.ynotlabs.cathopedia.resources.seven_sorrows_05_calvary
 import com.ynotlabs.cathopedia.resources.seven_sorrows_06_pieta
 import com.ynotlabs.cathopedia.resources.seven_sorrows_07_burial
+import com.ynotlabs.cathopedia.resources.ic_next
+import com.ynotlabs.cathopedia.resources.ic_pause
+import com.ynotlabs.cathopedia.resources.ic_play
+import com.ynotlabs.cathopedia.resources.ic_previous
+import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.ui.components.KeepScreenOn
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
 import com.ynotlabs.cathopedia.ui.components.PrayerBodyText
@@ -760,7 +758,7 @@ private fun ReadAloudBar(
                         )
                     }
 
-                    BarIconButton(Icons.Filled.SkipPrevious, s.readAloudPrevious, enabled = reader.hasStarted) { reader.previous() }
+                    BarIconButton(Res.drawable.ic_previous, s.readAloudPrevious, enabled = reader.hasStarted) { reader.previous() }
 
                     Box(
                         modifier = Modifier
@@ -785,15 +783,14 @@ private fun ReadAloudBar(
                             .semantics { contentDescription = if (reader.isPlaying) s.readAloudPause else s.readAloudPlay },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = if (reader.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        Image(
+                            themedPainter(if (reader.isPlaying) Res.drawable.ic_pause else Res.drawable.ic_play),
                             contentDescription = null,
-                            tint = PrayerBg,
-                            modifier = Modifier.size(32.dp),
+                            modifier = Modifier.size(36.dp),
                         )
                     }
 
-                    BarIconButton(Icons.Filled.SkipNext, s.readAloudNext, enabled = reader.hasStarted) { reader.next() }
+                    BarIconButton(Res.drawable.ic_next, s.readAloudNext, enabled = reader.hasStarted) { reader.next() }
 
                     // Balances the language label so the three buttons sit in the middle.
                     Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
@@ -988,13 +985,13 @@ private fun NextPrayerRow(title: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun BarIconButton(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) {
+private fun BarIconButton(icon: DrawableResource, label: String, enabled: Boolean, onClick: () -> Unit) {
     IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(48.dp)) {
-        Icon(
-            imageVector = icon,
+        Image(
+            themedPainter(icon),
             contentDescription = label,
-            tint = if (enabled) PrayerCream else PrayerMuted.copy(alpha = 0.5f),
             modifier = Modifier.size(28.dp),
+            alpha = if (enabled) 1f else 0.5f,
         )
     }
 }
@@ -1015,11 +1012,10 @@ private fun AboutPrayerCard(
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Default.Info,
+                Image(
+                    themedPainter(Res.drawable.info),
                     contentDescription = null,
-                    tint = PrayerGold,
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(24.dp),
                 )
                 Spacer(Modifier.width(9.dp))
                 Text(

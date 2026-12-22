@@ -23,13 +23,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
-import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Church
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -54,7 +46,16 @@ import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.Strings
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
+import com.ynotlabs.cathopedia.resources.ic_language
+import com.ynotlabs.cathopedia.resources.ic_offline
+import com.ynotlabs.cathopedia.resources.ic_readings
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon
+import com.ynotlabs.cathopedia.resources.nav_explore
+import com.ynotlabs.cathopedia.resources.nav_home
+import com.ynotlabs.cathopedia.resources.nav_search
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.DrawableResource
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 private val IntroBg: Color @Composable get() = MaterialTheme.colorScheme.background
 private val IntroSurface: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -326,14 +327,14 @@ private fun ConnectArtwork() {
         )
 
         SacredIconBubble(
-            icon = Icons.Filled.AutoStories,
+            icon = Res.drawable.ic_readings,
             size = 104,
             iconSize = 46,
             selected = true,
         )
 
         SacredIconBubble(
-            icon = Icons.Filled.Church,
+            icon = Res.drawable.nav_home,
             size = 70,
             iconSize = 31,
             modifier = Modifier
@@ -342,7 +343,7 @@ private fun ConnectArtwork() {
         )
 
         SacredIconBubble(
-            icon = Icons.Filled.Event,
+            icon = Res.drawable.mass_calendar_icon,
             size = 70,
             iconSize = 31,
             modifier = Modifier
@@ -351,7 +352,7 @@ private fun ConnectArtwork() {
         )
 
         SacredIconBubble(
-            icon = Icons.Filled.Language,
+            icon = Res.drawable.ic_language,
             size = 70,
             iconSize = 31,
             modifier = Modifier
@@ -360,7 +361,7 @@ private fun ConnectArtwork() {
         )
 
         SacredIconBubble(
-            icon = Icons.Filled.TravelExplore,
+            icon = Res.drawable.nav_explore,
             size = 70,
             iconSize = 31,
             modifier = Modifier
@@ -404,10 +405,9 @@ private fun OfflineArtwork() {
                 ),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.Church,
+                    Image(
+                        themedPainter(Res.drawable.nav_home),
                         contentDescription = null,
-                        tint = IntroGold,
                         modifier = Modifier.size(68.dp),
                     )
                 }
@@ -422,10 +422,9 @@ private fun OfflineArtwork() {
                 shadowElevation = 5.dp,
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Filled.CloudOff,
+                    Image(
+                        themedPainter(Res.drawable.ic_offline),
                         contentDescription = null,
-                        tint = Color(0xFF102119),
                         modifier = Modifier.size(28.dp),
                     )
                 }
@@ -455,20 +454,20 @@ private fun SearchArtwork() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SacredIconBubble(
-                icon = Icons.Filled.Language,
+                icon = Res.drawable.ic_language,
                 size = 56,
                 iconSize = 25,
             )
             Spacer(Modifier.width(18.dp))
             SacredIconBubble(
-                icon = Icons.Filled.Church,
+                icon = Res.drawable.nav_home,
                 size = 64,
                 iconSize = 29,
                 selected = true,
             )
             Spacer(Modifier.width(18.dp))
             SacredIconBubble(
-                icon = Icons.Filled.Event,
+                icon = Res.drawable.mass_calendar_icon,
                 size = 56,
                 iconSize = 25,
             )
@@ -493,10 +492,9 @@ private fun SearchArtwork() {
                     .padding(horizontal = 18.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    imageVector = Icons.Filled.Search,
+                Image(
+                    themedPainter(Res.drawable.nav_search),
                     contentDescription = null,
-                    tint = IntroGold,
                     modifier = Modifier.size(25.dp),
                 )
 
@@ -516,13 +514,13 @@ private fun SearchArtwork() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SacredIconBubble(
-                icon = Icons.Filled.AutoStories,
+                icon = Res.drawable.ic_readings,
                 size = 56,
                 iconSize = 25,
             )
             Spacer(Modifier.width(18.dp))
             SacredIconBubble(
-                icon = Icons.Filled.TravelExplore,
+                icon = Res.drawable.nav_explore,
                 size = 56,
                 iconSize = 25,
             )
@@ -532,7 +530,7 @@ private fun SearchArtwork() {
 
 @Composable
 private fun SacredIconBubble(
-    icon: ImageVector,
+    icon: DrawableResource,
     size: Int,
     iconSize: Int,
     selected: Boolean = false,
@@ -549,11 +547,10 @@ private fun SacredIconBubble(
         shadowElevation = if (selected) 6.dp else 0.dp,
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = icon,
+            Image(
+                themedPainter(icon),
                 contentDescription = null,
-                tint = IntroGold,
-                modifier = Modifier.size(iconSize.dp),
+                modifier = Modifier.size(iconSize.coerceAtLeast(24).dp),
             )
         }
     }

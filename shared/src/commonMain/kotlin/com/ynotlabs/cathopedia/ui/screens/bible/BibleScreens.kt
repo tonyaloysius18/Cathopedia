@@ -37,11 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -94,6 +90,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -110,6 +107,9 @@ import com.ynotlabs.cathopedia.bible.BibleVerse
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.explore_bible
+import com.ynotlabs.cathopedia.resources.ic_saved
+import com.ynotlabs.cathopedia.resources.mass_calendar_icon
+import com.ynotlabs.cathopedia.resources.nav_search
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.ScreenText
@@ -118,6 +118,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleHeader
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import com.ynotlabs.cathopedia.ui.theme.DarkGold
+import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -236,7 +237,7 @@ fun BibleHomeScreen(
                 onValueChange = { query = it },
                 singleLine = true,
                 placeholder = { Text(t["screen.bible.search_hint"], fontSize = 14.sp, color = colors.onSurfaceVariant) },
-                leadingIcon = { Icon(Icons.Default.Search, null, tint = colors.primary) },
+                leadingIcon = { Image(themedPainter(Res.drawable.nav_search), null, modifier = Modifier.size(24.dp)) },
                 trailingIcon = if (query.isNotEmpty()) {
                     { IconButton(onClick = { query = "" }) { Icon(Icons.Default.Close, s.back, tint = colors.onSurfaceVariant) } }
                 } else null,
@@ -401,7 +402,7 @@ private fun ReadingPlansRow(next: String?, onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Default.Event, null, tint = colors.primary, modifier = Modifier.size(18.dp))
+        Image(themedPainter(Res.drawable.mass_calendar_icon), null, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(t["screen.plans.title"], color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp)
@@ -424,7 +425,7 @@ private fun BookmarksRow(count: Int, onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Default.Bookmark, null, tint = colors.primary, modifier = Modifier.size(18.dp))
+        Image(themedPainter(Res.drawable.ic_saved), null, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(10.dp))
         Text(t["screen.bible.bookmarks"], color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp, modifier = Modifier.weight(1f))
         Text(count.toString(), color = colors.primary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -1129,7 +1130,7 @@ fun BibleBookmarksScreen(repository: CathopediaRepository, onBack: () -> Unit, o
                         Text(text, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(onClick = { store.toggleBookmark(ref); version++ }) {
-                        Icon(Icons.Default.BookmarkBorder, t["screen.bible.bookmark_remove"], tint = colors.primary)
+                        Image(themedPainter(Res.drawable.ic_saved), t["screen.bible.bookmark_remove"], modifier = Modifier.size(24.dp))
                     }
                 }
             }

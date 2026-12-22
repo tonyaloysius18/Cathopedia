@@ -9,6 +9,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -32,14 +33,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
@@ -75,6 +74,9 @@ import com.ynotlabs.cathopedia.resources.rosary_mysteries_glorious
 import com.ynotlabs.cathopedia.resources.rosary_mysteries_joyful
 import com.ynotlabs.cathopedia.resources.rosary_mysteries_luminous
 import com.ynotlabs.cathopedia.resources.rosary_mysteries_sorrowful
+import com.ynotlabs.cathopedia.resources.ic_rosary_blue
+import com.ynotlabs.cathopedia.resources.ic_rosary_light_blue
+import com.ynotlabs.cathopedia.ui.theme.LocalIsDarkTheme
 import com.ynotlabs.cathopedia.ui.theme.CathopediaTheme
 import com.ynotlabs.cathopedia.ui.theme.RosaryTheme
 import com.ynotlabs.cathopedia.ui.theme.ThemeMode
@@ -551,7 +553,8 @@ private fun ResumeRosaryCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, tint = RosaryMarianCard.gold)
+            val rosaryIcon = if (LocalIsDarkTheme.current) Res.drawable.ic_rosary_blue else Res.drawable.ic_rosary_light_blue
+            Image(painterResource(rosaryIcon), contentDescription = null, modifier = Modifier.size(24.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = text(RosaryStringKeys.ResumeLabel),
