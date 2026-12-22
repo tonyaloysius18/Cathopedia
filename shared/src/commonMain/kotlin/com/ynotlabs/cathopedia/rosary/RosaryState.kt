@@ -21,7 +21,11 @@ data class RosaryState(
     val decadesCompleted: Int
         get() = steps.take(currentStepIndex + 1).count { it.prayerSlug == "fatima-decade-prayer" }
 
-    /** Consecutive prayers recited on this physical bead; no extra beads are invented. */
+    /**
+     * Consecutive prayers recited on this physical bead, shown together on one
+     * scrolling page: the opening cross, each decade's tenth bead and the closing
+     * medal carry several, every other bead just one.
+     */
     val currentBeadPrayerSteps: IntRange
         get() {
             var first = currentStepIndex
@@ -31,10 +35,15 @@ data class RosaryState(
             return first..last
         }
 
+    /** The next page, or null once the Rosary is finished. */
     fun advance(): RosaryState? =
-        if (currentStepIndex >= steps.lastIndex) null else copy(currentStepIndex = currentStepIndex + 1)
+        currentBeadPrayerSteps.last.let { if (it >= steps.lastIndex) null else copy(currentStepIndex = it + 1) }
 
-    fun back(): RosaryState = copy(currentStepIndex = (currentStepIndex - 1).coerceAtLeast(0))
+    /** The previous page, opened at its first prayer. */
+    fun back(): RosaryState {
+        val previous = copy(currentStepIndex = (currentBeadPrayerSteps.first - 1).coerceAtLeast(0))
+        return previous.copy(currentStepIndex = previous.currentBeadPrayerSteps.first)
+    }
 
     /** Explicit prayer navigation, including several prayers on the same physical bead. */
     fun jumpToStep(stepIndex: Int): RosaryState =

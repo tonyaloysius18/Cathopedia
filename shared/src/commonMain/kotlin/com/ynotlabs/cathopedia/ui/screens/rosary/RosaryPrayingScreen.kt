@@ -33,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -82,7 +83,6 @@ internal object RosaryPrayingStringKeys {
     const val SwipeHint = "rosary.praying.swipe_hint"
     const val Loading = "rosary.praying.loading"
     const val ViewRosary = "rosary.praying.view_rosary"
-    const val SharedBead = "rosary.praying.shared_bead"
     const val BeadProgress = "rosary.praying.bead_progress"
     const val Close = "rosary.praying.close"
     const val Progress = "rosary.praying.progress"
@@ -107,7 +107,6 @@ internal object RosaryPrayingStringKeys {
         SwipeHint,
         Loading,
         ViewRosary,
-        SharedBead,
         BeadProgress,
         RosaryStringKeys.Title,
         Close,
@@ -135,7 +134,8 @@ internal object RosaryPrayingStringKeys {
 
 private data class ResolvedRosaryPrayer(
     val stepIndex: Int,
-    val prayer: PrayerDetail?,
+    /** One per prayer on the page, in order; several where they share a bead. */
+    val prayers: List<PrayerDetail?>,
     val mystery: MysteryDetail?,
 )
 
@@ -188,10 +188,12 @@ internal fun RosaryPrayingScreen(
     LaunchedEffect(state.currentStepIndex, language) {
         resolved = null
         val current = state
-        val slug = current.currentStep.prayerSlug
-        val prayer = if (slug == RosarySequence.ANNOUNCE_MYSTERY) null else repository.prayerDetail(slug, language)
+        val prayers = current.currentBeadPrayerSteps.map { step ->
+            val slug = current.steps[step].prayerSlug
+            if (slug == RosarySequence.ANNOUNCE_MYSTERY) null else repository.prayerDetail(slug, language)
+        }
         val mystery = current.mysteryId()?.let { id -> mysteries[id] ?: repository.mysteryDetail(id, language) }
-        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayer, mystery)
+        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayers, mystery)
     }
     LaunchedEffect(state.currentStepIndex) {
         val elapsed = ((Clock.System.now().toEpochMilliseconds() - session.startedAt) / 1000).coerceAtLeast(0)
@@ -256,8 +258,8 @@ internal fun RosaryPrayingScreen(
         bottomBar = {
             RosaryPrayerControls(
                 strings = strings,
-                first = state.currentStepIndex == 0,
-                last = state.currentStepIndex == state.steps.lastIndex,
+                first = state.currentBeadPrayerSteps.first == 0,
+                last = state.currentBeadPrayerSteps.last == state.steps.lastIndex,
                 enabled = !completing,
                 onAdvance = ::advance,
                 onViewRosary = { showOverview = true },
@@ -308,7 +310,7 @@ internal fun RosaryPrayingScreen(
         RosaryOverview(
             state = state,
             strings = strings,
-            currentPrayerTitle = currentContent?.prayer?.title ?: strings[RosaryPrayingStringKeys.Loading].orEmpty(),
+            currentPrayerTitle = currentContent?.prayers?.firstOrNull()?.title ?: strings[RosaryPrayingStringKeys.Loading].orEmpty(),
             onClose = { showOverview = false },
         )
     }
@@ -380,23 +382,12 @@ private fun PrayerPane(
             ) {
               RosaryMarianPanel(padding = 20.dp) {
                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                val prayer = page.resolved?.prayer
                 val mystery = page.resolved?.mystery
-                val sharedSteps = page.state.currentBeadPrayerSteps
                 val beadNumber = page.state.currentNode?.indexInDecade
                 if (beadNumber != null) {
                     Text(
                         strings[RosaryPrayingStringKeys.BeadProgress].orEmpty()
                             .replace("{current}", beadNumber.toString()).replace("{total}", "10"),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = RosaryMarianCard.gold,
-                    )
-                }
-                if (sharedSteps.first != sharedSteps.last) {
-                    Text(
-                        strings[RosaryPrayingStringKeys.SharedBead].orEmpty()
-                            .replace("{current}", (page.state.currentStepIndex - sharedSteps.first + 1).toString())
-                            .replace("{total}", (sharedSteps.last - sharedSteps.first + 1).toString()),
                         style = MaterialTheme.typography.labelLarge,
                         color = RosaryMarianCard.gold,
                     )
@@ -449,34 +440,46 @@ private fun PrayerPane(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    else -> {
-                        Text(
-                            prayer?.title.orEmpty(),
-                            style = MaterialTheme.typography.headlineSmall,
-                            fontFamily = FontFamily.Serif,
-                            fontWeight = FontWeight.SemiBold,
-                            color = RosaryMarianCard.cream,
-                        )
-                        Box(
-                            Modifier.width(40.dp).height(2.dp).clip(CircleShape)
-                                .background(RosaryMarianCard.gold.copy(alpha = 0.7f)),
-                        )
-                        val body = prayer?.bodyMd
-                        if (!body.isNullOrBlank()) {
-                            PrayerBodyText(bodyMd = body, color = RosaryMarianCard.cream)
-                        } else {
-                            Text(
-                                strings[RosaryPrayingStringKeys.TextUnavailable].orEmpty(),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    else -> page.resolved.prayers.forEachIndexed { index, prayer ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                color = RosaryMarianCard.goldSoft.copy(alpha = 0.3f),
+                                modifier = Modifier.padding(vertical = 8.dp),
                             )
                         }
+                        RosaryPrayerText(prayer, strings)
                     }
                 }
                }
               }
             }
         }
+    }
+}
+
+/** One prayer's title and text; laid out by the enclosing column. */
+@Composable
+private fun RosaryPrayerText(prayer: PrayerDetail?, strings: Map<String, String>) {
+    Text(
+        prayer?.title.orEmpty(),
+        style = MaterialTheme.typography.headlineSmall,
+        fontFamily = FontFamily.Serif,
+        fontWeight = FontWeight.SemiBold,
+        color = RosaryMarianCard.cream,
+    )
+    Box(
+        Modifier.width(40.dp).height(2.dp).clip(CircleShape)
+            .background(RosaryMarianCard.gold.copy(alpha = 0.7f)),
+    )
+    val body = prayer?.bodyMd
+    if (!body.isNullOrBlank()) {
+        PrayerBodyText(bodyMd = body, color = RosaryMarianCard.cream)
+    } else {
+        Text(
+            strings[RosaryPrayingStringKeys.TextUnavailable].orEmpty(),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 
