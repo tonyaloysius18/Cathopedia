@@ -2,7 +2,6 @@ package com.ynotlabs.cathopedia.ui.screens.vestments
 
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
-import com.ynotlabs.cathopedia.ui.theme.imageFade
 import com.ynotlabs.cathopedia.ui.theme.CardBorder
 import androidx.compose.material3.MaterialTheme
 
@@ -28,6 +27,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -106,7 +106,6 @@ import org.jetbrains.compose.resources.painterResource
 
 private const val MINISTER_CARD_WIDTH_DP = 210
 private const val MINISTER_CARD_HEIGHT_DP = 315
-private const val MINISTER_SIDE_PADDING_DP = 96
 private const val MINISTER_MAX_ROTATION_DEG = 38f
 private const val MINISTER_MAX_SCALE_DROP = 0.24f
 private const val MINISTER_MAX_ALPHA_DROP = 0.55f
@@ -527,7 +526,7 @@ private val liturgicalColors = listOf(
     ),
 )
 
-private fun Strings.vestmentText(source: String): String = vestmentTranslations[source] ?: source
+internal fun Strings.vestmentText(source: String): String = vestmentTranslations[source] ?: source
 
 private fun Minister.localized(s: Strings): Minister = copy(
     name = s.vestmentText(name),
@@ -594,6 +593,10 @@ fun VestmentsScreen(
     }
 
     val selected = localizedMinisters[selectedIndex]
+    var viewing by rememberSaveable { mutableStateOf<String?>(null) }
+    localizedMinisters.firstOrNull { it.id == viewing }?.let { minister ->
+        MinisterViewer(minister, onDismiss = { viewing = null })
+    }
 
     Box(
         modifier = Modifier
@@ -673,6 +676,7 @@ fun VestmentsScreen(
                 cardWidthPx = cardWidthPx,
                 currentIndex = selectedIndex,
                 onCardClick = { index ->
+                    viewing = localizedMinisters[index].id
                     scope.launch { listState.animateScrollToItem(index) }
                 }
             )
@@ -745,7 +749,7 @@ private fun MinisterCarouselCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 14.dp)
+            .padding(start = 12.dp, end = 12.dp, top = 14.dp)
             .shadow(
                 elevation = 16.dp,
                 shape = shape,
@@ -759,24 +763,27 @@ private fun MinisterCarouselCard(
             modifier = Modifier.padding(bottom = 24.dp, top = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            LazyRow(
-                state = listState,
-                flingBehavior = rememberSnapFlingBehavior(listState),
-                contentPadding = PaddingValues(horizontal = MINISTER_SIDE_PADDING_DP.dp),
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(MINISTER_CARD_HEIGHT_DP.dp),
-            ) {
-                itemsIndexed(ministers, key = { _, minister -> minister.id }) { index, minister ->
-                    MinisterFigureCard(
-                        minister = minister,
-                        index = index,
-                        listState = listState,
-                        cardWidthPx = cardWidthPx,
-                        isSelected = index == currentIndex,
-                        onClick = { onCardClick(index) },
-                    )
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val inset = (maxWidth - MINISTER_CARD_WIDTH_DP.dp).coerceAtLeast(0.dp) / 2
+                LazyRow(
+                    state = listState,
+                    flingBehavior = rememberSnapFlingBehavior(listState),
+                    contentPadding = PaddingValues(horizontal = inset),
+                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(MINISTER_CARD_HEIGHT_DP.dp),
+                ) {
+                    itemsIndexed(ministers, key = { _, minister -> minister.id }) { index, minister ->
+                        MinisterFigureCard(
+                            minister = minister,
+                            index = index,
+                            listState = listState,
+                            cardWidthPx = cardWidthPx,
+                            isSelected = index == currentIndex,
+                            onClick = { onCardClick(index) },
+                        )
+                    }
                 }
             }
 
@@ -860,22 +867,27 @@ private fun MinisterFigureCard(
             painter = painterResource(minister.image),
             contentDescription = minister.name,
             contentScale = ContentScale.Fit,
+            alignment = Alignment.BottomCenter,
+            // The top room keeps the 360° pill clear of the second figure's head.
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 10.dp, top = 10.dp, end = 15.dp),
+                .padding(start = 8.dp, top = 38.dp, end = 8.dp, bottom = 8.dp),
         )
 
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.62f to Color.Transparent,
-                        1f to VestSurface.imageFade(0.96f),
-                    ),
-                ),
-        )
+        Surface(
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 9.dp),
+            color = VestBg,
+            border = BorderStroke(1.dp, VestGold.copy(alpha = 0.7f)),
+            shape = CircleShape,
+        ) {
+            Text(
+                text = "360°",
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = VestGold,
+            )
+        }
     }
 }
 

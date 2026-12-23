@@ -4,6 +4,7 @@ package com.ynotlabs.cathopedia.i18n
 
 /** Tamil translations for the structured Sacred Vestments reference content. */
 internal val VESTMENT_TRANSLATIONS_TA: Map<String, String> = mapOf(
+    "Drag to rotate · Pinch to zoom" to "சுழற்ற இழுக்கவும் · பெரிதாக்க இரு விரல்களை விரிக்கவும்",
     "Deacon" to "திருத்தொண்டர்",
     "Minister of the Word and the Altar" to "இறைவார்த்தை மற்றும் பலிபீடத்தின் பணியாளர்",
     "Ordained to service, the deacon proclaims the Gospel, assists the priest at the altar, and distributes Holy Communion." to "பணிக்காகத் திருநிலைப்படுத்தப்பட்ட திருத்தொண்டர் நற்செய்தியை அறிவிக்கிறார், பலிபீடத்தில் அருள்பணியாளருக்கு உதவுகிறார், திருவிருந்தை வழங்குகிறார்.",

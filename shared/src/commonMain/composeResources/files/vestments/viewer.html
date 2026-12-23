@@ -1,0 +1,254 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<style>
+* { box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent }
+body { position:relative; margin:0; color:THEME_ACCENT; background:THEME_PAGE; font:15px system-ui; overflow:hidden }
+main { position:absolute; inset:0 0 62px; background:radial-gradient(ellipse 72% 52% at 50% 48%,THEME_GLOW 0%,THEME_PAGE 100%) }
+main::before { content:""; position:absolute; width:min(55vw,34vh); height:5%; bottom:3%; left:50%; transform:translateX(-50%); background:radial-gradient(ellipse,THEME_SHADOW,transparent 70%) }
+canvas { position:relative; width:100%; height:100%; display:block; touch-action:none }
+nav { position:absolute; bottom:6px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:4px; padding:2px; border:1px solid THEME_BORDER; border-radius:30px; background:THEME_BAR }
+button { width:46px; height:46px; border-radius:100%; color:inherit; border:0; background:transparent; font:22px system-ui; cursor:pointer; display:grid; place-items:center }
+button:active,button:focus-visible { background:THEME_BORDER }
+#spin { color:THEME_ON_ACCENT; background:THEME_ACCENT }
+svg { width:21px; height:21px; fill:currentColor }
+#angle { font:500 14px system-ui; min-width:56px; text-align:center; font-variant-numeric:tabular-nums }
+#fallback { display:none; width:100%; height:100%; object-fit:contain }
+</style>
+<main><canvas></canvas><img id="fallback" alt=""></main>
+<nav>
+<button id="minus" aria-label="−">−</button>
+<button id="spin" aria-label="360°"><svg viewBox="0 0 24 24"><path/></svg></button>
+<output id="angle" aria-live="off">0°</output>
+<button id="reset" aria-label="0°"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-8.8 11H6a6.4 6.4 0 1 0 1.7-6.3L11 11H3V3l2.8 2.8A9 9 0 0 1 12 3"/></svg></button>
+<button id="plus" aria-label="+">+</button>
+</nav>
+<script>
+'use strict';
+const canvas = document.querySelector('canvas');
+const spin = document.querySelector('#spin');
+const angle = document.querySelector('#angle');
+let playing = /*AUTO*/true;
+let yaw = 0, zoom = 1, lift = 0;
+const turn = Math.PI * 2;
+// Android WebView can report zero CSS viewport height during Compose measurement.
+function fitViewport() {
+    document.body.style.height = window.innerHeight + 'px';
+}
+window.addEventListener('resize', fitViewport);
+fitViewport();
+const gl = canvas.getContext('webgl2', {alpha:true, antialias:true});
+function showPoster() {
+    document.querySelector('nav').hidden = true;
+    document.querySelector('nav').style.display = 'none';
+    canvas.style.display = 'none';
+    const img = document.querySelector('#fallback');
+    img.src = 'data:image/webp;base64,POSTER_DATA';
+    img.style.display = 'block';
+}
+function shader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    return shader;
+}
+async function renderer() {
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, `#version 300 es
+        layout(location=0) in vec3 position;
+        layout(location=1) in vec2 texcoord;
+        layout(location=2) in vec3 normal;
+        uniform vec2 rotation, scale;
+        uniform float center, lift;
+        out vec2 uv;
+        out vec3 viewNormal;
+        vec3 rotateY(vec3 p) {
+            return vec3(rotation.x*p.x+rotation.y*p.z, p.y, rotation.x*p.z-rotation.y*p.x);
+        }
+        void main() {
+            vec3 p = rotateY(position - vec3(0.,center,0.));
+            uv = texcoord;
+            viewNormal = rotateY(normal);
+            gl_Position = vec4(scale * (p.xy + vec2(0.,lift)), -p.z * .8, 1.);
+        }`));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `#version 300 es
+        precision highp float;
+        in vec2 uv;
+        in vec3 viewNormal;
+        uniform sampler2D atlas;
+        out vec4 color;
+        void main() {
+            // The photos already include diffuse lighting. Use a soft moving
+            // fill and rim so the folds remain legible at grazing angles.
+            vec3 n = normalize(viewNormal);
+            if (n.z < 0.0) n = -n;
+            vec3 rgb = texture(atlas,uv).rgb;
+            float key = dot(n,normalize(vec3(-0.45,0.65,0.75)));
+            float rim = pow(1.0-clamp(n.z,0.0,1.0),3.0);
+            float light = 0.928 + 0.109*max(key,0.0) + 0.042*rim;
+            color = vec4(rgb*light + rim*vec3(0.012,0.011,0.009),1.0);
+        }`));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    gl.enable(gl.DEPTH_TEST);
+    const uniform = key => gl.getUniformLocation(program,key);
+    const rotation = uniform('rotation'), scale = uniform('scale'), liftUniform = uniform('lift');
+    // The bundled models use one binary buffer, packed float attributes and indexed triangles.
+    const encoded = 'MODEL_DATA';
+    const raw = atob(encoded);
+    const bytes = new Uint8Array(raw.length);
+    for (let i=0; i<raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    const data = new DataView(bytes.buffer);
+    const headerLength = data.getUint32(12,true);
+    const model = JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+headerLength)));
+    const binary = 28 + headerLength;
+    function buffer(index, target) {
+        const accessor = model.accessors[index];
+        const part = model.bufferViews[accessor.bufferView];
+        const offset = binary + part.byteOffset;
+        gl.bindBuffer(target,gl.createBuffer());
+        gl.bufferData(target,bytes.subarray(offset,offset+part.byteLength),gl.STATIC_DRAW);
+        return accessor;
+    }
+    // A single unlit JPEG atlas preserves the lighting in the reference cameras.
+    const picture = model.images[0];
+    const part = model.bufferViews[picture.bufferView];
+    const offset = binary + part.byteOffset;
+    const jpeg = bytes.subarray(offset,offset+part.byteLength);
+    const img = new Image();
+    const url = URL.createObjectURL(new Blob([jpeg],{type:picture.mimeType}));
+    try {
+        img.src = url;
+        await img.decode();
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    // Keep fine gold work stable at oblique angles. Avoid sampling across
+    // adjacent atlas islands when a narrow strip minifies to a single pixel.
+    const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+    if (aniso) {
+        gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+            Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    }
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,3);
+    let top = 0;
+    const batches = model.meshes[0].primitives.map(primitive => {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        const {POSITION,TEXCOORD_0,NORMAL} = primitive.attributes;
+        top = Math.max(top,model.accessors[POSITION].max[1]);
+        [POSITION,TEXCOORD_0,NORMAL].forEach((index,location) => {
+            buffer(index,gl.ARRAY_BUFFER);
+            gl.enableVertexAttribArray(location);
+            gl.vertexAttribPointer(location,location===1?2:3,gl.FLOAT,false,0,0);
+        });
+        const indices = buffer(primitive.indices,gl.ELEMENT_ARRAY_BUFFER);
+        return {vao,indices};
+    });
+    gl.uniform1f(uniform('center'),top/2);
+    return () => {
+        const aspect = canvas.width / canvas.height;
+        const factor = Math.min(1.86/top,aspect*1.48) * zoom;
+        gl.viewport(0,0,canvas.width,canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform2f(rotation,Math.cos(yaw),Math.sin(yaw));
+        gl.uniform2f(scale,factor/aspect,factor);
+        gl.uniform1f(liftUniform,lift);
+        for (const {vao,indices} of batches) {
+            gl.bindVertexArray(vao);
+            gl.drawElements(gl.TRIANGLES,indices.count,indices.componentType,0);
+        }
+        const degrees = Math.round(((yaw/turn)%1+1)*360)%360 + '°';
+        if (angle.value !== degrees) angle.value = degrees;
+    };
+}
+async function start() {
+    const draw = await renderer();
+    // Use one display callback even when the digitizer sends several
+    // pointer events in one frame. A drag stops auto-rotation immediately.
+    let frame = null, last = null;
+    function schedule() {
+        if (frame === null) frame = requestAnimationFrame(animate);
+    }
+    function animate(now) {
+        frame = null;
+        if (playing && last !== null) {
+            yaw = (yaw+Math.min(now-last,64)*turn/18000)%turn;
+        }
+        last = playing ? now : null;
+        draw();
+        if (playing) schedule();
+    }
+    function run(on) {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null;
+        playing = on;
+        spin.setAttribute('aria-pressed',String(on));
+        spin.querySelector('path').setAttribute('d',on?'M5 4h5v16H5z M14 4h5v16h-5z':'M6 3l15 9L6 21z');
+        last = null;
+        schedule();
+    }
+    function magnify(ratio,dy=0) {
+        zoom = Math.max(1,Math.min(3,zoom*ratio));
+        const bound = 1.05*(1-1/zoom);
+        lift = Math.max(-bound,Math.min(bound,lift-dy*2.15/zoom/canvas.clientHeight));
+        schedule();
+    }
+    document.addEventListener('visibilitychange',() => {
+        last = null;
+        if (!document.hidden) schedule();
+    });
+    const pointers = new Map();
+    function distance() {
+        const [a,b] = pointers.values();
+        return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+    }
+    canvas.onpointerdown = e => {
+        run(false);
+        canvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId,e);
+    };
+    canvas.onpointermove = e => {
+        const old = pointers.get(e.pointerId);
+        if (!old) return;
+        const pinch = pointers.size > 1;
+        const before = pinch ? distance() : 1;
+        pointers.set(e.pointerId,e);
+        if (pinch) magnify(distance()/before);
+        else {
+            yaw += (e.x-old.x)*turn/canvas.clientWidth;
+            magnify(1,e.y-old.y);
+        }
+    };
+    canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => pointers.delete(e.pointerId);
+    spin.onclick = () => run(!playing);
+    document.querySelector('#reset').onclick = () => { run(false); yaw=lift=0; zoom=1; draw(); };
+    document.querySelector('#minus').onclick = () => magnify(1/1.3);
+    document.querySelector('#plus').onclick = () => magnify(1.3);
+    function resize() {
+        const area = Math.max(1,canvas.clientWidth*canvas.clientHeight);
+        const density = Math.min(devicePixelRatio,2.5,Math.sqrt(1800000/area));
+        canvas.width = Math.max(1,Math.round(canvas.clientWidth*density));
+        canvas.height = Math.max(1,Math.round(canvas.clientHeight*density));
+        draw();
+    }
+    window.addEventListener('resize',resize);
+    canvas.addEventListener('webglcontextlost',event => {event.preventDefault();run(false);});
+    canvas.addEventListener('webglcontextrestored',() => location.reload());
+    resize();
+    run(playing);
+}
+if (gl) start().catch(error => { console.error(error); showPoster(); });
+else showPoster();
+</script>
+</html>

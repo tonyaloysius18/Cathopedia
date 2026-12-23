@@ -2,6 +2,7 @@ package com.ynotlabs.cathopedia.i18n
 
 /** French translations for the structured Sacred Vestments reference content. */
 internal val VESTMENT_TRANSLATIONS_FR: Map<String, String> = mapOf(
+    "Drag to rotate · Pinch to zoom" to "Faites glisser pour tourner · Pincez pour zoomer",
     "Deacon" to "Diacre",
     "Minister of the Word and the Altar" to "Ministre de la Parole et de l’autel",
     "Ordained to service, the deacon proclaims the Gospel, assists the priest at the altar, and distributes Holy Communion." to "Ordonné pour le service, le diacre proclame l’Évangile, assiste le prêtre à l’autel et distribue la sainte communion.",

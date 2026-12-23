@@ -4,6 +4,7 @@ package com.ynotlabs.cathopedia.i18n
 
 /** Dutch translations for the structured Sacred Vestments reference content. */
 internal val VESTMENT_TRANSLATIONS_NL: Map<String, String> = mapOf(
+    "Drag to rotate · Pinch to zoom" to "Sleep om te draaien · Knijp om te zoomen",
     "Deacon" to "Diaken",
     "Minister of the Word and the Altar" to "Dienaar van het Woord en het altaar",
     "Ordained to service, the deacon proclaims the Gospel, assists the priest at the altar, and distributes Holy Communion." to "Gewijd tot dienst verkondigt de diaken het evangelie, assisteert hij de priester aan het altaar en reikt hij de heilige communie uit.",
