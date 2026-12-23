@@ -1,7 +1,69 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-16T06:30:00Z",
+  "updated": "2026-12-23T06:14:37Z",
   "items": [
+    {
+      "id": "academies-merger-2026-12",
+      "kind": "news",
+      "theme": "document",
+      "pinned": false,
+      "published": "2026-12-22",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-31",
+      "image": "images/academies-merger-2026-12.webp",
+      "imageAuthor": "SRP1998",
+      "imageLicense": "CC BY 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Vatican_Gardens_-_Casina_of_Pius_IV,_Pontifical_Academy_of_Sciences.jpg",
+      "source": "Holy See",
+      "url": {
+        "en": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/22/261222a.html"
+      },
+      "title": {
+        "en": "Two pontifical academies become one",
+        "fr": "Deux académies pontificales n’en font plus qu’une",
+        "es": "Dos academias pontificias se unen en una",
+        "it": "Due accademie pontificie diventano una",
+        "pt": "Duas academias pontifícias tornam-se uma",
+        "de": "Zwei Päpstliche Akademien werden zu einer",
+        "nl": "Twee pauselijke academies worden één",
+        "pl": "Dwie papieskie akademie stają się jedną",
+        "ta": "இரண்டு திருத்தந்தை அகாடமிகள் ஒன்றாகின்றன"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகரம்"
+      },
+      "summary": {
+        "en": "By a chirograph, Pope Leo XIV merges the Pontifical Academy of Sciences and the Pontifical Academy of Social Sciences into a single institution with new Statutes.",
+        "fr": "Par un chirographe, le pape Léon XIV fusionne l’Académie pontificale des sciences et l’Académie pontificale des sciences sociales en une seule institution dotée de nouveaux Statuts.",
+        "es": "Mediante un quirógrafo, el papa León XIV fusiona la Pontificia Academia de las Ciencias y la Pontificia Academia de las Ciencias Sociales en una sola institución con nuevos Estatutos.",
+        "it": "Con un chirografo, Papa Leone XIV unisce la Pontificia Accademia delle Scienze e la Pontificia Accademia delle Scienze Sociali in un’unica istituzione con nuovi Statuti.",
+        "pt": "Por meio de um quirógrafo, o papa Leão XIV funde a Pontifícia Academia das Ciências e a Pontifícia Academia das Ciências Sociais numa única instituição, com novos Estatutos.",
+        "de": "Mit einem Chirograph vereint Papst Leo XIV. die Päpstliche Akademie der Wissenschaften und die Päpstliche Akademie der Sozialwissenschaften zu einer Einrichtung mit neuen Statuten.",
+        "nl": "Met een chirograaf voegt paus Leo XIV de Pauselijke Academie van Wetenschappen en de Pauselijke Academie van Sociale Wetenschappen samen tot één instelling met nieuwe Statuten.",
+        "pl": "Chirografem papież Leon XIV łączy Papieską Akademię Nauk i Papieską Akademię Nauk Społecznych w jedną instytucję z nowymi Statutami.",
+        "ta": "ஒரு சிரோகிராஃப் மூலம் திருத்தந்தை பதினான்காம் லியோ, திருத்தந்தை அறிவியல் அகாடமியையும் திருத்தந்தை சமூக அறிவியல் அகாடமியையும் புதிய சட்டவிதிகளுடன் ஒரே நிறுவனமாக இணைக்கிறார்."
+      },
+      "body": {
+        "en": "Pope Leo XIV signed a chirograph on 9 December, published by the Holy See Press Office on 22 December, that unites the Pontifical Academy of Sciences and the Pontifical Academy of Social Sciences. The new body is called the Pontifical Academy of Sciences and Social Sciences. It receives new Statutes, and the previous statutes of both academies are repealed.\n\nThe institution has two Sections, one for Sciences and one for Social Sciences, each keeping its own identity, under a shared governance and a single Chancellery. It serves as the Pope’s scientific council, reports directly to him, and fosters dialogue among fields of knowledge for truth, the common good and peace.\n\nThe new academy succeeds both former academies in their legal relations, assets, staff and archives. Current office holders continue day-to-day administration until a Chancellor and the Section Presidents are appointed. The decree takes effect on its publication in L’Osservatore Romano.",
+        "fr": "Le pape Léon XIV a signé le 9 décembre un chirographe, publié par la Salle de presse du Saint-Siège le 22 décembre, qui réunit l’Académie pontificale des sciences et l’Académie pontificale des sciences sociales. Le nouvel organisme s’appelle Académie pontificale des sciences et des sciences sociales. Il reçoit de nouveaux Statuts et les statuts antérieurs des deux académies sont abrogés.\n\nL’institution comprend deux Sections, l’une des Sciences et l’autre des Sciences sociales, qui gardent chacune leur identité, sous une gouvernance commune et une seule Chancellerie. Elle est le conseil scientifique du pape, relève directement de lui et favorise le dialogue entre les domaines du savoir au service de la vérité, du bien commun et de la paix.\n\nLa nouvelle académie succède aux deux anciennes dans leurs relations juridiques, leurs biens, leur personnel et leurs archives. Les titulaires actuels poursuivent la gestion courante jusqu’à la nomination d’un Chancelier et des Présidents de Section. Le décret entre en vigueur à sa publication dans L’Osservatore Romano.",
+        "es": "El papa León XIV firmó el 9 de diciembre un quirógrafo, publicado por la Oficina de Prensa de la Santa Sede el 22 de diciembre, que une la Pontificia Academia de las Ciencias y la Pontificia Academia de las Ciencias Sociales. El nuevo organismo se llama Pontificia Academia de las Ciencias y de las Ciencias Sociales. Recibe nuevos Estatutos y quedan derogados los estatutos anteriores de ambas academias.\n\nLa institución tiene dos Secciones, la de Ciencias y la de Ciencias Sociales, cada una con su propia identidad, bajo un gobierno común y una única Cancillería. Es el consejo científico del Papa, depende directamente de él y promueve el diálogo entre los campos del saber en favor de la verdad, el bien común y la paz.\n\nLa nueva academia sucede a las dos anteriores en sus relaciones jurídicas, bienes, personal y archivos. Quienes ocupan hoy los cargos siguen con la administración ordinaria hasta que se nombren un Canciller y los Presidentes de Sección. El decreto entra en vigor con su publicación en L’Osservatore Romano.",
+        "it": "Papa Leone XIV ha firmato il 9 dicembre un chirografo, pubblicato dalla Sala Stampa della Santa Sede il 22 dicembre, che unisce la Pontificia Accademia delle Scienze e la Pontificia Accademia delle Scienze Sociali. Il nuovo organismo si chiama Pontificia Accademia delle Scienze e delle Scienze Sociali. Riceve nuovi Statuti e vengono abrogati i precedenti statuti di entrambe le accademie.\n\nL’istituzione ha due Sezioni, quella delle Scienze e quella delle Scienze Sociali, ciascuna con la propria identità, sotto una governance comune e un’unica Cancelleria. È il consiglio scientifico del Papa, dipende direttamente da lui e promuove il dialogo tra i campi del sapere per la verità, il bene comune e la pace.\n\nLa nuova accademia succede alle due precedenti nei rapporti giuridici, nei beni, nel personale e negli archivi. Gli attuali titolari proseguono l’amministrazione ordinaria fino alla nomina di un Cancelliere e dei Presidenti di Sezione. Il decreto entra in vigore con la pubblicazione su L’Osservatore Romano.",
+        "pt": "O papa Leão XIV assinou em 9 de dezembro um quirógrafo, publicado pela Sala de Imprensa da Santa Sé em 22 de dezembro, que une a Pontifícia Academia das Ciências e a Pontifícia Academia das Ciências Sociais. O novo organismo chama-se Pontifícia Academia das Ciências e das Ciências Sociais. Recebe novos Estatutos, e os estatutos anteriores das duas academias são revogados.\n\nA instituição tem duas Secções, a das Ciências e a das Ciências Sociais, cada uma com a sua identidade, sob uma governação comum e uma única Chancelaria. É o conselho científico do Papa, depende diretamente dele e promove o diálogo entre os campos do saber em prol da verdade, do bem comum e da paz.\n\nA nova academia sucede às duas anteriores nas relações jurídicas, bens, pessoal e arquivos. Os atuais titulares continuam a administração corrente até à nomeação de um Chanceler e dos Presidentes das Secções. O decreto entra em vigor com a publicação no L’Osservatore Romano.",
+        "de": "Papst Leo XIV. unterzeichnete am 9. Dezember ein Chirograph, das das Presseamt des Heiligen Stuhls am 22. Dezember veröffentlichte und das die Päpstliche Akademie der Wissenschaften und die Päpstliche Akademie der Sozialwissenschaften vereint. Die neue Einrichtung heißt Päpstliche Akademie der Wissenschaften und Sozialwissenschaften. Sie erhält neue Statuten; die bisherigen Statuten beider Akademien werden aufgehoben.\n\nDie Einrichtung besteht aus zwei Sektionen, einer für Wissenschaften und einer für Sozialwissenschaften, die jeweils ihre eigene Identität behalten, unter gemeinsamer Leitung und mit einer einzigen Kanzlei. Sie dient als wissenschaftlicher Rat des Papstes, ist ihm unmittelbar unterstellt und fördert den Dialog zwischen den Wissensgebieten im Dienst von Wahrheit, Gemeinwohl und Frieden.\n\nDie neue Akademie tritt in die Rechtsbeziehungen, das Vermögen, das Personal und die Archive beider bisherigen Akademien ein. Die derzeitigen Amtsträger führen die laufenden Geschäfte weiter, bis ein Kanzler und die Präsidenten der Sektionen ernannt sind. Das Dekret tritt mit der Veröffentlichung im L’Osservatore Romano in Kraft.",
+        "nl": "Paus Leo XIV ondertekende op 9 december een chirograaf, op 22 december gepubliceerd door de Perszaal van de Heilige Stoel, die de Pauselijke Academie van Wetenschappen en de Pauselijke Academie van Sociale Wetenschappen verenigt. Het nieuwe orgaan heet Pauselijke Academie van Wetenschappen en Sociale Wetenschappen. Het krijgt nieuwe Statuten en de eerdere statuten van beide academies worden ingetrokken.\n\nDe instelling heeft twee Secties, een voor Wetenschappen en een voor Sociale Wetenschappen, die elk hun eigen identiteit behouden, onder een gezamenlijk bestuur en met één Kanselarij. Zij is de wetenschappelijke raad van de paus, valt rechtstreeks onder hem en bevordert de dialoog tussen kennisgebieden ten dienste van waarheid, algemeen welzijn en vrede.\n\nDe nieuwe academie volgt beide vorige academies op in hun rechtsbetrekkingen, bezittingen, personeel en archieven. De huidige ambtsdragers zetten het dagelijks beheer voort tot een Kanselier en de Voorzitters van de Secties zijn benoemd. Het decreet treedt in werking na publicatie in L’Osservatore Romano.",
+        "pl": "Papież Leon XIV podpisał 9 grudnia chirograf, opublikowany przez Biuro Prasowe Stolicy Apostolskiej 22 grudnia, który łączy Papieską Akademię Nauk i Papieską Akademię Nauk Społecznych. Nowy organ nazywa się Papieska Akademia Nauk i Nauk Społecznych. Otrzymuje nowe Statuty, a dotychczasowe statuty obu akademii zostają uchylone.\n\nInstytucja ma dwie Sekcje – Nauk i Nauk Społecznych – z których każda zachowuje własną tożsamość, przy wspólnym zarządzaniu i jednej Kancelarii. Jest radą naukową papieża, podlega bezpośrednio jemu i wspiera dialog między dziedzinami wiedzy w służbie prawdzie, dobru wspólnemu i pokojowi.\n\nNowa akademia przejmuje po obu dotychczasowych stosunki prawne, majątek, pracowników i archiwa. Obecni urzędnicy prowadzą bieżącą administrację do czasu mianowania Kanclerza i Przewodniczących Sekcji. Dekret wchodzi w życie z chwilą ogłoszenia w „L’Osservatore Romano”.",
+        "ta": "திருத்தந்தை பதினான்காம் லியோ டிசம்பர் 9 அன்று கையெழுத்திட்ட சிரோகிராஃப், டிசம்பர் 22 அன்று திருப்பீட செய்தி அலுவலகத்தால் வெளியிடப்பட்டது; அது திருத்தந்தை அறிவியல் அகாடமியையும் திருத்தந்தை சமூக அறிவியல் அகாடமியையும் இணைக்கிறது. புதிய அமைப்பு 'திருத்தந்தை அறிவியல் மற்றும் சமூக அறிவியல் அகாடமி' என அழைக்கப்படும். அதற்குப் புதிய சட்டவிதிகள் வழங்கப்படுகின்றன; இரு அகாடமிகளின் முந்தைய சட்டவிதிகள் ரத்து செய்யப்படுகின்றன.\n\nஇந்நிறுவனத்தில் அறிவியல் பிரிவு, சமூக அறிவியல் பிரிவு என இரு பிரிவுகள் உள்ளன; ஒவ்வொன்றும் தன் தனித்துவத்தைக் காக்கிறது; நிர்வாகம் பொதுவானது, செயலகம் ஒன்றே. இது திருத்தந்தையின் அறிவியல் ஆலோசனைக் குழுவாகச் செயல்பட்டு, அவருக்கே நேரடியாகப் பொறுப்புடையது; உண்மை, பொது நன்மை, அமைதி ஆகியவற்றுக்காக அறிவுத் துறைகளிடையே உரையாடலை வளர்க்கிறது.\n\nபுதிய அகாடமி முந்தைய இரண்டின் சட்ட உறவுகள், சொத்துகள், பணியாளர்கள், ஆவணக் காப்பகங்கள் ஆகியவற்றுக்கு வாரிசாகிறது. வேந்தரும் பிரிவுத் தலைவர்களும் நியமிக்கப்படும் வரை தற்போதைய பொறுப்பாளர்கள் அன்றாட நிர்வாகத்தைத் தொடர்வார்கள். ஆணை 'L’Osservatore Romano'-வில் வெளியிடப்பட்டதும் நடைமுறைக்கு வரும்."
+      }
+    },
     {
       "id": "consistory-new-cardinals-2027-02",
       "kind": "event",
