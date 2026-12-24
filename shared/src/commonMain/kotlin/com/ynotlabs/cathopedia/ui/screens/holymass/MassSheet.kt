@@ -158,7 +158,11 @@ internal fun MassSheet(
                             Spacer(Modifier.height(12.dp))
                         }
                         when {
-                            planned.part.homily -> Unit // the reflection below stands in for homily notes
+                            planned.part.homily -> planned.homilyIdea?.takeIf { it.approved || debug }?.let {
+                                // Without an outline, the reflection below stands in for homily notes.
+                                SheetHeading(t["screen.mass.homily_ideas"])
+                                HomilyIdeaBlock(it, scale, showTitle = false)
+                            }
                             planned.part.intentions -> {
                                 SheetHeading(t["screen.mass.prayer_faithful"])
                                 MassPostureBadges(planned.part.id, profile, plan.celebration.key,
@@ -207,6 +211,7 @@ internal fun MassSheet(
                                     }
                                 }
                                 afterReading.forEach { SheetLine(it, scale) }
+                                LatinBlock(planned.latin, scale)
                                 // A part can have both: said text (e.g. Lamb of God) and Missal text still pending (the priest's prayer).
                                 if (planned.part.missal != null && !(showIcel && planned.part.id in IcelTexts.completeParts)) {
                                     MissalLine(t["screen.mass.missal_line"])
@@ -220,6 +225,10 @@ internal fun MassSheet(
                     Column(Modifier.padding(horizontal = 20.dp)) {
                         if (LocalAelfMass.current != null) {
                             Text(AelfTexts.CREDIT, color = colors.onSurfaceVariant, fontSize = 11.sp, modifier = Modifier.padding(top = 16.dp))
+                        }
+                        if (LocalShowLatin.current && plan.parts.any { it.latin.isNotEmpty() }) {
+                            Text(t["screen.mass.latin.note"], color = colors.onSurfaceVariant, fontSize = 11.sp,
+                                lineHeight = 15.sp, modifier = Modifier.padding(top = 16.dp))
                         }
                         if ((IcelTexts.PERMISSION_GRANTED || isDebugBuild()) && plan.parts.any { it.responses.isNotEmpty() }) {
                             Text(
@@ -362,7 +371,7 @@ private fun MissalLine(label: String) {
 }
 
 @Composable
-private fun DraftBanner(message: String) {
+internal fun DraftBanner(message: String) {
     val colors = MaterialTheme.colorScheme
     Text(
         message,

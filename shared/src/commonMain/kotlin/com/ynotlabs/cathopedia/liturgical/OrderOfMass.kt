@@ -54,6 +54,10 @@ data class PlannedPart(
     val reading: LectionaryReading?,
     /** The Missal's dialogue and people's parts at this point (ICEL; see [IcelTexts]). */
     val responses: List<SpokenLine> = emptyList(),
+    /** The old, public-domain Latin said at this point (see [LatinMass]). */
+    val latin: List<LatinLine> = emptyList(),
+    /** An outline for the preacher; only on the homily part. */
+    val homilyIdea: HomilyIdea? = null,
 )
 
 /** One line of a liturgical dialogue: who says it and the words. */
@@ -155,6 +159,7 @@ object OrderOfMass {
         }
 
         val responses = IcelTexts.responses(language)
+        val latin = LatinMass.parts()
         val parts = text.sections.flatMap { section ->
             section.parts.mapNotNull { part ->
                 val reading = part.reading?.let { kind -> readings?.readings?.firstOrNull { it.kind.name == kind } }
@@ -166,7 +171,8 @@ object OrderOfMass {
                 }
                 if (!include) return@mapNotNull null
                 val rubric = if (season == LiturgicalSeason.LENT) part.rubricLent ?: part.rubric else part.rubric
-                PlannedPart(section, part, rubric, reading, responses[part.id].orEmpty())
+                PlannedPart(section, part, rubric, reading, responses[part.id].orEmpty(), latin[part.id].orEmpty(),
+                    homilyIdea = if (part.homily) HomilyIdeas.ideaFor(day, celebration.key) else null)
             }
         }
         return MassPlan(day, celebration, readings, season, parts)

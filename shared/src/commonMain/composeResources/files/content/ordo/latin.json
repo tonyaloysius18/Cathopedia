@@ -1,0 +1,243 @@
+{
+  "note": "Only texts of the Roman Rite older than the 1970 Missal (public domain) that are still said in the Order of Mass, in current spelling. \"…\" marks where a prayer of the present Missal, not reproduced here, belongs. Do not add texts composed or reworded for the 1970/2002 typical editions (Confiteor, offertory prayers, Eucharistic Prayers, embolism, acclamations after the consecration): the Holy See holds the copyright.",
+  "parts": {
+    "sign_of_cross": [
+      {
+        "who": "priest",
+        "text": "In nomine Patris, et Filii, et Spiritus Sancti."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "greeting": [
+      {
+        "who": "priest",
+        "text": "Dominus vobiscum."
+      },
+      {
+        "who": "people",
+        "text": "Et cum spiritu tuo."
+      }
+    ],
+    "kyrie": [
+      {
+        "who": "priest",
+        "text": "Kyrie, eleison."
+      },
+      {
+        "who": "people",
+        "text": "Kyrie, eleison."
+      },
+      {
+        "who": "priest",
+        "text": "Christe, eleison."
+      },
+      {
+        "who": "people",
+        "text": "Christe, eleison."
+      },
+      {
+        "who": "priest",
+        "text": "Kyrie, eleison."
+      },
+      {
+        "who": "people",
+        "text": "Kyrie, eleison."
+      }
+    ],
+    "gloria": [
+      {
+        "who": "all",
+        "text": "Gloria in excelsis Deo\net in terra pax hominibus bonae voluntatis.\nLaudamus te,\nbenedicimus te,\nadoramus te,\nglorificamus te,\ngratias agimus tibi propter magnam gloriam tuam,\nDomine Deus, Rex caelestis,\nDeus Pater omnipotens.\nDomine Fili Unigenite, Iesu Christe,\nDomine Deus, Agnus Dei, Filius Patris,\nqui tollis peccata mundi, miserere nobis;\nqui tollis peccata mundi, suscipe deprecationem nostram.\nQui sedes ad dexteram Patris, miserere nobis.\nQuoniam tu solus Sanctus, tu solus Dominus,\ntu solus Altissimus, Iesu Christe,\ncum Sancto Spiritu: in gloria Dei Patris.\nAmen."
+      }
+    ],
+    "collect": [
+      {
+        "who": "priest",
+        "text": "Oremus. …\nPer Dominum nostrum Iesum Christum, Filium tuum, qui tecum vivit et regnat in unitate Spiritus Sancti, Deus, per omnia saecula saeculorum."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "first_reading": [
+      {
+        "who": "people",
+        "text": "Deo gratias."
+      }
+    ],
+    "second_reading": [
+      {
+        "who": "people",
+        "text": "Deo gratias."
+      }
+    ],
+    "gospel": [
+      {
+        "who": "deacon",
+        "text": "Dominus vobiscum."
+      },
+      {
+        "who": "people",
+        "text": "Et cum spiritu tuo."
+      },
+      {
+        "who": "people",
+        "text": "Gloria tibi, Domine."
+      },
+      {
+        "who": "people",
+        "text": "Laus tibi, Christe."
+      }
+    ],
+    "creed": [
+      {
+        "who": "all",
+        "text": "Credo in unum Deum,\nPatrem omnipotentem, factorem caeli et terrae,\nvisibilium omnium et invisibilium.\nEt in unum Dominum Iesum Christum,\nFilium Dei Unigenitum,\net ex Patre natum ante omnia saecula.\nDeum de Deo, lumen de lumine, Deum verum de Deo vero,\ngenitum, non factum, consubstantialem Patri:\nper quem omnia facta sunt.\nQui propter nos homines et propter nostram salutem\ndescendit de caelis.\nEt incarnatus est de Spiritu Sancto\nex Maria Virgine, et homo factus est.\nCrucifixus etiam pro nobis sub Pontio Pilato;\npassus et sepultus est,\net resurrexit tertia die, secundum Scripturas,\net ascendit in caelum, sedet ad dexteram Patris.\nEt iterum venturus est cum gloria,\niudicare vivos et mortuos,\ncuius regni non erit finis.\nEt in Spiritum Sanctum, Dominum et vivificantem:\nqui ex Patre Filioque procedit.\nQui cum Patre et Filio simul adoratur et conglorificatur:\nqui locutus est per prophetas.\nEt unam, sanctam, catholicam et apostolicam Ecclesiam.\nConfiteor unum baptisma in remissionem peccatorum.\nEt exspecto resurrectionem mortuorum,\net vitam venturi saeculi. Amen."
+      }
+    ],
+    "preparation": [
+      {
+        "who": "priest",
+        "text": "Orate, fratres: ut meum ac vestrum sacrificium acceptabile fiat apud Deum Patrem omnipotentem."
+      },
+      {
+        "who": "people",
+        "text": "Suscipiat Dominus sacrificium de manibus tuis ad laudem et gloriam nominis sui, ad utilitatem quoque nostram totiusque Ecclesiae suae sanctae."
+      }
+    ],
+    "prayer_over_offerings": [
+      {
+        "who": "priest",
+        "text": "… Per Christum Dominum nostrum."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "preface": [
+      {
+        "who": "priest",
+        "text": "Dominus vobiscum."
+      },
+      {
+        "who": "people",
+        "text": "Et cum spiritu tuo."
+      },
+      {
+        "who": "priest",
+        "text": "Sursum corda."
+      },
+      {
+        "who": "people",
+        "text": "Habemus ad Dominum."
+      },
+      {
+        "who": "priest",
+        "text": "Gratias agamus Domino Deo nostro."
+      },
+      {
+        "who": "people",
+        "text": "Dignum et iustum est."
+      }
+    ],
+    "sanctus": [
+      {
+        "who": "all",
+        "text": "Sanctus, Sanctus, Sanctus Dominus Deus Sabaoth.\nPleni sunt caeli et terra gloria tua.\nHosanna in excelsis.\nBenedictus qui venit in nomine Domini.\nHosanna in excelsis."
+      }
+    ],
+    "eucharistic_prayer": [
+      {
+        "who": "priest",
+        "text": "… Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipotenti, in unitate Spiritus Sancti, omnis honor et gloria per omnia saecula saeculorum."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "lords_prayer": [
+      {
+        "who": "priest",
+        "text": "Praeceptis salutaribus moniti, et divina institutione formati, audemus dicere:"
+      },
+      {
+        "who": "all",
+        "text": "Pater noster, qui es in caelis:\nsanctificetur nomen tuum;\nadveniat regnum tuum;\nfiat voluntas tua, sicut in caelo, et in terra.\nPanem nostrum cotidianum da nobis hodie;\net dimitte nobis debita nostra,\nsicut et nos dimittimus debitoribus nostris;\net ne nos inducas in tentationem;\nsed libera nos a malo."
+      },
+      {
+        "who": "people",
+        "text": "… Quia tuum est regnum, et potestas, et gloria in saecula."
+      }
+    ],
+    "sign_of_peace": [
+      {
+        "who": "priest",
+        "text": "Pax Domini sit semper vobiscum."
+      },
+      {
+        "who": "people",
+        "text": "Et cum spiritu tuo."
+      }
+    ],
+    "agnus_dei": [
+      {
+        "who": "all",
+        "text": "Agnus Dei, qui tollis peccata mundi: miserere nobis.\nAgnus Dei, qui tollis peccata mundi: miserere nobis.\nAgnus Dei, qui tollis peccata mundi: dona nobis pacem."
+      }
+    ],
+    "communion": [
+      {
+        "who": "priest",
+        "text": "Ecce Agnus Dei, ecce qui tollit peccata mundi. …"
+      },
+      {
+        "who": "all",
+        "text": "Domine, non sum dignus, ut intres sub tectum meum: sed tantum dic verbo, et sanabitur anima mea."
+      }
+    ],
+    "prayer_after_communion": [
+      {
+        "who": "priest",
+        "text": "Oremus. …\nPer Christum Dominum nostrum."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "blessing": [
+      {
+        "who": "priest",
+        "text": "Dominus vobiscum."
+      },
+      {
+        "who": "people",
+        "text": "Et cum spiritu tuo."
+      },
+      {
+        "who": "priest",
+        "text": "Benedicat vos omnipotens Deus, Pater, et Filius, et Spiritus Sanctus."
+      },
+      {
+        "who": "people",
+        "text": "Amen."
+      }
+    ],
+    "dismissal": [
+      {
+        "who": "deacon",
+        "text": "Ite, missa est."
+      },
+      {
+        "who": "people",
+        "text": "Deo gratias."
+      }
+    ]
+  }
+}

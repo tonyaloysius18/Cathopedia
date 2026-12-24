@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -132,6 +133,7 @@ import com.ynotlabs.cathopedia.ui.theme.themedPainter
 private const val PROFILE_PREF = "ordo_profile"
 private const val TEXT_SCALE_PREF = "mass_text_scale"
 private const val VIEW_PREF = "mass_view"
+private const val LATIN_PREF = "mass_latin"
 
 /** Width at which the parts list sits beside the text (tablets, and phones in landscape). */
 private val TwoPaneWidth = 720.dp
@@ -175,6 +177,7 @@ private fun MassReader(repository: CathopediaRepository, language: String, onBac
     var textScale by remember { mutableFloatStateOf(repository.getPreference(TEXT_SCALE_PREF)?.toFloatOrNull() ?: 1f) }
     var celebrationKey by remember(date, profile) { mutableStateOf<String?>(null) }
     var sheetView by remember { mutableStateOf(repository.getPreference(VIEW_PREF) == "sheet") }
+    var latin by remember { mutableStateOf(repository.getPreference(LATIN_PREF) == "true") }
     var plan by remember { mutableStateOf<MassPlan?>(null) }
     var text by remember { mutableStateOf<OrderOfMassText?>(null) }
     var loaded by remember { mutableStateOf(false) }
@@ -204,10 +207,18 @@ private fun MassReader(repository: CathopediaRepository, language: String, onBac
             onTextScale = changeTextScale,
             backLabel = s.back,
         )
-        ViewToggle(sheetView) {
-            sheetView = it
-            repository.setPreference(VIEW_PREF, if (it) "sheet" else "guide")
-        }
+        ViewToggle(
+            sheetView,
+            onChange = {
+                sheetView = it
+                repository.setPreference(VIEW_PREF, if (it) "sheet" else "guide")
+            },
+            latin = latin,
+            onLatinChange = {
+                latin = it
+                repository.setPreference(LATIN_PREF, it.toString())
+            },
+        )
         val current = plan
         val omt = text
         var aelf by remember { mutableStateOf<AelfMass?>(null) }
@@ -215,7 +226,7 @@ private fun MassReader(repository: CathopediaRepository, language: String, onBac
             aelf = null
             aelf = current?.let { AelfTexts.massFor(it, language) }
         }
-        CompositionLocalProvider(LocalAelfMass provides aelf) {
+        CompositionLocalProvider(LocalAelfMass provides aelf, LocalShowLatin provides latin) {
         when {
             !loaded -> Unit
             current == null || omt == null -> Text(
@@ -249,12 +260,16 @@ private fun MassReader(repository: CathopediaRepository, language: String, onBac
 }
 
 @Composable
-private fun ViewToggle(sheet: Boolean, onChange: (Boolean) -> Unit) {
+private fun ViewToggle(sheet: Boolean, onChange: (Boolean) -> Unit, latin: Boolean, onLatinChange: (Boolean) -> Unit) {
     val t = LocalScreenText.current
     val colors = MaterialTheme.colorScheme
-    Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp), contentAlignment = Alignment.Center) {
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+    ) {
         BoxWithConstraints(
-            Modifier.widthIn(max = 280.dp).fillMaxWidth().clip(CircleShape).background(colors.surfaceContainerLow)
+            Modifier.weight(1f, fill = false).widthIn(max = 280.dp).fillMaxWidth().clip(CircleShape).background(colors.surfaceContainerLow)
                 .border(1.dp, colors.primary.copy(alpha = 0.6f), CircleShape).padding(3.dp),
         ) {
             val halfWidth = maxWidth / 2
@@ -280,6 +295,17 @@ private fun ViewToggle(sheet: Boolean, onChange: (Boolean) -> Unit) {
                     }
                 }
             }
+        }
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier.clip(CircleShape)
+                .background(if (latin) colors.primary else colors.surfaceContainerLow)
+                .border(1.dp, colors.primary.copy(alpha = 0.6f), CircleShape)
+                .toggleable(value = latin, role = Role.Switch, onValueChange = onLatinChange)
+                .heightIn(min = 44.dp).padding(horizontal = 16.dp),
+        ) {
+            Text(t["screen.mass.latin"], color = if (latin) colors.onPrimary else colors.primary,
+                fontWeight = if (latin) FontWeight.SemiBold else FontWeight.Medium, fontSize = 14.sp, maxLines = 1)
         }
     }
 }
@@ -808,7 +834,13 @@ private fun PartContent(
             }
             if (part.homily) {
                 Spacer(Modifier.height(16.dp))
-                PendingSlot(null, text.homilyPending, scale)
+                planned.homilyIdea?.takeIf { it.approved || isDebugBuild() }?.let { HomilyIdeaBlock(it, scale, showTitle = true) }
+                    ?: PendingSlot(null, text.homilyPending, scale)
+            }
+            if (LocalShowLatin.current && planned.latin.isNotEmpty()) {
+                LatinBlock(planned.latin, scale)
+                Text(LocalScreenText.current["screen.mass.latin.note"], color = colors.onSurfaceVariant,
+                    fontSize = (11 * scale).sp, lineHeight = (15 * scale).sp, modifier = Modifier.padding(top = 6.dp))
             }
             part.missal?.takeUnless { showIcel && part.id in IcelTexts.completeParts }?.let { label ->
                 Spacer(Modifier.height(16.dp))
