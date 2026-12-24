@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -81,7 +82,8 @@ fun PilgrimagesScreen(
     val today = remember { LiturgicalCalendar.today() }
     var plans by remember { mutableStateOf<List<Pilgrimage>?>(null) }
     var openFailed by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { plans = repository.listPilgrimages() }
+    val toast = LocalToast.current
+    LaunchedEffect(toast.undoCount) { plans = repository.listPilgrimages() }
     val groups = rememberMyGroups()
     var admin by remember { mutableStateOf(false) }
     LaunchedEffect(groups) { admin = PilgrimAccount.signedIn && Listings.isAdmin() }

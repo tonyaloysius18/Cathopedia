@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.home
 
+import com.ynotlabs.cathopedia.data.restoreSavedItem
+import com.ynotlabs.cathopedia.ui.components.savedToast
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -94,8 +97,9 @@ fun SavedScreen(
     var saved by remember { mutableStateOf<List<SavedItem>?>(null) }
     var filter by remember { mutableStateOf<SavedGroup?>(null) }
 
+    val toast = LocalToast.current
     // Coming back to this page recomposes it, so this refetches on every visit without a key.
-    LaunchedEffect(language) { saved = savedItems(repository, language) }
+    LaunchedEffect(language, toast.undoCount) { saved = savedItems(repository, language) }
 
     val groups = saved.orEmpty().groupBy { it.group }
     // Removing the last item of a group falls back to the whole list.
@@ -155,6 +159,7 @@ fun SavedScreen(
                     onRemove = {
                         scope.launch {
                             removeSavedItem(repository, item)
+                            toast.show(t[savedToast(false)]) { restoreSavedItem(repository, item) }
                             saved = savedItems(repository, language)
                         }
                     },

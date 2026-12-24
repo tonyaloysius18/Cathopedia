@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +80,8 @@ fun IntentionsScreen(repository: CathopediaRepository, onRemindersChanged: Refre
     var editing by remember { mutableStateOf<Intention?>(null) }
     var deleting by remember { mutableStateOf<Intention?>(null) }
     val reminder = rememberPrayerReminder(repository, PrayerReminder.INTENTIONS, onRemindersChanged)
-    LaunchedEffect(Unit) { intentions = repository.listIntentions() }
+    val toast = LocalToast.current
+    LaunchedEffect(toast.undoCount) { intentions = repository.listIntentions() }
 
     /** Runs [action], shows the new list, and moves the reminders to match it. */
     fun change(action: suspend () -> Unit) {
@@ -106,6 +108,7 @@ fun IntentionsScreen(repository: CathopediaRepository, onRemindersChanged: Refre
                         draft = ""
                         focus.clearFocus()
                         change { repository.addIntention(body) }
+                        toast.show(t["screen.toast.intention_added"])
                     }
                 }
             }
@@ -169,6 +172,7 @@ fun IntentionsScreen(repository: CathopediaRepository, onRemindersChanged: Refre
                 TextButton(enabled = body.isNotBlank(), onClick = {
                     editing = null
                     change { repository.editIntention(intention.id, body.trim()) }
+                    toast.show(t["screen.toast.changes_saved"])
                 }) { Text(t["screen.intentions.save"]) }
             },
             dismissButton = { TextButton(onClick = { editing = null }) { Text(s.back) } },
@@ -183,6 +187,10 @@ fun IntentionsScreen(repository: CathopediaRepository, onRemindersChanged: Refre
                 TextButton(onClick = {
                     deleting = null
                     change { repository.deleteIntention(intention.id) }
+                    toast.show(t["screen.toast.intention_deleted"]) {
+                        repository.restoreIntention(intention)
+                        reminder.update()
+                    }
                 }) { Text(t["screen.intentions.delete"]) }
             },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text(s.back) } },

@@ -40,6 +40,21 @@ suspend fun removeSavedItem(repository: CathopediaRepository, item: SavedItem) {
     }
 }
 
+/** Puts back what [removeSavedItem] took away. */
+suspend fun restoreSavedItem(repository: CathopediaRepository, item: SavedItem) {
+    when (item.kind) {
+        SavedKind.PRAYER -> if (!repository.isPrayerFavorite(item.id)) repository.togglePrayerFavorite(item.id)
+        SavedKind.VERSE -> BibleRef.parse(item.id)?.let { ref ->
+            val store = BibleStore(repository)
+            if (!store.isBookmarked(ref)) store.toggleBookmark(ref)
+        }
+        SavedKind.ARTICLE, SavedKind.SECTION -> repository.setPageSaved(item.kind, item.id, true)
+        SavedKind.ENTITY -> item.type?.let {
+            if (!repository.isBookmarked(it, item.id)) repository.toggleBookmark(it, item.id, item.name, item.summary)
+        }
+    }
+}
+
 /** A saved hub page is stored with its hub, which it needs to be opened again. */
 object SavedPageId {
     fun of(hubId: String, pageId: String) = "$hubId|$pageId"

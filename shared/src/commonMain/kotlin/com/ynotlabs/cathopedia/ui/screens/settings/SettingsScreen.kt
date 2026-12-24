@@ -70,6 +70,7 @@ fun SettingsScreen(
     language: String,
     themeMode: ThemeMode,
     notificationsEnabled: Boolean,
+    remindersOn: Boolean,
     onOpenLanguage: () -> Unit,
     onOpenAppearance: () -> Unit,
     onOpenNotifications: () -> Unit,
@@ -136,7 +137,11 @@ fun SettingsScreen(
                 PremiumSettingsRow(
                     icon =  Res.drawable.ic_notification,
                     label = s.settingsNotificationsRowLabel,
-                    value = if (notificationsEnabled) s.settingsNotificationsRowValueOn else s.settingsNotificationsRowValueOff,
+                    value = when {
+                        notificationsEnabled -> s.settingsNotificationsRowValueOn
+                        remindersOn -> t["screen.reminders.title"]
+                        else -> s.settingsNotificationsRowValueOff
+                    },
                     onClick = onOpenNotifications,
                 )
             }

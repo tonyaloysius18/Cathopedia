@@ -14,10 +14,16 @@ import kotlinx.datetime.plus
 private const val REMINDER_DAYS = 21
 
 /** A daily reminder the reader can turn on, with the hour they chose. */
-enum class PrayerReminder(private val key: String, val defaultHour: Int) {
+enum class PrayerReminder(private val key: String, val defaultHour: Int, val hours: List<Int> = listOf(7, 12, 19, 21)) {
     NOVENA("novena_reminder", 19),
     INTENTIONS("intentions_reminder", 19),
-    PILGRIMAGE("pilgrimage_reminder", 7);
+    PILGRIMAGE("pilgrimage_reminder", 7),
+    READINGS("readings_reminder", 7, listOf(6, 7, 8, 12, 19)),
+    MORNING("morning_reminder", 7, listOf(5, 6, 7, 8, 9)),
+    ANGELUS("angelus_reminder", 12, listOf(6, 12, 18)),
+    ROSARY("rosary_reminder", 18, listOf(7, 12, 18, 19, 20)),
+    EVENING("evening_reminder", 21, listOf(19, 20, 21, 22)),
+    GREAT_DAYS("great_days_reminder", 12, listOf(7, 9, 12, 19));
 
     /** The hour it comes at, or null while it is off. */
     fun hour(repository: CathopediaRepository): Int? = repository.getPreference(key)?.toIntOrNull()
@@ -28,7 +34,8 @@ enum class PrayerReminder(private val key: String, val defaultHour: Int) {
     fun set(repository: CathopediaRepository, hour: Int?) = repository.setPreference(key, hour?.toString() ?: "off")
 
     companion object {
-        val HOURS = listOf(7, 12, 19, 21)
+        /** The ones chosen in Settings → Notifications, in the order of the day. */
+        val DAILY = listOf(READINGS, MORNING, ANGELUS, ROSARY, EVENING, GREAT_DAYS)
     }
 }
 
@@ -58,7 +65,7 @@ private suspend fun novenaReminders(
             UpcomingFeastNotification(
                 feastId = "novena-${progress.novena.id}",
                 date = progress.start.plus(DatePeriod(days = day - 1)),
-                title = title,
+                title = "🕯️ $title",
                 body = body.replace("{n}", day.toString()).replace("{total}", progress.novena.days.toString()),
                 hour = hour,
                 link = LaunchLink.prayer(progress.novena.id),
@@ -86,7 +93,7 @@ private suspend fun intentionReminders(
         UpcomingFeastNotification(
             feastId = "intentions",
             date = today.plus(DatePeriod(days = offset)),
-            title = text["screen.intentions.title"],
+            title = "🙏 ${text["screen.intentions.title"]}",
             body = text["screen.intentions.notification"],
             hour = hour,
             link = LaunchLink.INTENTIONS,

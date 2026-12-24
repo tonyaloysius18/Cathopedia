@@ -27,7 +27,7 @@ suspend fun pilgrimageReminders(
             UpcomingFeastNotification(
                 feastId = "pilgrimage-${plan.id}",
                 date = plan.dateOf(day),
-                title = plan.name,
+                title = "⛪ ${plan.name}",
                 body = if (day == 0) text["screen.pilgrimage.notification_tomorrow"]
                 else (listOf(text["screen.plans.day_of"].replace("{n}", day.toString()).replace("{total}", plan.days.toString())) + planned)
                     .joinToString(" · "),

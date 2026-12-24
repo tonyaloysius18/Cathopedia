@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.bible
 
+import com.ynotlabs.cathopedia.ui.screens.prayers.reminderToast
+import com.ynotlabs.cathopedia.bible.BIBLE_REMINDER_HOUR
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.clickable
@@ -146,6 +149,7 @@ fun BiblePlanScreen(
     var books by remember { mutableStateOf<List<BibleBook>>(emptyList()) }
     var active by remember { mutableStateOf(store.isActive(plan)) }
     var done by remember { mutableStateOf(store.done(plan)) }
+    val toast = LocalToast.current
     var reminder by remember { mutableStateOf(store.reminder) }
     var denied by remember { mutableStateOf(false) }
     var confirmStop by remember { mutableStateOf(false) }
@@ -223,6 +227,8 @@ fun BiblePlanScreen(
                             denied = true
                             reminder = false
                             store.reminder = false
+                        } else {
+                            toast.show(t.reminderToast(if (on) BIBLE_REMINDER_HOUR else null))
                         }
                     }
                 }

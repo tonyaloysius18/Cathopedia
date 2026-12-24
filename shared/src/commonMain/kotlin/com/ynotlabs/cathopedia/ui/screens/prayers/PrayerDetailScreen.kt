@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.ui.components.savedToast
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -154,6 +157,8 @@ fun PrayerDetailScreen(
 ) {
     val s = LocalStrings.current
     val scope = rememberCoroutineScope()
+    val toast = LocalToast.current
+    val t = LocalScreenText.current
     val density = LocalDensity.current
 
     // "Next prayer" swaps the prayer in place, so Back still returns to where the reader came from.
@@ -289,7 +294,10 @@ fun PrayerDetailScreen(
                     Spacer(Modifier.width(6.dp))
                     IconButton(
                         onClick = {
-                            scope.launch { isFavorite = repository.togglePrayerFavorite(prayerId) }
+                            scope.launch {
+                                isFavorite = repository.togglePrayerFavorite(prayerId)
+                                toast.show(t[savedToast(isFavorite)])
+                            }
                         },
                         modifier = Modifier.size(48.dp)
                     ) {

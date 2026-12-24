@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import com.ynotlabs.cathopedia.ui.components.savedToast
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.OutlinedButton
@@ -231,6 +233,7 @@ fun EntityDetailScreen(
     var sourceY by remember(type, id) { mutableIntStateOf(0) }
 
     val screenText = LocalScreenText.current
+    val toast = LocalToast.current
     LaunchedEffect(type, id, language, screenText) {
         // A related entity reuses this detail composable, so rememberScrollState()
         // would otherwise keep the previous entity's scroll position. Always reset
@@ -420,6 +423,7 @@ fun EntityDetailScreen(
                                     name = current.name,
                                     summary = current.summary,
                                 )
+                                toast.show(screenText[savedToast(bookmarked)])
                             }
                         },
                         onShare = { shareOpen = true },
@@ -451,6 +455,7 @@ fun EntityDetailScreen(
                                     name = current.name,
                                     summary = current.summary,
                                 )
+                                toast.show(screenText[savedToast(bookmarked)])
                             }
                         },
                     )

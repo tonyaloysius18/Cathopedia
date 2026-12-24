@@ -33,7 +33,7 @@ internal object FeastAlarms {
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Feast of the day", NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CHANNEL_ID, "Cathopedia", NotificationManager.IMPORTANCE_DEFAULT),
         )
     }
 

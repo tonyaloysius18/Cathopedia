@@ -185,7 +185,7 @@ object LiturgicalCalendar {
     private fun sacredHeart(year: Int) = easter(year).plusDays(68)
 
     private fun adventFourthSunday(year: Int) = sundayOnOrBefore(LocalDate(year, 12, 24))
-    private fun adventFirstSunday(year: Int) = adventFourthSunday(year).minusDays(21)
+    fun adventFirstSunday(year: Int) = adventFourthSunday(year).minusDays(21)
     private fun christTheKing(year: Int) = adventFirstSunday(year).minusDays(7)
 
     private fun baptismOfTheLord(year: Int) = sundayStrictlyAfter(LocalDate(year, 1, 6))

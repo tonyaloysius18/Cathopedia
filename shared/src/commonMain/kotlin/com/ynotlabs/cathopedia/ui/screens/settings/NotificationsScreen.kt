@@ -1,5 +1,12 @@
 package com.ynotlabs.cathopedia.ui.screens.settings
 
+import androidx.compose.material3.HorizontalDivider
+import com.ynotlabs.cathopedia.ui.screens.prayers.rememberPrayerReminder
+import com.ynotlabs.cathopedia.ui.screens.prayers.RefreshReminders
+import com.ynotlabs.cathopedia.ui.screens.prayers.PrayerReminderRow
+import com.ynotlabs.cathopedia.prayer.PrayerReminder
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
+import com.ynotlabs.cathopedia.data.CathopediaRepository
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import com.ynotlabs.cathopedia.ui.theme.imageFade
@@ -49,6 +56,8 @@ import com.ynotlabs.cathopedia.ui.theme.themedPainter
 
 @Composable
 fun NotificationsScreen(
+    repository: CathopediaRepository,
+    onRemindersChanged: RefreshReminders,
     enabled: Boolean,
     permissionDenied: Boolean,
     onToggle: (Boolean) -> Unit,
@@ -75,6 +84,10 @@ fun NotificationsScreen(
                 enabled = enabled,
                 onToggle = onToggle,
             )
+
+            Spacer(Modifier.height(14.dp))
+
+            DailyRemindersCard(repository, onRemindersChanged)
 
             Spacer(Modifier.height(14.dp))
 
@@ -233,6 +246,45 @@ private fun FeastToggleCard(
                     checkedTrackColor = MaterialTheme.colorScheme.primary,
                 ),
             )
+        }
+    }
+}
+
+/** A switch and hours for each daily reminder: the readings, the prayers of the day, the Rosary and great days. */
+@Composable
+private fun DailyRemindersCard(repository: CathopediaRepository, onRemindersChanged: RefreshReminders) {
+    val t = LocalScreenText.current
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(width = 2.dp, color = CardBorder),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+            Text(
+                text = t["screen.reminders.title"],
+                color = MaterialTheme.colorScheme.primary,
+                fontFamily = FontFamily.Serif,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = t["screen.reminders.intro"],
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 12.5.sp,
+                lineHeight = 17.sp,
+            )
+            PrayerReminder.DAILY.forEach { reminder ->
+                val key = "screen.reminders.${reminder.name.lowercase()}"
+                HorizontalDivider(Modifier.padding(vertical = 8.dp), color = CardBorder.copy(alpha = 0.35f))
+                PrayerReminderRow(
+                    state = rememberPrayerReminder(repository, reminder, onRemindersChanged),
+                    label = t["$key.label"],
+                    description = t["$key.desc"],
+                )
+            }
         }
     }
 }

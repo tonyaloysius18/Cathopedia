@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.bible
 
+import com.ynotlabs.cathopedia.ui.components.savedToast
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import com.ynotlabs.cathopedia.ui.tour.TourTarget
 import com.ynotlabs.cathopedia.ui.tour.tourTarget
 import androidx.compose.foundation.background
@@ -734,6 +736,7 @@ fun BibleChapterScreen(
     var fontIndex by remember { mutableIntStateOf(FONT_STEPS.indexOf(store.fontScale()).takeIf { it >= 0 } ?: 1) }
     /** null: closed; "": the list of books; a code: that book's chapters. */
     var picker by remember { mutableStateOf<String?>(null) }
+    val toast = LocalToast.current
     val listState = rememberLazyListState()
 
     LaunchedEffect(bookCode, chapter) {
@@ -814,6 +817,7 @@ fun BibleChapterScreen(
                         ) { verse ->
                             val nowMarked = store.toggleBookmark(BibleRef(bookCode, chapter, verse))
                             bookmarked = if (nowMarked) bookmarked + verse else bookmarked - verse
+                            toast.show(t[savedToast(nowMarked)])
                         }
                     }
                 }
@@ -1096,7 +1100,8 @@ fun BibleBookmarksScreen(repository: CathopediaRepository, onBack: () -> Unit, o
     var marks by remember { mutableStateOf<List<Pair<BibleRef, String>>?>(null) }
     var version by remember { mutableIntStateOf(0) }
 
-    LaunchedEffect(version) {
+    val toast = LocalToast.current
+    LaunchedEffect(version, toast.undoCount) {
         marks = store.bookmarks().map { ref ->
             val name = Bible.book(ref.book)?.name ?: ref.book
             val text = Bible.chapter(ref.book, ref.chapter).find { it.number == ref.verse }?.text.orEmpty()
@@ -1129,7 +1134,11 @@ fun BibleBookmarksScreen(repository: CathopediaRepository, onBack: () -> Unit, o
                         Spacer(Modifier.height(2.dp))
                         Text(text, color = colors.onSurface, fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
                     }
-                    IconButton(onClick = { store.toggleBookmark(ref); version++ }) {
+                    IconButton(onClick = {
+                        store.toggleBookmark(ref)
+                        version++
+                        toast.show(t[savedToast(false)]) { if (!store.isBookmarked(ref)) store.toggleBookmark(ref) }
+                    }) {
                         Image(themedPainter(Res.drawable.ic_saved), t["screen.bible.bookmark_remove"], modifier = Modifier.size(24.dp))
                     }
                 }

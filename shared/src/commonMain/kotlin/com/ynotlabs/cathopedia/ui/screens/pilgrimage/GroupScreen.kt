@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -505,24 +506,22 @@ private fun InviteStrip(code: String, onShare: () -> Unit) {
     }
 }
 
-/** The code in large letters with a copy button; says so for a moment once copied. */
+/** The code in large letters with a copy button. */
 @Suppress("DEPRECATION")
 @Composable
 private fun CodeWithCopy(code: String, centered: Boolean = true) {
     val t = LocalScreenText.current
     val clipboard = LocalClipboardManager.current
-    var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) { if (copied) { delay(2500); copied = false } }
+    val toast = LocalToast.current
     Column(horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SelectionContainer {
                 Text(code, color = ArticleGold, fontFamily = FontFamily.Monospace, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 3.sp)
             }
-            IconButton(onClick = { clipboard.setText(AnnotatedString(code)); copied = true }) {
+            IconButton(onClick = { clipboard.setText(AnnotatedString(code)); toast.show(t["screen.group.copied"]) }) {
                 Image(themedPainter(Res.drawable.ic_copy), t["screen.group.copy_code"], modifier = Modifier.size(24.dp))
             }
         }
-        if (copied) Text(t["screen.group.copied"], color = ArticleCream, fontSize = 13.sp, lineHeight = 18.sp)
     }
 }
 

@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
+import com.ynotlabs.cathopedia.i18n.ScreenText
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -39,6 +42,8 @@ class PrayerReminderState(
     private val repository: CathopediaRepository,
     private val reminder: PrayerReminder,
     private val refresh: RefreshReminders,
+    /** Tells the reader the new hour, or null once the reminder is off. */
+    private val announce: (Int?) -> Unit,
 ) {
     var hour by mutableStateOf(reminder.hour(repository))
         private set
@@ -46,6 +51,7 @@ class PrayerReminderState(
         private set
 
     val defaultHour: Int get() = reminder.defaultHour
+    val hours: List<Int> get() = reminder.hours
 
     fun change(to: Int?) {
         hour = to
@@ -56,6 +62,8 @@ class PrayerReminderState(
                 denied = true
                 hour = null
                 reminder.set(repository, null)
+            } else {
+                announce(to)
             }
         }
     }
@@ -72,13 +80,29 @@ class PrayerReminderState(
 }
 
 @Composable
-fun rememberPrayerReminder(repository: CathopediaRepository, reminder: PrayerReminder, refresh: RefreshReminders) =
-    remember(repository, reminder) { PrayerReminderState(repository, reminder, refresh) }
+fun rememberPrayerReminder(repository: CathopediaRepository, reminder: PrayerReminder, refresh: RefreshReminders): PrayerReminderState {
+    val toast = LocalToast.current
+    val t = LocalScreenText.current
+    return remember(repository, reminder, t) {
+        PrayerReminderState(repository, reminder, refresh) { hour -> toast.show(t.reminderToast(hour)) }
+    }
+}
+
+/** "Reminder set for 07:00", or that it was turned off. */
+fun ScreenText.reminderToast(hour: Int?): String =
+    if (hour == null) this["screen.toast.reminder_off"] else this["screen.toast.reminder_on"].replace("{time}", hourLabel(hour))
+
+private fun hourLabel(hour: Int) = "${hour.toString().padStart(2, '0')}:00"
 
 /** A switch for the daily reminder and, while it is on, the hours to choose from. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun PrayerReminderRow(state: PrayerReminderState, modifier: Modifier = Modifier) {
+fun PrayerReminderRow(
+    state: PrayerReminderState,
+    modifier: Modifier = Modifier,
+    label: String = LocalScreenText.current["screen.plans.reminder"],
+    description: String? = null,
+) {
     val t = LocalScreenText.current
     val hour = state.hour
     Column(modifier.fillMaxWidth()) {
@@ -89,7 +113,10 @@ fun PrayerReminderRow(state: PrayerReminderState, modifier: Modifier = Modifier)
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(t["screen.plans.reminder"], color = ArticleCream, fontSize = 16.sp, modifier = Modifier.weight(1f))
+            Column(Modifier.weight(1f).padding(end = 10.dp)) {
+                Text(label, color = ArticleCream, fontSize = 16.sp)
+                if (description != null) Text(description, color = ArticleMuted, fontSize = 13.sp, lineHeight = 18.sp)
+            }
             Switch(
                 checked = hour != null,
                 onCheckedChange = null,
@@ -98,11 +125,11 @@ fun PrayerReminderRow(state: PrayerReminderState, modifier: Modifier = Modifier)
         }
         if (hour != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrayerReminder.HOURS.forEach { choice ->
+                state.hours.forEach { choice ->
                     FilterChip(
                         selected = choice == hour,
                         onClick = { state.change(choice) },
-                        label = { Text("${choice.toString().padStart(2, '0')}:00") },
+                        label = { Text(hourLabel(choice)) },
                         colors = FilterChipDefaults.filterChipColors(
                             labelColor = ArticleCream,
                             selectedContainerColor = ArticleGold,

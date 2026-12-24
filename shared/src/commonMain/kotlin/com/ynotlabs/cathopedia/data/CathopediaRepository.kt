@@ -666,6 +666,15 @@ class CathopediaRepository(private val database: CathopediaDatabase) {
         Unit
     }
 
+    /** Puts back a deleted intention with its dates and prayers. */
+    suspend fun restoreIntention(intention: Intention) = withContext(Dispatchers.Default) {
+        database.intentionQueries.insertIntention(
+            intention.id, intention.body, intention.createdAt, intention.timesPrayed.toLong(),
+            intention.lastPrayedOn?.toString(), intention.answeredAt,
+        )
+        Unit
+    }
+
     suspend fun editIntention(id: String, body: String) = withContext(Dispatchers.Default) {
         database.intentionQueries.updateIntentionBody(body, id)
         Unit

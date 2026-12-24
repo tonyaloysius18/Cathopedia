@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.components
 
+import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.IconButton
@@ -22,6 +23,9 @@ import com.ynotlabs.cathopedia.resources.prayer_category_favorites
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
 import kotlinx.coroutines.launch
 
+/** The message shown after something was put in Saved or taken out. */
+fun savedToast(saved: Boolean) = if (saved) "screen.toast.saved" else "screen.toast.removed"
+
 /** Whether the page on screen is saved, and how to change that. */
 class PageSave(val isSaved: Boolean, val toggle: () -> Unit)
 
@@ -31,10 +35,13 @@ private val LocalPageSave = compositionLocalOf<PageSave?> { null }
 @Composable
 fun SaveablePage(repository: CathopediaRepository, kind: SavedKind, id: String, content: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
+    val toast = LocalToast.current
+    val t = LocalScreenText.current
     var saved by remember(kind, id) { mutableStateOf(false) }
     LaunchedEffect(kind, id) { saved = repository.isPageSaved(kind, id) }
     val save = PageSave(saved) {
         saved = !saved
+        toast.show(t[savedToast(saved)])
         scope.launch { repository.setPageSaved(kind, id, saved) }
     }
     CompositionLocalProvider(LocalPageSave provides save, content = content)

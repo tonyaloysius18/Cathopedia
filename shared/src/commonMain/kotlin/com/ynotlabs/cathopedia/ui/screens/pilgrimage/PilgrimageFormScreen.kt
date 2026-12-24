@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -49,6 +50,7 @@ fun PilgrimageFormScreen(
 ) {
     val t = LocalScreenText.current
     val scope = rememberCoroutineScope()
+    val toast = LocalToast.current
     val today = remember { LiturgicalCalendar.today() }
     var editing by remember { mutableStateOf<Pilgrimage?>(null) }
     var place by remember { mutableStateOf(startPlace) }
@@ -83,6 +85,7 @@ fun PilgrimageFormScreen(
             NovenaStore(repository).alignNovena(plan, today)
             repository.savePilgrimage(plan)
             onRemindersChanged {}
+            toast.show(t["screen.toast.changes_saved"])
             onSaved(plan.id)
         }
     }

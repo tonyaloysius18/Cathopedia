@@ -63,13 +63,13 @@ object WidgetPublisher {
         if (feed.days.isNotEmpty()) target(json.encodeToString(feed))
     }
 
-    suspend fun build(repository: CathopediaRepository, language: String, from: LocalDate): WidgetFeed =
+    suspend fun build(repository: CathopediaRepository, language: String, from: LocalDate, count: Int = DAYS): WidgetFeed =
         withContext(Dispatchers.Default) {
             repository.ensureContentLoaded()
             val text = repository.resolveHubStringsWithPrefix("screen.", language)
             val profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language)
             val strings = stringsFor(language)
-            val days = (0 until DAYS).mapNotNull { offset ->
+            val days = (0 until count).mapNotNull { offset ->
                 val date = from.plus(DatePeriod(days = offset))
                 val day = OrdoCalendar.day(date, profile, language) ?: return@mapNotNull null
                 val title = day.principal?.name ?: return@mapNotNull null
@@ -108,13 +108,21 @@ private fun seasonName(season: LiturgicalSeason, s: Strings): String = when (sea
 object LaunchLink {
     const val MASS = "mass"
     const val INTENTIONS = "intentions"
+    const val ROSARY = "rosary"
+    const val STATIONS = "stations"
+    const val BIBLE_PLANS = "bible_plans"
     private const val PRAYER = "prayer/"
+    private const val FEAST = "feast/"
     private const val PILGRIMAGE = "pilgrimage/"
     val pending = MutableStateFlow<String?>(null)
 
     fun prayer(slug: String) = PRAYER + slug
 
     fun prayerSlug(link: String): String? = if (link.startsWith(PRAYER)) link.removePrefix(PRAYER) else null
+
+    fun feast(id: String) = FEAST + id
+
+    fun feastId(link: String): String? = if (link.startsWith(FEAST)) link.removePrefix(FEAST) else null
 
     fun pilgrimage(id: String) = PILGRIMAGE + id
 

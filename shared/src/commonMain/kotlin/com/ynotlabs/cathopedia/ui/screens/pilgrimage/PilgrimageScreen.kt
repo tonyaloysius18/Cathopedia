@@ -1,5 +1,6 @@
 package com.ynotlabs.cathopedia.ui.screens.pilgrimage
 
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.StrokeCap
@@ -125,6 +126,7 @@ fun PilgrimageScreen(
     var novenaTitles by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var travelPrayer by remember { mutableStateOf<PilgrimLink?>(null) }
     val reminder = rememberPrayerReminder(repository, PrayerReminder.PILGRIMAGE, onRemindersChanged)
+    val toast = LocalToast.current
     val writes = remember { Mutex() }
     LaunchedEffect(id) {
         plan = repository.pilgrimage(id)
@@ -310,9 +312,14 @@ fun PilgrimageScreen(
             confirmButton = {
                 TextButton(onClick = {
                     deleting = false
+                    val deleted = plan
                     scope.launch {
                         writes.withLock { repository.deletePilgrimage(id) }
                         if (anyReminderOn(repository)) onRemindersChanged {}
+                        if (deleted != null) toast.show(t["screen.toast.pilgrimage_deleted"]) {
+                            repository.savePilgrimage(deleted)
+                            if (anyReminderOn(repository)) onRemindersChanged {}
+                        }
                         onBack()
                     }
                 }) { Text(t["screen.intentions.delete"]) }

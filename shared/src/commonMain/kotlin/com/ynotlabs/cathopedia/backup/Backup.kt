@@ -114,6 +114,7 @@ class Backup(private val database: CathopediaDatabase) {
         val KEYS = setOf(
             "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "ordo_profile",
             "mass_text_scale", "mass_view", "user_profile", "novena_reminder", "intentions_reminder", "pilgrimage_reminder",
+            "readings_reminder", "morning_reminder", "angelus_reminder", "rosary_reminder", "evening_reminder", "great_days_reminder",
         )
         val PREFIXES = listOf("bible_", "quiz_best_", NovenaStore.KEY_PREFIX)
 

@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia
 
+import com.ynotlabs.cathopedia.ui.components.ToastState
+import com.ynotlabs.cathopedia.ui.components.ToastHost
+import com.ynotlabs.cathopedia.ui.components.LocalToast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -219,14 +222,19 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     var notificationsPermissionDenied by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    fun refreshFeastNotifications() {
+    val toast = remember { ToastState(coroutineScope) }
+
+    fun refreshFeastNotifications(onResult: (Boolean) -> Unit = {}) {
         coroutineScope.launch {
+            // A new version may still be writing its texts when the app opens.
+            repository.ensureContentLoaded()
             notificationScheduler.requestPermissionAndSchedule(
                 scheduledNotifications(repository, language, feasts = true),
             ) { granted ->
                 notificationsEnabled = granted
                 notificationsPermissionDenied = !granted
                 repository.setPreference(PreferenceKeys.NOTIFICATIONS_ENABLED, granted.toString())
+                onResult(granted)
             }
         }
     }
@@ -234,6 +242,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     /** Re-schedules after a Bible, novena or intention reminder changed, leaving the feast setting as it is. */
     fun refreshReminders(onResult: (Boolean) -> Unit = {}) {
         coroutineScope.launch {
+            repository.ensureContentLoaded()
             val items = scheduledNotifications(repository, language, feasts = notificationsEnabled)
             if (items.isEmpty() && !anyReminderOn(repository)) {
                 notificationScheduler.cancelAll()
@@ -241,14 +250,6 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             }
             else notificationScheduler.requestPermissionAndSchedule(items, onResult)
         }
-    }
-
-    // Re-schedules on every app open when the feature is already on, so the
-    // rolling notification horizon keeps moving forward and picks up any feasts
-    // added to the content catalog since the feature was last turned on.
-    LaunchedEffect(Unit) {
-        if (notificationsEnabled) refreshFeastNotifications()
-        else if (anyReminderOn(repository)) refreshReminders()
     }
 
     val nav = rememberAppNavController(Destination.Splash)
@@ -316,7 +317,11 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
         val target = when (val link = launchLink) {
             LaunchLink.MASS -> Destination.CelebrateMass
             LaunchLink.INTENTIONS -> Destination.Intentions
+            LaunchLink.ROSARY -> Destination.RosaryScreen
+            LaunchLink.STATIONS -> Destination.StationsScreen
+            LaunchLink.BIBLE_PLANS -> Destination.BiblePlans
             else -> link?.let(LaunchLink::prayerSlug)?.let(Destination::PrayerDetail)
+                ?: link?.let(LaunchLink::feastId)?.let { Destination.EntityDetail(ContentType.FEAST, it) }
                 ?: link?.let(LaunchLink::pilgrimageId)?.let(Destination::PilgrimagePlan)
                 ?: link?.let(LaunchLink::joinCode)?.let { Destination.GroupSignIn(Destination.JoinGroup(it)) }
         }
@@ -371,6 +376,12 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
             }
         }
     }
+    // Re-schedules on every app open, on each new day and after a language change, so the rolling
+    // notification horizon keeps moving forward and the texts stay in the reader's language.
+    LaunchedEffect(liturgicalToday, language) {
+        if (notificationsEnabled) refreshFeastNotifications()
+        else if (anyReminderOn(repository)) refreshReminders()
+    }
     val liturgicalColor by produceState(LiturgicalCalendar.liturgicalDayFor(liturgicalToday).color, liturgicalToday, language) {
         val profile = OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language)
         value = LiturgicalColorOfDay.forDate(liturgicalToday, profile)
@@ -388,6 +399,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
     CompositionLocalProvider(
         LocalStrings provides stringsFor(language),
         LocalScreenText provides screenText,
+        LocalToast provides toast,
         LocalDensity provides scaledDensity,
         LocalOpenBible provides { ref -> nav.navigate(Destination.BibleChapter(ref.book, ref.chapter, ref.verse)) },
     ) {
@@ -897,6 +909,7 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     language = language,
                     themeMode = themeMode,
                     notificationsEnabled = notificationsEnabled,
+                    remindersOn = anyReminderOn(repository),
                     onOpenLanguage = { nav.navigate(Destination.LanguageSettings) },
                     onOpenAppearance = { nav.navigate(Destination.Appearance) },
                     onOpenNotifications = { nav.navigate(Destination.Notifications) },
@@ -921,14 +934,17 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                 )
 
                 is Destination.Notifications -> NotificationsScreen(
+                    repository = repository,
+                    onRemindersChanged = ::refreshReminders,
                     enabled = notificationsEnabled,
                     permissionDenied = notificationsPermissionDenied,
                     onToggle = { enable ->
                         if (enable) {
-                            refreshFeastNotifications()
+                            refreshFeastNotifications { granted -> if (granted) toast.show(screenText["screen.toast.feasts_on"]) }
                         } else {
                             notificationsEnabled = false
                             refreshReminders()
+                            toast.show(screenText["screen.toast.feasts_off"])
                             notificationsPermissionDenied = false
                             repository.setPreference(PreferenceKeys.NOTIFICATIONS_ENABLED, "false")
                         }
@@ -991,6 +1007,15 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     )
                 }
             }
+
+            ToastHost(
+                state = toast,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = if (showBottomBar) 96.dp else 28.dp),
+            )
 
             TourOverlay(
                 tour = tour,

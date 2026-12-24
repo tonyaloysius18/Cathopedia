@@ -4,6 +4,7 @@ import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.ScreenText
 import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
 import com.ynotlabs.cathopedia.notifications.UpcomingFeastNotification
+import com.ynotlabs.cathopedia.widget.LaunchLink
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
@@ -14,7 +15,7 @@ import kotlinx.datetime.plus
  * under iOS's limit of 64 pending notifications.
  */
 private const val REMINDER_DAYS = 21
-private const val REMINDER_HOUR = 19
+const val BIBLE_REMINDER_HOUR = 19
 
 /** The reading-plan reminders to schedule; empty when the reminder is off or no plan is under way. */
 suspend fun bibleReminders(
@@ -34,9 +35,10 @@ suspend fun bibleReminders(
         UpcomingFeastNotification(
             feastId = "bible_plan",
             date = first.plus(DatePeriod(days = offset)),
-            title = text["screen.plans.${plans.first().id}.title"],
+            title = "📖 ${text["screen.plans.${plans.first().id}.title"]}",
             body = text["screen.plans.notification_body"],
-            hour = REMINDER_HOUR,
+            hour = BIBLE_REMINDER_HOUR,
+            link = LaunchLink.BIBLE_PLANS,
         )
     }
 }
