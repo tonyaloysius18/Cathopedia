@@ -3,6 +3,8 @@ package com.ynotlabs.cathopedia.ui.screens.home
 import com.ynotlabs.cathopedia.ui.screens.pilgrimage.statusOf
 import com.ynotlabs.cathopedia.ui.screens.pilgrimage.PlaceThumbnail
 import com.ynotlabs.cathopedia.pilgrimage.Pilgrimage
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.SideEffect
 import com.ynotlabs.cathopedia.ui.tour.LocalTourState
 import com.ynotlabs.cathopedia.ui.tour.TourTarget
@@ -305,13 +307,16 @@ private fun HomeHero(seasonLabel: String, onSeasonClick: (() -> Unit)? = null) {
                 Surface(shape = RoundedCornerShape(50), color = HomeSurface.copy(alpha = 0.8f),
                     border = BorderStroke(1.dp, liturgicalAccent.copy(alpha = 0.55f)),
                     // The season pill opens the Feast Calendar.
-                    modifier = Modifier.widthIn(max = 126.dp).tourTarget(TourTarget.SEASON).clip(RoundedCornerShape(50))
+                    modifier = Modifier.widthIn(max = 200.dp).tourTarget(TourTarget.SEASON).clip(RoundedCornerShape(50))
                         .then(if (onSeasonClick != null) Modifier.clickable(onClick = onSeasonClick) else Modifier)) {
                     Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).background(liturgicalAccent, CircleShape))
-                        Text(seasonLabel.uppercase(), color = HomeCream, fontSize = 9.sp, lineHeight = 13.sp,
-                            letterSpacing = 0.5.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(start = 6.dp))
+                        // Always one line: long names (Polish, large text) shrink instead of wrapping.
+                        BasicText(seasonLabel.uppercase(), Modifier.padding(start = 6.dp),
+                            style = LocalTextStyle.current.copy(color = HomeCream, lineHeight = 13.sp,
+                                letterSpacing = 0.5.sp, fontWeight = FontWeight.SemiBold),
+                            maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = 9.sp, stepSize = 0.25.sp))
                     }
                 }
             }
