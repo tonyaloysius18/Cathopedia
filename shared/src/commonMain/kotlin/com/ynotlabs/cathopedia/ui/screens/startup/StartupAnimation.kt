@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -42,6 +41,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -320,22 +320,60 @@ private fun DrawScope.crossOfLight(e: Emblem, t: Float, fade: Float) {
     glow(WarmWhite, centre, 60f * e.unit, alpha * 0.45f)
 }
 
+/**
+ * One bar of the cross. Its light falls off smoothly to both sides, so no edge shows at any screen
+ * density, and fades towards both ends.
+ */
 private fun DrawScope.beam(from: Offset, to: Offset, centre: Offset, unit: Float, alpha: Float) {
-    val reach = maxOf((from - centre).getDistance(), (to - centre).getDistance())
-    if (reach < 1f) return
-    for ((width, strength) in BeamWidths) {
-        val brush = Brush.radialGradient(
-            0f to WarmWhite.copy(alpha = alpha * strength),
-            0.82f to Gold.copy(alpha = alpha * strength * 0.85f),
-            1f to Gold.copy(alpha = 0f),
-            center = centre,
-            radius = reach,
-        )
-        drawLine(brush, from, to, strokeWidth = width * unit, cap = StrokeCap.Butt, blendMode = BlendMode.Plus)
+    val length = (to - from).getDistance()
+    if (length < 1f) return
+    val upright = from.x == to.x
+    val half = BEAM_HALF_WIDTH * unit
+    val area = if (upright) Rect(centre.x - half, from.y, centre.x + half, to.y) else Rect(from.x, centre.y - half, to.x, centre.y + half)
+    // The mask below reaches past the light, or the outline of the bar would show as a hairline.
+    val layer = area.inflate(3f)
+    drawIntoCanvas { it.saveLayer(layer, Paint().apply { blendMode = BlendMode.Plus }) }
+    // Along the bar, outwards from the crossing: warm white, golden near the end, then nothing.
+    val middle = (centre - from).getDistance() / length
+    val along = Array(BeamFade.size * 2) { i ->
+        val (out, color) = if (i < BeamFade.size) BeamFade[BeamFade.lastIndex - i] else BeamFade[i - BeamFade.size]
+        val at = if (i < BeamFade.size) middle * (1f - out) else middle + (1f - middle) * out
+        at to color.copy(alpha = color.alpha * alpha)
     }
+    drawRect(Brush.linearGradient(*along, start = from, end = to), area.topLeft, area.size)
+    // Across it: a bright core melting into a soft halo.
+    drawRect(
+        if (upright) {
+            Brush.horizontalGradient(*BeamProfile, startX = area.left, endX = area.right)
+        } else {
+            Brush.verticalGradient(*BeamProfile, startY = area.top, endY = area.bottom)
+        },
+        layer.topLeft,
+        layer.size,
+        blendMode = BlendMode.DstIn,
+    )
+    drawIntoCanvas { it.restore() }
 }
 
-private val BeamWidths = listOf(44f to 0.07f, 26f to 0.14f, 11f to 0.95f)
+/** The light of a bar from the crossing (0) to its end (1). */
+private val BeamFade = listOf(
+    0f to WarmWhite,
+    0.6f to WarmWhite.copy(alpha = 0.97f),
+    0.82f to Gold.copy(alpha = 0.8f),
+    0.93f to Gold.copy(alpha = 0.3f),
+    1f to Gold.copy(alpha = 0f),
+)
+
+/** Half the width of a bar with its halo, in the logo's 1000-wide coordinates. */
+private const val BEAM_HALF_WIDTH = 30f
+
+/** How much light a bar has across its width: a narrow core on a wide, faint halo. */
+private val BeamProfile: Array<Pair<Float, Color>> = Array(41) { i ->
+    val x = (i / 20f - 1f) * BEAM_HALF_WIDTH
+    val core = exp(-(x / 6f).pow(4))
+    val halo = 0.24f * exp(-(x / 13f).pow(2))
+    i / 40f to Color.Black.copy(alpha = if (i == 0 || i == 40) 0f else (core * 0.95f + halo * (1f - core)).coerceIn(0f, 1f))
+}
 
 /** Long soft rays turning slowly behind the emblem. */
 private fun DrawScope.lightRays(centre: Offset, reach: Float, t: Float, alpha: Float) {
