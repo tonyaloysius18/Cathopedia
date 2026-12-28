@@ -39,12 +39,20 @@ private const val PRAYER_PACE = 0.9f
 private class AndroidSpeechEngine(private val context: Context) : SpeechEngine {
     private val main = Handler(Looper.getMainLooper())
     /** One utterance in flight: [base] is where in the part's text the spoken substring starts. */
-    private class Utterance(val base: Int, val onProgress: (Int) -> Unit, val onDone: () -> Unit)
+    private class Utterance(
+        val base: Int,
+        val onProgress: (Int) -> Unit,
+        val onDone: () -> Unit,
+        /** Says it again with an installed voice, when an online one could not be reached. */
+        val retry: (() -> Unit)?,
+    )
 
     private val callbacks = ConcurrentHashMap<String, Utterance>()
     private var counter = 0
     private var pending: (() -> Unit)? = null
-    private var voiceTag: String? = null
+    private var currentVoice: String? = null
+    /** The reader's choice per language. */
+    private val chosen = mutableMapOf<String, String>()
     private var released = false
 
     override var isReady by mutableStateOf(false)
@@ -73,14 +81,56 @@ private class AndroidSpeechEngine(private val context: Context) : SpeechEngine {
             }
 
             @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String) = finish(utteranceId)
-            override fun onError(utteranceId: String, errorCode: Int) = finish(utteranceId)
+            override fun onError(utteranceId: String) = fail(utteranceId)
+            override fun onError(utteranceId: String, errorCode: Int) = fail(utteranceId)
         })
     }
 
     private fun finish(utteranceId: String) {
         callbacks.remove(utteranceId)?.let { main.post(it.onDone) }
     }
+
+    private fun fail(utteranceId: String) {
+        val utterance = callbacks.remove(utteranceId) ?: return
+        main.post(utterance.retry ?: utterance.onDone)
+    }
+
+    private fun installedVoices(language: String): List<Voice> =
+        runCatching { tts.voices }.getOrNull().orEmpty()
+            .filter { it.locale.language == Locale.forLanguageTag(SpeechVoices.localeFor(language)).language }
+            .filterNot { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features.orEmpty() }
+
+    override fun chooseVoice(language: String, voiceId: String?) {
+        if (voiceId == null) chosen.remove(language) else chosen[language] = voiceId
+    }
+
+    override fun voices(language: String, displayLanguage: String): List<SpeechVoice> {
+        if (!isReady) return emptyList()
+        val home = Locale.forLanguageTag(SpeechVoices.localeFor(language)).country
+        return installedVoices(language)
+            // "en-US-language" is only another name for the region's default voice.
+            .filterNot { it.name.endsWith("-language") }
+            .groupBy { it.locale.country }
+            .toList()
+            .sortedWith(compareByDescending<Pair<String, List<Voice>>> { it.first == home }.thenBy { it.first })
+            .flatMap { (_, voices) ->
+                // The same speaker comes in an installed and an online version; both keep one number.
+                val speakers = voices.map(::speaker).distinct().sorted()
+                voices.sortedWith(compareBy<Voice> { speakers.indexOf(speaker(it)) }.thenBy { it.isNetworkConnectionRequired })
+                    .map {
+                        SpeechVoice(
+                            id = it.name,
+                            name = null,
+                            region = it.locale.getDisplayCountry(Locale.forLanguageTag(displayLanguage)),
+                            natural = it.isNetworkConnectionRequired || it.quality > Voice.QUALITY_HIGH,
+                            online = it.isNetworkConnectionRequired,
+                            number = speakers.indexOf(speaker(it)) + 1,
+                        )
+                    }
+            }
+    }
+
+    private fun speaker(voice: Voice) = voice.name.removeSuffix("-local").removeSuffix("-network")
 
     /** The best installed voice with the language's own accent (language and country both match). */
     private fun bestVoice(tag: String): Voice? {
@@ -106,6 +156,16 @@ private class AndroidSpeechEngine(private val context: Context) : SpeechEngine {
         startAt: Int,
         onProgress: (Int) -> Unit,
         onDone: () -> Unit,
+    ) = speak(text, language, rate, startAt, onProgress, onDone, useChosen = true)
+
+    private fun speak(
+        text: String,
+        language: String,
+        rate: Float,
+        startAt: Int,
+        onProgress: (Int) -> Unit,
+        onDone: () -> Unit,
+        useChosen: Boolean,
     ) {
         if (released) return
         if (!isReady) {
@@ -113,16 +173,19 @@ private class AndroidSpeechEngine(private val context: Context) : SpeechEngine {
             return
         }
         val tag = SpeechVoices.localeFor(language)
-        if (tag != voiceTag) {
-            val voice = bestVoice(tag)
+        val wanted = chosen[language].takeIf { useChosen }
+        val voiceKey = "$tag/$wanted"
+        if (voiceKey != currentVoice) {
+            val voice = wanted?.let { id -> installedVoices(language).find { it.name == id } } ?: bestVoice(tag)
             if (voice != null) tts.voice = voice else tts.language = Locale.forLanguageTag(tag)
-            voiceTag = tag
+            currentVoice = voiceKey
         }
         tts.setSpeechRate(rate * PRAYER_PACE)
         callbacks.clear()
         val from = startAt.coerceIn(0, text.length)
         val id = "prayer-${++counter}"
-        callbacks[id] = Utterance(from, onProgress, onDone)
+        callbacks[id] = Utterance(from, onProgress, onDone,
+            retry = if (wanted == null) null else ({ speak(text, language, rate, startAt, onProgress, onDone, useChosen = false) }))
         tts.speak(text.substring(from), TextToSpeech.QUEUE_FLUSH, null, id)
     }
 

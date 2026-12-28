@@ -110,7 +110,7 @@ fun ToastHost(state: ToastState, modifier: Modifier = Modifier) {
         modifier = modifier,
     ) {
         val hasUndo = last?.undo != null
-        // Dark in both themes, so it stands out from any page behind it.
+        // Dark in both themes and see-through; any lighter and the text would not read over a white page.
         Surface(
             modifier = Modifier.widthIn(max = 560.dp)
                 .then(if (hasUndo) Modifier.fillMaxWidth() else Modifier)
@@ -133,7 +133,7 @@ fun ToastHost(state: ToastState, modifier: Modifier = Modifier) {
                     )
                 },
             shape = RoundedCornerShape(if (hasUndo) 18.dp else 24.dp),
-            color = DarkRaised.copy(alpha = 0.97f),
+            color = DarkRaised.copy(alpha = 0.72f),
             border = BorderStroke(1.dp, DarkGold.copy(alpha = 0.75f)),
         ) {
             Row(

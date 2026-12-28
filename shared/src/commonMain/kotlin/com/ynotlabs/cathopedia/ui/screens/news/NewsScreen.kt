@@ -26,7 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,7 +51,7 @@ import com.ynotlabs.cathopedia.ui.screens.common.ArticleMuted
 import com.ynotlabs.cathopedia.ui.screens.common.ArticleScaffold
 import org.jetbrains.compose.resources.DrawableResource
 
-private enum class NewsFilter { LATEST, UPCOMING, NOW, PAST }
+enum class NewsFilter { LATEST, UPCOMING, NOW, PAST }
 
 /**
  * The feed with a Latest / Upcoming / Happening now / Past filter. Latest (the
@@ -63,11 +63,13 @@ fun NewsScreen(
     language: String,
     onOpenItem: (String) -> Unit,
     onBack: () -> Unit,
+    filter: NewsFilter,
+    onFilterChange: (NewsFilter) -> Unit,
+    listState: LazyListState,
 ) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
     val today = remember { LiturgicalCalendar.today() }
-    var filter by rememberSaveable { mutableStateOf(NewsFilter.LATEST) }
     LaunchedEffect(Unit) { CatholicNews.load(repository) }
     val items = when (filter) {
         NewsFilter.LATEST -> CatholicNews.visibleItems(today)
@@ -81,6 +83,7 @@ fun NewsScreen(
         subtitle = t["screen.news.subtitle"],
         backDescription = s.back,
         onBack = onBack,
+        listState = listState,
     ) {
         item {
             FilterChipsRow(
@@ -91,7 +94,7 @@ fun NewsScreen(
                     t["screen.news.filter_past"] to NewsFilter.PAST,
                 ),
                 selected = filter,
-                onSelect = { filter = it },
+                onSelect = onFilterChange,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
         }

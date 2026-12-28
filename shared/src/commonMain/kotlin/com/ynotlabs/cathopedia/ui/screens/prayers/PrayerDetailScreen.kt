@@ -36,7 +36,14 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -50,6 +57,7 @@ import com.ynotlabs.cathopedia.speech.PrayerAudioPacks
 import com.ynotlabs.cathopedia.speech.ReadAloudController
 import com.ynotlabs.cathopedia.speech.SpeechEngine
 import com.ynotlabs.cathopedia.speech.SpeechUnit
+import com.ynotlabs.cathopedia.speech.SpeechVoices
 import com.ynotlabs.cathopedia.speech.prayerSections
 import com.ynotlabs.cathopedia.speech.prayerSpeechScript
 import com.ynotlabs.cathopedia.speech.rememberSpeechEngine
@@ -195,6 +203,13 @@ fun PrayerDetailScreen(
     val speechEngine = rememberSpeechEngine()
     val reader = remember(speechEngine) { ReadAloudController(speechEngine) }
     DisposableEffect(reader) { onDispose { reader.release() } }
+    // The voice picked for each language, "" for automatic.
+    val voiceChoices = remember { mutableStateMapOf<String, String>() }
+    val chosenVoice = voiceChoices[readingLanguage]
+        ?: repository.getPreference(SpeechVoices.preferenceKey(readingLanguage)).orEmpty()
+    LaunchedEffect(speechEngine, readingLanguage, chosenVoice) {
+        speechEngine.chooseVoice(readingLanguage, chosenVoice.ifEmpty { null })
+    }
 
     // Reading aloud keeps the screen awake too, so the highlighted text stays visible.
     KeepScreenOn(enabled = keepScreenOn || reader.isPlaying)
@@ -251,6 +266,13 @@ fun PrayerDetailScreen(
                     },
                     reader = reader,
                     speechEngine = speechEngine,
+                    chosenVoice = chosenVoice,
+                    onVoiceChosen = { id ->
+                        voiceChoices[readingLanguage] = id
+                        repository.setPreference(SpeechVoices.preferenceKey(readingLanguage), id)
+                        speechEngine.chooseVoice(readingLanguage, id.ifEmpty { null })
+                        reader.tryVoice()
+                    },
                     nextPrayer = nextPrayer,
                     onNextPrayer = { next ->
                         autoPlayId = if (reader.isPlaying) next.id else null
@@ -327,6 +349,8 @@ private fun PrayerReadingContent(
     tracker: (@Composable () -> Unit)?,
     reader: ReadAloudController,
     speechEngine: SpeechEngine,
+    chosenVoice: String,
+    onVoiceChosen: (String) -> Unit,
     nextPrayer: PrayerSummary?,
     onNextPrayer: (PrayerSummary) -> Unit,
     autoPlayId: String?,
@@ -452,6 +476,9 @@ private fun PrayerReadingContent(
             reader = reader,
             engine = speechEngine,
             languageName = nativeLanguageName(readingLanguage, LocalStrings.current),
+            displayLanguage = language,
+            chosenVoice = chosenVoice,
+            onVoiceChosen = onVoiceChosen,
             nextPrayer = nextPrayer,
             onNextPrayer = onNextPrayer,
             modifier = Modifier
@@ -697,6 +724,9 @@ private fun ReadAloudBar(
     reader: ReadAloudController,
     engine: SpeechEngine,
     languageName: String,
+    displayLanguage: String,
+    chosenVoice: String,
+    onVoiceChosen: (String) -> Unit,
     nextPrayer: PrayerSummary?,
     onNextPrayer: (PrayerSummary) -> Unit,
     modifier: Modifier = Modifier,
@@ -707,6 +737,21 @@ private fun ReadAloudBar(
     val pack = PrayerAudioPacks.states[reader.language]
     val hasVoice = pack == PackState.Ready || engine.hasVoice(reader.language)
     val downloading = pack as? PackState.Downloading
+    var choosingVoice by remember { mutableStateOf(false) }
+    if (choosingVoice) {
+        VoiceSheet(
+            engine = engine,
+            language = reader.language,
+            languageName = languageName,
+            displayLanguage = displayLanguage,
+            chosen = chosenVoice,
+            onChoose = onVoiceChosen,
+            onDismiss = {
+                choosingVoice = false
+                reader.endVoiceSample()
+            },
+        )
+    }
 
     Surface(
         shape = RoundedCornerShape(24.dp),
@@ -744,14 +789,27 @@ private fun ReadAloudBar(
                     modifier = Modifier.padding(start = 20.dp, end = 10.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = s.readAloudListen.uppercase(),
-                            color = PrayerGold,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.sp,
-                        )
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(role = Role.Button, onClickLabel = s.readAloudChooseVoice) { choosingVoice = true },
+                        verticalArrangement = Arrangement.Center,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = s.readAloudListen.uppercase(),
+                                color = PrayerGold,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 1.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                            Icon(Icons.Filled.KeyboardArrowDown, null, tint = PrayerGold, modifier = Modifier.size(18.dp))
+                        }
                         Text(
                             text = when {
                                 downloading != null ->
@@ -771,9 +829,8 @@ private fun ReadAloudBar(
                     Box(
                         modifier = Modifier
                             .padding(horizontal = 4.dp)
-                            .size(56.dp)
+                            .size(68.dp)
                             .clip(CircleShape)
-                            .background(PrayerGold)
                             .clickable(role = Role.Button) {
                                 when {
                                     reader.isPlaying -> reader.pause()
@@ -794,7 +851,7 @@ private fun ReadAloudBar(
                         Image(
                             themedPainter(if (reader.isPlaying) Res.drawable.ic_pause else Res.drawable.ic_play),
                             contentDescription = null,
-                            modifier = Modifier.size(36.dp),
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
 
@@ -828,6 +885,83 @@ private fun ReadAloudBar(
                 NextPrayerRow(title = next.title, onClick = { onNextPrayer(next) })
             }
         }
+    }
+}
+
+/** The device's voices for the prayer's language; a tap picks one and lets the reader hear it. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VoiceSheet(
+    engine: SpeechEngine,
+    language: String,
+    languageName: String,
+    displayLanguage: String,
+    chosen: String,
+    onChoose: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val s = LocalStrings.current
+    val voices = remember(engine, language, displayLanguage, engine.isReady) { engine.voices(language, displayLanguage) }
+    // A voice the device no longer has reads as automatic, so show it that way.
+    val selected = chosen.takeIf { id -> voices.any { it.id == id } }.orEmpty()
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = PrayerBg,
+    ) {
+        Column(Modifier.padding(horizontal = 24.dp)) {
+            Text(
+                s.readAloudChooseVoice, color = PrayerGold, fontFamily = FontFamily.Serif, fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() },
+            )
+            Text(languageName, color = PrayerMuted, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
+        }
+        LazyColumn(Modifier.weight(1f, fill = false), contentPadding = PaddingValues(bottom = 12.dp)) {
+            item { VoiceRow(s.readAloudVoiceAuto, null, selected.isEmpty()) { onChoose("") } }
+            items(voices, key = { it.id }) { voice ->
+                val quality = when {
+                    voice.online -> s.readAloudVoiceOnline
+                    voice.natural -> s.readAloudVoiceNatural
+                    else -> null
+                }
+                VoiceRow(
+                    title = voice.name ?: s.readAloudVoiceNumber.replace("{n}", voice.number.toString()),
+                    detail = listOfNotNull(voice.region.ifEmpty { null }, quality).joinToString(" · "),
+                    selected = voice.id == selected,
+                ) { onChoose(voice.id) }
+            }
+            item {
+                if (engine.canInstallVoices) {
+                    TextButton(onClick = engine::openVoiceInstall, modifier = Modifier.padding(horizontal = 12.dp)) {
+                        Text(s.readAloudInstallVoice, color = PrayerGold)
+                    }
+                } else {
+                    Text(
+                        s.readAloudMoreVoicesHint, color = PrayerMuted, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VoiceRow(title: String, detail: String?, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 24.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = if (selected) PrayerGold else PrayerCream, style = MaterialTheme.typography.bodyLarge,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+            if (!detail.isNullOrEmpty()) Text(detail, color = PrayerMuted, style = MaterialTheme.typography.bodySmall)
+        }
+        if (selected) Icon(Icons.Filled.Check, null, tint = PrayerGold)
     }
 }
 

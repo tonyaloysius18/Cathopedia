@@ -81,7 +81,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.LocalStrings
+import com.ynotlabs.cathopedia.i18n.ScreenText
 import com.ynotlabs.cathopedia.i18n.Strings
+import com.ynotlabs.cathopedia.i18n.stringsFor
 import com.ynotlabs.cathopedia.model.ContentCategory
 import com.ynotlabs.cathopedia.model.ContentType
 import com.ynotlabs.cathopedia.model.DocumentKinds
@@ -198,6 +200,143 @@ private data class DetailViewData(
     val churchLocation: ChurchMapLocation? = null,
 )
 
+private fun DetailViewData.shareCard(type: ContentType, s: Strings, image: DrawableResource) = ShareCard.Page(
+    kind = type.singularLabel(s),
+    name = name,
+    detail = fact("Feast day")?.let { "${s.detailFactFeastDay} · $it" },
+    summary = summary,
+    image = image,
+)
+
+/** The page's content in [language], also used to share it in a language other than the app's. */
+private suspend fun loadDetail(
+    type: ContentType,
+    id: String,
+    repository: CathopediaRepository,
+    language: String,
+    s: Strings,
+    screenText: ScreenText,
+): DetailViewData? {
+    return when (type) {
+        ContentType.SAINT -> repository.saintDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.feastDay?.let { v -> "Feast day" to screenText.monthDay(v) },
+                    it.canonizationYear?.let { v -> "Canonized" to v.toString() },
+                    it.patronage?.let { v -> "Patronage" to v },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+
+        ContentType.POPE -> repository.popeDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.regnalNumber?.let { v -> "Regnal number" to v.toString() },
+                    it.papacyStart?.let { v -> "Papacy start" to v },
+                    it.papacyEnd?.let { v -> "Papacy end" to v },
+                    it.feastDay?.let { v -> "Feast day" to screenText.monthDay(v) },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+
+        ContentType.APOSTLE -> repository.apostleDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.originalName?.let { v -> "Original name" to v },
+                    it.martyrdom?.let { v -> "Martyrdom" to v },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+
+        ContentType.CHURCH -> repository.churchDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.foundedYear?.let { v -> "Founded" to v.toString() },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+                churchLocation = ChurchMapLocation.from(it.name, it.latitude, it.longitude, it.address),
+            )
+        }
+
+        ContentType.APPARITION -> repository.apparitionDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.location?.let { v -> "Location" to v },
+                    it.apparitionYear?.let { v -> "Year" to v.toString() },
+                    it.approvalStatus?.let { v -> "Status" to v },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+
+        ContentType.MIRACLE -> repository.miracleDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.location?.let { v -> "Location" to v },
+                    it.miracleYear?.let { v -> "Year" to v.toString() },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+
+        ContentType.DOCUMENT -> repository.documentDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    "Document kind" to documentKindLabel(it.kind, s),
+                    it.promulgated?.let { v -> "Promulgated" to v },
+                    it.documentYear?.let { v -> "Year" to v.toString() },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+                externalUrl = it.sourceUrl,
+            )
+        }
+
+        ContentType.FEAST -> repository.feastDetail(id, language)?.let {
+            DetailViewData(
+                name = it.name,
+                summary = it.summary,
+                body = it.body,
+                facts = listOfNotNull(
+                    it.date?.let { v -> "Date" to v },
+                ),
+                sourceAttribution = it.sourceAttribution,
+                related = it.related,
+            )
+        }
+    }
+}
+
 private data class ResolvedRelated(
     val item: RelatedItem,
     val name: String,
@@ -243,124 +382,7 @@ fun EntityDetailScreen(
         sourceY = 0
         lightboxOpen = false
 
-        data = when (type) {
-            ContentType.SAINT -> repository.saintDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.feastDay?.let { v -> "Feast day" to screenText.monthDay(v) },
-                        it.canonizationYear?.let { v -> "Canonized" to v.toString() },
-                        it.patronage?.let { v -> "Patronage" to v },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-
-            ContentType.POPE -> repository.popeDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.regnalNumber?.let { v -> "Regnal number" to v.toString() },
-                        it.papacyStart?.let { v -> "Papacy start" to v },
-                        it.papacyEnd?.let { v -> "Papacy end" to v },
-                        it.feastDay?.let { v -> "Feast day" to screenText.monthDay(v) },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-
-            ContentType.APOSTLE -> repository.apostleDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.originalName?.let { v -> "Original name" to v },
-                        it.martyrdom?.let { v -> "Martyrdom" to v },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-
-            ContentType.CHURCH -> repository.churchDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.foundedYear?.let { v -> "Founded" to v.toString() },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                    churchLocation = ChurchMapLocation.from(it.name, it.latitude, it.longitude, it.address),
-                )
-            }
-
-            ContentType.APPARITION -> repository.apparitionDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.location?.let { v -> "Location" to v },
-                        it.apparitionYear?.let { v -> "Year" to v.toString() },
-                        it.approvalStatus?.let { v -> "Status" to v },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-
-            ContentType.MIRACLE -> repository.miracleDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.location?.let { v -> "Location" to v },
-                        it.miracleYear?.let { v -> "Year" to v.toString() },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-
-            ContentType.DOCUMENT -> repository.documentDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        "Document kind" to documentKindLabel(it.kind, s),
-                        it.promulgated?.let { v -> "Promulgated" to v },
-                        it.documentYear?.let { v -> "Year" to v.toString() },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                    externalUrl = it.sourceUrl,
-                )
-            }
-
-            ContentType.FEAST -> repository.feastDetail(id, language)?.let {
-                DetailViewData(
-                    name = it.name,
-                    summary = it.summary,
-                    body = it.body,
-                    facts = listOfNotNull(
-                        it.date?.let { v -> "Date" to v },
-                    ),
-                    sourceAttribution = it.sourceAttribution,
-                    related = it.related,
-                )
-            }
-        }
+        data = loadDetail(type, id, repository, language, s, screenText)
 
         data?.let { loaded ->
             repository.recordView(type, id, loaded.name, loaded.summary)
@@ -479,14 +501,13 @@ fun EntityDetailScreen(
         val shareImage = fullPortrait ?: portrait
         if (shareOpen && current != null && shareImage != null) {
             ShareCardDialog(
-                card = ShareCard.Page(
-                    kind = type.singularLabel(s),
-                    name = current.name,
-                    detail = current.fact("Feast day")?.let { "${s.detailFactFeastDay} · $it" },
-                    summary = current.summary,
-                    image = shareImage,
-                ),
+                card = current.shareCard(type, s, shareImage),
                 language = language,
+                cardIn = { code ->
+                    val strings = stringsFor(code)
+                    val text = ScreenText(repository.resolveHubStringsWithPrefix(ScreenText.PREFIX, code))
+                    loadDetail(type, id, repository, code, strings, text)?.shareCard(type, strings, shareImage)
+                },
                 onDismiss = { shareOpen = false },
             )
         }

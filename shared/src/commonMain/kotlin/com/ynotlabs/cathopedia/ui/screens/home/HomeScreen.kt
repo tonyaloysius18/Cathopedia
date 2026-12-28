@@ -150,6 +150,7 @@ fun HomeScreen(
     onOpenNews: () -> Unit = {},
     onOpenNewsItem: (String) -> Unit = {},
     scrollState: ScrollState = rememberScrollState(),
+    memory: HomeMemory = remember { HomeMemory() },
 ) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
@@ -161,28 +162,39 @@ fun HomeScreen(
     // In French, keep the next few days of AELF readings and Hours on the device for offline use.
     LaunchedEffect(today, language) { AelfTexts.prefetch(today, language) }
 
-    var continueReading by remember(language) { mutableStateOf<ContentSummary?>(null) }
-    var feastOfTheDay by remember(today, language) { mutableStateOf<ContentSummary?>(null) }
-    var saintsOfToday by remember(today, language) { mutableStateOf<List<ContentSummary>>(emptyList()) }
-    var dailyReadings by remember(today, language) { mutableStateOf<DailyMassReadings?>(null) }
-    var dailyReadingsLoaded by remember(today, language) { mutableStateOf(false) }
+    // Coming back to Home starts from what it showed last, so the page keeps its height and its place.
+    val kept = memory.takeIf { it.day == today && it.language == language }
+    var continueReading by remember(language) { mutableStateOf(kept?.continueReading) }
+    var feastOfTheDay by remember(today, language) { mutableStateOf(kept?.feast) }
+    var saintsOfToday by remember(today, language) { mutableStateOf(kept?.saints.orEmpty()) }
+    var dailyReadings by remember(today, language) { mutableStateOf(kept?.readings) }
+    var dailyReadingsLoaded by remember(today, language) { mutableStateOf(kept != null) }
 
     LaunchedEffect(today, language) {
-        dailyReadings = DailyReadingsCalendar.readingsFor(
-            today, language, OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language),
-        )
+        dailyReadings = DailyReadingsCalendar.readingsFor(today, language, ordoProfile(repository, language))
         dailyReadingsLoaded = true
         feastOfTheDay = repository.feastOfToday(language, today)
         saintsOfToday = repository.saintsOfToday(language)
+        memory.day = today
+        memory.language = language
+        memory.readings = dailyReadings
+        memory.feast = feastOfTheDay
+        memory.saints = saintsOfToday
     }
-    LaunchedEffect(language) { continueReading = repository.mostRecentlyViewed(language) }
+    LaunchedEffect(language) {
+        continueReading = repository.mostRecentlyViewed(language)
+        memory.continueReading = continueReading
+    }
     // The profile is read again each time Home is shown, so edits in Settings appear at once.
     val profile = remember { ProfileStore(repository).load() }
     val greetings = remember(profile, today) { ProfileGreetings.occasionsOn(profile, today) }
     LaunchedEffect(Unit) { CatholicNews.load(repository) }
     // The next pilgrimage, or the one under way.
-    var pilgrimage by remember { mutableStateOf<Pilgrimage?>(null) }
-    LaunchedEffect(today) { pilgrimage = repository.listPilgrimages().firstOrNull { !it.isOver(today) } }
+    var pilgrimage by remember { mutableStateOf(memory.pilgrimage) }
+    LaunchedEffect(today) {
+        pilgrimage = repository.listPilgrimages().firstOrNull { !it.isOver(today) }
+        memory.pilgrimage = pilgrimage
+    }
     val news = CatholicNews.visibleItems(today).take(HOME_NEWS_LIMIT)
 
     HomeSections(
@@ -196,7 +208,14 @@ fun HomeScreen(
                 }
             }
             Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp).tourTarget(TourTarget.READINGS)) {
-                DailyReadingsCard(dailyReadings, dailyReadingsLoaded, language, onReadingSelected, onOpenMass, onOpenHours, saintsOfToday.firstOrNull())
+                DailyReadingsCard(dailyReadings, dailyReadingsLoaded, language, onReadingSelected, onOpenMass, onOpenHours, saintsOfToday.firstOrNull(),
+                    shareCardIn = { code ->
+                        // The reader's own calendar, whatever language the card is sent in.
+                        DailyReadingsCalendar.readingsFor(today, code, ordoProfile(repository, language))?.let { day ->
+                            val saint = saintsOfToday.firstOrNull()
+                            verseShareCard(day, code, saint?.let { repository.saintsOfToday(code).find { s -> s.id == it.id } ?: it })
+                        }
+                    })
             }
         },
     ) {
@@ -207,7 +226,7 @@ fun HomeScreen(
         if (news.isNotEmpty()) {
             HomeNewsHeader(onSeeAll = onOpenNews)
             Spacer(Modifier.height(6.dp))
-            HomeNewsCarousel(news, language, today, onOpenNewsItem)
+            HomeNewsCarousel(news, language, today, memory, onOpenNewsItem)
             Spacer(Modifier.height(16.dp))
         }
         feastOfTheDay?.let { feast ->
@@ -222,7 +241,7 @@ fun HomeScreen(
                 dateLabel,
             )
             Spacer(Modifier.height(6.dp))
-            HomeSaintCarousel(saintsOfToday, onItemSelected)
+            HomeSaintCarousel(saintsOfToday, memory, onItemSelected)
             Spacer(Modifier.height(16.dp))
         }
 
@@ -240,6 +259,39 @@ fun HomeScreen(
             Spacer(Modifier.height(6.dp))
         }
     }
+}
+
+/**
+ * What Home was showing, kept by the app while another page is open: which news and saint card was in
+ * view, and the day's content, so Home comes back full-height at the same place instead of loading again.
+ */
+class HomeMemory {
+    internal var day: LocalDate? = null
+    internal var language: String? = null
+    internal var readings: DailyMassReadings? = null
+    internal var feast: ContentSummary? = null
+    internal var saints: List<ContentSummary> = emptyList()
+    internal var continueReading: ContentSummary? = null
+    internal var pilgrimage: Pilgrimage? = null
+    internal var newsId: String? = null
+    internal var saintId: String? = null
+}
+
+private fun ordoProfile(repository: CathopediaRepository, language: String) =
+    OrdoProfile.fromPreference(repository.getPreference("ordo_profile"), language)
+
+/** The day's verse as a card in [language]; null when there is no Bible text in it. */
+private fun verseShareCard(readings: DailyMassReadings, language: String, saint: ContentSummary?): ShareCard.Verse? {
+    val verse = readings.featuredVerse?.takeIf { it.text.isNotBlank() } ?: return null
+    return ShareCard.Verse(
+        text = verse.text,
+        citation = fullBookNameCitation(verse.citation, language),
+        credit = verse.translation,
+        dayTitle = readings.title,
+        saintImage = saint?.let { Portraits.fullForEntity(it.type, it.id) },
+        saintName = saint?.name,
+        day = runCatching { LocalDate.parse(readings.date).toEpochDays().toLong() }.getOrDefault(0L),
+    )
 }
 
 @Composable
@@ -334,6 +386,7 @@ private fun DailyReadingsCard(
     onOpenMass: (() -> Unit)? = null,
     onOpenHours: (() -> Unit)? = null,
     saintOfToday: ContentSummary? = null,
+    shareCardIn: suspend (String) -> ShareCard? = { null },
 ) {
     val s = LocalStrings.current
     val t = LocalScreenText.current
@@ -341,21 +394,11 @@ private fun DailyReadingsCard(
     var openFailed by remember(readings?.date) { mutableStateOf(false) }
     var shareOpen by remember(readings?.date) { mutableStateOf(false) }
     val verse = readings?.featuredVerse?.takeIf { it.text.isNotBlank() }
-    val shareCard = verse?.let {
-        ShareCard.Verse(
-            text = it.text,
-            citation = fullBookNameCitation(it.citation, language),
-            credit = it.translation,
-            dayTitle = readings.title,
-            saintImage = saintOfToday?.let { saint -> Portraits.fullForEntity(saint.type, saint.id) },
-            saintName = saintOfToday?.name,
-            day = readings.date?.let { date -> runCatching { LocalDate.parse(date).toEpochDays().toLong() }.getOrNull() } ?: 0L,
-        )
-    }
+    val shareCard = readings?.let { verseShareCard(it, language, saintOfToday) }
     // The tour's share step shows this very picture.
     LocalTourState.current?.takeIf { it.isActive }?.let { tour -> SideEffect { tour.shareCard = shareCard } }
     if (shareOpen && shareCard != null) {
-        ShareCardDialog(card = shareCard, language = language, onDismiss = { shareOpen = false })
+        ShareCardDialog(card = shareCard, language = language, cardIn = shareCardIn, onDismiss = { shareOpen = false })
     }
     val sourceUrl = readings?.date?.let { value ->
         runCatching { fullReadingsUrl(LocalDate.parse(value)) }.getOrNull()
@@ -629,8 +672,9 @@ private fun HomeNewsHeader(onSeeAll: () -> Unit) {
 }
 
 @Composable
-private fun HomeNewsCarousel(items: List<NewsItem>, language: String, today: LocalDate, onSelected: (String) -> Unit) {
-    val pager = rememberPagerState { items.size }
+private fun HomeNewsCarousel(items: List<NewsItem>, language: String, today: LocalDate, memory: HomeMemory, onSelected: (String) -> Unit) {
+    val pager = rememberPagerState(items.indexOfFirst { it.id == memory.newsId }.coerceAtLeast(0)) { items.size }
+    LaunchedEffect(pager.settledPage) { memory.newsId = items.getOrNull(pager.settledPage)?.id }
     val t = LocalScreenText.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -643,7 +687,7 @@ private fun HomeNewsCarousel(items: List<NewsItem>, language: String, today: Loc
                 userScrollEnabled = items.size > 1,
             ) { index ->
                 val item = items[index]
-                NewsCard(item, language, today, t, { onSelected(item.id) })
+                NewsCard(item, language, today, t, { memory.newsId = item.id; onSelected(item.id) })
             }
         }
         if (items.size > 1) {
@@ -658,8 +702,9 @@ private fun HomeNewsCarousel(items: List<NewsItem>, language: String, today: Loc
 }
 
 @Composable
-private fun HomeSaintCarousel(saints: List<ContentSummary>, onSelected: (ContentSummary) -> Unit) {
-    val pager = rememberPagerState { saints.size }
+private fun HomeSaintCarousel(saints: List<ContentSummary>, memory: HomeMemory, onSelected: (ContentSummary) -> Unit) {
+    val pager = rememberPagerState(saints.indexOfFirst { it.id == memory.saintId }.coerceAtLeast(0)) { saints.size }
+    LaunchedEffect(pager.settledPage) { memory.saintId = saints.getOrNull(pager.settledPage)?.id }
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
     val discover = LocalScreenText.current["screen.saints.discover"]
@@ -697,7 +742,7 @@ private fun HomeSaintCarousel(saints: List<ContentSummary>, onSelected: (Content
                 verticalAlignment = Alignment.Top,
             ) { index ->
                 val saint = saints[index]
-                HomeSaintPortraitCard(saint, cardHeight, styles, { onSelected(saint) })
+                HomeSaintPortraitCard(saint, cardHeight, styles, { memory.saintId = saint.id; onSelected(saint) })
             }
         }
         if (saints.size > 1) {

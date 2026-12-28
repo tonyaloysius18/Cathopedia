@@ -119,4 +119,22 @@ class ReadAloudTest {
         assertEquals(listOf(6), engine.starts)
         assertEquals(13f / 17f, reader.progress)
     }
+
+    @Test
+    fun aVoiceSampleLeavesThePlaceAloneAndAChangeWhileReadingCarriesOn() {
+        val engine = FakeEngine()
+        val reader = ReadAloudController(engine)
+        val long = "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit"
+        reader.load(listOf(SpeechUnit(long, 0, 0), SpeechUnit("Amen", 0, 1)), "en")
+        reader.tryVoice()
+        assertTrue(long.startsWith(engine.spoken.last().first) && engine.spoken.last().first.length < long.length)
+        engine.finish()
+        assertFalse(reader.isPlaying || reader.hasStarted)
+
+        reader.play()
+        engine.pendingProgress!!.invoke(11)
+        reader.tryVoice()
+        assertEquals(long to 11, engine.spoken.last().first to engine.starts.last())
+        assertTrue(reader.isPlaying)
+    }
 }

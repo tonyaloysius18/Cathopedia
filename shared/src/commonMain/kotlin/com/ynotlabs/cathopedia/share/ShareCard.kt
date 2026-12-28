@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -28,7 +31,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -43,11 +48,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.layer.GraphicsLayer
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -60,8 +65,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.Dialog
+import com.ynotlabs.cathopedia.i18n.AppLanguage
 import com.ynotlabs.cathopedia.i18n.AppLanguages
 import com.ynotlabs.cathopedia.i18n.LocalStrings
+import com.ynotlabs.cathopedia.i18n.stringsFor
 import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.cathopedia_app_logo_transparent
 import com.ynotlabs.cathopedia.resources.daily_readings_card_bg
@@ -81,7 +88,7 @@ import kotlin.math.roundToInt
 sealed interface ShareCard {
     data class Page(val kind: String, val name: String, val detail: String?, val summary: String, val image: DrawableResource) : ShareCard
 
-    /** [credit] names the Bible, which some licences require to travel with the text. */
+    /** [credit] names the Bible; the card shows it only when [creditRequired]. */
     data class Verse(
         val text: String,
         val citation: String,
@@ -92,7 +99,10 @@ sealed interface ShareCard {
         val saintName: String? = null,
         /** The day the verse belongs to, as epoch days: picks that day's border. */
         val day: Long = 0,
-    ) : ShareCard
+    ) : ShareCard {
+        /** Public-domain Bibles need no credit; a licensed one (the Tamil, CC BY-SA) must carry it. */
+        val creditRequired: Boolean get() = "©" in credit || "CC BY" in credit
+    }
 }
 
 // 4:5 is the tallest picture Instagram shows uncropped, and it fills a WhatsApp chat nicely.
@@ -134,21 +144,38 @@ private val Rubric = Color(0xFF8E1B1B)
 /** A deeper gold than the app's, so it still reads on cream parchment. */
 private val Gilt = Color(0xFFA8761A)
 
-/** Shows the finished card and hands it to the phone's share sheet. */
+/**
+ * Shows the finished card and hands it to the phone's share sheet. [cardIn] makes the same card in
+ * another language, or null where it has no text; the row above the buttons offers those that exist.
+ */
 @Composable
-fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
+fun ShareCardDialog(card: ShareCard, language: String, cardIn: suspend (String) -> ShareCard?, onDismiss: () -> Unit) {
     val s = LocalStrings.current
     val sharer = rememberImageSharer()
     val scope = rememberCoroutineScope()
     val layer = rememberGraphicsLayer()
     var busy by remember { mutableStateOf(false) }
+    var chosen by remember { mutableStateOf(language) }
+    val cards = remember(card) { mutableStateMapOf(language to card) }
+    LaunchedEffect(card) {
+        AppLanguages.all.forEach { other -> if (other.code !in cards) cardIn(other.code)?.let { cards[other.code] = it } }
+    }
+    val shown = cards[chosen] ?: card
+    val shownLanguage = if (chosen in cards) chosen else language
 
     Dialog(onDismissRequest = onDismiss) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.weight(1f, fill = false).widthIn(max = 340.dp).cardCorners(card, 16.dp)) {
-                CardPicture(card, language, layer)
+            Box(Modifier.weight(1f, fill = false).widthIn(max = 340.dp).cardCorners(shown, 16.dp)) {
+                CardPicture(shown, shownLanguage, layer)
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
+            // The app's language first, then the others in the order the settings list them.
+            LanguageRow(
+                languages = AppLanguages.all.filter { it.code in cards }.sortedByDescending { it.code == language },
+                selected = shownLanguage,
+                onSelect = { chosen = it },
+            )
+            Spacer(Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(
                     onClick = onDismiss,
@@ -176,6 +203,29 @@ fun ShareCardDialog(card: ShareCard, language: String, onDismiss: () -> Unit) {
     }
 }
 
+/** Each language under its own name, so whoever will receive the card can find theirs. */
+@Composable
+private fun LanguageRow(languages: List<AppLanguage>, selected: String, onSelect: (String) -> Unit) {
+    LazyRow(Modifier.widthIn(max = 340.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(languages, key = { it.code }) { item ->
+            val on = item.code == selected
+            Box(
+                Modifier.heightIn(min = 44.dp).clip(RoundedCornerShape(50))
+                    .background(if (on) DarkGold else RoyalInk)
+                    .border(1.dp, DarkGold.copy(alpha = 0.6f), RoundedCornerShape(50))
+                    .selectable(selected = on, role = Role.RadioButton) { onSelect(item.code) }
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    item.nativeName, color = if (on) Color(0xFF1E1A14) else DarkText, fontSize = 14.sp, maxLines = 1,
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
+                )
+            }
+        }
+    }
+}
+
 /** The finished picture, as large as the space allows, without the share screen around it. */
 @Composable
 fun ShareCardPreview(card: ShareCard, language: String, modifier: Modifier = Modifier) {
@@ -191,7 +241,7 @@ fun ShareCardPreview(card: ShareCard, language: String, modifier: Modifier = Mod
 @Composable
 private fun CardPicture(card: ShareCard, language: String, layer: GraphicsLayer) {
     val density = Density(density = 3f, fontScale = AppLanguages.forCode(language).textScale)
-    CompositionLocalProvider(LocalDensity provides density) {
+    CompositionLocalProvider(LocalDensity provides density, LocalStrings provides stringsFor(language)) {
         Box(
             Modifier
                 .layout { measurable, constraints ->
@@ -209,8 +259,13 @@ private fun CardPicture(card: ShareCard, language: String, layer: GraphicsLayer)
                     }
                 }
                 .drawWithContent {
-                    layer.record(size = IntSize(CARD_WIDTH, CARD_HEIGHT)) { this@drawWithContent.drawContent() }
-                    drawLayer(layer)
+                    // The shared file is backed to its edges: chat apps paint clear pixels white. On screen
+                    // the card keeps the outline of its frame.
+                    layer.record(size = IntSize(CARD_WIDTH, CARD_HEIGHT)) {
+                        drawRect(RoyalInk)
+                        this@drawWithContent.drawContent()
+                    }
+                    drawContent()
                 },
         ) {
             when (card) {
@@ -315,9 +370,9 @@ private fun VerseCard(card: ShareCard.Verse, border: VerseBorder) {
         )
         Box(Modifier.padding(vertical = 14.dp).width(44.dp).height(1.5.dp).background(DarkGold))
         Text(card.citation, color = DarkGold, fontFamily = FontFamily.Serif, fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        if (card.credit.isNotBlank()) {
+        if (card.creditRequired) {
             Text(
-                card.credit, color = DarkText.copy(alpha = 0.7f), fontFamily = FontFamily.Serif, fontSize = 9.sp, lineHeight = 12.sp,
+                card.credit, color = DarkGold, fontFamily = FontFamily.Serif, fontSize = 9.sp, lineHeight = 12.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp),
             )
         }

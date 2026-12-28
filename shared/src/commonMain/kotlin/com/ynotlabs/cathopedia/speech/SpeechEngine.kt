@@ -32,6 +32,15 @@ interface SpeechEngine {
 
     fun stop()
 
+    /**
+     * The voices installed for [language], most natural first, in every accent the device has.
+     * [displayLanguage] is the app's language, for naming the accents.
+     */
+    fun voices(language: String, displayLanguage: String): List<SpeechVoice> = emptyList()
+
+    /** Reads [language] with this voice from now on; null, or one since removed, means the best there is. */
+    fun chooseVoice(language: String, voiceId: String?) = Unit
+
     /** True where the app can send the user to install a missing voice (Android). */
     val canInstallVoices: Boolean
 
@@ -40,11 +49,29 @@ interface SpeechEngine {
     fun release()
 }
 
+/** One voice the reader can pick. */
+data class SpeechVoice(
+    val id: String,
+    /** The voice's own name ("Daniel"); null on Android, whose voices only have codes, so they are numbered. */
+    val name: String?,
+    /** Its accent as a country, "United Kingdom". */
+    val region: String,
+    /** A higher-quality, human-sounding voice rather than the basic one. */
+    val natural: Boolean,
+    /** Spoken by the engine's server, so it needs a connection. */
+    val online: Boolean = false,
+    /** Tells unnamed voices of one region apart. */
+    val number: Int = 0,
+)
+
 /** The platform engine, alive while the calling composable is. */
 @Composable
 expect fun rememberSpeechEngine(): SpeechEngine
 
 object SpeechVoices {
+    /** Where the reader's voice for [language] is remembered. */
+    fun preferenceKey(language: String): String = "prayer_voice_${language.lowercase()}"
+
     /**
      * The voice locale for each content language, chosen for the accent of the
      * texts the app ships: Brazilian Portuguese (the pt prayers are the texts in use

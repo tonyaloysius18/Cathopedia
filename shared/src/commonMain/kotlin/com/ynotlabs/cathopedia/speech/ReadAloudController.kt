@@ -98,6 +98,20 @@ class ReadAloudController(private val engine: SpeechEngine) {
         if (isPlaying) speakCurrent()
     }
 
+    /** After a change of voice: carries on with it, or says a few words so it can be judged. */
+    fun tryVoice() {
+        if (isPlaying) return speakCurrent()
+        val text = units.getOrNull(index)?.text ?: return
+        val end = text.indexOf(' ', SAMPLE_CHARS).let { if (it < 0) text.length else it }
+        generation++
+        engine.speak(text.substring(0, end), language, SPEEDS[speedIndex], startAt = 0, onProgress = {}, onDone = {})
+    }
+
+    /** Ends a sample still being spoken; reading itself carries on. */
+    fun endVoiceSample() {
+        if (!isPlaying) stopSpeaking()
+    }
+
     fun release() {
         stopSpeaking()
         isPlaying = false
@@ -146,6 +160,8 @@ class ReadAloudController(private val engine: SpeechEngine) {
     }
 
     companion object {
+        private const val SAMPLE_CHARS = 70
+
         /** Backs [offset] up to the start of the word it falls in, so speech never starts mid-word. */
         internal fun wordStart(text: String, offset: Int): Int {
             var i = offset.coerceIn(0, text.length)

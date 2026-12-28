@@ -77,6 +77,10 @@ internal class RecordedSpeechEngine(
         deviceVoice.stop()
     }
 
+    override fun voices(language: String, displayLanguage: String) = deviceVoice.voices(language, displayLanguage)
+
+    override fun chooseVoice(language: String, voiceId: String?) = deviceVoice.chooseVoice(language, voiceId)
+
     override val canInstallVoices: Boolean get() = deviceVoice.canInstallVoices
 
     override fun openVoiceInstall() = deviceVoice.openVoiceInstall()

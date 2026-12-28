@@ -24,6 +24,7 @@ import platform.AVFAudio.AVAudioPlayerDelegateProtocol
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSData
 import platform.Foundation.NSDataReadingMappedIfSafe
+import platform.Foundation.NSLocale
 import platform.Foundation.NSMakeRange
 import platform.Foundation.NSRange
 import platform.Foundation.NSTimer
@@ -31,6 +32,7 @@ import platform.Foundation.NSSearchPathForDirectoriesInDomains
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSUserDomainMask
 import platform.Foundation.dataWithContentsOfFile
+import platform.Foundation.localizedStringForCountryCode
 import platform.Foundation.subdataWithRange
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
@@ -48,6 +50,8 @@ actual fun rememberSpeechEngine(): SpeechEngine {
 
 /** Normal speed for prayer: a little slower than AVSpeech's default rate. */
 private const val PRAYER_PACE = 0.88f
+
+private val UNSUITED = listOf("com.apple.speech.synthesis.voice.", "com.apple.eloquence.")
 
 @OptIn(ExperimentalForeignApi::class)
 private class IosSpeechEngine : SpeechEngine {
@@ -103,7 +107,43 @@ private class IosSpeechEngine : SpeechEngine {
             ?: voices.firstOrNull()
     }
 
-    override fun hasVoice(language: String): Boolean = bestVoice(SpeechVoices.localeFor(language)) != null
+    /** The reader's choice per language. */
+    private val chosen = mutableMapOf<String, String>()
+
+    private fun voiceFor(language: String): AVSpeechSynthesisVoice? =
+        chosen[language]?.let { AVSpeechSynthesisVoice.voiceWithIdentifier(it) }
+            ?: bestVoice(SpeechVoices.localeFor(language))
+
+    override fun chooseVoice(language: String, voiceId: String?) {
+        if (voiceId == null) chosen.remove(language) else chosen[language] = voiceId
+    }
+
+    override fun voices(language: String, displayLanguage: String): List<SpeechVoice> {
+        val tag = SpeechVoices.localeFor(language)
+        val names = NSLocale(localeIdentifier = displayLanguage)
+        return AVSpeechSynthesisVoice.speechVoices()
+            .filterIsInstance<AVSpeechSynthesisVoice>()
+            .filter { it.language.substringBefore('-') == tag.substringBefore('-') }
+            // The joke voices (Bells, Bad News) and the robotic Eloquence ones are not for prayer.
+            .filterNot { voice -> UNSUITED.any { voice.identifier.startsWith(it) } }
+            .sortedWith(
+                compareByDescending<AVSpeechSynthesisVoice> { it.quality }
+                    .thenByDescending { it.language.equals(tag, ignoreCase = true) }
+                    .thenBy { it.language }.thenBy { it.name },
+            )
+            .map {
+                val country = it.language.substringAfterLast('-')
+                SpeechVoice(
+                    id = it.identifier,
+                    // Better voices carry their quality in the name, "Ava (Premium)"; the list says it already.
+                    name = it.name.substringBefore(" ("),
+                    region = names.localizedStringForCountryCode(country) ?: country,
+                    natural = it.quality != AVSpeechSynthesisVoiceQualityDefault,
+                )
+            }
+    }
+
+    override fun hasVoice(language: String): Boolean = voiceFor(language) != null
 
     override fun speak(
         text: String,
@@ -117,7 +157,7 @@ private class IosSpeechEngine : SpeechEngine {
         stop()
         base = startAt.coerceIn(0, text.length)
         val utterance = AVSpeechUtterance(string = text.substring(base)).apply {
-            voice = bestVoice(SpeechVoices.localeFor(language))
+            voice = voiceFor(language)
             this.rate = (AVSpeechUtteranceDefaultSpeechRate * PRAYER_PACE * rate)
             postUtteranceDelay = 0.25
         }

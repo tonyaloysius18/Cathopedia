@@ -3,6 +3,8 @@ package com.ynotlabs.cathopedia
 import com.ynotlabs.cathopedia.ui.components.ToastState
 import com.ynotlabs.cathopedia.ui.components.ToastHost
 import com.ynotlabs.cathopedia.ui.components.LocalToast
+import com.ynotlabs.cathopedia.ui.screens.home.HomeMemory
+import com.ynotlabs.cathopedia.ui.screens.news.NewsFilter
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -257,6 +259,9 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
 
     // Tab-level scroll states, hoisted so they persist across tab switches.
     val homeScrollState = rememberScrollState()
+    val homeMemory = remember { HomeMemory() }
+    val newsListState = rememberLazyListState()
+    var newsFilter by remember { mutableStateOf(NewsFilter.LATEST) }
     val exploreScrollState = rememberLazyListState()
     val prayersHomeScrollState = rememberLazyListState()
     val prayersQuickSectionScrollState = rememberLazyListState()
@@ -513,9 +518,15 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     onOpenFeastCalendar = { nav.navigate(Destination.FeastCalendar) },
                     onOpenMassFinder = { nav.navigate(Destination.MassFinder()) },
                     onOpenPilgrimage = { id -> nav.navigate(Destination.PilgrimagePlan(id)) },
-                    onOpenNews = { nav.navigate(Destination.News) },
+                    onOpenNews = {
+                        // "See all" starts at the top; coming back from an item keeps the place.
+                        newsFilter = NewsFilter.LATEST
+                        newsListState.requestScrollToItem(0)
+                        nav.navigate(Destination.News)
+                    },
                     onOpenNewsItem = { id -> nav.navigate(Destination.NewsDetail(id)) },
                     scrollState = homeScrollState,
+                    memory = homeMemory,
                 )
 
                 is Destination.Explore -> ExploreScreen(
@@ -967,6 +978,9 @@ fun App(container: AppContainer, notificationScheduler: FeastNotificationSchedul
                     repository = repository,
                     language = language,
                     onOpenItem = { id -> nav.navigate(Destination.NewsDetail(id)) },
+                    filter = newsFilter,
+                    onFilterChange = { newsFilter = it },
+                    listState = newsListState,
                     onBack = nav::back,
                 )
 
