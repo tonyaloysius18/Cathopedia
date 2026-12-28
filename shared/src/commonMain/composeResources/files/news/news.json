@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-23T06:14:37Z",
+  "updated": "2026-12-28T11:45:35Z",
   "items": [
     {
       "id": "academies-merger-2026-12",
@@ -62,6 +62,68 @@
         "nl": "Paus Leo XIV ondertekende op 9 december een chirograaf, op 22 december gepubliceerd door de Perszaal van de Heilige Stoel, die de Pauselijke Academie van Wetenschappen en de Pauselijke Academie van Sociale Wetenschappen verenigt. Het nieuwe orgaan heet Pauselijke Academie van Wetenschappen en Sociale Wetenschappen. Het krijgt nieuwe Statuten en de eerdere statuten van beide academies worden ingetrokken.\n\nDe instelling heeft twee Secties, een voor Wetenschappen en een voor Sociale Wetenschappen, die elk hun eigen identiteit behouden, onder een gezamenlijk bestuur en met één Kanselarij. Zij is de wetenschappelijke raad van de paus, valt rechtstreeks onder hem en bevordert de dialoog tussen kennisgebieden ten dienste van waarheid, algemeen welzijn en vrede.\n\nDe nieuwe academie volgt beide vorige academies op in hun rechtsbetrekkingen, bezittingen, personeel en archieven. De huidige ambtsdragers zetten het dagelijks beheer voort tot een Kanselier en de Voorzitters van de Secties zijn benoemd. Het decreet treedt in werking na publicatie in L’Osservatore Romano.",
         "pl": "Papież Leon XIV podpisał 9 grudnia chirograf, opublikowany przez Biuro Prasowe Stolicy Apostolskiej 22 grudnia, który łączy Papieską Akademię Nauk i Papieską Akademię Nauk Społecznych. Nowy organ nazywa się Papieska Akademia Nauk i Nauk Społecznych. Otrzymuje nowe Statuty, a dotychczasowe statuty obu akademii zostają uchylone.\n\nInstytucja ma dwie Sekcje – Nauk i Nauk Społecznych – z których każda zachowuje własną tożsamość, przy wspólnym zarządzaniu i jednej Kancelarii. Jest radą naukową papieża, podlega bezpośrednio jemu i wspiera dialog między dziedzinami wiedzy w służbie prawdzie, dobru wspólnemu i pokojowi.\n\nNowa akademia przejmuje po obu dotychczasowych stosunki prawne, majątek, pracowników i archiwa. Obecni urzędnicy prowadzą bieżącą administrację do czasu mianowania Kanclerza i Przewodniczących Sekcji. Dekret wchodzi w życie z chwilą ogłoszenia w „L’Osservatore Romano”.",
         "ta": "திருத்தந்தை பதினான்காம் லியோ டிசம்பர் 9 அன்று கையெழுத்திட்ட சிரோகிராஃப், டிசம்பர் 22 அன்று திருப்பீட செய்தி அலுவலகத்தால் வெளியிடப்பட்டது; அது திருத்தந்தை அறிவியல் அகாடமியையும் திருத்தந்தை சமூக அறிவியல் அகாடமியையும் இணைக்கிறது. புதிய அமைப்பு 'திருத்தந்தை அறிவியல் மற்றும் சமூக அறிவியல் அகாடமி' என அழைக்கப்படும். அதற்குப் புதிய சட்டவிதிகள் வழங்கப்படுகின்றன; இரு அகாடமிகளின் முந்தைய சட்டவிதிகள் ரத்து செய்யப்படுகின்றன.\n\nஇந்நிறுவனத்தில் அறிவியல் பிரிவு, சமூக அறிவியல் பிரிவு என இரு பிரிவுகள் உள்ளன; ஒவ்வொன்றும் தன் தனித்துவத்தைக் காக்கிறது; நிர்வாகம் பொதுவானது, செயலகம் ஒன்றே. இது திருத்தந்தையின் அறிவியல் ஆலோசனைக் குழுவாகச் செயல்பட்டு, அவருக்கே நேரடியாகப் பொறுப்புடையது; உண்மை, பொது நன்மை, அமைதி ஆகியவற்றுக்காக அறிவுத் துறைகளிடையே உரையாடலை வளர்க்கிறது.\n\nபுதிய அகாடமி முந்தைய இரண்டின் சட்ட உறவுகள், சொத்துகள், பணியாளர்கள், ஆவணக் காப்பகங்கள் ஆகியவற்றுக்கு வாரிசாகிறது. வேந்தரும் பிரிவுத் தலைவர்களும் நியமிக்கப்படும் வரை தற்போதைய பொறுப்பாளர்கள் அன்றாட நிர்வாகத்தைத் தொடர்வார்கள். ஆணை 'L’Osservatore Romano'-வில் வெளியிடப்பட்டதும் நடைமுறைக்கு வரும்."
+      }
+    },
+    {
+      "id": "decrees-three-martyrs-2026-12",
+      "kind": "news",
+      "theme": "default",
+      "pinned": false,
+      "published": "2026-12-19",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-31",
+      "image": "images/decrees-three-martyrs-2026-12.webp",
+      "imageAuthor": "Sanso 37",
+      "imageLicense": "CC0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Morro_Meruri_(Morro_da_arraia).jpg",
+      "source": "Holy See",
+      "url": {
+        "en": "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2026/12/19/261219c.html"
+      },
+      "title": {
+        "en": "Three martyrs to be beatified",
+        "fr": "Trois martyrs seront béatifiés",
+        "es": "Tres mártires serán beatificados",
+        "it": "Tre martiri saranno beatificati",
+        "pt": "Três mártires serão beatificados",
+        "de": "Drei Märtyrer werden seliggesprochen",
+        "nl": "Drie martelaren worden zalig verklaard",
+        "pl": "Trzej męczennicy zostaną beatyfikowani",
+        "ta": "மூன்று மறைசாட்சிகள் அருளாளர்களாக உயர்த்தப்படுவர்"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகர்"
+      },
+      "summary": {
+        "en": "Pope Leo XIV recognized the martyrdom of a Salesian missionary and a Bororo layman killed in Brazil in 1976, and of a Lithuanian priest who died in 1945.",
+        "fr": "Le pape Léon XIV a reconnu le martyre d’un missionnaire salésien et d’un laïc bororo tués au Brésil en 1976, et d’un prêtre lituanien mort en 1945.",
+        "es": "El papa León XIV reconoció el martirio de un misionero salesiano y de un laico bororo asesinados en Brasil en 1976, y de un sacerdote lituano fallecido en 1945.",
+        "it": "Papa Leone XIV ha riconosciuto il martirio di un missionario salesiano e di un laico bororo uccisi in Brasile nel 1976, e di un sacerdote lituano morto nel 1945.",
+        "pt": "O papa Leão XIV reconheceu o martírio de um missionário salesiano e de um leigo bororo mortos no Brasil em 1976, e de um sacerdote lituano falecido em 1945.",
+        "de": "Papst Leo XIV. hat das Martyrium eines Salesianermissionars und eines Laien vom Volk der Bororo, die 1976 in Brasilien getötet wurden, sowie eines 1945 verstorbenen litauischen Priesters anerkannt.",
+        "nl": "Paus Leo XIV erkende het martelaarschap van een salesiaanse missionaris en een Bororo-leek die in 1976 in Brazilië werden gedood, en van een Litouwse priester die in 1945 stierf.",
+        "pl": "Papież Leon XIV uznał męczeństwo misjonarza salezjanina i świeckiego z ludu Bororo, zabitych w Brazylii w 1976 r., oraz litewskiego kapłana zmarłego w 1945 r.",
+        "ta": "1976-ல் பிரேசிலில் கொல்லப்பட்ட சலேசிய மறைப்பணியாளர், போரோரோ இனப் பொதுநிலையினர், 1945-ல் இறந்த லித்துவேனிய அருள்பணியாளர் ஆகியோரின் மறைசாட்சியத்தைத் திருத்தந்தை பதினான்காம் லியோ அங்கீகரித்தார்."
+      },
+      "body": {
+        "en": "On 19 December 2026, in an audience with Cardinal Marcello Semeraro, Prefect of the Dicastery for the Causes of Saints, Pope Leo XIV authorized decrees recognizing three martyrs, killed in hatred of the faith.\n\nFr Rudolf Lunkenbein (1939–1976), a German Salesian missionary, and Simão Bororo (1937–1976), a layman of the Bororo people, were killed on 15 July 1976 in Meruri, Brazil. Fr Lunkenbein had been a mediator in a conflict over the land of the indigenous peoples, and Simão was shot while trying to protect him. Fr Alfonsas Lipniūnas (1905–1945), a priest of Panevėžys in Lithuania, was a prisoner in the Stutthof concentration camp and died in Puck, Poland.\n\nFour people were also declared Venerable: Sr Petra Mönnigmann, Sr Ursula Micaela Morata, Fr Ferdinando Negri and Fr Luigi Pedrollo.\n\nThe dates of the beatifications have not been announced.",
+        "fr": "Le 19 décembre 2026, lors d’une audience avec le cardinal Marcello Semeraro, préfet du Dicastère pour les causes des saints, le pape Léon XIV a autorisé des décrets reconnaissant trois martyrs, tués en haine de la foi.\n\nLe P. Rudolf Lunkenbein (1939-1976), missionnaire salésien allemand, et Simão Bororo (1937-1976), laïc du peuple bororo, ont été tués le 15 juillet 1976 à Meruri, au Brésil. Le P. Lunkenbein avait été médiateur dans un conflit sur les terres des peuples autochtones, et Simão a été abattu en essayant de le protéger. Le P. Alfonsas Lipniūnas (1905-1945), prêtre de Panevėžys en Lituanie, fut prisonnier au camp de concentration du Stutthof et mourut à Puck, en Pologne.\n\nQuatre personnes ont aussi été déclarées vénérables : sœur Petra Mönnigmann, sœur Ursula Micaela Morata, le P. Ferdinando Negri et le P. Luigi Pedrollo.\n\nLes dates des béatifications n’ont pas été annoncées.",
+        "es": "El 19 de diciembre de 2026, en una audiencia con el cardenal Marcello Semeraro, prefecto del Dicasterio para las Causas de los Santos, el papa León XIV autorizó decretos que reconocen a tres mártires, asesinados por odio a la fe.\n\nEl P. Rudolf Lunkenbein (1939-1976), misionero salesiano alemán, y Simão Bororo (1937-1976), laico del pueblo bororo, fueron asesinados el 15 de julio de 1976 en Meruri, Brasil. El P. Lunkenbein había sido mediador en un conflicto por las tierras de los pueblos indígenas, y Simão recibió un disparo cuando intentaba protegerlo. El P. Alfonsas Lipniūnas (1905-1945), sacerdote de Panevėžys, en Lituania, estuvo preso en el campo de concentración de Stutthof y murió en Puck, Polonia.\n\nTambién fueron declarados venerables sor Petra Mönnigmann, sor Úrsula Micaela Morata, el P. Ferdinando Negri y el P. Luigi Pedrollo.\n\nNo se han anunciado las fechas de las beatificaciones.",
+        "it": "Il 19 dicembre 2026, in udienza al cardinale Marcello Semeraro, prefetto del Dicastero delle Cause dei Santi, Papa Leone XIV ha autorizzato i decreti che riconoscono tre martiri, uccisi in odio alla fede.\n\nDon Rudolf Lunkenbein (1939-1976), missionario salesiano tedesco, e Simão Bororo (1937-1976), laico del popolo bororo, furono uccisi il 15 luglio 1976 a Meruri, in Brasile. Don Lunkenbein era stato mediatore in un conflitto sulle terre dei popoli indigeni, e Simão fu colpito mentre cercava di proteggerlo. Don Alfonsas Lipniūnas (1905-1945), sacerdote di Panevėžys in Lituania, fu prigioniero nel campo di concentramento di Stutthof e morì a Puck, in Polonia.\n\nSono stati dichiarati venerabili anche suor Petra Mönnigmann, suor Orsola Micaela Morata, don Ferdinando Negri e don Luigi Pedrollo.\n\nLe date delle beatificazioni non sono state annunciate.",
+        "pt": "A 19 de dezembro de 2026, numa audiência com o cardeal Marcello Semeraro, prefeito do Dicastério para as Causas dos Santos, o papa Leão XIV autorizou decretos que reconhecem três mártires, mortos por ódio à fé.\n\nO P. Rudolf Lunkenbein (1939-1976), missionário salesiano alemão, e Simão Bororo (1937-1976), leigo do povo bororo, foram mortos a 15 de julho de 1976 em Meruri, no Brasil. O P. Lunkenbein tinha sido mediador num conflito sobre as terras dos povos indígenas, e Simão foi baleado quando tentava protegê-lo. O P. Alfonsas Lipniūnas (1905-1945), sacerdote de Panevėžys, na Lituânia, foi prisioneiro no campo de concentração de Stutthof e morreu em Puck, na Polónia.\n\nForam também declarados veneráveis a Ir. Petra Mönnigmann, a Ir. Úrsula Micaela Morata, o P. Ferdinando Negri e o P. Luigi Pedrollo.\n\nAs datas das beatificações não foram anunciadas.",
+        "de": "Am 19. Dezember 2026 hat Papst Leo XIV. in einer Audienz für Kardinal Marcello Semeraro, den Präfekten des Dikasteriums für die Selig- und Heiligsprechungsverfahren, Dekrete genehmigt, die drei Märtyrer anerkennen, die aus Hass auf den Glauben getötet wurden.\n\nP. Rudolf Lunkenbein (1939–1976), ein deutscher Salesianermissionar, und Simão Bororo (1937–1976), ein Laie vom Volk der Bororo, wurden am 15. Juli 1976 in Meruri in Brasilien getötet. P. Lunkenbein hatte in einem Konflikt um das Land der indigenen Völker vermittelt; Simão wurde erschossen, als er ihn schützen wollte. Der Priester Alfonsas Lipniūnas (1905–1945) aus dem Bistum Panevėžys in Litauen war Häftling im Konzentrationslager Stutthof und starb in Puck in Polen.\n\nZu Ehrwürdigen erklärt wurden zudem Sr. Petra Mönnigmann, Sr. Ursula Micaela Morata, Ferdinando Negri und P. Luigi Pedrollo.\n\nDie Termine der Seligsprechungen wurden noch nicht bekanntgegeben.",
+        "nl": "Op 19 december 2026 keurde paus Leo XIV tijdens een audiëntie voor kardinaal Marcello Semeraro, prefect van het Dicasterie voor de Heiligverklaringen, decreten goed die drie martelaren erkennen, gedood uit haat tegen het geloof.\n\nPater Rudolf Lunkenbein (1939-1976), een Duitse salesiaanse missionaris, en Simão Bororo (1937-1976), een leek van het Bororo-volk, werden op 15 juli 1976 gedood in Meruri, Brazilië. Pater Lunkenbein had bemiddeld in een conflict over het land van de inheemse volken, en Simão werd neergeschoten toen hij hem probeerde te beschermen. Alfonsas Lipniūnas (1905-1945), priester van Panevėžys in Litouwen, was gevangene in het concentratiekamp Stutthof en stierf in Puck, Polen.\n\nOok zuster Petra Mönnigmann, zuster Ursula Micaela Morata, Ferdinando Negri en pater Luigi Pedrollo werden eerbiedwaardig verklaard.\n\nDe data van de zaligverklaringen zijn niet bekendgemaakt.",
+        "pl": "19 grudnia 2026 r., podczas audiencji dla kard. Marcella Semerara, prefekta Dykasterii Spraw Kanonizacyjnych, papież Leon XIV zatwierdził dekrety uznające trzech męczenników, zabitych z nienawiści do wiary.\n\nKs. Rudolf Lunkenbein (1939–1976), niemiecki misjonarz salezjanin, i Simão Bororo (1937–1976), świecki z ludu Bororo, zostali zabici 15 lipca 1976 r. w Meruri w Brazylii. Ks. Lunkenbein był mediatorem w konflikcie o ziemie ludów tubylczych, a Simão został zastrzelony, gdy próbował go ochronić. Ks. Alfonsas Lipniūnas (1905–1945), kapłan z Poniewieża na Litwie, był więźniem obozu koncentracyjnego Stutthof i zmarł w Pucku.\n\nCzcigodnymi ogłoszono także s. Petrę Mönnigmann, s. Urszulę Micaelę Moratę, ks. Ferdinanda Negriego i ks. Luigiego Pedrolla.\n\nTerminów beatyfikacji jeszcze nie ogłoszono.",
+        "ta": "2026 டிசம்பர் 19 அன்று, புனிதர் பட்ட நிகழ்வுகளுக்கான துறையின் தலைவர் கர்தினால் மார்செல்லோ செமெராரோவுடனான சந்திப்பில், விசுவாசத்தின் மீதான வெறுப்பால் கொல்லப்பட்ட மூன்று மறைசாட்சிகளை அங்கீகரிக்கும் ஆணைகளுக்குத் திருத்தந்தை பதினான்காம் லியோ ஒப்புதல் அளித்தார்.\n\nஜெர்மானிய சலேசிய மறைப்பணியாளர் அருள்பணி ருடோல்ஃப் லுங்கன்பைன் (1939–1976), போரோரோ இனப் பொதுநிலையினர் சிமாவோ போரோரோ (1937–1976) ஆகியோர் 1976 ஜூலை 15 அன்று பிரேசிலின் மெரூரியில் கொல்லப்பட்டனர். பழங்குடி மக்களின் நிலம் தொடர்பான மோதலில் அருள்பணி லுங்கன்பைன் சமரசம் செய்துவந்தார்; அவரைக் காப்பாற்ற முயன்றபோது சிமாவோ சுட்டுக் கொல்லப்பட்டார். லித்துவேனியாவின் பனெவேஜிஸ் மறைமாவட்ட அருள்பணியாளர் அல்ஃபோன்சாஸ் லிப்னியூனாஸ் (1905–1945) ஸ்டுட்ஹோஃப் வதை முகாமில் கைதியாக இருந்து, போலந்தின் புட்ஸ்க் நகரில் இறந்தார்.\n\nஅருள்சகோதரி பெத்ரா மோனிக்மன், அருள்சகோதரி உர்சுலா மிக்கேலா மொராத்தா, அருள்பணி ஃபெர்டினாண்டோ நெக்ரி, அருள்பணி லூயிஜி பெட்ரோல்லோ ஆகியோர் வணக்கத்துக்குரியவர்களாக அறிவிக்கப்பட்டனர்.\n\nஅருளாளர் பட்ட விழாக்களின் நாள்கள் அறிவிக்கப்படவில்லை."
       }
     },
     {
