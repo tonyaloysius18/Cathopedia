@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-29T06:05:48Z",
+  "updated": "2026-12-30T06:20:00Z",
   "items": [
     {
       "id": "academies-merger-2026-12",
@@ -2100,6 +2100,68 @@
         "nl": "Kardinaal Justin Rigali, emeritus aartsbisschop van Philadelphia en kardinaal-priester van de titelkerk Santa Prisca, overleed op vrijdag 25 december 2026, het hoogfeest van de Geboorte van de Heer.\n\nIn een telegram aan de aartsbisschop van Philadelphia, mgr. Nelson J. Pérez, zei paus Leo XIV bedroefd te zijn door het nieuws. Hij bood zijn deelneming en gebed aan de geestelijken, religieuzen en leken van het aartsbisdom aan, vertrouwde de ziel van de kardinaal toe aan de barmhartigheid van Christus, de Goede Herder, en schonk zijn apostolische zegen aan allen die rouwen.",
         "pl": "Kardynał Justin Rigali, arcybiskup senior Filadelfii i kardynał prezbiter tytułu Santa Prisca, zmarł w piątek 25 grudnia 2026 r., w uroczystość Narodzenia Pańskiego.\n\nW telegramie do arcybiskupa Filadelfii Nelsona J. Péreza papież Leon XIV wyraził smutek z powodu tej wiadomości. Złożył kondolencje i zapewnił o modlitwie duchowieństwo, osoby zakonne i wiernych świeckich archidiecezji, powierzył duszę kardynała miłosierdziu Chrystusa, Dobrego Pasterza, i udzielił błogosławieństwa apostolskiego wszystkim pogrążonym w żałobie.",
         "ta": "பிலடெல்பியாவின் ஓய்வுபெற்ற பேராயரும் சாந்தா பிரிஸ்கா பெயர்சூட்டப்பட்ட ஆலயத்தின் கர்தினால்-குருவுமான கர்தினால் ஜஸ்டின் ரிகாலி, ஆண்டவரின் பிறப்புப் பெருவிழாவான 2026 டிசம்பர் 25 வெள்ளிக்கிழமை அன்று இறைவனடி சேர்ந்தார்.\n\nபிலடெல்பியா பேராயர் நெல்சன் ஜே. பெரெஸுக்கு அனுப்பிய தந்தியில், திருத்தந்தை பதினான்காம் லியோ இச்செய்தியால் வருந்துவதாகத் தெரிவித்தார். உயர்மறைமாவட்டத்தின் குருக்கள், துறவறத்தார், பொதுநிலையினருக்குத் தம் இரங்கலையும் செபத்தையும் தெரிவித்து, கர்தினாலின் ஆன்மாவை நல்லாயனாகிய கிறிஸ்துவின் இரக்கத்தில் ஒப்படைத்து, துயருறும் அனைவருக்கும் திருத்தூதராக ஆசீர் வழங்கினார்."
+      }
+    },
+    {
+      "id": "cardinal-herranz-death-2026-12",
+      "kind": "news",
+      "theme": "cardinal",
+      "pinned": false,
+      "published": "2026-12-29",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-19",
+      "image": "images/cardinal-herranz-death-2026-12.webp",
+      "imageAuthor": "Clementeste",
+      "imageLicense": "CC BY-SA 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Julian-Herranz-Casado.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/pope/news/2026-12/pope-leo-telegram-condolences-death-cardinal-herranz.html"
+      },
+      "title": {
+        "en": "Cardinal Julián Herranz has died",
+        "fr": "Décès du cardinal Julián Herranz",
+        "es": "Fallece el cardenal Julián Herranz",
+        "it": "È morto il cardinale Julián Herranz",
+        "pt": "Morreu o cardeal Julián Herranz",
+        "de": "Kardinal Julián Herranz ist gestorben",
+        "nl": "Kardinaal Julián Herranz is overleden",
+        "pl": "Zmarł kardynał Julián Herranz",
+        "ta": "கர்தினால் ஜூலியன் ஹெரான்ஸ் இறைவனடி சேர்ந்தார்"
+      },
+      "location": {
+        "en": "Vatican City",
+        "fr": "Cité du Vatican",
+        "es": "Ciudad del Vaticano",
+        "it": "Città del Vaticano",
+        "pt": "Cidade do Vaticano",
+        "de": "Vatikanstadt",
+        "nl": "Vaticaanstad",
+        "pl": "Watykan",
+        "ta": "வத்திக்கான் நகரம்"
+      },
+      "summary": {
+        "en": "Spanish Cardinal Julián Herranz, a canon-law expert and former president of the Pontifical Council for Legislative Texts, died on 29 December 2026 aged 96.",
+        "fr": "Le cardinal espagnol Julián Herranz, canoniste et ancien président du Conseil pontifical pour les textes législatifs, est décédé le 29 décembre 2026 à 96 ans.",
+        "es": "El cardenal español Julián Herranz, experto en derecho canónico y ex presidente del Pontificio Consejo para los Textos Legislativos, falleció el 29 de diciembre de 2026 a los 96 años.",
+        "it": "Il cardinale spagnolo Julián Herranz, esperto di diritto canonico ed ex presidente del Pontificio Consiglio per i Testi Legislativi, è morto il 29 dicembre 2026 a 96 anni.",
+        "pt": "O cardeal espanhol Julián Herranz, especialista em direito canónico e antigo presidente do Pontifício Conselho para os Textos Legislativos, faleceu a 29 de dezembro de 2026, aos 96 anos.",
+        "de": "Der spanische Kardinal Julián Herranz, Kirchenrechtler und früherer Präsident des Päpstlichen Rates für die Gesetzestexte, ist am 29. Dezember 2026 im Alter von 96 Jahren gestorben.",
+        "nl": "De Spaanse kardinaal Julián Herranz, kerkjurist en voormalig voorzitter van de Pauselijke Raad voor de Wetteksten, overleed op 29 december 2026 op 96-jarige leeftijd.",
+        "pl": "Hiszpański kardynał Julián Herranz, kanonista i były przewodniczący Papieskiej Rady ds. Tekstów Prawnych, zmarł 29 grudnia 2026 r. w wieku 96 lat.",
+        "ta": "சட்டவியல் நிபுணரும் திருச்சட்டப் பாடங்களுக்கான திருத்தந்தை பேரவையின் முன்னாள் தலைவருமான ஸ்பெயின் நாட்டு கர்தினால் ஜூலியன் ஹெரான்ஸ் 2026 டிசம்பர் 29 அன்று தமது 96ஆம் வயதில் இறைவனடி சேர்ந்தார்."
+      },
+      "body": {
+        "en": "Cardinal Julián Herranz Casado, born in Baena, Spain, on 31 March 1930, died on 29 December 2026 at the age of 96. A priest since 1955, he worked in the Roman Curia from 1960 and later served as president of the Pontifical Council for Legislative Texts and of the Disciplinary Commission of the Roman Curia. Saint John Paul II made him a cardinal in 2003.\n\nIn a telegram to the cardinal’s brothers, to the Prelature of the Holy Cross and Opus Dei, Pope Leo XIV expressed his sorrow, said the cardinal’s generous ministry bore witness to his dedication to the Gospel, asked God’s mercy for him and imparted his Apostolic Blessing. The funeral Mass is scheduled for Wednesday, 30 December, at 4 p.m. at the Altar of the Chair in St Peter’s Basilica, presided over by the Pope.",
+        "fr": "Le cardinal Julián Herranz Casado, né à Baena (Espagne) le 31 mars 1930, est décédé le 29 décembre 2026 à 96 ans. Prêtre depuis 1955, il a travaillé à la Curie romaine dès 1960 et a été président du Conseil pontifical pour les textes législatifs ainsi que de la Commission disciplinaire de la Curie romaine. Saint Jean-Paul II l’a créé cardinal en 2003.\n\nDans un télégramme adressé à ses frères et à la Prélature de la Sainte-Croix et Opus Dei, le pape Léon XIV a exprimé sa tristesse, a affirmé que le généreux ministère du cardinal témoignait de son dévouement à l’Évangile, a demandé la miséricorde de Dieu pour lui et a accordé sa bénédiction apostolique. Les funérailles sont prévues le mercredi 30 décembre à 16 h à l’Autel de la Chaire de la basilique Saint-Pierre, sous la présidence du pape.",
+        "es": "El cardenal Julián Herranz Casado, nacido en Baena (España) el 31 de marzo de 1930, falleció el 29 de diciembre de 2026 a los 96 años. Sacerdote desde 1955, trabajó en la Curia romana desde 1960 y fue presidente del Pontificio Consejo para los Textos Legislativos y de la Comisión Disciplinar de la Curia Romana. San Juan Pablo II lo creó cardenal en 2003.\n\nEn un telegrama dirigido a sus hermanos y a la Prelatura de la Santa Cruz y Opus Dei, el papa León XIV expresó su tristeza, afirmó que el generoso ministerio del cardenal daba testimonio de su entrega al Evangelio, pidió para él la misericordia de Dios e impartió su bendición apostólica. La misa exequial está prevista para el miércoles 30 de diciembre, a las 16:00, en el Altar de la Cátedra de la basílica de San Pedro, presidida por el Papa.",
+        "it": "Il cardinale Julián Herranz Casado, nato a Baena (Spagna) il 31 marzo 1930, è morto il 29 dicembre 2026 a 96 anni. Sacerdote dal 1955, lavorò nella Curia romana dal 1960 e fu presidente del Pontificio Consiglio per i Testi Legislativi e della Commissione Disciplinare della Curia Romana. San Giovanni Paolo II lo creò cardinale nel 2003.\n\nIn un telegramma ai fratelli e alla Prelatura della Santa Croce e Opus Dei, Papa Leone XIV ha espresso il suo dolore, ha detto che il generoso ministero del cardinale testimonia la sua dedizione al Vangelo, ha chiesto per lui la misericordia di Dio e ha impartito la Benedizione Apostolica. I funerali sono previsti mercoledì 30 dicembre, alle 16, all’Altare della Cattedra della Basilica di San Pietro, presieduti dal Papa.",
+        "pt": "O cardeal Julián Herranz Casado, nascido em Baena (Espanha) a 31 de março de 1930, faleceu a 29 de dezembro de 2026, aos 96 anos. Sacerdote desde 1955, trabalhou na Cúria Romana a partir de 1960 e foi presidente do Pontifício Conselho para os Textos Legislativos e da Comissão Disciplinar da Cúria Romana. São João Paulo II criou-o cardeal em 2003.\n\nNum telegrama aos seus irmãos e à Prelazia da Santa Cruz e Opus Dei, o papa Leão XIV expressou tristeza, disse que o generoso ministério do cardeal testemunha a sua dedicação ao Evangelho, pediu a misericórdia de Deus por ele e concedeu a Bênção Apostólica. As exéquias estão previstas para quarta-feira, 30 de dezembro, às 16h, no Altar da Cátedra da Basílica de São Pedro, presididas pelo Papa.",
+        "de": "Kardinal Julián Herranz Casado, geboren am 31. März 1930 in Baena (Spanien), starb am 29. Dezember 2026 im Alter von 96 Jahren. Seit 1955 Priester, arbeitete er ab 1960 in der Römischen Kurie und war Präsident des Päpstlichen Rates für die Gesetzestexte sowie der Disziplinarkommission der Römischen Kurie. Der heilige Johannes Paul II. erhob ihn 2003 zum Kardinal.\n\nIn einem Telegramm an seine Brüder und an die Prälatur Heiligkreuz und Opus Dei drückte Papst Leo XIV. seine Trauer aus, sagte, der großherzige Dienst des Kardinals zeuge von dessen Hingabe an das Evangelium, erbat Gottes Erbarmen für ihn und erteilte den Apostolischen Segen. Die Trauerfeier ist für Mittwoch, den 30. Dezember, um 16 Uhr am Kathedra-Altar des Petersdoms vorgesehen; der Papst steht ihr vor.",
+        "nl": "Kardinaal Julián Herranz Casado, geboren in Baena (Spanje) op 31 maart 1930, overleed op 29 december 2026 op 96-jarige leeftijd. Sinds 1955 priester werkte hij vanaf 1960 in de Romeinse Curie en was hij voorzitter van de Pauselijke Raad voor de Wetteksten en van de Tuchtcommissie van de Romeinse Curie. De heilige Johannes Paulus II creëerde hem in 2003 tot kardinaal.\n\nIn een telegram aan zijn broers en aan de Prelatuur van het Heilig Kruis en Opus Dei sprak paus Leo XIV zijn verdriet uit, zei dat de vrijgevige dienst van de kardinaal getuigt van zijn toewijding aan het evangelie, vroeg Gods barmhartigheid voor hem en schonk zijn apostolische zegen. De uitvaartmis staat gepland voor woensdag 30 december om 16.00 uur aan het Altaar van de Kathedra in de Sint-Pieterbasiliek, onder leiding van de paus.",
+        "pl": "Kardynał Julián Herranz Casado, urodzony 31 marca 1930 r. w Baenie (Hiszpania), zmarł 29 grudnia 2026 r. w wieku 96 lat. Był księdzem od 1955 r., od 1960 r. pracował w Kurii Rzymskiej, a następnie był przewodniczącym Papieskiej Rady ds. Tekstów Prawnych oraz Komisji Dyscyplinarnej Kurii Rzymskiej. Święty Jan Paweł II mianował go kardynałem w 2003 r.\n\nW telegramie do braci kardynała oraz do Prałatury Świętego Krzyża i Opus Dei papież Leon XIV wyraził smutek, napisał, że hojna posługa kardynała świadczy o jego oddaniu Ewangelii, prosił o miłosierdzie Boże dla zmarłego i udzielił błogosławieństwa apostolskiego. Msza pogrzebowa zaplanowana jest na środę 30 grudnia o godz. 16.00 przy Ołtarzu Katedry w Bazylice św. Piotra pod przewodnictwem papieża.",
+        "ta": "1930 மார்ச் 31 அன்று ஸ்பெயினின் பாயேனாவில் பிறந்த கர்தினால் ஜூலியன் ஹெரான்ஸ் காசாடோ, 2026 டிசம்பர் 29 அன்று தமது 96ஆம் வயதில் இறைவனடி சேர்ந்தார். 1955 முதல் குருவாக இருந்த அவர் 1960 முதல் உரோமைத் திருப்பீடத்தில் பணியாற்றினார்; பின்னர் திருச்சட்டப் பாடங்களுக்கான திருத்தந்தை பேரவையின் தலைவராகவும் உரோமைத் திருப்பீட ஒழுங்குக் குழுவின் தலைவராகவும் இருந்தார். புனித இரண்டாம் ஜான் பால் 2003இல் அவரை கர்தினாலாக உயர்த்தினார்.\n\nகர்தினாலின் சகோதரர்களுக்கும் திருச்சிலுவை மற்றும் ஓபஸ் தேய் பிரிலாத்தூராவுக்கும் அனுப்பிய தந்தியில், திருத்தந்தை பதினான்காம் லியோ தம் வருத்தத்தைத் தெரிவித்து, கர்தினாலின் தாராளமான பணி நற்செய்தியின்பால் அவர் கொண்டிருந்த அர்ப்பணத்திற்குச் சான்று பகர்கிறது என்றார்; கடவுளின் இரக்கத்தை வேண்டி திருத்தூதராக ஆசீர் வழங்கினார். இறுதிச் சடங்கு திருப்பலி டிசம்பர் 30, புதன்கிழமை மாலை 4 மணிக்கு புனித பேதுரு பேராலயத்தின் இருக்கை பீடத்தில் திருத்தந்தையின் தலைமையில் நடைபெற உள்ளது."
       }
     }
   ]
