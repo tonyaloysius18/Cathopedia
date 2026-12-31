@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-31T10:44:29Z",
+  "updated": "2026-12-31T10:50:01Z",
   "items": [
     {
       "id": "academies-merger-2026-12",
@@ -2100,6 +2100,68 @@
         "nl": "Kardinaal Justin Rigali, emeritus aartsbisschop van Philadelphia en kardinaal-priester van de titelkerk Santa Prisca, overleed op vrijdag 25 december 2026, het hoogfeest van de Geboorte van de Heer.\n\nIn een telegram aan de aartsbisschop van Philadelphia, mgr. Nelson J. Pérez, zei paus Leo XIV bedroefd te zijn door het nieuws. Hij bood zijn deelneming en gebed aan de geestelijken, religieuzen en leken van het aartsbisdom aan, vertrouwde de ziel van de kardinaal toe aan de barmhartigheid van Christus, de Goede Herder, en schonk zijn apostolische zegen aan allen die rouwen.",
         "pl": "Kardynał Justin Rigali, arcybiskup senior Filadelfii i kardynał prezbiter tytułu Santa Prisca, zmarł w piątek 25 grudnia 2026 r., w uroczystość Narodzenia Pańskiego.\n\nW telegramie do arcybiskupa Filadelfii Nelsona J. Péreza papież Leon XIV wyraził smutek z powodu tej wiadomości. Złożył kondolencje i zapewnił o modlitwie duchowieństwo, osoby zakonne i wiernych świeckich archidiecezji, powierzył duszę kardynała miłosierdziu Chrystusa, Dobrego Pasterza, i udzielił błogosławieństwa apostolskiego wszystkim pogrążonym w żałobie.",
         "ta": "பிலடெல்பியாவின் ஓய்வுபெற்ற பேராயரும் சாந்தா பிரிஸ்கா பெயர்சூட்டப்பட்ட ஆலயத்தின் கர்தினால்-குருவுமான கர்தினால் ஜஸ்டின் ரிகாலி, ஆண்டவரின் பிறப்புப் பெருவிழாவான 2026 டிசம்பர் 25 வெள்ளிக்கிழமை அன்று இறைவனடி சேர்ந்தார்.\n\nபிலடெல்பியா பேராயர் நெல்சன் ஜே. பெரெஸுக்கு அனுப்பிய தந்தியில், திருத்தந்தை பதினான்காம் லியோ இச்செய்தியால் வருந்துவதாகத் தெரிவித்தார். உயர்மறைமாவட்டத்தின் குருக்கள், துறவறத்தார், பொதுநிலையினருக்குத் தம் இரங்கலையும் செபத்தையும் தெரிவித்து, கர்தினாலின் ஆன்மாவை நல்லாயனாகிய கிறிஸ்துவின் இரக்கத்தில் ஒப்படைத்து, துயருறும் அனைவருக்கும் திருத்தூதராக ஆசீர் வழங்கினார்."
+      }
+    },
+    {
+      "id": "cardinal-arizmendi-death-2026-12",
+      "kind": "news",
+      "theme": "cardinal",
+      "pinned": false,
+      "published": "2026-12-30",
+      "start": null,
+      "end": null,
+      "expires": "2027-01-20",
+      "image": "images/cardinal-arizmendi-death-2026-12.webp",
+      "imageAuthor": "Agenzia Fides",
+      "imageLicense": "CC BY 4.0",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Felipe_Arizmendi_Esquivel_2016.jpg",
+      "source": "Vatican News",
+      "url": {
+        "en": "https://www.vaticannews.va/en/vatican-city/news/2026-12/pope-leo-remembers-cardinal-arizmendi-esquivel.html"
+      },
+      "title": {
+        "en": "Cardinal Felipe Arizmendi has died",
+        "fr": "Décès du cardinal Felipe Arizmendi",
+        "es": "Fallece el cardenal Felipe Arizmendi",
+        "it": "È morto il cardinale Felipe Arizmendi",
+        "pt": "Morreu o cardeal Felipe Arizmendi",
+        "de": "Kardinal Felipe Arizmendi ist gestorben",
+        "nl": "Kardinaal Felipe Arizmendi is overleden",
+        "pl": "Zmarł kardynał Felipe Arizmendi",
+        "ta": "கர்தினால் ஃபெலிப்பே அரிஸ்மெண்டி இறைவனடி சேர்ந்தார்"
+      },
+      "location": {
+        "en": "Mexico",
+        "fr": "Mexique",
+        "es": "México",
+        "it": "Messico",
+        "pt": "México",
+        "de": "Mexiko",
+        "nl": "Mexico",
+        "pl": "Meksyk",
+        "ta": "மெக்சிகோ"
+      },
+      "summary": {
+        "en": "Mexican Cardinal Felipe Arizmendi Esquivel, Bishop Emeritus of San Cristóbal de Las Casas and close to the indigenous peoples of Chiapas, died on 29 December 2026 aged 86.",
+        "fr": "Le cardinal mexicain Felipe Arizmendi Esquivel, évêque émérite de San Cristóbal de Las Casas et proche des peuples autochtones du Chiapas, est décédé le 29 décembre 2026 à 86 ans.",
+        "es": "El cardenal mexicano Felipe Arizmendi Esquivel, obispo emérito de San Cristóbal de Las Casas y cercano a los pueblos indígenas de Chiapas, falleció el 29 de diciembre de 2026 a los 86 años.",
+        "it": "Il cardinale messicano Felipe Arizmendi Esquivel, vescovo emerito di San Cristóbal de Las Casas e vicino ai popoli indigeni del Chiapas, è morto il 29 dicembre 2026 a 86 anni.",
+        "pt": "O cardeal mexicano Felipe Arizmendi Esquivel, bispo emérito de San Cristóbal de Las Casas e próximo dos povos indígenas de Chiapas, faleceu a 29 de dezembro de 2026, aos 86 anos.",
+        "de": "Der mexikanische Kardinal Felipe Arizmendi Esquivel, emeritierter Bischof von San Cristóbal de Las Casas und den indigenen Völkern von Chiapas nahe, ist am 29. Dezember 2026 im Alter von 86 Jahren gestorben.",
+        "nl": "De Mexicaanse kardinaal Felipe Arizmendi Esquivel, emeritus bisschop van San Cristóbal de Las Casas, die dicht bij de inheemse volkeren van Chiapas stond, overleed op 29 december 2026 op 86-jarige leeftijd.",
+        "pl": "Meksykański kardynał Felipe Arizmendi Esquivel, biskup senior San Cristóbal de Las Casas, bliski rdzennym ludom Chiapas, zmarł 29 grudnia 2026 r. w wieku 86 lat.",
+        "ta": "சான் கிறிஸ்டோபல் தே லாஸ் காசாஸ் மறைமாவட்டத்தின் ஓய்வுபெற்ற ஆயரும் சியாப்பாஸ் பழங்குடி மக்களுக்கு நெருக்கமானவருமான மெக்சிகோ நாட்டு கர்தினால் ஃபெலிப்பே அரிஸ்மெண்டி எஸ்கிவெல் 2026 டிசம்பர் 29 அன்று தமது 86ஆம் வயதில் இறைவனடி சேர்ந்தார்."
+      },
+      "body": {
+        "en": "Cardinal Felipe Arizmendi Esquivel, born in Chiltepec, Mexico, on 1 May 1940, died on 29 December 2026 at the age of 86. A priest since 1963, he was Bishop of Tapachula from 1991 and then led the Diocese of San Cristóbal de Las Casas, in Chiapas, from 2000 to 2017. Pope Francis made him a cardinal in 2020.\n\nIn a telegram to Archbishop Raúl Gómez González of Toluca, Pope Leo XIV offered his condolences, recalled a life given to the service of God and the Church and the cardinal’s fatherly affection for indigenous peoples, and entrusted him to the intercession of Our Lady of Guadalupe. The Mexican bishops also praised his closeness to indigenous peoples.",
+        "fr": "Le cardinal Felipe Arizmendi Esquivel, né à Chiltepec (Mexique) le 1er mai 1940, est décédé le 29 décembre 2026 à 86 ans. Prêtre depuis 1963, il a été évêque de Tapachula à partir de 1991, puis a conduit le diocèse de San Cristóbal de Las Casas, au Chiapas, de 2000 à 2017. Le pape François l’a créé cardinal en 2020.\n\nDans un télégramme adressé à Mgr Raúl Gómez González, archevêque de Toluca, le pape Léon XIV a présenté ses condoléances, a rappelé une vie donnée au service de Dieu et de l’Église ainsi que l’affection paternelle du cardinal pour les peuples autochtones, et l’a confié à l’intercession de Notre-Dame de Guadalupe. Les évêques mexicains ont eux aussi salué sa proximité avec les peuples autochtones.",
+        "es": "El cardenal Felipe Arizmendi Esquivel, nacido en Chiltepec (México) el 1 de mayo de 1940, falleció el 29 de diciembre de 2026 a los 86 años. Sacerdote desde 1963, fue obispo de Tapachula desde 1991 y después guio la diócesis de San Cristóbal de Las Casas, en Chiapas, de 2000 a 2017. El papa Francisco lo creó cardenal en 2020.\n\nEn un telegrama a Mons. Raúl Gómez González, arzobispo de Toluca, el papa León XIV expresó sus condolencias, recordó una vida entregada al servicio de Dios y de la Iglesia y el afecto paternal del cardenal por los pueblos indígenas, y lo encomendó a la intercesión de Nuestra Señora de Guadalupe. Los obispos mexicanos también elogiaron su cercanía a los pueblos indígenas.",
+        "it": "Il cardinale Felipe Arizmendi Esquivel, nato a Chiltepec (Messico) il 1° maggio 1940, è morto il 29 dicembre 2026 a 86 anni. Sacerdote dal 1963, è stato vescovo di Tapachula dal 1991 e poi ha guidato la diocesi di San Cristóbal de Las Casas, in Chiapas, dal 2000 al 2017. Papa Francesco lo ha creato cardinale nel 2020.\n\nIn un telegramma a mons. Raúl Gómez González, arcivescovo di Toluca, Papa Leone XIV ha espresso il suo cordoglio, ha ricordato una vita donata al servizio di Dio e della Chiesa e l’affetto paterno del cardinale per i popoli indigeni, e lo ha affidato all’intercessione di Nostra Signora di Guadalupe. Anche i vescovi messicani hanno lodato la sua vicinanza ai popoli indigeni.",
+        "pt": "O cardeal Felipe Arizmendi Esquivel, nascido em Chiltepec (México) a 1 de maio de 1940, faleceu a 29 de dezembro de 2026, aos 86 anos. Sacerdote desde 1963, foi bispo de Tapachula a partir de 1991 e depois conduziu a diocese de San Cristóbal de Las Casas, em Chiapas, de 2000 a 2017. O papa Francisco criou-o cardeal em 2020.\n\nNum telegrama a D. Raúl Gómez González, arcebispo de Toluca, o papa Leão XIV apresentou as suas condolências, recordou uma vida entregue ao serviço de Deus e da Igreja e o afeto paternal do cardeal pelos povos indígenas, e confiou-o à intercessão de Nossa Senhora de Guadalupe. Os bispos mexicanos também elogiaram a sua proximidade com os povos indígenas.",
+        "de": "Kardinal Felipe Arizmendi Esquivel, geboren am 1. Mai 1940 in Chiltepec (Mexiko), starb am 29. Dezember 2026 im Alter von 86 Jahren. Seit 1963 Priester, war er ab 1991 Bischof von Tapachula und leitete dann von 2000 bis 2017 die Diözese San Cristóbal de Las Casas in Chiapas. Papst Franziskus erhob ihn 2020 zum Kardinal.\n\nIn einem Telegramm an Erzbischof Raúl Gómez González von Toluca sprach Papst Leo XIV. sein Beileid aus, erinnerte an ein Leben im Dienst Gottes und der Kirche sowie an die väterliche Zuneigung des Kardinals zu den indigenen Völkern und vertraute ihn der Fürsprache Unserer Lieben Frau von Guadalupe an. Auch die mexikanischen Bischöfe würdigten seine Nähe zu den indigenen Völkern.",
+        "nl": "Kardinaal Felipe Arizmendi Esquivel, geboren in Chiltepec (Mexico) op 1 mei 1940, overleed op 29 december 2026 op 86-jarige leeftijd. Hij was priester sinds 1963, werd in 1991 bisschop van Tapachula en leidde daarna van 2000 tot 2017 het bisdom San Cristóbal de Las Casas in Chiapas. Paus Franciscus creëerde hem in 2020 tot kardinaal.\n\nIn een telegram aan aartsbisschop Raúl Gómez González van Toluca betuigde paus Leo XIV zijn deelneming, herinnerde hij aan een leven in dienst van God en de Kerk en aan de vaderlijke genegenheid van de kardinaal voor de inheemse volkeren, en vertrouwde hij hem toe aan de voorspraak van Onze-Lieve-Vrouw van Guadalupe. Ook de Mexicaanse bisschoppen prezen zijn nabijheid bij de inheemse volkeren.",
+        "pl": "Kardynał Felipe Arizmendi Esquivel, urodzony 1 maja 1940 r. w Chiltepec (Meksyk), zmarł 29 grudnia 2026 r. w wieku 86 lat. Był księdzem od 1963 r., od 1991 r. biskupem Tapachuli, a następnie w latach 2000–2017 kierował diecezją San Cristóbal de Las Casas w stanie Chiapas. Papież Franciszek mianował go kardynałem w 2020 r.\n\nW telegramie do arcybiskupa Toluki Raúla Gómeza Gonzáleza papież Leon XIV złożył kondolencje, przypomniał życie oddane służbie Bogu i Kościołowi oraz ojcowską miłość kardynała do rdzennych ludów i zawierzył go wstawiennictwu Matki Bożej z Guadalupe. Także biskupi meksykańscy docenili jego bliskość z rdzennymi ludami.",
+        "ta": "1940 மே 1 அன்று மெக்சிகோவின் சில்தெபெக்கில் பிறந்த கர்தினால் ஃபெலிப்பே அரிஸ்மெண்டி எஸ்கிவெல், 2026 டிசம்பர் 29 அன்று தமது 86ஆம் வயதில் இறைவனடி சேர்ந்தார். 1963 முதல் குருவாக இருந்த அவர், 1991இல் தப்பச்சூலா ஆயரானார்; பின்னர் 2000 முதல் 2017 வரை சியாப்பாஸ் மாநிலத்தின் சான் கிறிஸ்டோபல் தே லாஸ் காசாஸ் மறைமாவட்டத்தை வழிநடத்தினார். திருத்தந்தை பிரான்சிஸ் 2020இல் அவரை கர்தினாலாக உயர்த்தினார்.\n\nதொலூக்கா பேராயர் ராவுல் கோமெஸ் கொன்சாலெஸுக்கு அனுப்பிய தந்தியில், திருத்தந்தை பதினான்காம் லியோ தம் இரங்கலைத் தெரிவித்து, கடவுளுக்கும் திருச்சபைக்கும் பணிபுரிய அர்ப்பணிக்கப்பட்ட அவரது வாழ்வையும் பழங்குடி மக்கள்மீது அவர் கொண்டிருந்த தந்தைக்குரிய அன்பையும் நினைவுகூர்ந்து, அவரை குவாதலூப்பே அன்னையின் பரிந்துரைக்கு ஒப்படைத்தார். மெக்சிகோ ஆயர்களும் பழங்குடி மக்களுடனான அவரது நெருக்கத்தைப் பாராட்டினர்."
       }
     },
     {
