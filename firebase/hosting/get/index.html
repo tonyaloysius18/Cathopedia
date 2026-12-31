@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Cathopedia - A Catholic Encyclopedia</title>
+<meta name="description" content="Daily readings, the Rosary, prayers, the Bible, saints and feasts, in 9 languages. Free, with no ads.">
+<meta name="theme-color" content="#f6dfae">
+<link rel="icon" href="/get/assets/icon.png">
+<link rel="apple-touch-icon" href="/get/assets/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cathopedia-app.web.app/get/">
+<meta property="og:title" content="Cathopedia - A Catholic Encyclopedia">
+<meta property="og:description" content="Daily readings, the Rosary, prayers, the Bible, saints and feasts, in 9 languages. Free, with no ads.">
+<meta property="og:image" content="https://cathopedia-app.web.app/get/assets/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #fbf0d6;
+    --surface: #fffaf0;
+    --line: #d2ae66;
+    --text: #3a2409;
+    --muted: #6b4c1f;
+    --gold: #e8bc55;
+    --on-gold: #331e05;
+    --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: linear-gradient(#f6dfae, var(--bg) 60%, #f7e4b9) var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    font-family: var(--sans);
+    display: flex;
+    justify-content: center;
+    padding: 24px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 22px; }
+
+  .hero { border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .hero img { display: block; width: 100%; height: auto; }
+
+  .lede { text-align: center; }
+  h1 { font: 600 clamp(22px, 6vw, 26px)/1.25 var(--serif); text-wrap: balance; }
+  .sub { color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 34ch; margin: 8px auto 0; text-wrap: pretty; }
+
+  .ctas { display: flex; flex-direction: column; gap: 12px; }
+  .btn {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 72px; padding: 14px 16px;
+    border-radius: 16px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); text-decoration: none;
+    transition: transform .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .btn svg { flex: 0 0 auto; }
+  .btn .glyph { width: 28px; height: 28px; color: #96660f; }
+  .btn .arrow { width: 18px; height: 18px; margin-left: auto; color: var(--muted); }
+  .btn .small { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .btn .name { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .btn.main { background: linear-gradient(#f3cf78, #dfab3e); border-color: #b98425; color: var(--on-gold); }
+  .btn.main .glyph, .btn.main .arrow, .btn.main .small { color: var(--on-gold); }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  footer a { color: var(--text); display: inline-block; padding: 8px; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="/get/assets/hero.jpg?v=2" width="948" height="1550" alt="Cathopedia, A Catholic Encyclopedia">
+  </div>
+
+  <div class="ctas" id="ctas">
+    <a class="btn main" data-os="ios" href="https://apps.apple.com/app/id6847387856">
+      <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.5c-.03-2.66 2.18-3.94 2.28-4-1.24-1.82-3.18-2.07-3.87-2.1-1.64-.17-3.2.97-4.03.97-.83 0-2.11-.95-3.47-.92-1.78.03-3.43 1.04-4.35 2.63-1.86 3.22-.48 7.99 1.33 10.6.88 1.28 1.94 2.71 3.32 2.66 1.34-.05 1.84-.86 3.46-.86s2.08.86 3.49.83c1.44-.02 2.36-1.3 3.24-2.6.62-.9.98-1.68 1.35-2.6-3.55-1.35-3.72-4.6-3.75-4.6zM14.5 4.6c.74-.9 1.24-2.14 1.1-3.38-1.06.04-2.35.71-3.12 1.6-.68.79-1.28 2.06-1.12 3.28 1.2.1 2.4-.6 3.14-1.5z"/></svg>
+      <span><span class="small">iPhone</span><span class="name" data-t="ios">Download on the App Store</span></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+    <!-- When the app is public on Google Play: change the link to
+         https://play.google.com/store/apps/details?id=com.ynotlabs.cathopedia and both texts. -->
+    <a class="btn" data-os="android" id="android" href="mailto:ynotlabs.dev@gmail.com?subject=Cathopedia%20Android%20tester">
+      <svg class="glyph" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.2v17.6c0 .8.9 1.3 1.6.8l13-8.8a1 1 0 0 0 0-1.6l-13-8.8C5.900 1.900 5 2.400 5 3.200z"/></svg>
+      <span><span class="small" data-t="soon">Android: coming soon</span><span class="name" data-t="tester">Become a tester by email</span></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="lede">
+    <h1 data-t="title">The Catholic faith, for every day of the year</h1>
+    <p class="sub" data-t="sub">Daily readings, the Rosary, prayers, the Bible, saints and feasts, in 9 languages.</p>
+  </div>
+
+  <footer>
+    <p data-t="free">Free, with no ads and no purchases.</p>
+    <a href="https://tonyaloysius18.github.io/Cathopedia/privacy/" data-t="privacy">Privacy policy</a>
+  </footer>
+</main>
+
+<script>
+  // Nothing is stored or sent from this page.
+  var android = document.getElementById('android');
+  var mail = {
+    en: ['Cathopedia Android tester', 'Hello,\n\nI would like to test Cathopedia on Android.\nThe Gmail address I use on Google Play is: '],
+    fr: ['Testeur Android Cathopedia', 'Bonjour,\n\nJe souhaite tester Cathopedia sur Android.\nL\'adresse Gmail que j\'utilise sur Google Play est : ']
+  };
+  var lang = /^fr/i.test(navigator.language || '') ? 'fr' : 'en';
+  if (lang === 'fr') {
+    var fr = {
+      title: 'La foi catholique, chaque jour de l\'année',
+      sub: 'Lectures du jour, Rosaire, prières, Bible (en anglais), saints et fêtes, en 9 langues.',
+      ios: 'Télécharger dans l\'App Store',
+      soon: 'Android : bientôt disponible',
+      tester: 'Devenir testeur par e-mail',
+      free: 'Gratuit, sans publicité ni achats.',
+      privacy: 'Politique de confidentialité'
+    };
+    document.documentElement.lang = 'fr';
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = fr[e.dataset.t]; });
+  }
+  android.href = 'mailto:ynotlabs.dev@gmail.com?subject=' + encodeURIComponent(mail[lang][0]) + '&body=' + encodeURIComponent(mail[lang][1]);
+
+  // On an Android phone, the Android button comes first and is the gold one.
+  if (/Android/.test(navigator.userAgent)) {
+    var ctas = document.getElementById('ctas');
+    ctas.querySelector('[data-os=ios]').classList.remove('main');
+    android.classList.add('main');
+    ctas.insertBefore(android, ctas.firstChild);
+  }
+</script>
+</body>
+</html>
