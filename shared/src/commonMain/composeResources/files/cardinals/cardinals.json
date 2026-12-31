@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-10-28T18:00:00Z",
+ "updated": "2026-12-31T10:46:33Z",
  "photosVersion": 4,
  "countries": {
   "Albania": {
@@ -1672,25 +1672,6 @@
    }
   },
   {
-   "id": "julian_herranz_casado",
-   "name": "Julián Herranz Casado",
-   "country": "Spain",
-   "born": "1930-03-31",
-   "order": "CP",
-   "consistory": "2003-10-21",
-   "createdBy": "john_paul_ii",
-   "office": "President emeritus of the Pontifical Council for Legislative Texts",
-   "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_herranz_j.html",
-   "wikipedia": "https://en.wikipedia.org/wiki/Julián_Herranz_Casado",
-   "photo": {
-    "path": "julian_herranz_casado.webp",
-    "author": "Clementeste",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Julian-Herranz-Casado.jpg"
-   }
-  },
-  {
    "id": "angelo_scola",
    "name": "Angelo Scola",
    "country": "Italy",
@@ -1745,25 +1726,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Card_Zubeir_Wako2.jpg"
-   }
-  },
-  {
-   "id": "justin_rigali",
-   "name": "Justin Rigali",
-   "country": "United States",
-   "born": "1935-04-19",
-   "order": "CP",
-   "consistory": "2003-10-21",
-   "createdBy": "john_paul_ii",
-   "office": "Archbishop emeritus of Philadelphia",
-   "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_rigali_jf.html",
-   "wikipedia": "https://en.wikipedia.org/wiki/Justin_Rigali",
-   "photo": {
-    "path": "justin_rigali.webp",
-    "author": "Dgf32",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Justin_cardinal_rigali_(cropped).jpg"
    }
   },
   {
@@ -2230,7 +2192,7 @@
    "order": "CP",
    "consistory": "2007-11-24",
    "createdBy": "benedict_xvi",
-   "office": "Archbishop of São Paulo",
+   "office": "Archbishop emeritus of São Paulo",
    "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_scherer_op.html",
    "wikipedia": "https://en.wikipedia.org/wiki/Odilo_Scherer",
    "photo": {
@@ -2372,25 +2334,6 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Gianfranco_Ravasi_2018_(cropped).jpg"
-   }
-  },
-  {
-   "id": "paolo_romeo",
-   "name": "Paolo Romeo",
-   "country": "Italy",
-   "born": "1938-02-20",
-   "order": "CP",
-   "consistory": "2010-11-20",
-   "createdBy": "benedict_xvi",
-   "office": "Archbishop emeritus of Palermo",
-   "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_romeo_p.html",
-   "wikipedia": "https://en.wikipedia.org/wiki/Paolo_Romeo",
-   "photo": {
-    "path": "paolo_romeo.webp",
-    "author": "Paolo Baroli at it.wikipedia",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:PaoloRomeo.jpg"
    }
   },
   {
@@ -3465,7 +3408,7 @@
    "order": "CP",
    "consistory": "2016-11-19",
    "createdBy": "francis",
-   "office": "Archbishop of São Salvador da Bahia",
+   "office": "Archbishop-elect of São Paulo",
    "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_da-rocha_s.html",
    "wikipedia": "https://en.wikipedia.org/wiki/Sérgio_da_Rocha",
    "photo": {
@@ -3655,7 +3598,7 @@
    "order": "CP",
    "consistory": "2017-06-28",
    "createdBy": "francis",
-   "office": "Archbishop of Barcelona",
+   "office": "Archbishop emeritus of Barcelona",
    "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_omella_jj.html",
    "wikipedia": "https://en.wikipedia.org/wiki/Juan_José_Omella",
    "photo": {
@@ -3997,7 +3940,7 @@
    "order": "CP",
    "consistory": "2019-10-05",
    "createdBy": "francis",
-   "office": "Archbishop of Rabat",
+   "office": "Archbishop emeritus of Rabat",
    "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_lopezromero_c.html",
    "wikipedia": "https://en.wikipedia.org/wiki/Cristóbal_López_Romero",
    "photo": {
@@ -4120,25 +4063,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Augusto_Paolo_Lojudice_con_il_pallio.jpg"
-   }
-  },
-  {
-   "id": "felipe_arizmendi_esquivel",
-   "name": "Felipe Arizmendi Esquivel",
-   "country": "Mexico",
-   "born": "1940-05-01",
-   "order": "CP",
-   "consistory": "2020-11-28",
-   "createdBy": "francis",
-   "office": "Bishop emeritus of San Cristóbal de Las Casas",
-   "pressBio": "https://press.vatican.va/content/salastampa/en/documentation/cardinali_biografie/cardinali_bio_arizmendiesquivel_f.html",
-   "wikipedia": "https://en.wikipedia.org/wiki/Felipe_Arizmendi_Esquivel",
-   "photo": {
-    "path": "felipe_arizmendi_esquivel.webp",
-    "author": "Agenzia Fides",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Felipe_Arizmendi_Esquivel_2016_(cropped2).jpg"
    }
   },
   {
