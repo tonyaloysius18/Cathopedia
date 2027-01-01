@@ -1,64 +1,63 @@
 {
   "id": "our-lady-of-lourdes-basilica-poondi",
-  "latitude": 10.9333,
-  "longitude": 79.3667,
-  "foundedYear": 1885,
+  "latitude": 10.8639,
+  "longitude": 78.9416,
   "imageUrl": null,
   "sourceUrl": null,
   "text": {
     "en": {
       "name": "Basilica of Our Lady of Lourdes, Poondi",
-      "summary": "A Tamil Nadu shrine modeled on the French sanctuary at Lourdes, drawing large crowds each August.",
-      "body": "Built in the late nineteenth century and modeled after the sanctuary at Lourdes in France, the basilica at Poondi near Kumbakonam has become one of the largest annual pilgrimage gatherings in Tamil Nadu.",
-      "sourceAttribution": "Draft content — pending citation review."
+      "summary": "A Tamil Nadu pilgrimage church raised to minor basilica status in 1999.",
+      "body": "Standing in the village of Poondi near Thirukattupalli, in the diocese of Kumbakonam, the church blends Gothic and French styles and keeps a relic venerated as part of the True Cross. Pope St. John Paul II raised it to the rank of minor basilica in 1999.",
+      "sourceAttribution": "Sources: GCatholic.org; Wikipedia."
     },
     "fr": {
       "name": "Basilique de Notre-Dame de Lourdes, Poondi",
-      "summary": "Un sanctuaire du Tamil Nadu inspiré du sanctuaire français de Lourdes, attirant chaque année en août des foules nombreuses.",
-      "body": "Construite à la fin du dix-neuvième siècle sur le modèle du sanctuaire de Lourdes en France, la basilique de Poondi, près de Kumbakonam, est devenue l'un des plus grands rassemblements de pèlerinage annuels du Tamil Nadu.",
-      "sourceAttribution": "Contenu provisoire — en attente de vérification des sources."
+      "summary": "Une église de pèlerinage du Tamil Nadu élevée au rang de basilique mineure en 1999.",
+      "body": "Située dans le village de Poondi, près de Thirukattupalli, dans le diocèse de Kumbakonam, l'église mêle les styles gothique et français et conserve une relique vénérée comme un fragment de la Vraie Croix. Le pape saint Jean-Paul II l'éleva au rang de basilique mineure en 1999.",
+      "sourceAttribution": "Sources : GCatholic.org ; Wikipédia."
     },
     "it": {
       "name": "Basilica di Nostra Signora di Lourdes, Poondi",
-      "summary": "Santuario del Tamil Nadu ispirato al santuario francese di Lourdes, che richiama grandi folle ogni agosto.",
-      "body": "Costruita alla fine dell'Ottocento sul modello del santuario di Lourdes in Francia, la basilica di Poondi, vicino a Kumbakonam, è diventata uno dei più grandi raduni annuali di pellegrini del Tamil Nadu.",
-      "sourceAttribution": "Contenuto provvisorio — in attesa di verifica delle fonti."
+      "summary": "Chiesa di pellegrinaggio del Tamil Nadu elevata a basilica minore nel 1999.",
+      "body": "Situata nel villaggio di Poondi, vicino a Thirukattupalli, nella diocesi di Kumbakonam, la chiesa unisce gli stili gotico e francese e conserva una reliquia venerata come parte della Vera Croce. Papa san Giovanni Paolo II la elevò al rango di basilica minore nel 1999.",
+      "sourceAttribution": "Fonti: GCatholic.org; Wikipedia."
     },
     "de": {
       "name": "Basilika Unserer Lieben Frau von Lourdes, Poondi",
-      "summary": "Ein Heiligtum in Tamil Nadu nach dem Vorbild des französischen Heiligtums in Lourdes, das jeden August große Mengen anzieht.",
-      "body": "Im späten 19. Jahrhundert nach dem Vorbild des Heiligtums von Lourdes in Frankreich erbaut, ist die Basilika in Poondi bei Kumbakonam zu einer der größten jährlichen Wallfahrtsversammlungen in Tamil Nadu geworden.",
-      "sourceAttribution": "Entwurf – Quellenprüfung ausstehend."
+      "summary": "Eine Wallfahrtskirche in Tamil Nadu, 1999 zur Basilica minor erhoben.",
+      "body": "Die Kirche steht im Dorf Poondi bei Thirukattupalli im Bistum Kumbakonam, verbindet gotische und französische Stilformen und bewahrt eine Reliquie, die als Teil des Wahren Kreuzes verehrt wird. Der heilige Papst Johannes Paul II. erhob sie 1999 zur Basilica minor.",
+      "sourceAttribution": "Quellen: GCatholic.org; Wikipedia."
     },
     "es": {
       "name": "Basílica de Nuestra Señora de Lourdes, Poondi",
-      "summary": "Santuario de Tamil Nadu inspirado en el santuario francés de Lourdes, que atrae grandes multitudes cada mes de agosto.",
-      "body": "Construida a finales del siglo XIX según el modelo del santuario de Lourdes, en Francia, la basílica de Poondi, cerca de Kumbakonam, se ha convertido en una de las mayores concentraciones de peregrinos anuales de Tamil Nadu.",
-      "sourceAttribution": "Borrador — pendiente de revisión de fuentes."
+      "summary": "Iglesia de peregrinación de Tamil Nadu elevada a basílica menor en 1999.",
+      "body": "Situada en el pueblo de Poondi, cerca de Thirukattupalli, en la diócesis de Kumbakonam, la iglesia combina los estilos gótico y francés y conserva una reliquia venerada como parte de la Vera Cruz. El papa san Juan Pablo II la elevó al rango de basílica menor en 1999.",
+      "sourceAttribution": "Fuentes: GCatholic.org; Wikipedia."
     },
     "pt": {
       "name": "Basílica de Nossa Senhora de Lourdes, Poondi",
-      "summary": "Santuário de Tamil Nadu inspirado no santuário francês de Lourdes, que atrai grandes multidões todo mês de agosto.",
-      "body": "Construída no fim do século XIX e inspirada no santuário de Lourdes, na França, a basílica de Poondi, perto de Kumbakonam, tornou-se uma das maiores romarias anuais de Tamil Nadu.",
-      "sourceAttribution": "Rascunho — revisão das fontes pendente."
+      "summary": "Igreja de peregrinação de Tamil Nadu elevada a basílica menor em 1999.",
+      "body": "Situada na aldeia de Poondi, perto de Thirukattupalli, na diocese de Kumbakonam, a igreja une os estilos gótico e francês e conserva uma relíquia venerada como parte da Vera Cruz. O papa São João Paulo II a elevou à categoria de basílica menor em 1999.",
+      "sourceAttribution": "Fontes: GCatholic.org; Wikipédia."
     },
     "nl": {
       "name": "Basiliek van Onze-Lieve-Vrouw van Lourdes, Poondi",
-      "summary": "Een heiligdom in Tamil Nadu naar het voorbeeld van het Franse heiligdom van Lourdes, dat elk jaar in augustus grote menigten trekt.",
-      "body": "De basiliek van Poondi bij Kumbakonam, aan het einde van de negentiende eeuw gebouwd naar het voorbeeld van het heiligdom van Lourdes in Frankrijk, is uitgegroeid tot een van de grootste jaarlijkse bedevaarten in Tamil Nadu.",
-      "sourceAttribution": "Concept — bronvermelding nog te controleren."
+      "summary": "Een bedevaartskerk in Tamil Nadu, in 1999 tot basiliek verheven.",
+      "body": "De kerk staat in het dorp Poondi bij Thirukattupalli, in het bisdom Kumbakonam, verenigt gotische en Franse stijlen en bewaart een relikwie die als deel van het Ware Kruis wordt vereerd. De heilige paus Johannes Paulus II verhief haar in 1999 tot basiliek.",
+      "sourceAttribution": "Bronnen: GCatholic.org; Wikipedia."
     },
     "pl": {
       "name": "Bazylika Matki Bożej z Lourdes w Poondi",
-      "summary": "Sanktuarium w Tamilnadu wzorowane na francuskim sanktuarium w Lourdes, przyciągające każdego sierpnia wielkie tłumy.",
-      "body": "Zbudowana pod koniec XIX wieku i wzorowana na sanktuarium w Lourdes we Francji bazylika w Poondi koło Kumbakonam stała się miejscem jednego z największych dorocznych zgromadzeń pielgrzymkowych w Tamilnadu.",
-      "sourceAttribution": "Wersja robocza — weryfikacja źródeł w toku."
+      "summary": "Kościół pielgrzymkowy w Tamilnadu, w 1999 roku podniesiony do godności bazyliki mniejszej.",
+      "body": "Kościół, położony we wsi Poondi koło Thirukattupalli w diecezji Kumbakonam, łączy style gotycki i francuski oraz przechowuje relikwię czczoną jako cząstka Krzyża Świętego. Papież św. Jan Paweł II podniósł go do godności bazyliki mniejszej w 1999 roku.",
+      "sourceAttribution": "Źródła: GCatholic.org; Wikipedia."
     },
     "ta": {
       "name": "லூர்து அன்னை பெருங்கோவில், பூண்டி",
-      "summary": "ஒவ்வோர் ஆகஸ்டிலும் பெரும் கூட்டங்களை ஈர்க்கும், பிரான்சின் லூர்து திருத்தலத்தை மாதிரியாகக் கொண்ட தமிழ்நாட்டுத் திருத்தலம்.",
-      "body": "பத்தொன்பதாம் நூற்றாண்டின் பிற்பகுதியில் பிரான்சின் லூர்து திருத்தலத்தை மாதிரியாகக் கொண்டு கட்டப்பட்ட, கும்பகோணம் அருகிலுள்ள பூண்டி பெருங்கோவில், தமிழ்நாட்டின் மிகப் பெரிய ஆண்டுத் திருப்பயணக் கூடுகைகளில் ஒன்றாகியுள்ளது.",
-      "sourceAttribution": "வரைவு — ஆதாரச் சரிபார்ப்பு நிலுவையில் உள்ளது."
+      "summary": "1999-இல் இணைப் பெருங்கோவில் நிலைக்கு உயர்த்தப்பட்ட தமிழ்நாட்டுத் திருப்பயண ஆலயம்.",
+      "body": "கும்பகோணம் மறைமாவட்டத்தில், திருக்காட்டுப்பள்ளி அருகே பூண்டி சிற்றூரில் அமைந்துள்ள இவ்வாலயம், கோத்திக், பிரெஞ்சுப் பாணிகளை இணைக்கிறது; மெய்யான சிலுவையின் பகுதியாக வணங்கப்படும் திருப்பண்டத்தைக் கொண்டுள்ளது. திருத்தந்தை புனித இரண்டாம் யோவான் பவுல் 1999-இல் இதை இணைப் பெருங்கோவில் நிலைக்கு உயர்த்தினார்.",
+      "sourceAttribution": "ஆதாரங்கள்: GCatholic.org; விக்கிப்பீடியா."
     }
   }
 }
