@@ -123,4 +123,23 @@ class GlobalSearchTest {
         assertEquals(1L, state.timesPrayed)
         assertEquals(123L, state.lastOpenedAt)
     } }
+
+    @Test fun withdrawnMiracleLeavesExistingInstallsButKeepsNotedSave() = withDatabase { db, repository -> runBlocking {
+        fun count() = db.miracleQueries.countMiracles("en", "en").executeAsOne()
+        fun reseed() = db.transaction { ContentLoader.insert(db, fixture(), massTexts()) }
+        val before = count()
+        db.miracleQueries.insertMiracle("mogliano", "Mogliano, Italy", 1356, null, null)
+        db.miracleQueries.insertMiracleText("mogliano", "en", "Mogliano", "", "", null, null)
+        db.bookmarkQueries.insertBookmark("miracle", "mogliano", "Mogliano", "", null, 1)
+        db.recentlyViewedQueries.recordView("miracle", "mogliano", "Mogliano", "", 1)
+        reseed()
+        assertEquals(before, count())
+        assertTrue(repository.searchAll("Mogliano", "en").isEmpty())
+        assertNull(db.bookmarkQueries.selectBookmark("miracle", "mogliano").executeAsOneOrNull())
+        assertNull(db.recentlyViewedQueries.selectMostRecent().executeAsOneOrNull())
+
+        db.bookmarkQueries.insertBookmark("miracle", "mogliano", "Mogliano", "", "my note", 1)
+        reseed()
+        assertEquals("my note", db.bookmarkQueries.selectBookmark("miracle", "mogliano").executeAsOne().note)
+    } }
 }

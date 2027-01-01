@@ -42,7 +42,7 @@ object ContentLoader {
      * this just controls whether it re-runs on an existing install rather
      * than only ever loading once on a database with zero rows.
      */
-    private const val CONTENT_VERSION = "331"
+    private const val CONTENT_VERSION = "332"
     private const val CONTENT_VERSION_KEY = "content_version"
 
     // classDiscriminator/explicitNulls (from com.ynotlabs.cathopedia.content.hubContentJson) are
@@ -120,6 +120,12 @@ object ContentLoader {
                 index(database, ContentType.MIRACLE, m.id, lang, t)
             }
         }
+        // Withdrawn 2027-01-02: no source for this miracle was found. Seeding only adds and
+        // replaces, so an existing install needs it deleted.
+        database.miracleQueries.deleteMiracleText("mogliano")
+        database.miracleQueries.deleteMiracle("mogliano")
+        database.bookmarkQueries.deleteBookmarkWithoutNote(ContentType.MIRACLE.tag, "mogliano")
+        database.recentlyViewedQueries.deleteRecentlyViewed(ContentType.MIRACLE.tag, "mogliano")
         catalog.documents.forEach { d ->
             database.documentQueries.insertDocument(
                 d.id, d.kind, d.popeId, d.promulgated, d.documentYear, d.imageUrl, d.sourceUrl,

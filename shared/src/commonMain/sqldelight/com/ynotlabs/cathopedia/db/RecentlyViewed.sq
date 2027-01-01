@@ -15,3 +15,6 @@ VALUES (?, ?, ?, ?, ?);
 
 selectMostRecent:
 SELECT * FROM RecentlyViewed ORDER BY viewedAt DESC LIMIT 1;
+
+deleteRecentlyViewed:
+DELETE FROM RecentlyViewed WHERE entityType = :entityType AND entityId = :entityId;

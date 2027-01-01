@@ -220,7 +220,6 @@ import com.ynotlabs.cathopedia.resources.miracle_middleburg
 import com.ynotlabs.cathopedia.resources.miracle_miracle_of_bolsena
 import com.ynotlabs.cathopedia.resources.miracle_miracle_of_santarem
 import com.ynotlabs.cathopedia.resources.miracle_miracle_of_siena
-import com.ynotlabs.cathopedia.resources.miracle_mogliano
 import com.ynotlabs.cathopedia.resources.miracle_mogoro
 import com.ynotlabs.cathopedia.resources.miracle_moncada
 import com.ynotlabs.cathopedia.resources.miracle_montefalco_clare
@@ -2135,7 +2134,6 @@ object Portraits {
         "miracle-of-bolsena" to Res.drawable.miracle_miracle_of_bolsena,
         "miracle-of-santarem" to Res.drawable.miracle_miracle_of_santarem,
         "miracle-of-siena" to Res.drawable.miracle_miracle_of_siena,
-        "mogliano" to Res.drawable.miracle_mogliano,
         "mogoro" to Res.drawable.miracle_mogoro,
         "moncada" to Res.drawable.miracle_moncada,
         "montefalco-clare" to Res.drawable.miracle_montefalco_clare,
@@ -2279,7 +2277,6 @@ object Portraits {
         "miracle-of-bolsena" to "miracle_full_miracle_of_bolsena",
         "miracle-of-santarem" to "miracle_full_miracle_of_santarem",
         "miracle-of-siena" to "miracle_full_miracle_of_siena",
-        "mogliano" to "miracle_full_mogliano",
         "mogoro" to "miracle_full_mogoro",
         "moncada" to "miracle_full_moncada",
         "montefalco-clare" to "miracle_full_montefalco_clare",

@@ -26,3 +26,7 @@ SELECT * FROM Bookmark ORDER BY createdAt DESC;
 
 selectNotedBookmarks:
 SELECT * FROM Bookmark WHERE note IS NOT NULL ORDER BY createdAt DESC;
+
+-- For a page withdrawn from /content. A save that carries the reader's own note is kept.
+deleteBookmarkWithoutNote:
+DELETE FROM Bookmark WHERE entityType = :entityType AND entityId = :entityId AND note IS NULL;

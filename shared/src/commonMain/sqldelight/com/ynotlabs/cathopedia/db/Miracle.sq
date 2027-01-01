@@ -59,3 +59,11 @@ FROM MiracleEntity
 LEFT JOIN MiracleText t ON t.miracleId = MiracleEntity.id AND t.language = :language
 LEFT JOIN MiracleText f ON f.miracleId = MiracleEntity.id AND f.language = :fallbackLang
 WHERE MiracleEntity.id = :id AND (t.miracleId IS NOT NULL OR f.miracleId IS NOT NULL);
+
+-- For a page withdrawn from /content. The text rows are deleted on their own because
+-- foreign-key cascades are not switched on in every driver.
+deleteMiracleText:
+DELETE FROM MiracleText WHERE miracleId = :id;
+
+deleteMiracle:
+DELETE FROM MiracleEntity WHERE id = :id;

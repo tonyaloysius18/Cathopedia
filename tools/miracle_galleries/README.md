@@ -23,8 +23,7 @@ the `Crawl-delay` the source's robots.txt asks for.
 
 ## Coverage
 
-140 of our 141 miracles have a gallery. `mogliano` has no page on the source
-site. `kranenburg` and `meerssen` each merge two of the source's pages. The
+All 140 miracles have a gallery. `kranenburg` and `meerssen` each merge two of the source's pages. The
 source also carries Brussels (1370) and Paris (1290), which have no
 `content/miracles/` entry here yet — see `NO_ENTRY` in `map_slugs.py`.
 
