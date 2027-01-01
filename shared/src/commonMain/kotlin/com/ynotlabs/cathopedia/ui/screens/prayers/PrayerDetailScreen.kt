@@ -1,5 +1,12 @@
 package com.ynotlabs.cathopedia.ui.screens.prayers
 
+import com.ynotlabs.cathopedia.ui.components.setPrefersModernCreed
+import com.ynotlabs.cathopedia.ui.components.prefersModernCreed
+import com.ynotlabs.cathopedia.ui.components.CreedVersionToggle
+import com.ynotlabs.cathopedia.ui.components.APOSTLES_CREED
+import com.ynotlabs.cathopedia.ui.components.isDebugBuild
+import com.ynotlabs.cathopedia.liturgical.ModernCreed
+import com.ynotlabs.cathopedia.liturgical.IcelTexts
 import com.ynotlabs.cathopedia.i18n.LocalScreenText
 import com.ynotlabs.cathopedia.ui.components.savedToast
 import com.ynotlabs.cathopedia.ui.components.LocalToast
@@ -168,11 +175,14 @@ fun PrayerDetailScreen(
     val toast = LocalToast.current
     val t = LocalScreenText.current
     val density = LocalDensity.current
+    val debugBuild = isDebugBuild()
 
     // "Next prayer" swaps the prayer in place, so Back still returns to where the reader came from.
     var prayerId by remember(slug) { mutableStateOf(slug) }
     var readingLanguage by remember(slug) { mutableStateOf(language) }
     var detail by remember(slug) { mutableStateOf<PrayerDetail?>(null) }
+    var modernCreed by remember(slug) { mutableStateOf<ModernCreed?>(null) }
+    var useModernCreed by remember { mutableStateOf(repository.prefersModernCreed()) }
     var isFavorite by remember(prayerId) { mutableStateOf(false) }
     var keepScreenOn by remember(slug) { mutableStateOf(false) }
     var fontScaleIndex by remember(slug) { mutableStateOf(DEFAULT_FONT_SCALE_INDEX) }
@@ -195,6 +205,7 @@ fun PrayerDetailScreen(
     LaunchedEffect(slug, language) { readingLanguage = language }
     LaunchedEffect(prayerId, readingLanguage) {
         val loaded = repository.prayerDetail(prayerId, readingLanguage)
+        modernCreed = if (prayerId == APOSTLES_CREED) IcelTexts.modernApostlesCreed(readingLanguage, debugBuild) else null
         // The next prayer may not exist in the chosen language (e.g. Latin): fall back to the app's.
         if (loaded == null && readingLanguage != language) readingLanguage = language else detail = loaded
     }
@@ -249,7 +260,13 @@ fun PrayerDetailScreen(
                 }
 
                 else -> PrayerReadingContent(
-                    detail = current,
+                    detail = modernCreed?.takeIf { useModernCreed }?.let { current.copy(bodyMd = it.body) } ?: current,
+                    modernCreed = modernCreed,
+                    useModernCreed = useModernCreed,
+                    onCreedVersion = {
+                        useModernCreed = it
+                        repository.setPrefersModernCreed(it)
+                    },
                     language = language,
                     readingLanguage = readingLanguage,
                     onLanguageChange = { readingLanguage = it },
@@ -340,6 +357,10 @@ fun PrayerDetailScreen(
 @Composable
 private fun PrayerReadingContent(
     detail: PrayerDetail,
+    /** Set only for the English Apostles' Creed, where the Missal's wording may be shown. */
+    modernCreed: ModernCreed?,
+    useModernCreed: Boolean,
+    onCreedVersion: (Boolean) -> Unit,
     language: String,
     readingLanguage: String,
     onLanguageChange: (String) -> Unit,
@@ -414,6 +435,17 @@ private fun PrayerReadingContent(
             }
         }
 
+        if (modernCreed != null) {
+            CreedVersionToggle(
+                modern = useModernCreed,
+                onChange = onCreedVersion,
+                accent = PrayerGold,
+                selectedColor = PrayerCream,
+                mutedColor = PrayerMuted,
+                modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 12.dp),
+            )
+        }
+
         // The read-aloud card floats, fixed, at the bottom of the screen; the page scrolls behind
         // it, and the list's bottom padding lets the last card scroll clear of it.
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -455,6 +487,14 @@ private fun PrayerReadingContent(
                         isFirst = index == 0,
                         reading = reading?.takeIf { it.section == index },
                     )
+                    if (modernCreed != null && useModernCreed && index == sections.lastIndex) {
+                        Text(
+                            text = modernCreed.credit,
+                            color = PrayerMuted,
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(top = 10.dp),
+                        )
+                    }
                 }
                 Spacer(Modifier.height(18.dp))
             }

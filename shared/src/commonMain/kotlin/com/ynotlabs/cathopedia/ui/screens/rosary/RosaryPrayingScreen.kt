@@ -64,14 +64,21 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.data.RosarySessionRepository
+import com.ynotlabs.cathopedia.liturgical.IcelTexts
+import com.ynotlabs.cathopedia.liturgical.ModernCreed
 import com.ynotlabs.cathopedia.model.MysteryDetail
 import com.ynotlabs.cathopedia.model.MysterySet
 import com.ynotlabs.cathopedia.model.PrayerDetail
 import com.ynotlabs.cathopedia.model.RosarySessionState
 import com.ynotlabs.cathopedia.rosary.RosarySequence
 import com.ynotlabs.cathopedia.rosary.RosaryState
+import com.ynotlabs.cathopedia.ui.components.APOSTLES_CREED
+import com.ynotlabs.cathopedia.ui.components.CreedVersionToggle
 import com.ynotlabs.cathopedia.ui.components.DarkSystemBars
 import com.ynotlabs.cathopedia.ui.components.PrayerBodyText
+import com.ynotlabs.cathopedia.ui.components.isDebugBuild
+import com.ynotlabs.cathopedia.ui.components.prefersModernCreed
+import com.ynotlabs.cathopedia.ui.components.setPrefersModernCreed
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.launch
@@ -137,6 +144,8 @@ private data class ResolvedRosaryPrayer(
     /** One per prayer on the page, in order; several where they share a bead. */
     val prayers: List<PrayerDetail?>,
     val mystery: MysteryDetail?,
+    /** The Missal's Creed, where it may be shown, on the page with the Apostles' Creed. */
+    val modernCreed: ModernCreed? = null,
 )
 
 @OptIn(ExperimentalTime::class)
@@ -152,6 +161,7 @@ internal fun RosaryPrayingScreen(
 ) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
+    val debugBuild = isDebugBuild()
     val sequence = remember(session.mysterySet) { RosarySequence(session.mysterySet) }
     var state by remember(session.id) {
         mutableStateOf(
@@ -167,6 +177,7 @@ internal fun RosaryPrayingScreen(
     var resolved by remember(session.id, language) { mutableStateOf<ResolvedRosaryPrayer?>(null) }
     var completing by remember(session.id) { mutableStateOf(false) }
     var showOverview by remember(session.id) { mutableStateOf(false) }
+    var useModernCreed by remember { mutableStateOf(repository.prefersModernCreed()) }
     val currentContent = resolved?.takeIf { it.stepIndex == state.currentStepIndex }
 
     LaunchedEffect(language) {
@@ -193,7 +204,8 @@ internal fun RosaryPrayingScreen(
             if (slug == RosarySequence.ANNOUNCE_MYSTERY) null else repository.prayerDetail(slug, language)
         }
         val mystery = current.mysteryId()?.let { id -> mysteries[id] ?: repository.mysteryDetail(id, language) }
-        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayers, mystery)
+        val modernCreed = if (prayers.any { it?.id == APOSTLES_CREED }) IcelTexts.modernApostlesCreed(language, debugBuild) else null
+        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayers, mystery, modernCreed)
     }
     LaunchedEffect(state.currentStepIndex) {
         val elapsed = ((Clock.System.now().toEpochMilliseconds() - session.startedAt) / 1000).coerceAtLeast(0)
@@ -300,6 +312,11 @@ internal fun RosaryPrayingScreen(
                 PrayerPane(
                     content = PrayerPaneContent(state, currentContent),
                     strings = strings,
+                    useModernCreed = useModernCreed,
+                    onCreedVersion = {
+                        useModernCreed = it
+                        repository.setPrefersModernCreed(it)
+                    },
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                 )
                 if (!carouselOnLeft) rail()
@@ -368,6 +385,8 @@ private data class PrayerPaneContent(val state: RosaryState, val resolved: Resol
 private fun PrayerPane(
     content: PrayerPaneContent,
     strings: Map<String, String>,
+    useModernCreed: Boolean,
+    onCreedVersion: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Crossfade(
@@ -447,7 +466,13 @@ private fun PrayerPane(
                                 modifier = Modifier.padding(vertical = 8.dp),
                             )
                         }
-                        RosaryPrayerText(prayer, strings)
+                        RosaryPrayerText(
+                            prayer = prayer,
+                            strings = strings,
+                            modernCreed = page.resolved.modernCreed.takeIf { prayer?.id == APOSTLES_CREED },
+                            useModernCreed = useModernCreed,
+                            onCreedVersion = onCreedVersion,
+                        )
                     }
                 }
                }
@@ -459,7 +484,13 @@ private fun PrayerPane(
 
 /** One prayer's title and text; laid out by the enclosing column. */
 @Composable
-private fun RosaryPrayerText(prayer: PrayerDetail?, strings: Map<String, String>) {
+private fun RosaryPrayerText(
+    prayer: PrayerDetail?,
+    strings: Map<String, String>,
+    modernCreed: ModernCreed?,
+    useModernCreed: Boolean,
+    onCreedVersion: (Boolean) -> Unit,
+) {
     Text(
         prayer?.title.orEmpty(),
         style = MaterialTheme.typography.headlineSmall,
@@ -471,9 +502,22 @@ private fun RosaryPrayerText(prayer: PrayerDetail?, strings: Map<String, String>
         Modifier.width(40.dp).height(2.dp).clip(CircleShape)
             .background(RosaryMarianCard.gold.copy(alpha = 0.7f)),
     )
-    val body = prayer?.bodyMd
+    if (modernCreed != null) {
+        CreedVersionToggle(
+            modern = useModernCreed,
+            onChange = onCreedVersion,
+            accent = RosaryMarianCard.gold,
+            selectedColor = RosaryMarianCard.cream,
+            mutedColor = RosaryMarianCard.muted,
+        )
+    }
+    val shownCreed = modernCreed?.takeIf { useModernCreed }
+    val body = shownCreed?.body ?: prayer?.bodyMd
     if (!body.isNullOrBlank()) {
         PrayerBodyText(bodyMd = body, color = RosaryMarianCard.cream)
+        shownCreed?.let {
+            Text(it.credit, style = MaterialTheme.typography.labelSmall, color = RosaryMarianCard.muted)
+        }
     } else {
         Text(
             strings[RosaryPrayingStringKeys.TextUnavailable].orEmpty(),

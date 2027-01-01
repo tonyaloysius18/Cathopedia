@@ -70,6 +70,9 @@ data class SpokenLine(val who: String, val text: String, val note: String? = nul
 @Serializable
 private data class IcelResponsesFile(val credit: String, val parts: Map<String, List<SpokenLine>>)
 
+/** The Missal's Apostles' Creed and the copyright line that must stand with it. */
+data class ModernCreed(val body: String, val credit: String)
+
 /**
  * The 2010 English Missal texts (ICEL copyright). Until ICEL's letter of permission arrives the
  * bundled file exists only in debug builds (see :shared:syncIcelDraft), and screens show the texts
@@ -95,6 +98,17 @@ object IcelTexts {
 
     suspend fun responses(language: String): Map<String, List<SpokenLine>> = file(language)?.parts.orEmpty()
     suspend fun credit(language: String): String? = file(language)?.credit
+
+    /**
+     * The Missal's English Apostles' Creed, offered beside the traditional one on the prayer page and
+     * in the Rosary. Null in other languages, and wherever the ICEL texts may not be shown yet.
+     */
+    suspend fun modernApostlesCreed(language: String, debugBuild: Boolean): ModernCreed? {
+        if (!PERMISSION_GRANTED && !debugBuild) return null
+        val file = file(language) ?: return null
+        val body = file.parts["apostles_creed"]?.firstOrNull()?.text ?: return null
+        return ModernCreed(body, (if (PERMISSION_GRANTED) "" else "DRAFT · awaiting ICEL permission · ") + file.credit)
+    }
 
     /** Parts whose whole Missal text these lines supply, so their "to be added" slot can go. */
     val completeParts = setOf("gloria", "creed", "sanctus", "greeting", "lords_prayer", "dismissal")

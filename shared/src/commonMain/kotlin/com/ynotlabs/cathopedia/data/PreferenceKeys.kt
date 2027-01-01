@@ -12,6 +12,9 @@ object PreferenceKeys {
     /** Prayer reading font scale, applies to every prayer/Rosary text screen. */
     const val PRAYER_FONT_SCALE = "prayer_font_scale"
 
+    /** "traditional" for the older English Apostles' Creed; anything else is the modern one, where it may be shown. */
+    const val CREED_VERSION = "creed_version"
+
     /** Rosary guided-mode session, so an interrupted Rosary can offer to resume. */
     const val ROSARY_MYSTERY_SET = "rosary_mystery_set"
     const val ROSARY_CURRENT_INDEX = "rosary_current_index"

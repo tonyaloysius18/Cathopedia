@@ -1,6 +1,6 @@
 # ICEL Missal texts (local draft)
 
-`mass_responses.en.json` holds the dialogues and the people's parts of the Order of Mass
+`mass_responses.en.json` holds the dialogues and the people's parts of the Order of Mass, and the Apostles' Creed,
 in the 2010 English translation of the Roman Missal. That translation is ICEL's copyright.
 ICEL has said an app needs its written permission. It will give that permission free of
 charge, but only after the Conférence des évêques de France approves.
