@@ -489,7 +489,7 @@ class Strings {
     var detailFactFeastDay: String = "Feast day"
     var detailFactCanonized: String = "Canonized"
     var detailFactPatronage: String = "Patronage"
-    var detailFactRegnalNumber: String = "Regnal number"
+    var detailFactRegnalNumber: String = "Pope number"
     var detailFactPapacyStart: String = "Papacy start"
     var detailFactPapacyEnd: String = "Papacy end"
     var detailFactPapacy: String = "Papacy"
