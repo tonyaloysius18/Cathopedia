@@ -37,13 +37,21 @@ object RemoteCache {
      */
     suspend fun bytes(repoPath: String, cacheName: String = repoPath): ByteArray? {
         memory[cacheName]?.let { return it }
-        val file = directory?.let { Path(it, cacheName) }
-        val bytes = withContext(Dispatchers.IO) {
+        return fileBytes(repoPath, directory, cacheName)?.also { memory[cacheName] = it }
+    }
+
+    /** As [bytes], but kept only as a file in [folder], not in memory: for pictures too large to hold on to. */
+    internal suspend fun fileBytes(repoPath: String, folder: String?, cacheName: String): ByteArray? {
+        val file = folder?.let { Path(it, cacheName) }
+        return withContext(Dispatchers.IO) {
             file?.takeIf { SystemFileSystem.exists(it) }?.let { cached ->
                 runCatching { SystemFileSystem.source(cached).buffered().use { it.readByteArray() } }.getOrNull()
             } ?: downloads.withPermit { download(repoPath) }?.also { data -> file?.let { save(it, data) } }
         }
-        return bytes?.also { memory[cacheName] = it }
+    }
+
+    internal fun delete(folder: String?, cacheName: String) {
+        folder?.let { runCatching { SystemFileSystem.delete(Path(it, cacheName), mustExist = false) } }
     }
 
     private suspend fun download(repoPath: String): ByteArray? = runCatching {

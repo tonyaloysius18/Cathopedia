@@ -458,5 +458,6 @@ val ES: Strings = Strings().apply {
     detailImageGalleryExpand = "Mostrar la galería de imágenes"
     detailImageGalleryCollapse = "Ocultar la galería de imágenes"
     detailImageGallerySource = "FOTOGRAFÍAS CORTESÍA DE EUCHARISTICMIRACLES.FAITH"
+    detailImageGalleryOffline = "Algunas fotografías no se pudieron cargar. La primera vez necesitan internet; después quedan en su teléfono."
     vestmentTranslations = VESTMENT_TRANSLATIONS_ES
 }

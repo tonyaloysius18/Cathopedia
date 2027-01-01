@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.ynotlabs.cathopedia.data.DatabaseDriverFactory
 import com.ynotlabs.cathopedia.data.RemoteCache
+import com.ynotlabs.cathopedia.data.RemotePictures
 import com.ynotlabs.cathopedia.di.AppContainer
 import com.ynotlabs.cathopedia.groups.JoinLinks
 import com.ynotlabs.cathopedia.notifications.FeastNotificationScheduler
@@ -25,6 +26,7 @@ class MainActivity : ComponentActivity() {
 
         val container = AppContainer(DatabaseDriverFactory(applicationContext))
         RemoteCache.directory = java.io.File(filesDir, "remote").path
+        RemotePictures.directory = java.io.File(cacheDir, "pictures").path
 
         WidgetPublisher.publish = { json -> TodayWidget.store(applicationContext, json) }
         // A rotation redelivers the launching intent; only a fresh start should follow its link.

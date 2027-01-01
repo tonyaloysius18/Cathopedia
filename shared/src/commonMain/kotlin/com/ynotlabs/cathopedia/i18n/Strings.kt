@@ -526,6 +526,7 @@ class Strings {
     var detailImageGalleryExpand: String = "Show the image gallery"
     var detailImageGalleryCollapse: String = "Hide the image gallery"
     var detailImageGallerySource: String = "PHOTOGRAPHS COURTESY OF EUCHARISTICMIRACLES.FAITH"
+    var detailImageGalleryOffline: String = "Some photographs could not be loaded. They need internet the first time; then they stay on your phone."
 }
 
 /** English is the base table — every default above is already English. */

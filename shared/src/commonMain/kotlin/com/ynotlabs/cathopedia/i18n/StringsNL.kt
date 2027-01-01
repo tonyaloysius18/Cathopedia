@@ -458,5 +458,6 @@ val NL: Strings = Strings().apply {
     detailImageGalleryExpand = "De afbeeldingengalerij tonen"
     detailImageGalleryCollapse = "De afbeeldingengalerij verbergen"
     detailImageGallerySource = "FOTO'S MET DANK AAN EUCHARISTICMIRACLES.FAITH"
+    detailImageGalleryOffline = "Sommige foto's konden niet worden geladen. De eerste keer is internet nodig; daarna blijven ze op uw telefoon."
     vestmentTranslations = VESTMENT_TRANSLATIONS_NL
 }

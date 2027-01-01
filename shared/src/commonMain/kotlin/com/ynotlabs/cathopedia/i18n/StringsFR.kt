@@ -484,4 +484,5 @@ val FR: Strings = Strings().apply {
     detailImageGalleryExpand = "Afficher la galerie d'images"
     detailImageGalleryCollapse = "Masquer la galerie d'images"
     detailImageGallerySource = "PHOTOGRAPHIES AVEC L'AIMABLE AUTORISATION DE EUCHARISTICMIRACLES.FAITH"
+    detailImageGalleryOffline = "Certaines photographies n'ont pas pu être chargées. Internet est nécessaire la première fois ; elles restent ensuite sur votre téléphone."
 }

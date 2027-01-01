@@ -742,7 +742,7 @@ private fun SearchResultCard(
     val isDocument = entity?.type == ContentType.DOCUMENT
     val compact = entity == null || isDocument
     val portrait = when (val target = result.target) {
-        is SearchTarget.Entity -> if (isDocument) Res.drawable.papal_document_cover else Portraits.fullForEntity(target.type, target.id)
+        is SearchTarget.Entity -> if (isDocument) Res.drawable.papal_document_cover else Portraits.forEntity(target.type, target.id)
         is SearchTarget.Prayer -> PrayerPortraits.forPrayer(target.id)
         else -> null
     }

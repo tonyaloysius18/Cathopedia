@@ -458,5 +458,6 @@ val PL: Strings = Strings().apply {
     detailImageGalleryExpand = "Pokaż galerię zdjęć"
     detailImageGalleryCollapse = "Ukryj galerię zdjęć"
     detailImageGallerySource = "ZDJĘCIA DZIĘKI UPRZEJMOŚCI EUCHARISTICMIRACLES.FAITH"
+    detailImageGalleryOffline = "Nie udało się wczytać niektórych zdjęć. Za pierwszym razem potrzebny jest internet; potem pozostają w telefonie."
     vestmentTranslations = VESTMENT_TRANSLATIONS_PL
 }

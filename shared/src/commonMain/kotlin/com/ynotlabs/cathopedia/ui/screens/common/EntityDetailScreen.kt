@@ -1,5 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import org.jetbrains.compose.resources.painterResource
+import com.ynotlabs.cathopedia.ui.rememberRemotePicture
 import com.ynotlabs.cathopedia.ui.components.savedToast
 import com.ynotlabs.cathopedia.ui.components.LocalToast
 import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
@@ -432,7 +434,8 @@ fun EntityDetailScreen(
                         type = type,
                         id = id,
                         data = current,
-                        portrait = fullPortrait ?: portrait,
+                        portrait = portrait,
+                        fullPortrait = fullPortrait,
                         canOpenFullImage = fullPortrait != null,
                         bookmarked = bookmarked,
                         hasRelated = resolvedRelated.isNotEmpty(),
@@ -498,7 +501,7 @@ fun EntityDetailScreen(
             }
         }
 
-        val shareImage = fullPortrait ?: portrait
+        val shareImage = portrait
         if (shareOpen && current != null && shareImage != null) {
             ShareCardDialog(
                 card = current.shareCard(type, s, shareImage),
@@ -512,9 +515,10 @@ fun EntityDetailScreen(
             )
         }
 
-        if (lightboxOpen && fullPortrait != null) {
+        if (lightboxOpen && portrait != null && fullPortrait != null) {
             PortraitLightbox(
-                image = fullPortrait,
+                image = portrait,
+                fullImage = fullPortrait,
                 title = current?.name.orEmpty(),
                 caption = if (Portraits.isGeneratedArt(type, id)) {
                     s.detailAiGeneratedCaption
@@ -534,6 +538,7 @@ private fun DetailHero(
     id: String,
     data: DetailViewData,
     portrait: DrawableResource,
+    fullPortrait: String?,
     canOpenFullImage: Boolean,
     bookmarked: Boolean,
     hasRelated: Boolean,
@@ -565,13 +570,26 @@ private fun DetailHero(
                 .fillMaxSize()
                 .clickable(enabled = canOpenFullImage, onClick = onImageClick),
         ) {
+            // The small version shows at once; the large one fades in over it when it has loaded.
+            val full = fullPortrait?.let { rememberRemotePicture(it).painter }
+            val fullAlpha by animateFloatAsState(if (full != null) 1f else 0f)
             Image(
-                painter = themedPainter(portrait),
+                painter = painterResource(portrait),
                 contentDescription = data.name,
                 contentScale = ContentScale.Crop,
                 alignment = Alignment.TopCenter,
                 modifier = Modifier.fillMaxSize(),
             )
+            if (full != null) {
+                Image(
+                    painter = full,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
+                    alpha = fullAlpha,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
 
             Box(
                 modifier = Modifier
@@ -993,28 +1011,37 @@ private fun ImageGalleryCard(
         }
 
         AnimatedVisibility(visible = expanded) {
+            // The photographs download the first time; reopening the gallery tries again.
+            var offline by remember { mutableStateOf(false) }
             Column(
                 modifier = Modifier.padding(top = 14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (offline) {
+                    Text(s.detailImageGalleryOffline, color = DetailMuted, fontSize = 13.sp, lineHeight = 18.sp)
+                }
                 images.chunked(3).forEachIndexed { rowIndex, row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEachIndexed { column, image ->
                             val index = rowIndex * 3 + column
+                            val picture = rememberRemotePicture(image.image)
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
                                     .aspectRatio(1f)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(DetailSurfaceElevated)
-                                    .clickable { lightboxIndex = index },
+                                    .clickable(enabled = picture.painter != null) { lightboxIndex = index },
                             ) {
-                                Image(
-                                    painter = themedPainter(image.image),
-                                    contentDescription = image.captionFor(LocalScreenText.current),
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
+                                LaunchedEffect(picture.failed) { if (picture.failed) offline = true }
+                                picture.painter?.let {
+                                    Image(
+                                        painter = it,
+                                        contentDescription = image.captionFor(LocalScreenText.current),
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                }
                             }
                         }
                         // Keep the last row's tiles the same width as every other row's.
@@ -1058,7 +1085,7 @@ private fun GalleryLightbox(
         startIndex = startIndex,
         title = title,
         captionForPage = { page -> images[page].captionFor(screenText) },
-        painterForPage = { page -> themedPainter(images[page].image) },
+        painterForPage = { page -> rememberRemotePicture(images[page].image).painter },
         onDismiss = onDismiss,
     )
 }
@@ -1563,6 +1590,7 @@ private fun CompactNoPortraitHeader(
 @Composable
 private fun PortraitLightbox(
     image: DrawableResource,
+    fullImage: String,
     title: String,
     caption: String,
     onDismiss: () -> Unit,
@@ -1578,7 +1606,7 @@ private fun PortraitLightbox(
                 .background(Color(0xFF030605)),
         ) {
             Image(
-                painter = themedPainter(image),
+                painter = rememberRemotePicture(fullImage).painter ?: painterResource(image),
                 contentDescription = title,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

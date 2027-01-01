@@ -265,7 +265,7 @@ private fun SaintsFeastCard(saint: ContentSummary, discover: String,
         .clickable(role = Role.Button, onClick = onClick)) {
         Box(Modifier.fillMaxWidth().heightIn(min = 200.dp).clip(shape).background(bg)) {
             Box(Modifier.matchParentSize()) {
-                Portraits.fullForEntity(saint.type, saint.id)?.let { art ->
+                Portraits.forEntity(saint.type, saint.id)?.let { art ->
                     Image(painterResource(art), null,
                         Modifier.fillMaxWidth(0.68f).fillMaxHeight().align(Alignment.CenterEnd),
                         contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
@@ -329,7 +329,7 @@ private fun SaintsFeaturedCard(saint: ContentSummary, onClick: () -> Unit, modif
     Box(modifier.heightIn(min = 224.dp).clip(shape).background(bg)
         .border(BorderStroke(1.dp, colors.primary.copy(alpha = 0.8f)), shape)
         .clickable(role = Role.Button, onClick = onClick)) {
-        Portraits.fullForEntity(saint.type, saint.id)?.let { art ->
+        Portraits.forEntity(saint.type, saint.id)?.let { art ->
             Image(painterResource(art), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop,
                 alignment = Alignment.TopCenter)
         }

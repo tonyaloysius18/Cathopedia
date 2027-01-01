@@ -14,7 +14,7 @@ python3 crawl_em.py        # mirror the 144 miracle pages + their images
 python3 map_slugs.py       # their slugs -> our content/miracles ids
 python3 build_galleries.py # resize to 1000px, WebP q80, write galleries.json
 python3 gen_kt.py          # write shared/.../ui/MiracleGalleries.kt
-cp out/drawable/*.webp ../../shared/src/commonMain/composeResources/drawable/
+cp out/drawable/*.webp ../../remote/pictures/   # downloaded by the app, not bundled; live once on main
 ```
 
 `crawl_em.py` writes into `em/` next to itself and is resumable — rerunning it

@@ -777,7 +777,7 @@ private fun PremiumEntityCard(
     onClick: () -> Unit,
 ) {
     val s = LocalStrings.current
-    val portrait = Portraits.fullForEntity(type, item.id)
+    val portrait = Portraits.forEntity(type, item.id)
     val isChurchCard = type == ContentType.CHURCH
     val isSaintPope = type == ContentType.POPE && item.isDeclaredSaint()
     val popeTimeline = if (type == ContentType.POPE) item.papacyTimeline(s, LocalScreenText.current) else null

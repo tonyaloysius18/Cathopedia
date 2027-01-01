@@ -458,5 +458,6 @@ val TA: Strings = Strings().apply {
     detailImageGalleryExpand = "படத் தொகுப்பைக் காட்டு"
     detailImageGalleryCollapse = "படத் தொகுப்பை மறை"
     detailImageGallerySource = "புகைப்படங்கள்: EUCHARISTICMIRACLES.FAITH வழங்கியவை"
+    detailImageGalleryOffline = "சில புகைப்படங்களை ஏற்ற முடியவில்லை. முதல் முறை இணையம் தேவை; பிறகு அவை உங்கள் தொலைபேசியிலேயே இருக்கும்."
     vestmentTranslations = VESTMENT_TRANSLATIONS_TA
 }

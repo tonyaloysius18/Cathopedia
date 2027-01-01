@@ -458,5 +458,6 @@ val DE: Strings = Strings().apply {
     detailImageGalleryExpand = "Bildergalerie anzeigen"
     detailImageGalleryCollapse = "Bildergalerie ausblenden"
     detailImageGallerySource = "FOTOS MIT FREUNDLICHER GENEHMIGUNG VON EUCHARISTICMIRACLES.FAITH"
+    detailImageGalleryOffline = "Einige Fotos konnten nicht geladen werden. Beim ersten Mal wird Internet benötigt; danach bleiben sie auf Ihrem Telefon."
     vestmentTranslations = VESTMENT_TRANSLATIONS_DE
 }

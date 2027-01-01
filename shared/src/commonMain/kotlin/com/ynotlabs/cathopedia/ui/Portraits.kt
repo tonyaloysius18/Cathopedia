@@ -5,12 +5,6 @@ import com.ynotlabs.cathopedia.resources.Res
 import com.ynotlabs.cathopedia.resources.church_aglona_basilica
 import com.ynotlabs.cathopedia.resources.church_annai_velankanni_basilica_besant_nagar
 import com.ynotlabs.cathopedia.resources.church_elele_international_shrine
-import com.ynotlabs.cathopedia.resources.church_full_annai_velankanni_basilica_besant_nagar
-import com.ynotlabs.cathopedia.resources.church_full_elele_international_shrine
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_holy_rosary_basilica_karumathampatti
-import com.ynotlabs.cathopedia.resources.church_full_st_john_de_britto_basilica_oriyur
-import com.ynotlabs.cathopedia.resources.church_full_st_thomas_mount_basilica_chennai
-import com.ynotlabs.cathopedia.resources.church_full_stary_wielislaw_basilica
 import com.ynotlabs.cathopedia.resources.church_our_lady_of_holy_rosary_basilica_karumathampatti
 import com.ynotlabs.cathopedia.resources.church_st_john_de_britto_basilica_oriyur
 import com.ynotlabs.cathopedia.resources.church_st_thomas_mount_basilica_chennai
@@ -28,65 +22,6 @@ import com.ynotlabs.cathopedia.resources.church_divine_mercy_basilica_krakow
 import com.ynotlabs.cathopedia.resources.church_einsiedeln_basilica
 import com.ynotlabs.cathopedia.resources.church_el_cobre_basilica_cuba
 import com.ynotlabs.cathopedia.resources.church_fatima_basilica
-import com.ynotlabs.cathopedia.resources.church_full_aglona_basilica
-import com.ynotlabs.cathopedia.resources.church_full_annunciation_basilica_nazareth
-import com.ynotlabs.cathopedia.resources.church_full_antipolo_cathedral
-import com.ynotlabs.cathopedia.resources.church_full_aparecida_basilica
-import com.ynotlabs.cathopedia.resources.church_full_basilica_holy_redeemer_tiruchirapalli
-import com.ynotlabs.cathopedia.resources.church_full_basilica_our_lady_guadalupe
-import com.ynotlabs.cathopedia.resources.church_full_bom_jesus_basilica_goa
-import com.ynotlabs.cathopedia.resources.church_full_chartres_cathedral
-import com.ynotlabs.cathopedia.resources.church_full_chiquinquira_basilica
-import com.ynotlabs.cathopedia.resources.church_full_copacabana_basilica_bolivia
-import com.ynotlabs.cathopedia.resources.church_full_divine_mercy_basilica_krakow
-import com.ynotlabs.cathopedia.resources.church_full_einsiedeln_basilica
-import com.ynotlabs.cathopedia.resources.church_full_el_cobre_basilica_cuba
-import com.ynotlabs.cathopedia.resources.church_full_fatima_basilica
-import com.ynotlabs.cathopedia.resources.church_full_gora_swietej_anny_basilica
-import com.ynotlabs.cathopedia.resources.church_full_haemi_martyrs_shrine
-import com.ynotlabs.cathopedia.resources.church_full_holy_blood_basilica_bruges
-import com.ynotlabs.cathopedia.resources.church_full_holy_sepulchre_basilica
-import com.ynotlabs.cathopedia.resources.church_full_jasna_gora_basilica
-import com.ynotlabs.cathopedia.resources.church_full_jeoldusan_martyrs_shrine
-import com.ynotlabs.cathopedia.resources.church_full_kevelaer_basilica
-import com.ynotlabs.cathopedia.resources.church_full_knock_basilica
-import com.ynotlabs.cathopedia.resources.church_full_la_vang_basilica
-import com.ynotlabs.cathopedia.resources.church_full_loreto_basilica
-import com.ynotlabs.cathopedia.resources.church_full_lourdes_basilica
-import com.ynotlabs.cathopedia.resources.church_full_lujan_basilica
-import com.ynotlabs.cathopedia.resources.church_full_mariazell_basilica
-import com.ynotlabs.cathopedia.resources.church_full_national_shrine_immaculate_conception_dc
-import com.ynotlabs.cathopedia.resources.church_full_notre_dame_de_paris
-import com.ynotlabs.cathopedia.resources.church_full_notre_dame_de_quebec_basilica
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_assumption_basilica_kamanayakkanpatti
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_lourdes_basilica_poondi
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_nativity_basilica_mulagumoodu
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_peace_basilica_yamoussoukro
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_pillar_basilica_zaragoza
-import com.ynotlabs.cathopedia.resources.church_full_our_lady_of_snows_basilica_thoothukudi
-import com.ynotlabs.cathopedia.resources.church_full_padre_pio_shrine_batangas
-import com.ynotlabs.cathopedia.resources.church_full_pompei_basilica
-import com.ynotlabs.cathopedia.resources.church_full_porziuncola_basilica_assisi
-import com.ynotlabs.cathopedia.resources.church_full_sacre_coeur
-import com.ynotlabs.cathopedia.resources.church_full_sacred_heart_basilica_koekelberg
-import com.ynotlabs.cathopedia.resources.church_full_sagrada_familia
-import com.ynotlabs.cathopedia.resources.church_full_san_francesco_assisi
-import com.ynotlabs.cathopedia.resources.church_full_san_thome_basilica_chennai
-import com.ynotlabs.cathopedia.resources.church_full_santa_croce_basilica_florence
-import com.ynotlabs.cathopedia.resources.church_full_santiago_de_compostela
-import com.ynotlabs.cathopedia.resources.church_full_st_andrews_basilica_arthunkal
-import com.ynotlabs.cathopedia.resources.church_full_st_anthony_basilica_padua
-import com.ynotlabs.cathopedia.resources.church_full_st_john_lateran
-import com.ynotlabs.cathopedia.resources.church_full_st_marks_basilica_venice
-import com.ynotlabs.cathopedia.resources.church_full_st_mary_major
-import com.ynotlabs.cathopedia.resources.church_full_st_paul_outside_the_walls
-import com.ynotlabs.cathopedia.resources.church_full_st_peters_basilica
-import com.ynotlabs.cathopedia.resources.church_full_st_sernin_basilica_toulouse
-import com.ynotlabs.cathopedia.resources.church_full_st_thomas_shrine_malayattoor
-import com.ynotlabs.cathopedia.resources.church_full_superga_basilica_turin
-import com.ynotlabs.cathopedia.resources.church_full_trzebnica_basilica
-import com.ynotlabs.cathopedia.resources.church_full_velankanni_basilica
-import com.ynotlabs.cathopedia.resources.church_full_vezelay_basilica
 import com.ynotlabs.cathopedia.resources.church_gora_swietej_anny_basilica
 import com.ynotlabs.cathopedia.resources.church_haemi_martyrs_shrine
 import com.ynotlabs.cathopedia.resources.church_holy_blood_basilica_bruges
@@ -136,79 +71,6 @@ import com.ynotlabs.cathopedia.resources.apparition_banneux
 import com.ynotlabs.cathopedia.resources.apparition_beauraing
 import com.ynotlabs.cathopedia.resources.apparition_betania
 import com.ynotlabs.cathopedia.resources.apparition_cuapa
-import com.ynotlabs.cathopedia.resources.apparition_full_banneux
-import com.ynotlabs.cathopedia.resources.apparition_full_beauraing
-import com.ynotlabs.cathopedia.resources.apparition_full_betania
-import com.ynotlabs.cathopedia.resources.apparition_full_cuapa
-import com.ynotlabs.cathopedia.resources.apparition_full_kibeho
-import com.ynotlabs.cathopedia.resources.apparition_full_lourdes
-import com.ynotlabs.cathopedia.resources.apparition_full_medjugorje
-import com.ynotlabs.cathopedia.resources.apparition_full_mount_zvir
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_akita
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_aparecida
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_fatima
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_good_help
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_good_success
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_guadalupe
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_knock
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_la_salette
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_laus
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_siluva
-import com.ynotlabs.cathopedia.resources.apparition_full_our_lady_of_the_rock
-import com.ynotlabs.cathopedia.resources.apparition_full_pellevoisin
-import com.ynotlabs.cathopedia.resources.apparition_full_pontmain
-import com.ynotlabs.cathopedia.resources.apparition_full_rue_du_bac
-import com.ynotlabs.cathopedia.resources.apparition_full_san_nicolas
-import com.ynotlabs.cathopedia.resources.apparition_full_velankanni
-import com.ynotlabs.cathopedia.resources.apparition_full_zeitoun
-import com.ynotlabs.cathopedia.resources.feast_full_all_saints
-import com.ynotlabs.cathopedia.resources.feast_full_all_souls
-import com.ynotlabs.cathopedia.resources.feast_full_andrew
-import com.ynotlabs.cathopedia.resources.feast_full_annunciation
-import com.ynotlabs.cathopedia.resources.feast_full_archangels
-import com.ynotlabs.cathopedia.resources.feast_full_ascension
-import com.ynotlabs.cathopedia.resources.feast_full_ash_wednesday
-import com.ynotlabs.cathopedia.resources.feast_full_assumption_of_mary
-import com.ynotlabs.cathopedia.resources.feast_full_baptism_of_the_lord
-import com.ynotlabs.cathopedia.resources.feast_full_bartholomew
-import com.ynotlabs.cathopedia.resources.feast_full_chair_of_saint_peter
-import com.ynotlabs.cathopedia.resources.feast_full_christ_the_king
-import com.ynotlabs.cathopedia.resources.feast_full_christmas
-import com.ynotlabs.cathopedia.resources.feast_full_conversion_of_saint_paul
-import com.ynotlabs.cathopedia.resources.feast_full_corpus_christi
-import com.ynotlabs.cathopedia.resources.feast_full_dedication_of_sts_peter_and_paul_basilicas
-import com.ynotlabs.cathopedia.resources.feast_full_dedication_of_the_lateran_basilica
-import com.ynotlabs.cathopedia.resources.feast_full_easter
-import com.ynotlabs.cathopedia.resources.feast_full_epiphany
-import com.ynotlabs.cathopedia.resources.feast_full_exaltation_of_the_holy_cross
-import com.ynotlabs.cathopedia.resources.feast_full_good_friday
-import com.ynotlabs.cathopedia.resources.feast_full_holy_family
-import com.ynotlabs.cathopedia.resources.feast_full_holy_innocents
-import com.ynotlabs.cathopedia.resources.feast_full_immaculate_conception
-import com.ynotlabs.cathopedia.resources.feast_full_james_the_greater
-import com.ynotlabs.cathopedia.resources.feast_full_john
-import com.ynotlabs.cathopedia.resources.feast_full_joseph_spouse_of_mary
-import com.ynotlabs.cathopedia.resources.feast_full_lawrence
-import com.ynotlabs.cathopedia.resources.feast_full_luke_the_evangelist
-import com.ynotlabs.cathopedia.resources.feast_full_mark_the_evangelist
-import com.ynotlabs.cathopedia.resources.feast_full_mary_magdalene
-import com.ynotlabs.cathopedia.resources.feast_full_mary_mother_of_god
-import com.ynotlabs.cathopedia.resources.feast_full_matthew
-import com.ynotlabs.cathopedia.resources.feast_full_matthias
-import com.ynotlabs.cathopedia.resources.feast_full_nativity_of_john_the_baptist
-import com.ynotlabs.cathopedia.resources.feast_full_nativity_of_mary
-import com.ynotlabs.cathopedia.resources.feast_full_palm_sunday
-import com.ynotlabs.cathopedia.resources.feast_full_pentecost
-import com.ynotlabs.cathopedia.resources.feast_full_philip_and_james
-import com.ynotlabs.cathopedia.resources.feast_full_presentation_of_the_lord
-import com.ynotlabs.cathopedia.resources.feast_full_sacred_heart
-import com.ynotlabs.cathopedia.resources.feast_full_simon_and_jude
-import com.ynotlabs.cathopedia.resources.feast_full_stephen
-import com.ynotlabs.cathopedia.resources.feast_full_sts_peter_and_paul
-import com.ynotlabs.cathopedia.resources.feast_full_thomas_the_apostle
-import com.ynotlabs.cathopedia.resources.feast_full_transfiguration
-import com.ynotlabs.cathopedia.resources.feast_full_trinity_sunday
-import com.ynotlabs.cathopedia.resources.feast_full_visitation
 import com.ynotlabs.cathopedia.resources.apparition_kibeho
 import com.ynotlabs.cathopedia.resources.apparition_lourdes
 import com.ynotlabs.cathopedia.resources.apparition_medjugorje
@@ -329,147 +191,6 @@ import com.ynotlabs.cathopedia.resources.miracle_ferrara
 import com.ynotlabs.cathopedia.resources.miracle_fiecht
 import com.ynotlabs.cathopedia.resources.miracle_florence
 import com.ynotlabs.cathopedia.resources.miracle_foligno_angela
-import com.ynotlabs.cathopedia.resources.miracle_full_alatri
-import com.ynotlabs.cathopedia.resources.miracle_full_alboraya_almacera
-import com.ynotlabs.cathopedia.resources.miracle_full_alcala_de_henares
-import com.ynotlabs.cathopedia.resources.miracle_full_alcoy
-import com.ynotlabs.cathopedia.resources.miracle_full_alkmaar
-import com.ynotlabs.cathopedia.resources.miracle_full_amsterdam
-import com.ynotlabs.cathopedia.resources.miracle_full_assisi_clare
-import com.ynotlabs.cathopedia.resources.miracle_full_asti
-import com.ynotlabs.cathopedia.resources.miracle_full_augsburg
-import com.ynotlabs.cathopedia.resources.miracle_full_avignon
-import com.ynotlabs.cathopedia.resources.miracle_full_bagno_di_romagna
-import com.ynotlabs.cathopedia.resources.miracle_full_balasar
-import com.ynotlabs.cathopedia.resources.miracle_full_benningen
-import com.ynotlabs.cathopedia.resources.miracle_full_bergen_op_zoom
-import com.ynotlabs.cathopedia.resources.miracle_full_betania
-import com.ynotlabs.cathopedia.resources.miracle_full_bettbrunn
-import com.ynotlabs.cathopedia.resources.miracle_full_blanot
-import com.ynotlabs.cathopedia.resources.miracle_full_bois_dhaine
-import com.ynotlabs.cathopedia.resources.miracle_full_bois_seigneur_isaac
-import com.ynotlabs.cathopedia.resources.miracle_full_bologna_imelda
-import com.ynotlabs.cathopedia.resources.miracle_full_bordeaux
-import com.ynotlabs.cathopedia.resources.miracle_full_boxmeer
-import com.ynotlabs.cathopedia.resources.miracle_full_boxtel_hoogstraten
-import com.ynotlabs.cathopedia.resources.miracle_full_breda_niervaart
-import com.ynotlabs.cathopedia.resources.miracle_full_bruges
-import com.ynotlabs.cathopedia.resources.miracle_full_calanda
-import com.ynotlabs.cathopedia.resources.miracle_full_canosio
-import com.ynotlabs.cathopedia.resources.miracle_full_caravaca_de_la_cruz
-import com.ynotlabs.cathopedia.resources.miracle_full_carmelite_siena
-import com.ynotlabs.cathopedia.resources.miracle_full_cascia
-import com.ynotlabs.cathopedia.resources.miracle_full_cava_dei_tirreni
-import com.ynotlabs.cathopedia.resources.miracle_full_champion_wisconsin
-import com.ynotlabs.cathopedia.resources.miracle_full_chateauneuf_de_galaure
-import com.ynotlabs.cathopedia.resources.miracle_full_chiaravalle_bernard
-import com.ynotlabs.cathopedia.resources.miracle_full_chirattakonam
-import com.ynotlabs.cathopedia.resources.miracle_full_cimballa
-import com.ynotlabs.cathopedia.resources.miracle_full_daroca
-import com.ynotlabs.cathopedia.resources.miracle_full_dijon
-import com.ynotlabs.cathopedia.resources.miracle_full_douai
-import com.ynotlabs.cathopedia.resources.miracle_full_dronero
-import com.ynotlabs.cathopedia.resources.miracle_full_dulmen
-import com.ynotlabs.cathopedia.resources.miracle_full_erding
-import com.ynotlabs.cathopedia.resources.miracle_full_eten
-import com.ynotlabs.cathopedia.resources.miracle_full_ettiswil
-import com.ynotlabs.cathopedia.resources.miracle_full_eucharistic_miracle_buenos_aires
-import com.ynotlabs.cathopedia.resources.miracle_full_fatima_angel
-import com.ynotlabs.cathopedia.resources.miracle_full_faverney
-import com.ynotlabs.cathopedia.resources.miracle_full_ferrara
-import com.ynotlabs.cathopedia.resources.miracle_full_fiecht
-import com.ynotlabs.cathopedia.resources.miracle_full_florence
-import com.ynotlabs.cathopedia.resources.miracle_full_foligno_angela
-import com.ynotlabs.cathopedia.resources.miracle_full_gerona
-import com.ynotlabs.cathopedia.resources.miracle_full_glotowo
-import com.ynotlabs.cathopedia.resources.miracle_full_gorkum_escorial
-import com.ynotlabs.cathopedia.resources.miracle_full_gruaro
-import com.ynotlabs.cathopedia.resources.miracle_full_guadalupe_mexico
-import com.ynotlabs.cathopedia.resources.miracle_full_guadalupe_spain
-import com.ynotlabs.cathopedia.resources.miracle_full_herentals
-import com.ynotlabs.cathopedia.resources.miracle_full_herkenrode_hasselt
-import com.ynotlabs.cathopedia.resources.miracle_full_ivorra
-import com.ynotlabs.cathopedia.resources.miracle_full_konnersreuth
-import com.ynotlabs.cathopedia.resources.miracle_full_krakow_divine_mercy
-import com.ynotlabs.cathopedia.resources.miracle_full_kranenburg
-import com.ynotlabs.cathopedia.resources.miracle_full_la_rochelle
-import com.ynotlabs.cathopedia.resources.miracle_full_lanciano
-import com.ynotlabs.cathopedia.resources.miracle_full_lateran_council
-import com.ynotlabs.cathopedia.resources.miracle_full_legnica
-import com.ynotlabs.cathopedia.resources.miracle_full_les_ulmes
-import com.ynotlabs.cathopedia.resources.miracle_full_liege
-import com.ynotlabs.cathopedia.resources.miracle_full_lourdes_healings
-import com.ynotlabs.cathopedia.resources.miracle_full_ludbreg
-import com.ynotlabs.cathopedia.resources.miracle_full_macerata
-import com.ynotlabs.cathopedia.resources.miracle_full_marseille_en_beauvais
-import com.ynotlabs.cathopedia.resources.miracle_full_mary_of_egypt
-import com.ynotlabs.cathopedia.resources.miracle_full_meerssen
-import com.ynotlabs.cathopedia.resources.miracle_full_meerssen_fire_1465
-import com.ynotlabs.cathopedia.resources.miracle_full_middleburg
-import com.ynotlabs.cathopedia.resources.miracle_full_miracle_of_bolsena
-import com.ynotlabs.cathopedia.resources.miracle_full_miracle_of_santarem
-import com.ynotlabs.cathopedia.resources.miracle_full_miracle_of_siena
-import com.ynotlabs.cathopedia.resources.miracle_full_mogliano
-import com.ynotlabs.cathopedia.resources.miracle_full_mogoro
-import com.ynotlabs.cathopedia.resources.miracle_full_moncada
-import com.ynotlabs.cathopedia.resources.miracle_full_montefalco_clare
-import com.ynotlabs.cathopedia.resources.miracle_full_montieri
-import com.ynotlabs.cathopedia.resources.miracle_full_montserrat
-import com.ynotlabs.cathopedia.resources.miracle_full_morne_rouge
-import com.ynotlabs.cathopedia.resources.miracle_full_morrovalle
-import com.ynotlabs.cathopedia.resources.miracle_full_muro_lucano
-import com.ynotlabs.cathopedia.resources.miracle_full_naples_five_wounds
-import com.ynotlabs.cathopedia.resources.miracle_full_neuvy_saint_sepulcre
-import com.ynotlabs.cathopedia.resources.miracle_full_o_cebreiro
-import com.ynotlabs.cathopedia.resources.miracle_full_offida
-import com.ynotlabs.cathopedia.resources.miracle_full_onil
-import com.ynotlabs.cathopedia.resources.miracle_full_orvieto_thomas_of_cori
-import com.ynotlabs.cathopedia.resources.miracle_full_patierno
-import com.ynotlabs.cathopedia.resources.miracle_full_peshtigo
-import com.ynotlabs.cathopedia.resources.miracle_full_peter_damian
-import com.ynotlabs.cathopedia.resources.miracle_full_pibrac
-import com.ynotlabs.cathopedia.resources.miracle_full_pitigliano
-import com.ynotlabs.cathopedia.resources.miracle_full_ponferrada
-import com.ynotlabs.cathopedia.resources.miracle_full_poznan
-import com.ynotlabs.cathopedia.resources.miracle_full_pressac
-import com.ynotlabs.cathopedia.resources.miracle_full_proceno_agnes
-import com.ynotlabs.cathopedia.resources.miracle_full_regensburg
-import com.ynotlabs.cathopedia.resources.miracle_full_rimini
-import com.ynotlabs.cathopedia.resources.miracle_full_rome_devoted_lambs
-import com.ynotlabs.cathopedia.resources.miracle_full_rome_gregory_great
-import com.ynotlabs.cathopedia.resources.miracle_full_rome_santa_pudenziana
-import com.ynotlabs.cathopedia.resources.miracle_full_rosano
-import com.ynotlabs.cathopedia.resources.miracle_full_sachseln
-import com.ynotlabs.cathopedia.resources.miracle_full_saint_andre_de_la_reunion
-import com.ynotlabs.cathopedia.resources.miracle_full_saint_gilles
-import com.ynotlabs.cathopedia.resources.miracle_full_saint_satyrus
-import com.ynotlabs.cathopedia.resources.miracle_full_salzano
-import com.ynotlabs.cathopedia.resources.miracle_full_san_giorgio_a_cremano
-import com.ynotlabs.cathopedia.resources.miracle_full_san_juan_de_las_abadesas
-import com.ynotlabs.cathopedia.resources.miracle_full_san_juan_honduras
-import com.ynotlabs.cathopedia.resources.miracle_full_san_mauro_la_bruca
-import com.ynotlabs.cathopedia.resources.miracle_full_scala
-import com.ynotlabs.cathopedia.resources.miracle_full_scete
-import com.ynotlabs.cathopedia.resources.miracle_full_seefeld
-import com.ynotlabs.cathopedia.resources.miracle_full_silla
-import com.ynotlabs.cathopedia.resources.miracle_full_sokolka
-import com.ynotlabs.cathopedia.resources.miracle_full_stiphout
-import com.ynotlabs.cathopedia.resources.miracle_full_tixtla
-import com.ynotlabs.cathopedia.resources.miracle_full_trani
-import com.ynotlabs.cathopedia.resources.miracle_full_tumaco
-import com.ynotlabs.cathopedia.resources.miracle_full_turin
-import com.ynotlabs.cathopedia.resources.miracle_full_turin_1640
-import com.ynotlabs.cathopedia.resources.miracle_full_valencia_santo_caliz
-import com.ynotlabs.cathopedia.resources.miracle_full_vercelli_bicchieri
-import com.ynotlabs.cathopedia.resources.miracle_full_veroli
-import com.ynotlabs.cathopedia.resources.miracle_full_vienna_stanislaus_kostka
-import com.ynotlabs.cathopedia.resources.miracle_full_vilakkannur
-import com.ynotlabs.cathopedia.resources.miracle_full_volterra
-import com.ynotlabs.cathopedia.resources.miracle_full_walldurn
-import com.ynotlabs.cathopedia.resources.miracle_full_weingarten
-import com.ynotlabs.cathopedia.resources.miracle_full_weiten_raxendorf
-import com.ynotlabs.cathopedia.resources.miracle_full_wilsnack
-import com.ynotlabs.cathopedia.resources.miracle_full_zaragoza
 import com.ynotlabs.cathopedia.resources.miracle_gerona
 import com.ynotlabs.cathopedia.resources.miracle_glotowo
 import com.ynotlabs.cathopedia.resources.miracle_gorkum_escorial
@@ -562,19 +283,6 @@ import com.ynotlabs.cathopedia.resources.miracle_wilsnack
 import com.ynotlabs.cathopedia.resources.miracle_zaragoza
 import com.ynotlabs.cathopedia.resources.apostle_andrew
 import com.ynotlabs.cathopedia.resources.apostle_bartholomew
-import com.ynotlabs.cathopedia.resources.apostle_full_andrew
-import com.ynotlabs.cathopedia.resources.apostle_full_bartholomew
-import com.ynotlabs.cathopedia.resources.apostle_full_james_the_greater
-import com.ynotlabs.cathopedia.resources.apostle_full_james_the_less
-import com.ynotlabs.cathopedia.resources.apostle_full_john
-import com.ynotlabs.cathopedia.resources.apostle_full_jude_thaddaeus
-import com.ynotlabs.cathopedia.resources.apostle_full_matthew
-import com.ynotlabs.cathopedia.resources.apostle_full_matthias
-import com.ynotlabs.cathopedia.resources.apostle_full_paul
-import com.ynotlabs.cathopedia.resources.apostle_full_peter
-import com.ynotlabs.cathopedia.resources.apostle_full_philip
-import com.ynotlabs.cathopedia.resources.apostle_full_simon_the_zealot
-import com.ynotlabs.cathopedia.resources.apostle_full_thomas
 import com.ynotlabs.cathopedia.resources.apostle_james_the_greater
 import com.ynotlabs.cathopedia.resources.apostle_james_the_less
 import com.ynotlabs.cathopedia.resources.apostle_john
@@ -868,470 +576,6 @@ import com.ynotlabs.cathopedia.resources.portrait_felix_iv
 import com.ynotlabs.cathopedia.resources.portrait_formosus
 import com.ynotlabs.cathopedia.resources.portrait_francis
 import com.ynotlabs.cathopedia.resources.portrait_francis_of_assisi
-import com.ynotlabs.cathopedia.resources.portrait_full_adalbert_of_prague
-import com.ynotlabs.cathopedia.resources.portrait_full_agatha
-import com.ynotlabs.cathopedia.resources.portrait_full_agnes_of_rome
-import com.ynotlabs.cathopedia.resources.portrait_full_albert_the_great
-import com.ynotlabs.cathopedia.resources.portrait_full_alphonsa_of_india
-import com.ynotlabs.cathopedia.resources.portrait_full_aloysius_gonzaga
-import com.ynotlabs.cathopedia.resources.portrait_full_alphonsus_liguori
-import com.ynotlabs.cathopedia.resources.portrait_full_ambrose_of_milan
-import com.ynotlabs.cathopedia.resources.portrait_full_anastasia
-import com.ynotlabs.cathopedia.resources.portrait_full_andre_bessette
-import com.ynotlabs.cathopedia.resources.portrait_full_andrew_kim_taegon
-import com.ynotlabs.cathopedia.resources.portrait_full_angela_merici
-import com.ynotlabs.cathopedia.resources.portrait_full_ansgar
-import com.ynotlabs.cathopedia.resources.portrait_full_anne
-import com.ynotlabs.cathopedia.resources.portrait_full_anselm_of_canterbury
-import com.ynotlabs.cathopedia.resources.portrait_full_anthony_mary_claret
-import com.ynotlabs.cathopedia.resources.portrait_full_anthony_the_great
-import com.ynotlabs.cathopedia.resources.portrait_full_anthony_zaccaria
-import com.ynotlabs.cathopedia.resources.portrait_full_anuarite_nengapeta
-import com.ynotlabs.cathopedia.resources.portrait_full_athanasius_of_alexandria
-import com.ynotlabs.cathopedia.resources.portrait_full_barnabas
-import com.ynotlabs.cathopedia.resources.portrait_full_basil_the_great
-import com.ynotlabs.cathopedia.resources.portrait_full_bede_the_venerable
-import com.ynotlabs.cathopedia.resources.portrait_full_bernadette_soubirous
-import com.ynotlabs.cathopedia.resources.portrait_full_bernard_of_clairvaux
-import com.ynotlabs.cathopedia.resources.portrait_full_bernardine_of_siena
-import com.ynotlabs.cathopedia.resources.portrait_full_blaise
-import com.ynotlabs.cathopedia.resources.portrait_full_bonaventure
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_of_mainz
-import com.ynotlabs.cathopedia.resources.portrait_full_bridget_of_sweden
-import com.ynotlabs.cathopedia.resources.portrait_full_brigid_of_ireland
-import com.ynotlabs.cathopedia.resources.portrait_full_cajetan
-import com.ynotlabs.cathopedia.resources.portrait_full_camillus_de_lellis
-import com.ynotlabs.cathopedia.resources.portrait_full_carlo_acutis
-import com.ynotlabs.cathopedia.resources.portrait_full_casimir_of_poland
-import com.ynotlabs.cathopedia.resources.portrait_full_catherine_laboure
-import com.ynotlabs.cathopedia.resources.portrait_full_catherine_of_alexandria
-import com.ynotlabs.cathopedia.resources.portrait_full_catherine_of_genoa
-import com.ynotlabs.cathopedia.resources.portrait_full_cecilia
-import com.ynotlabs.cathopedia.resources.portrait_full_charbel_makhlouf
-import com.ynotlabs.cathopedia.resources.portrait_full_charles_borromeo
-import com.ynotlabs.cathopedia.resources.portrait_full_charles_lwanga
-import com.ynotlabs.cathopedia.resources.portrait_full_christopher
-import com.ynotlabs.cathopedia.resources.portrait_full_clare_of_montefalco
-import com.ynotlabs.cathopedia.resources.portrait_full_columba
-import com.ynotlabs.cathopedia.resources.portrait_full_cosmas
-import com.ynotlabs.cathopedia.resources.portrait_full_cuthbert
-import com.ynotlabs.cathopedia.resources.portrait_full_cyprian_of_carthage
-import com.ynotlabs.cathopedia.resources.portrait_full_cyril_of_jerusalem
-import com.ynotlabs.cathopedia.resources.portrait_full_damian
-import com.ynotlabs.cathopedia.resources.portrait_full_damien_of_molokai
-import com.ynotlabs.cathopedia.resources.portrait_full_daniel_comboni
-import com.ynotlabs.cathopedia.resources.portrait_full_denis_of_paris
-import com.ynotlabs.cathopedia.resources.portrait_full_dominic_savio
-import com.ynotlabs.cathopedia.resources.portrait_full_edith_stein
-import com.ynotlabs.cathopedia.resources.portrait_full_edmund_campion
-import com.ynotlabs.cathopedia.resources.portrait_full_elizabeth_of_hungary
-import com.ynotlabs.cathopedia.resources.portrait_full_elizabeth_of_portugal
-import com.ynotlabs.cathopedia.resources.portrait_full_elizabeth_of_the_trinity
-import com.ynotlabs.cathopedia.resources.portrait_full_ephrem_the_syrian
-import com.ynotlabs.cathopedia.resources.portrait_full_felicity
-import com.ynotlabs.cathopedia.resources.portrait_full_frances_of_rome
-import com.ynotlabs.cathopedia.resources.portrait_full_frances_xavier_cabrini
-import com.ynotlabs.cathopedia.resources.portrait_full_francis_borgia
-import com.ynotlabs.cathopedia.resources.portrait_full_frei_galvao
-import com.ynotlabs.cathopedia.resources.portrait_full_gabriel_the_archangel
-import com.ynotlabs.cathopedia.resources.portrait_full_genevieve_of_paris
-import com.ynotlabs.cathopedia.resources.portrait_full_gervase
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_thaumaturgus
-import com.ynotlabs.cathopedia.resources.portrait_full_hedwig_of_silesia
-import com.ynotlabs.cathopedia.resources.portrait_full_devasahayam_pillai
-import com.ynotlabs.cathopedia.resources.portrait_full_dominic
-import com.ynotlabs.cathopedia.resources.portrait_full_elizabeth_ann_seton
-import com.ynotlabs.cathopedia.resources.portrait_full_euphrasia_eluvathingal
-import com.ynotlabs.cathopedia.resources.portrait_full_faustina_kowalska
-import com.ynotlabs.cathopedia.resources.portrait_full_francis_de_sales
-import com.ynotlabs.cathopedia.resources.portrait_full_francis_xavier
-import com.ynotlabs.cathopedia.resources.portrait_full_gemma_galgani
-import com.ynotlabs.cathopedia.resources.portrait_full_george
-import com.ynotlabs.cathopedia.resources.portrait_full_gerard_majella
-import com.ynotlabs.cathopedia.resources.portrait_full_gianna_beretta_molla
-import com.ynotlabs.cathopedia.resources.portrait_full_gonsalo_garcia
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_of_nazianzus
-import com.ynotlabs.cathopedia.resources.portrait_full_hilary_of_poitiers
-import com.ynotlabs.cathopedia.resources.portrait_full_hildegard_of_bingen
-import com.ynotlabs.cathopedia.resources.portrait_full_hyacinth_of_poland
-import com.ynotlabs.cathopedia.resources.portrait_full_ignatius_of_antioch
-import com.ynotlabs.cathopedia.resources.portrait_full_irenaeus_of_lyon
-import com.ynotlabs.cathopedia.resources.portrait_full_isaac_jogues
-import com.ynotlabs.cathopedia.resources.portrait_full_isidore_the_farmer
-import com.ynotlabs.cathopedia.resources.portrait_full_januarius
-import com.ynotlabs.cathopedia.resources.portrait_full_jerome
-import com.ynotlabs.cathopedia.resources.portrait_full_joachim
-import com.ynotlabs.cathopedia.resources.portrait_full_john_bosco
-import com.ynotlabs.cathopedia.resources.portrait_full_john_chrysostom
-import com.ynotlabs.cathopedia.resources.portrait_full_john_de_britto
-import com.ynotlabs.cathopedia.resources.portrait_full_john_neumann
-import com.ynotlabs.cathopedia.resources.portrait_full_john_of_the_cross
-import com.ynotlabs.cathopedia.resources.portrait_full_john_ogilvie
-import com.ynotlabs.cathopedia.resources.portrait_full_john_the_baptist
-import com.ynotlabs.cathopedia.resources.portrait_full_john_vianney
-import com.ynotlabs.cathopedia.resources.portrait_full_joseph
-import com.ynotlabs.cathopedia.resources.portrait_full_joseph_cafasso
-import com.ynotlabs.cathopedia.resources.portrait_full_joseph_of_cupertino
-import com.ynotlabs.cathopedia.resources.portrait_full_joseph_vaz
-import com.ynotlabs.cathopedia.resources.portrait_full_josemaria_escriva
-import com.ynotlabs.cathopedia.resources.portrait_full_josephine_bakhita
-import com.ynotlabs.cathopedia.resources.portrait_full_juan_diego
-import com.ynotlabs.cathopedia.resources.portrait_full_junipero_serra
-import com.ynotlabs.cathopedia.resources.portrait_full_justin_martyr
-import com.ynotlabs.cathopedia.resources.portrait_full_katharine_drexel
-import com.ynotlabs.cathopedia.resources.portrait_full_kateri_tekakwitha
-import com.ynotlabs.cathopedia.resources.portrait_full_kizito
-import com.ynotlabs.cathopedia.resources.portrait_full_kuriakose_elias_chavara
-import com.ynotlabs.cathopedia.resources.portrait_full_lawrence
-import com.ynotlabs.cathopedia.resources.portrait_full_lawrence_of_brindisi
-import com.ynotlabs.cathopedia.resources.portrait_full_louis_de_montfort
-import com.ynotlabs.cathopedia.resources.portrait_full_louis_martin
-import com.ynotlabs.cathopedia.resources.portrait_full_lucy_of_syracuse
-import com.ynotlabs.cathopedia.resources.portrait_full_luke_the_evangelist
-import com.ynotlabs.cathopedia.resources.portrait_full_margaret_clitherow
-import com.ynotlabs.cathopedia.resources.portrait_full_margaret_mary_alacoque
-import com.ynotlabs.cathopedia.resources.portrait_full_marguerite_bourgeoys
-import com.ynotlabs.cathopedia.resources.portrait_full_maria_goretti
-import com.ynotlabs.cathopedia.resources.portrait_full_mariam_thresia
-import com.ynotlabs.cathopedia.resources.portrait_full_mark_the_evangelist
-import com.ynotlabs.cathopedia.resources.portrait_full_martin_de_porres
-import com.ynotlabs.cathopedia.resources.portrait_full_martin_of_tours
-import com.ynotlabs.cathopedia.resources.portrait_full_mary_magdalene
-import com.ynotlabs.cathopedia.resources.portrait_full_maurice
-import com.ynotlabs.cathopedia.resources.portrait_full_michael_the_archangel
-import com.ynotlabs.cathopedia.resources.portrait_full_miguel_pro
-import com.ynotlabs.cathopedia.resources.portrait_full_monica
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_of_flue
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_of_myra
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_of_tolentino
-import com.ynotlabs.cathopedia.resources.portrait_full_norbert_of_xanten
-import com.ynotlabs.cathopedia.resources.portrait_full_oliver_plunkett
-import com.ynotlabs.cathopedia.resources.portrait_full_oscar_romero
-import com.ynotlabs.cathopedia.resources.portrait_full_pancras
-import com.ynotlabs.cathopedia.resources.portrait_full_paschal_baylon
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_miki
-import com.ynotlabs.cathopedia.resources.portrait_full_peregrine_laziosi
-import com.ynotlabs.cathopedia.resources.portrait_full_perpetua
-import com.ynotlabs.cathopedia.resources.portrait_full_peter_canisius
-import com.ynotlabs.cathopedia.resources.portrait_full_peter_chanel
-import com.ynotlabs.cathopedia.resources.portrait_full_peter_claver
-import com.ynotlabs.cathopedia.resources.portrait_full_peter_faber
-import com.ynotlabs.cathopedia.resources.portrait_full_philip_neri
-import com.ynotlabs.cathopedia.resources.portrait_full_philomena
-import com.ynotlabs.cathopedia.resources.portrait_full_pier_giorgio_frassati
-import com.ynotlabs.cathopedia.resources.portrait_full_polycarp_of_smyrna
-import com.ynotlabs.cathopedia.resources.portrait_full_protase
-import com.ynotlabs.cathopedia.resources.portrait_full_raphael_the_archangel
-import com.ynotlabs.cathopedia.resources.portrait_full_rita_of_cascia
-import com.ynotlabs.cathopedia.resources.portrait_full_robert_bellarmine
-import com.ynotlabs.cathopedia.resources.portrait_full_roch
-import com.ynotlabs.cathopedia.resources.portrait_full_rose_of_viterbo
-import com.ynotlabs.cathopedia.resources.portrait_full_rose_philippine_duchesne
-import com.ynotlabs.cathopedia.resources.portrait_full_saturninus_of_toulouse
-import com.ynotlabs.cathopedia.resources.portrait_full_scholastica
-import com.ynotlabs.cathopedia.resources.portrait_full_sebastian
-import com.ynotlabs.cathopedia.resources.portrait_full_simeon_stylites
-import com.ynotlabs.cathopedia.resources.portrait_full_stanislaus_kostka
-import com.ynotlabs.cathopedia.resources.portrait_full_stanislaus_of_krakow
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen
-import com.ynotlabs.cathopedia.resources.portrait_full_teresa_of_calcutta
-import com.ynotlabs.cathopedia.resources.portrait_full_teresa_of_the_andes
-import com.ynotlabs.cathopedia.resources.portrait_full_thomas_becket
-import com.ynotlabs.cathopedia.resources.portrait_full_thomas_more
-import com.ynotlabs.cathopedia.resources.portrait_full_titus_brandsma
-import com.ynotlabs.cathopedia.resources.portrait_full_toribio_de_mogrovejo
-import com.ynotlabs.cathopedia.resources.portrait_full_valentine_of_rome
-import com.ynotlabs.cathopedia.resources.portrait_full_veronica_giuliani
-import com.ynotlabs.cathopedia.resources.portrait_full_vincent_ferrer
-import com.ynotlabs.cathopedia.resources.portrait_full_vincent_of_saragossa
-import com.ynotlabs.cathopedia.resources.portrait_full_vincent_pallotti
-import com.ynotlabs.cathopedia.resources.portrait_full_vitus
-import com.ynotlabs.cathopedia.resources.portrait_full_walburga
-import com.ynotlabs.cathopedia.resources.portrait_full_wenceslaus
-import com.ynotlabs.cathopedia.resources.portrait_full_willibrord
-import com.ynotlabs.cathopedia.resources.portrait_full_winifred_of_wales
-import com.ynotlabs.cathopedia.resources.portrait_full_zelie_martin
-import com.ynotlabs.cathopedia.resources.portrait_full_zita_of_lucca
-import com.ynotlabs.cathopedia.resources.portrait_full_adeodatus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_adeodatus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_i
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_v
-import com.ynotlabs.cathopedia.resources.portrait_full_adrian_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_agapetus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_agapetus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_agatho
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_i
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_alexander_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_anastasius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_anastasius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_anastasius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_anastasius_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_anicetus
-import com.ynotlabs.cathopedia.resources.portrait_full_anterus
-import com.ynotlabs.cathopedia.resources.portrait_full_anthony_of_padua
-import com.ynotlabs.cathopedia.resources.portrait_full_augustine_of_hippo
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_i
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_of_nursia
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_v
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xiv
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xv
-import com.ynotlabs.cathopedia.resources.portrait_full_benedict_xvi
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_i
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_v
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_boniface_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_caius
-import com.ynotlabs.cathopedia.resources.portrait_full_callixtus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_callixtus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_callixtus_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_catherine_of_siena
-import com.ynotlabs.cathopedia.resources.portrait_full_celestine_i
-import com.ynotlabs.cathopedia.resources.portrait_full_celestine_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_celestine_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_celestine_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_celestine_v
-import com.ynotlabs.cathopedia.resources.portrait_full_clare_of_assisi
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_i
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_v
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_x
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_clement_xiv
-import com.ynotlabs.cathopedia.resources.portrait_full_cletus
-import com.ynotlabs.cathopedia.resources.portrait_full_conon
-import com.ynotlabs.cathopedia.resources.portrait_full_constantine
-import com.ynotlabs.cathopedia.resources.portrait_full_cornelius
-import com.ynotlabs.cathopedia.resources.portrait_full_damasus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_damasus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_dionysius
-import com.ynotlabs.cathopedia.resources.portrait_full_donus
-import com.ynotlabs.cathopedia.resources.portrait_full_eleutherius
-import com.ynotlabs.cathopedia.resources.portrait_full_eugene_i
-import com.ynotlabs.cathopedia.resources.portrait_full_eugene_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_eugene_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_eugene_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_eusebius
-import com.ynotlabs.cathopedia.resources.portrait_full_eutychian
-import com.ynotlabs.cathopedia.resources.portrait_full_evaristus
-import com.ynotlabs.cathopedia.resources.portrait_full_fabian
-import com.ynotlabs.cathopedia.resources.portrait_full_felix_i
-import com.ynotlabs.cathopedia.resources.portrait_full_felix_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_felix_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_formosus
-import com.ynotlabs.cathopedia.resources.portrait_full_francis
-import com.ynotlabs.cathopedia.resources.portrait_full_francis_of_assisi
-import com.ynotlabs.cathopedia.resources.portrait_full_gelasius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_gelasius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_the_great
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_v
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_x
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xiv
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xv
-import com.ynotlabs.cathopedia.resources.portrait_full_gregory_xvi
-import com.ynotlabs.cathopedia.resources.portrait_full_hilarius
-import com.ynotlabs.cathopedia.resources.portrait_full_honorius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_honorius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_honorius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_honorius_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_hormisdas
-import com.ynotlabs.cathopedia.resources.portrait_full_hyginus
-import com.ynotlabs.cathopedia.resources.portrait_full_ignatius_of_loyola
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_i
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_v
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_x
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_innocent_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_joan_of_arc
-import com.ynotlabs.cathopedia.resources.portrait_full_john_i
-import com.ynotlabs.cathopedia.resources.portrait_full_john_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_john_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_john_paul_i
-import com.ynotlabs.cathopedia.resources.portrait_full_john_paul_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_v
-import com.ynotlabs.cathopedia.resources.portrait_full_john_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_john_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_x
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xiv
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xix
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xv
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xvii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xviii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xxi
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xxii
-import com.ynotlabs.cathopedia.resources.portrait_full_john_xxiii
-import com.ynotlabs.cathopedia.resources.portrait_full_julius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_julius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_julius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_lando
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_the_great
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_v
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_x
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_xiii
-import com.ynotlabs.cathopedia.resources.portrait_full_leo_xiv
-import com.ynotlabs.cathopedia.resources.portrait_full_liberius
-import com.ynotlabs.cathopedia.resources.portrait_full_linus
-import com.ynotlabs.cathopedia.resources.portrait_full_lucius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_lucius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_lucius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_marcellinus
-import com.ynotlabs.cathopedia.resources.portrait_full_marcellus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_marcellus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_marinus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_marinus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_mark
-import com.ynotlabs.cathopedia.resources.portrait_full_martin_i
-import com.ynotlabs.cathopedia.resources.portrait_full_martin_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_martin_v
-import com.ynotlabs.cathopedia.resources.portrait_full_maximilian_kolbe
-import com.ynotlabs.cathopedia.resources.portrait_full_miltiades
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_i
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_nicholas_v
-import com.ynotlabs.cathopedia.resources.portrait_full_padre_pio
-import com.ynotlabs.cathopedia.resources.portrait_full_paschal_i
-import com.ynotlabs.cathopedia.resources.portrait_full_paschal_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_patrick
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_i
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_v
-import com.ynotlabs.cathopedia.resources.portrait_full_paul_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_pelagius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_pelagius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_v
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_x
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_xi
-import com.ynotlabs.cathopedia.resources.portrait_full_pius_xii
-import com.ynotlabs.cathopedia.resources.portrait_full_pontian
-import com.ynotlabs.cathopedia.resources.portrait_full_romanus
-import com.ynotlabs.cathopedia.resources.portrait_full_rose_of_lima
-import com.ynotlabs.cathopedia.resources.portrait_full_sabinian
-import com.ynotlabs.cathopedia.resources.portrait_full_sergius_i
-import com.ynotlabs.cathopedia.resources.portrait_full_sergius_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_sergius_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_sergius_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_severinus
-import com.ynotlabs.cathopedia.resources.portrait_full_silverius
-import com.ynotlabs.cathopedia.resources.portrait_full_simplicius
-import com.ynotlabs.cathopedia.resources.portrait_full_siricius
-import com.ynotlabs.cathopedia.resources.portrait_full_sisinnius
-import com.ynotlabs.cathopedia.resources.portrait_full_sixtus_i
-import com.ynotlabs.cathopedia.resources.portrait_full_sixtus_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_sixtus_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_sixtus_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_sixtus_v
-import com.ynotlabs.cathopedia.resources.portrait_full_soter
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_i
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_ix
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_v
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_stephen_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_sylvester_i
-import com.ynotlabs.cathopedia.resources.portrait_full_sylvester_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_sylvester_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_symmachus
-import com.ynotlabs.cathopedia.resources.portrait_full_telesphorus
-import com.ynotlabs.cathopedia.resources.portrait_full_teresa_of_avila
-import com.ynotlabs.cathopedia.resources.portrait_full_theodore_i
-import com.ynotlabs.cathopedia.resources.portrait_full_theodore_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_therese_of_lisieux
-import com.ynotlabs.cathopedia.resources.portrait_full_thomas_aquinas
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_i
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_iv
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_v
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_vi
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_vii
-import com.ynotlabs.cathopedia.resources.portrait_full_urban_viii
-import com.ynotlabs.cathopedia.resources.portrait_full_valentine
-import com.ynotlabs.cathopedia.resources.portrait_full_victor_i
-import com.ynotlabs.cathopedia.resources.portrait_full_victor_ii
-import com.ynotlabs.cathopedia.resources.portrait_full_victor_iii
-import com.ynotlabs.cathopedia.resources.portrait_full_vigilius
-import com.ynotlabs.cathopedia.resources.portrait_full_vincent_de_paul
-import com.ynotlabs.cathopedia.resources.portrait_full_vitalian
-import com.ynotlabs.cathopedia.resources.portrait_full_zachary
-import com.ynotlabs.cathopedia.resources.portrait_full_zephyrinus
-import com.ynotlabs.cathopedia.resources.portrait_full_zosimus
 import com.ynotlabs.cathopedia.resources.portrait_gelasius_i
 import com.ynotlabs.cathopedia.resources.portrait_gelasius_ii
 import com.ynotlabs.cathopedia.resources.portrait_gregory_ii
@@ -1549,20 +793,20 @@ object Portraits {
         "paul" to Res.drawable.apostle_paul,
     )
 
-    private val apostlePortraitsFull: Map<String, DrawableResource> = mapOf(
-        "peter" to Res.drawable.apostle_full_peter,
-        "andrew" to Res.drawable.apostle_full_andrew,
-        "james-the-greater" to Res.drawable.apostle_full_james_the_greater,
-        "john" to Res.drawable.apostle_full_john,
-        "philip" to Res.drawable.apostle_full_philip,
-        "bartholomew" to Res.drawable.apostle_full_bartholomew,
-        "thomas" to Res.drawable.apostle_full_thomas,
-        "matthew" to Res.drawable.apostle_full_matthew,
-        "james-the-less" to Res.drawable.apostle_full_james_the_less,
-        "jude-thaddaeus" to Res.drawable.apostle_full_jude_thaddaeus,
-        "simon-the-zealot" to Res.drawable.apostle_full_simon_the_zealot,
-        "matthias" to Res.drawable.apostle_full_matthias,
-        "paul" to Res.drawable.apostle_full_paul,
+    private val apostlePortraitsFull: Map<String, String> = mapOf(
+        "peter" to "apostle_full_peter",
+        "andrew" to "apostle_full_andrew",
+        "james-the-greater" to "apostle_full_james_the_greater",
+        "john" to "apostle_full_john",
+        "philip" to "apostle_full_philip",
+        "bartholomew" to "apostle_full_bartholomew",
+        "thomas" to "apostle_full_thomas",
+        "matthew" to "apostle_full_matthew",
+        "james-the-less" to "apostle_full_james_the_less",
+        "jude-thaddaeus" to "apostle_full_jude_thaddaeus",
+        "simon-the-zealot" to "apostle_full_simon_the_zealot",
+        "matthias" to "apostle_full_matthias",
+        "paul" to "apostle_full_paul",
     )
 
     // Real historical photographs — saints and popes who were photographed.
@@ -1582,20 +826,20 @@ object Portraits {
         "leo-xiv" to Res.drawable.portrait_leo_xiv,
     )
 
-    private val photographPortraitsFull: Map<String, DrawableResource> = mapOf(
-        "pius-ix" to Res.drawable.portrait_full_pius_ix,
-        "leo-xiii" to Res.drawable.portrait_full_leo_xiii,
-        "pius-x" to Res.drawable.portrait_full_pius_x,
-        "benedict-xv" to Res.drawable.portrait_full_benedict_xv,
-        "pius-xi" to Res.drawable.portrait_full_pius_xi,
-        "pius-xii" to Res.drawable.portrait_full_pius_xii,
-        "john-xxiii" to Res.drawable.portrait_full_john_xxiii,
-        "paul-vi" to Res.drawable.portrait_full_paul_vi,
-        "john-paul-i" to Res.drawable.portrait_full_john_paul_i,
-        "john-paul-ii" to Res.drawable.portrait_full_john_paul_ii,
-        "benedict-xvi" to Res.drawable.portrait_full_benedict_xvi,
-        "francis" to Res.drawable.portrait_full_francis,
-        "leo-xiv" to Res.drawable.portrait_full_leo_xiv,
+    private val photographPortraitsFull: Map<String, String> = mapOf(
+        "pius-ix" to "portrait_full_pius_ix",
+        "leo-xiii" to "portrait_full_leo_xiii",
+        "pius-x" to "portrait_full_pius_x",
+        "benedict-xv" to "portrait_full_benedict_xv",
+        "pius-xi" to "portrait_full_pius_xi",
+        "pius-xii" to "portrait_full_pius_xii",
+        "john-xxiii" to "portrait_full_john_xxiii",
+        "paul-vi" to "portrait_full_paul_vi",
+        "john-paul-i" to "portrait_full_john_paul_i",
+        "john-paul-ii" to "portrait_full_john_paul_ii",
+        "benedict-xvi" to "portrait_full_benedict_xvi",
+        "francis" to "portrait_full_francis",
+        "leo-xiv" to "portrait_full_leo_xiv",
     )
 
     // Generated devotional paintings for saints/popes who predate photography.
@@ -2056,461 +1300,461 @@ object Portraits {
         "willibrord" to Res.drawable.portrait_willibrord,
     )
 
-    private val paintedPortraitsFull: Map<String, DrawableResource> = mapOf(
-        "adeodatus-i" to Res.drawable.portrait_full_adeodatus_i,
-        "adeodatus-ii" to Res.drawable.portrait_full_adeodatus_ii,
-        "adrian-i" to Res.drawable.portrait_full_adrian_i,
-        "adrian-ii" to Res.drawable.portrait_full_adrian_ii,
-        "adrian-iii" to Res.drawable.portrait_full_adrian_iii,
-        "adrian-iv" to Res.drawable.portrait_full_adrian_iv,
-        "adrian-v" to Res.drawable.portrait_full_adrian_v,
-        "adrian-vi" to Res.drawable.portrait_full_adrian_vi,
-        "agapetus-i" to Res.drawable.portrait_full_agapetus_i,
-        "agapetus-ii" to Res.drawable.portrait_full_agapetus_ii,
-        "agatho" to Res.drawable.portrait_full_agatho,
-        "alexander-i" to Res.drawable.portrait_full_alexander_i,
-        "alexander-ii" to Res.drawable.portrait_full_alexander_ii,
-        "alexander-iii" to Res.drawable.portrait_full_alexander_iii,
-        "alexander-iv" to Res.drawable.portrait_full_alexander_iv,
-        "alexander-vi" to Res.drawable.portrait_full_alexander_vi,
-        "alexander-vii" to Res.drawable.portrait_full_alexander_vii,
-        "alexander-viii" to Res.drawable.portrait_full_alexander_viii,
-        "anastasius-i" to Res.drawable.portrait_full_anastasius_i,
-        "anastasius-ii" to Res.drawable.portrait_full_anastasius_ii,
-        "anastasius-iii" to Res.drawable.portrait_full_anastasius_iii,
-        "anastasius-iv" to Res.drawable.portrait_full_anastasius_iv,
-        "anicetus" to Res.drawable.portrait_full_anicetus,
-        "anterus" to Res.drawable.portrait_full_anterus,
-        "anthony-of-padua" to Res.drawable.portrait_full_anthony_of_padua,
-        "augustine-of-hippo" to Res.drawable.portrait_full_augustine_of_hippo,
-        "benedict-i" to Res.drawable.portrait_full_benedict_i,
-        "benedict-ii" to Res.drawable.portrait_full_benedict_ii,
-        "benedict-iii" to Res.drawable.portrait_full_benedict_iii,
-        "benedict-iv" to Res.drawable.portrait_full_benedict_iv,
-        "benedict-ix-i" to Res.drawable.portrait_full_benedict_ix,
-        "benedict-ix-ii" to Res.drawable.portrait_full_benedict_ix,
-        "benedict-ix-iii" to Res.drawable.portrait_full_benedict_ix,
-        "benedict-of-nursia" to Res.drawable.portrait_full_benedict_of_nursia,
-        "benedict-v" to Res.drawable.portrait_full_benedict_v,
-        "benedict-vi" to Res.drawable.portrait_full_benedict_vi,
-        "benedict-vii" to Res.drawable.portrait_full_benedict_vii,
-        "benedict-viii" to Res.drawable.portrait_full_benedict_viii,
-        "benedict-xi" to Res.drawable.portrait_full_benedict_xi,
-        "benedict-xii" to Res.drawable.portrait_full_benedict_xii,
-        "benedict-xiii" to Res.drawable.portrait_full_benedict_xiii,
-        "benedict-xiv" to Res.drawable.portrait_full_benedict_xiv,
-        "boniface-i" to Res.drawable.portrait_full_boniface_i,
-        "boniface-ii" to Res.drawable.portrait_full_boniface_ii,
-        "boniface-iii" to Res.drawable.portrait_full_boniface_iii,
-        "boniface-iv" to Res.drawable.portrait_full_boniface_iv,
-        "boniface-ix" to Res.drawable.portrait_full_boniface_ix,
-        "boniface-v" to Res.drawable.portrait_full_boniface_v,
-        "boniface-vi" to Res.drawable.portrait_full_boniface_vi,
-        "boniface-viii" to Res.drawable.portrait_full_boniface_viii,
-        "caius" to Res.drawable.portrait_full_caius,
-        "callixtus-i" to Res.drawable.portrait_full_callixtus_i,
-        "callixtus-ii" to Res.drawable.portrait_full_callixtus_ii,
-        "callixtus-iii" to Res.drawable.portrait_full_callixtus_iii,
-        "catherine-of-siena" to Res.drawable.portrait_full_catherine_of_siena,
-        "celestine-i" to Res.drawable.portrait_full_celestine_i,
-        "celestine-ii" to Res.drawable.portrait_full_celestine_ii,
-        "celestine-iii" to Res.drawable.portrait_full_celestine_iii,
-        "celestine-iv" to Res.drawable.portrait_full_celestine_iv,
-        "celestine-v" to Res.drawable.portrait_full_celestine_v,
-        "clare-of-assisi" to Res.drawable.portrait_full_clare_of_assisi,
-        "clement-i" to Res.drawable.portrait_full_clement_i,
-        "clement-ii" to Res.drawable.portrait_full_clement_ii,
-        "clement-iii" to Res.drawable.portrait_full_clement_iii,
-        "clement-iv" to Res.drawable.portrait_full_clement_iv,
-        "clement-ix" to Res.drawable.portrait_full_clement_ix,
-        "clement-v" to Res.drawable.portrait_full_clement_v,
-        "clement-vi" to Res.drawable.portrait_full_clement_vi,
-        "clement-vii" to Res.drawable.portrait_full_clement_vii,
-        "clement-viii" to Res.drawable.portrait_full_clement_viii,
-        "clement-x" to Res.drawable.portrait_full_clement_x,
-        "clement-xi" to Res.drawable.portrait_full_clement_xi,
-        "clement-xii" to Res.drawable.portrait_full_clement_xii,
-        "clement-xiii" to Res.drawable.portrait_full_clement_xiii,
-        "clement-xiv" to Res.drawable.portrait_full_clement_xiv,
-        "cletus" to Res.drawable.portrait_full_cletus,
-        "conon" to Res.drawable.portrait_full_conon,
-        "constantine" to Res.drawable.portrait_full_constantine,
-        "cornelius" to Res.drawable.portrait_full_cornelius,
-        "damasus-i" to Res.drawable.portrait_full_damasus_i,
-        "damasus-ii" to Res.drawable.portrait_full_damasus_ii,
-        "dionysius" to Res.drawable.portrait_full_dionysius,
-        "donus" to Res.drawable.portrait_full_donus,
-        "eleutherius" to Res.drawable.portrait_full_eleutherius,
-        "eugene-i" to Res.drawable.portrait_full_eugene_i,
-        "eugene-ii" to Res.drawable.portrait_full_eugene_ii,
-        "eugene-iii" to Res.drawable.portrait_full_eugene_iii,
-        "eugene-iv" to Res.drawable.portrait_full_eugene_iv,
-        "eusebius" to Res.drawable.portrait_full_eusebius,
-        "eutychian" to Res.drawable.portrait_full_eutychian,
-        "evaristus" to Res.drawable.portrait_full_evaristus,
-        "fabian" to Res.drawable.portrait_full_fabian,
-        "felix-i" to Res.drawable.portrait_full_felix_i,
-        "felix-iii" to Res.drawable.portrait_full_felix_iii,
-        "felix-iv" to Res.drawable.portrait_full_felix_iv,
-        "formosus" to Res.drawable.portrait_full_formosus,
-        "francis-of-assisi" to Res.drawable.portrait_full_francis_of_assisi,
-        "gelasius-i" to Res.drawable.portrait_full_gelasius_i,
-        "gelasius-ii" to Res.drawable.portrait_full_gelasius_ii,
-        "gregory-ii" to Res.drawable.portrait_full_gregory_ii,
-        "gregory-iii" to Res.drawable.portrait_full_gregory_iii,
-        "gregory-iv" to Res.drawable.portrait_full_gregory_iv,
-        "gregory-ix" to Res.drawable.portrait_full_gregory_ix,
-        "gregory-the-great" to Res.drawable.portrait_full_gregory_the_great,
-        "gregory-v" to Res.drawable.portrait_full_gregory_v,
-        "gregory-vi" to Res.drawable.portrait_full_gregory_vi,
-        "gregory-vii" to Res.drawable.portrait_full_gregory_vii,
-        "gregory-viii" to Res.drawable.portrait_full_gregory_viii,
-        "gregory-x" to Res.drawable.portrait_full_gregory_x,
-        "gregory-xi" to Res.drawable.portrait_full_gregory_xi,
-        "gregory-xii" to Res.drawable.portrait_full_gregory_xii,
-        "gregory-xiii" to Res.drawable.portrait_full_gregory_xiii,
-        "gregory-xiv" to Res.drawable.portrait_full_gregory_xiv,
-        "gregory-xv" to Res.drawable.portrait_full_gregory_xv,
-        "gregory-xvi" to Res.drawable.portrait_full_gregory_xvi,
-        "hilarius" to Res.drawable.portrait_full_hilarius,
-        "honorius-i" to Res.drawable.portrait_full_honorius_i,
-        "honorius-ii" to Res.drawable.portrait_full_honorius_ii,
-        "honorius-iii" to Res.drawable.portrait_full_honorius_iii,
-        "honorius-iv" to Res.drawable.portrait_full_honorius_iv,
-        "hormisdas" to Res.drawable.portrait_full_hormisdas,
-        "hyginus" to Res.drawable.portrait_full_hyginus,
-        "ignatius-of-loyola" to Res.drawable.portrait_full_ignatius_of_loyola,
-        "innocent-i" to Res.drawable.portrait_full_innocent_i,
-        "innocent-ii" to Res.drawable.portrait_full_innocent_ii,
-        "innocent-iii" to Res.drawable.portrait_full_innocent_iii,
-        "innocent-iv" to Res.drawable.portrait_full_innocent_iv,
-        "innocent-ix" to Res.drawable.portrait_full_innocent_ix,
-        "innocent-v" to Res.drawable.portrait_full_innocent_v,
-        "innocent-vi" to Res.drawable.portrait_full_innocent_vi,
-        "innocent-vii" to Res.drawable.portrait_full_innocent_vii,
-        "innocent-viii" to Res.drawable.portrait_full_innocent_viii,
-        "innocent-x" to Res.drawable.portrait_full_innocent_x,
-        "innocent-xi" to Res.drawable.portrait_full_innocent_xi,
-        "innocent-xii" to Res.drawable.portrait_full_innocent_xii,
-        "innocent-xiii" to Res.drawable.portrait_full_innocent_xiii,
-        "joan-of-arc" to Res.drawable.portrait_full_joan_of_arc,
-        "john-i" to Res.drawable.portrait_full_john_i,
-        "john-ii" to Res.drawable.portrait_full_john_ii,
-        "john-iii" to Res.drawable.portrait_full_john_iii,
-        "john-iv" to Res.drawable.portrait_full_john_iv,
-        "john-ix" to Res.drawable.portrait_full_john_ix,
-        "john-v" to Res.drawable.portrait_full_john_v,
-        "john-vi" to Res.drawable.portrait_full_john_vi,
-        "john-vii" to Res.drawable.portrait_full_john_vii,
-        "john-viii" to Res.drawable.portrait_full_john_viii,
-        "john-x" to Res.drawable.portrait_full_john_x,
-        "john-xi" to Res.drawable.portrait_full_john_xi,
-        "john-xii" to Res.drawable.portrait_full_john_xii,
-        "john-xiii" to Res.drawable.portrait_full_john_xiii,
-        "john-xiv" to Res.drawable.portrait_full_john_xiv,
-        "john-xix" to Res.drawable.portrait_full_john_xix,
-        "john-xv" to Res.drawable.portrait_full_john_xv,
-        "john-xvii" to Res.drawable.portrait_full_john_xvii,
-        "john-xviii" to Res.drawable.portrait_full_john_xviii,
-        "john-xxi" to Res.drawable.portrait_full_john_xxi,
-        "john-xxii" to Res.drawable.portrait_full_john_xxii,
-        "julius-i" to Res.drawable.portrait_full_julius_i,
-        "julius-ii" to Res.drawable.portrait_full_julius_ii,
-        "julius-iii" to Res.drawable.portrait_full_julius_iii,
-        "lando" to Res.drawable.portrait_full_lando,
-        "leo-ii" to Res.drawable.portrait_full_leo_ii,
-        "leo-iii" to Res.drawable.portrait_full_leo_iii,
-        "leo-iv" to Res.drawable.portrait_full_leo_iv,
-        "leo-ix" to Res.drawable.portrait_full_leo_ix,
-        "leo-the-great" to Res.drawable.portrait_full_leo_the_great,
-        "leo-v" to Res.drawable.portrait_full_leo_v,
-        "leo-vi" to Res.drawable.portrait_full_leo_vi,
-        "leo-vii" to Res.drawable.portrait_full_leo_vii,
-        "leo-viii" to Res.drawable.portrait_full_leo_viii,
-        "leo-x" to Res.drawable.portrait_full_leo_x,
-        "leo-xi" to Res.drawable.portrait_full_leo_xi,
-        "leo-xii" to Res.drawable.portrait_full_leo_xii,
-        "liberius" to Res.drawable.portrait_full_liberius,
-        "linus" to Res.drawable.portrait_full_linus,
-        "lucius-i" to Res.drawable.portrait_full_lucius_i,
-        "lucius-ii" to Res.drawable.portrait_full_lucius_ii,
-        "lucius-iii" to Res.drawable.portrait_full_lucius_iii,
-        "marcellinus" to Res.drawable.portrait_full_marcellinus,
-        "marcellus-i" to Res.drawable.portrait_full_marcellus_i,
-        "marcellus-ii" to Res.drawable.portrait_full_marcellus_ii,
-        "marinus-i" to Res.drawable.portrait_full_marinus_i,
-        "marinus-ii" to Res.drawable.portrait_full_marinus_ii,
-        "mark" to Res.drawable.portrait_full_mark,
-        "martin-i" to Res.drawable.portrait_full_martin_i,
-        "martin-iv" to Res.drawable.portrait_full_martin_iv,
-        "martin-v" to Res.drawable.portrait_full_martin_v,
-        "miltiades" to Res.drawable.portrait_full_miltiades,
-        "nicholas-i" to Res.drawable.portrait_full_nicholas_i,
-        "nicholas-ii" to Res.drawable.portrait_full_nicholas_ii,
-        "nicholas-iii" to Res.drawable.portrait_full_nicholas_iii,
-        "nicholas-iv" to Res.drawable.portrait_full_nicholas_iv,
-        "nicholas-v" to Res.drawable.portrait_full_nicholas_v,
-        "paschal-i" to Res.drawable.portrait_full_paschal_i,
-        "paschal-ii" to Res.drawable.portrait_full_paschal_ii,
-        "patrick" to Res.drawable.portrait_full_patrick,
-        "paul-i" to Res.drawable.portrait_full_paul_i,
-        "paul-ii" to Res.drawable.portrait_full_paul_ii,
-        "paul-iii" to Res.drawable.portrait_full_paul_iii,
-        "paul-iv" to Res.drawable.portrait_full_paul_iv,
-        "paul-v" to Res.drawable.portrait_full_paul_v,
-        "pelagius-i" to Res.drawable.portrait_full_pelagius_i,
-        "pelagius-ii" to Res.drawable.portrait_full_pelagius_ii,
-        "peter" to Res.drawable.apostle_full_peter,
-        "pius-i" to Res.drawable.portrait_full_pius_i,
-        "pius-ii" to Res.drawable.portrait_full_pius_ii,
-        "pius-iii" to Res.drawable.portrait_full_pius_iii,
-        "pius-iv" to Res.drawable.portrait_full_pius_iv,
-        "pius-v" to Res.drawable.portrait_full_pius_v,
-        "pius-vi" to Res.drawable.portrait_full_pius_vi,
-        "pius-vii" to Res.drawable.portrait_full_pius_vii,
-        "pius-viii" to Res.drawable.portrait_full_pius_viii,
-        "pontian" to Res.drawable.portrait_full_pontian,
-        "romanus" to Res.drawable.portrait_full_romanus,
-        "rose-of-lima" to Res.drawable.portrait_full_rose_of_lima,
-        "sabinian" to Res.drawable.portrait_full_sabinian,
-        "sergius-i" to Res.drawable.portrait_full_sergius_i,
-        "sergius-ii" to Res.drawable.portrait_full_sergius_ii,
-        "sergius-iii" to Res.drawable.portrait_full_sergius_iii,
-        "sergius-iv" to Res.drawable.portrait_full_sergius_iv,
-        "severinus" to Res.drawable.portrait_full_severinus,
-        "silverius" to Res.drawable.portrait_full_silverius,
-        "simplicius" to Res.drawable.portrait_full_simplicius,
-        "siricius" to Res.drawable.portrait_full_siricius,
-        "sisinnius" to Res.drawable.portrait_full_sisinnius,
-        "sixtus-i" to Res.drawable.portrait_full_sixtus_i,
-        "sixtus-ii" to Res.drawable.portrait_full_sixtus_ii,
-        "sixtus-iii" to Res.drawable.portrait_full_sixtus_iii,
-        "sixtus-iv" to Res.drawable.portrait_full_sixtus_iv,
-        "sixtus-v" to Res.drawable.portrait_full_sixtus_v,
-        "soter" to Res.drawable.portrait_full_soter,
-        "stephen-i" to Res.drawable.portrait_full_stephen_i,
-        "stephen-ii" to Res.drawable.portrait_full_stephen_ii,
-        "stephen-iii" to Res.drawable.portrait_full_stephen_iii,
-        "stephen-iv" to Res.drawable.portrait_full_stephen_iv,
-        "stephen-ix" to Res.drawable.portrait_full_stephen_ix,
-        "stephen-v" to Res.drawable.portrait_full_stephen_v,
-        "stephen-vi" to Res.drawable.portrait_full_stephen_vi,
-        "stephen-vii" to Res.drawable.portrait_full_stephen_vii,
-        "stephen-viii" to Res.drawable.portrait_full_stephen_viii,
-        "sylvester-i" to Res.drawable.portrait_full_sylvester_i,
-        "sylvester-ii" to Res.drawable.portrait_full_sylvester_ii,
-        "sylvester-iii" to Res.drawable.portrait_full_sylvester_iii,
-        "symmachus" to Res.drawable.portrait_full_symmachus,
-        "telesphorus" to Res.drawable.portrait_full_telesphorus,
-        "teresa-of-avila" to Res.drawable.portrait_full_teresa_of_avila,
-        "theodore-i" to Res.drawable.portrait_full_theodore_i,
-        "theodore-ii" to Res.drawable.portrait_full_theodore_ii,
-        "thomas-aquinas" to Res.drawable.portrait_full_thomas_aquinas,
-        "urban-i" to Res.drawable.portrait_full_urban_i,
-        "urban-ii" to Res.drawable.portrait_full_urban_ii,
-        "urban-iii" to Res.drawable.portrait_full_urban_iii,
-        "urban-iv" to Res.drawable.portrait_full_urban_iv,
-        "urban-v" to Res.drawable.portrait_full_urban_v,
-        "urban-vi" to Res.drawable.portrait_full_urban_vi,
-        "urban-vii" to Res.drawable.portrait_full_urban_vii,
-        "urban-viii" to Res.drawable.portrait_full_urban_viii,
-        "valentine" to Res.drawable.portrait_full_valentine,
-        "victor-i" to Res.drawable.portrait_full_victor_i,
-        "victor-ii" to Res.drawable.portrait_full_victor_ii,
-        "victor-iii" to Res.drawable.portrait_full_victor_iii,
-        "vigilius" to Res.drawable.portrait_full_vigilius,
-        "vincent-de-paul" to Res.drawable.portrait_full_vincent_de_paul,
-        "vitalian" to Res.drawable.portrait_full_vitalian,
-        "zachary" to Res.drawable.portrait_full_zachary,
-        "zephyrinus" to Res.drawable.portrait_full_zephyrinus,
-        "zosimus" to Res.drawable.portrait_full_zosimus,
-        "agnes-of-rome" to Res.drawable.portrait_full_agnes_of_rome,
-        "ambrose-of-milan" to Res.drawable.portrait_full_ambrose_of_milan,
-        "anthony-the-great" to Res.drawable.portrait_full_anthony_the_great,
-        "cecilia" to Res.drawable.portrait_full_cecilia,
-        "george" to Res.drawable.portrait_full_george,
-        "jerome" to Res.drawable.portrait_full_jerome,
-        "lucy-of-syracuse" to Res.drawable.portrait_full_lucy_of_syracuse,
-        "nicholas-of-myra" to Res.drawable.portrait_full_nicholas_of_myra,
-        "sebastian" to Res.drawable.portrait_full_sebastian,
-        "dominic" to Res.drawable.portrait_full_dominic,
-        "monica" to Res.drawable.portrait_full_monica,
-        "bernard-of-clairvaux" to Res.drawable.portrait_full_bernard_of_clairvaux,
-        "elizabeth-ann-seton" to Res.drawable.portrait_full_elizabeth_ann_seton,
-        "kateri-tekakwitha" to Res.drawable.portrait_full_kateri_tekakwitha,
-        "martin-de-porres" to Res.drawable.portrait_full_martin_de_porres,
-        "juan-diego" to Res.drawable.portrait_full_juan_diego,
-        "francis-xavier" to Res.drawable.portrait_full_francis_xavier,
-        "devasahayam-pillai" to Res.drawable.portrait_full_devasahayam_pillai,
-        "maximilian-kolbe" to Res.drawable.portrait_full_maximilian_kolbe,
-        "padre-pio" to Res.drawable.portrait_full_padre_pio,
-        "therese-of-lisieux" to Res.drawable.portrait_full_therese_of_lisieux,
-        "bernadette-soubirous" to Res.drawable.portrait_full_bernadette_soubirous,
-        "john-vianney" to Res.drawable.portrait_full_john_vianney,
-        "john-bosco" to Res.drawable.portrait_full_john_bosco,
-        "damien-of-molokai" to Res.drawable.portrait_full_damien_of_molokai,
-        "anthony-mary-claret" to Res.drawable.portrait_full_anthony_mary_claret,
-        "josephine-bakhita" to Res.drawable.portrait_full_josephine_bakhita,
-        "faustina-kowalska" to Res.drawable.portrait_full_faustina_kowalska,
-        "maria-goretti" to Res.drawable.portrait_full_maria_goretti,
-        "euphrasia-eluvathingal" to Res.drawable.portrait_full_euphrasia_eluvathingal,
-        "mariam-thresia" to Res.drawable.portrait_full_mariam_thresia,
-        "kuriakose-elias-chavara" to Res.drawable.portrait_full_kuriakose_elias_chavara,
-        "thomas-more" to Res.drawable.portrait_full_thomas_more,
-        "ignatius-of-antioch" to Res.drawable.portrait_full_ignatius_of_antioch,
-        "polycarp-of-smyrna" to Res.drawable.portrait_full_polycarp_of_smyrna,
-        "justin-martyr" to Res.drawable.portrait_full_justin_martyr,
-        "irenaeus-of-lyon" to Res.drawable.portrait_full_irenaeus_of_lyon,
-        "athanasius-of-alexandria" to Res.drawable.portrait_full_athanasius_of_alexandria,
-        "john-chrysostom" to Res.drawable.portrait_full_john_chrysostom,
-        "basil-the-great" to Res.drawable.portrait_full_basil_the_great,
-        "gregory-of-nazianzus" to Res.drawable.portrait_full_gregory_of_nazianzus,
-        "cyril-of-jerusalem" to Res.drawable.portrait_full_cyril_of_jerusalem,
-        "hilary-of-poitiers" to Res.drawable.portrait_full_hilary_of_poitiers,
-        "bonaventure" to Res.drawable.portrait_full_bonaventure,
-        "albert-the-great" to Res.drawable.portrait_full_albert_the_great,
-        "anselm-of-canterbury" to Res.drawable.portrait_full_anselm_of_canterbury,
-        "francis-de-sales" to Res.drawable.portrait_full_francis_de_sales,
-        "alphonsus-liguori" to Res.drawable.portrait_full_alphonsus_liguori,
-        "louis-de-montfort" to Res.drawable.portrait_full_louis_de_montfort,
-        "john-of-the-cross" to Res.drawable.portrait_full_john_of_the_cross,
-        "peter-claver" to Res.drawable.portrait_full_peter_claver,
-        "isaac-jogues" to Res.drawable.portrait_full_isaac_jogues,
-        "andrew-kim-taegon" to Res.drawable.portrait_full_andrew_kim_taegon,
-        "paul-miki" to Res.drawable.portrait_full_paul_miki,
-        "gonsalo-garcia" to Res.drawable.portrait_full_gonsalo_garcia,
-        "charles-borromeo" to Res.drawable.portrait_full_charles_borromeo,
-        "philip-neri" to Res.drawable.portrait_full_philip_neri,
-        "gemma-galgani" to Res.drawable.portrait_full_gemma_galgani,
-        "gerard-majella" to Res.drawable.portrait_full_gerard_majella,
-        "valentine-of-rome" to Res.drawable.portrait_full_valentine_of_rome,
-        "christopher" to Res.drawable.portrait_full_christopher,
-        "camillus-de-lellis" to Res.drawable.portrait_full_camillus_de_lellis,
-        "hildegard-of-bingen" to Res.drawable.portrait_full_hildegard_of_bingen,
-        "catherine-of-genoa" to Res.drawable.portrait_full_catherine_of_genoa,
-        "angela-merici" to Res.drawable.portrait_full_angela_merici,
-        "margaret-mary-alacoque" to Res.drawable.portrait_full_margaret_mary_alacoque,
-        "bridget-of-sweden" to Res.drawable.portrait_full_bridget_of_sweden,
-        "frances-of-rome" to Res.drawable.portrait_full_frances_of_rome,
-        "gianna-beretta-molla" to Res.drawable.portrait_full_gianna_beretta_molla,
-        "rita-of-cascia" to Res.drawable.portrait_full_rita_of_cascia,
-        "zita-of-lucca" to Res.drawable.portrait_full_zita_of_lucca,
-        "toribio-de-mogrovejo" to Res.drawable.portrait_full_toribio_de_mogrovejo,
-        "junipero-serra" to Res.drawable.portrait_full_junipero_serra,
-        "rose-philippine-duchesne" to Res.drawable.portrait_full_rose_philippine_duchesne,
-        "katharine-drexel" to Res.drawable.portrait_full_katharine_drexel,
-        "frances-xavier-cabrini" to Res.drawable.portrait_full_frances_xavier_cabrini,
-        "charles-lwanga" to Res.drawable.portrait_full_charles_lwanga,
-        "joseph-vaz" to Res.drawable.portrait_full_joseph_vaz,
-        "teresa-of-calcutta" to Res.drawable.portrait_full_teresa_of_calcutta,
-        "nicholas-of-flue" to Res.drawable.portrait_full_nicholas_of_flue,
-        "anthony-zaccaria" to Res.drawable.portrait_full_anthony_zaccaria,
-        "vincent-ferrer" to Res.drawable.portrait_full_vincent_ferrer,
-        "peter-chanel" to Res.drawable.portrait_full_peter_chanel,
-        "andre-bessette" to Res.drawable.portrait_full_andre_bessette,
-        "marguerite-bourgeoys" to Res.drawable.portrait_full_marguerite_bourgeoys,
-        "john-neumann" to Res.drawable.portrait_full_john_neumann,
-        "robert-bellarmine" to Res.drawable.portrait_full_robert_bellarmine,
-        "peter-canisius" to Res.drawable.portrait_full_peter_canisius,
-        "lawrence-of-brindisi" to Res.drawable.portrait_full_lawrence_of_brindisi,
-        "ephrem-the-syrian" to Res.drawable.portrait_full_ephrem_the_syrian,
-        "scholastica" to Res.drawable.portrait_full_scholastica,
-        "elizabeth-of-hungary" to Res.drawable.portrait_full_elizabeth_of_hungary,
-        "charbel-makhlouf" to Res.drawable.portrait_full_charbel_makhlouf,
-        "carlo-acutis" to Res.drawable.portrait_full_carlo_acutis,
-        "aloysius-gonzaga" to Res.drawable.portrait_full_aloysius_gonzaga,
-        "stanislaus-kostka" to Res.drawable.portrait_full_stanislaus_kostka,
-        "joseph-of-cupertino" to Res.drawable.portrait_full_joseph_of_cupertino,
-        "catherine-laboure" to Res.drawable.portrait_full_catherine_laboure,
-        "louis-martin" to Res.drawable.portrait_full_louis_martin,
-        "zelie-martin" to Res.drawable.portrait_full_zelie_martin,
-        "januarius" to Res.drawable.portrait_full_januarius,
-        "walburga" to Res.drawable.portrait_full_walburga,
-        "philomena" to Res.drawable.portrait_full_philomena,
-        "peregrine-laziosi" to Res.drawable.portrait_full_peregrine_laziosi,
-        "joseph-cafasso" to Res.drawable.portrait_full_joseph_cafasso,
-        "clare-of-montefalco" to Res.drawable.portrait_full_clare_of_montefalco,
-        "veronica-giuliani" to Res.drawable.portrait_full_veronica_giuliani,
-        "paschal-baylon" to Res.drawable.portrait_full_paschal_baylon,
-        "nicholas-of-tolentino" to Res.drawable.portrait_full_nicholas_of_tolentino,
-        "roch" to Res.drawable.portrait_full_roch,
-        "blaise" to Res.drawable.portrait_full_blaise,
-        "frei-galvao" to Res.drawable.portrait_full_frei_galvao,
-        "isidore-the-farmer" to Res.drawable.portrait_full_isidore_the_farmer,
-        "elizabeth-of-portugal" to Res.drawable.portrait_full_elizabeth_of_portugal,
-        "genevieve-of-paris" to Res.drawable.portrait_full_genevieve_of_paris,
-        "hyacinth-of-poland" to Res.drawable.portrait_full_hyacinth_of_poland,
-        "winifred-of-wales" to Res.drawable.portrait_full_winifred_of_wales,
-        "cosmas" to Res.drawable.portrait_full_cosmas,
-        "damian" to Res.drawable.portrait_full_damian,
-        "simeon-stylites" to Res.drawable.portrait_full_simeon_stylites,
-        "martin-of-tours" to Res.drawable.portrait_full_martin_of_tours,
-        "gregory-thaumaturgus" to Res.drawable.portrait_full_gregory_thaumaturgus,
-        "joseph" to Res.drawable.portrait_full_joseph,
-        "john-the-baptist" to Res.drawable.portrait_full_john_the_baptist,
-        "mark-the-evangelist" to Res.drawable.portrait_full_mark_the_evangelist,
-        "luke-the-evangelist" to Res.drawable.portrait_full_luke_the_evangelist,
-        "barnabas" to Res.drawable.portrait_full_barnabas,
-        "stephen" to Res.drawable.portrait_full_stephen,
-        "lawrence" to Res.drawable.portrait_full_lawrence,
-        "vincent-of-saragossa" to Res.drawable.portrait_full_vincent_of_saragossa,
-        "gervase" to Res.drawable.portrait_full_gervase,
-        "protase" to Res.drawable.portrait_full_protase,
-        "mary-magdalene" to Res.drawable.portrait_full_mary_magdalene,
-        "agatha" to Res.drawable.portrait_full_agatha,
-        "catherine-of-alexandria" to Res.drawable.portrait_full_catherine_of_alexandria,
-        "anastasia" to Res.drawable.portrait_full_anastasia,
-        "john-de-britto" to Res.drawable.portrait_full_john_de_britto,
-        "saturninus-of-toulouse" to Res.drawable.portrait_full_saturninus_of_toulouse,
-        "perpetua" to Res.drawable.portrait_full_perpetua,
-        "felicity" to Res.drawable.portrait_full_felicity,
-        "cyprian-of-carthage" to Res.drawable.portrait_full_cyprian_of_carthage,
-        "boniface-of-mainz" to Res.drawable.portrait_full_boniface_of_mainz,
-        "brigid-of-ireland" to Res.drawable.portrait_full_brigid_of_ireland,
-        "thomas-becket" to Res.drawable.portrait_full_thomas_becket,
-        "columba" to Res.drawable.portrait_full_columba,
-        "joachim" to Res.drawable.portrait_full_joachim,
-        "anne" to Res.drawable.portrait_full_anne,
-        "pancras" to Res.drawable.portrait_full_pancras,
-        "denis-of-paris" to Res.drawable.portrait_full_denis_of_paris,
-        "maurice" to Res.drawable.portrait_full_maurice,
-        "vitus" to Res.drawable.portrait_full_vitus,
-        "wenceslaus" to Res.drawable.portrait_full_wenceslaus,
-        "cajetan" to Res.drawable.portrait_full_cajetan,
-        "michael-the-archangel" to Res.drawable.portrait_full_michael_the_archangel,
-        "gabriel-the-archangel" to Res.drawable.portrait_full_gabriel_the_archangel,
-        "raphael-the-archangel" to Res.drawable.portrait_full_raphael_the_archangel,
-        "alphonsa-of-india" to Res.drawable.portrait_full_alphonsa_of_india,
-        "edith-stein" to Res.drawable.portrait_full_edith_stein,
-        "titus-brandsma" to Res.drawable.portrait_full_titus_brandsma,
-        "oscar-romero" to Res.drawable.portrait_full_oscar_romero,
-        "bernardine-of-siena" to Res.drawable.portrait_full_bernardine_of_siena,
-        "vincent-pallotti" to Res.drawable.portrait_full_vincent_pallotti,
-        "daniel-comboni" to Res.drawable.portrait_full_daniel_comboni,
-        "josemaria-escriva" to Res.drawable.portrait_full_josemaria_escriva,
-        "pier-giorgio-frassati" to Res.drawable.portrait_full_pier_giorgio_frassati,
-        "dominic-savio" to Res.drawable.portrait_full_dominic_savio,
-        "teresa-of-the-andes" to Res.drawable.portrait_full_teresa_of_the_andes,
-        "elizabeth-of-the-trinity" to Res.drawable.portrait_full_elizabeth_of_the_trinity,
-        "john-ogilvie" to Res.drawable.portrait_full_john_ogilvie,
-        "oliver-plunkett" to Res.drawable.portrait_full_oliver_plunkett,
-        "margaret-clitherow" to Res.drawable.portrait_full_margaret_clitherow,
-        "edmund-campion" to Res.drawable.portrait_full_edmund_campion,
-        "peter-faber" to Res.drawable.portrait_full_peter_faber,
-        "francis-borgia" to Res.drawable.portrait_full_francis_borgia,
-        "casimir-of-poland" to Res.drawable.portrait_full_casimir_of_poland,
-        "stanislaus-of-krakow" to Res.drawable.portrait_full_stanislaus_of_krakow,
-        "adalbert-of-prague" to Res.drawable.portrait_full_adalbert_of_prague,
-        "norbert-of-xanten" to Res.drawable.portrait_full_norbert_of_xanten,
-        "hedwig-of-silesia" to Res.drawable.portrait_full_hedwig_of_silesia,
-        "miguel-pro" to Res.drawable.portrait_full_miguel_pro,
-        "anuarite-nengapeta" to Res.drawable.portrait_full_anuarite_nengapeta,
-        "kizito" to Res.drawable.portrait_full_kizito,
-        "rose-of-viterbo" to Res.drawable.portrait_full_rose_of_viterbo,
-        "cuthbert" to Res.drawable.portrait_full_cuthbert,
-        "bede-the-venerable" to Res.drawable.portrait_full_bede_the_venerable,
-        "ansgar" to Res.drawable.portrait_full_ansgar,
-        "willibrord" to Res.drawable.portrait_full_willibrord,
+    private val paintedPortraitsFull: Map<String, String> = mapOf(
+        "adeodatus-i" to "portrait_full_adeodatus_i",
+        "adeodatus-ii" to "portrait_full_adeodatus_ii",
+        "adrian-i" to "portrait_full_adrian_i",
+        "adrian-ii" to "portrait_full_adrian_ii",
+        "adrian-iii" to "portrait_full_adrian_iii",
+        "adrian-iv" to "portrait_full_adrian_iv",
+        "adrian-v" to "portrait_full_adrian_v",
+        "adrian-vi" to "portrait_full_adrian_vi",
+        "agapetus-i" to "portrait_full_agapetus_i",
+        "agapetus-ii" to "portrait_full_agapetus_ii",
+        "agatho" to "portrait_full_agatho",
+        "alexander-i" to "portrait_full_alexander_i",
+        "alexander-ii" to "portrait_full_alexander_ii",
+        "alexander-iii" to "portrait_full_alexander_iii",
+        "alexander-iv" to "portrait_full_alexander_iv",
+        "alexander-vi" to "portrait_full_alexander_vi",
+        "alexander-vii" to "portrait_full_alexander_vii",
+        "alexander-viii" to "portrait_full_alexander_viii",
+        "anastasius-i" to "portrait_full_anastasius_i",
+        "anastasius-ii" to "portrait_full_anastasius_ii",
+        "anastasius-iii" to "portrait_full_anastasius_iii",
+        "anastasius-iv" to "portrait_full_anastasius_iv",
+        "anicetus" to "portrait_full_anicetus",
+        "anterus" to "portrait_full_anterus",
+        "anthony-of-padua" to "portrait_full_anthony_of_padua",
+        "augustine-of-hippo" to "portrait_full_augustine_of_hippo",
+        "benedict-i" to "portrait_full_benedict_i",
+        "benedict-ii" to "portrait_full_benedict_ii",
+        "benedict-iii" to "portrait_full_benedict_iii",
+        "benedict-iv" to "portrait_full_benedict_iv",
+        "benedict-ix-i" to "portrait_full_benedict_ix",
+        "benedict-ix-ii" to "portrait_full_benedict_ix",
+        "benedict-ix-iii" to "portrait_full_benedict_ix",
+        "benedict-of-nursia" to "portrait_full_benedict_of_nursia",
+        "benedict-v" to "portrait_full_benedict_v",
+        "benedict-vi" to "portrait_full_benedict_vi",
+        "benedict-vii" to "portrait_full_benedict_vii",
+        "benedict-viii" to "portrait_full_benedict_viii",
+        "benedict-xi" to "portrait_full_benedict_xi",
+        "benedict-xii" to "portrait_full_benedict_xii",
+        "benedict-xiii" to "portrait_full_benedict_xiii",
+        "benedict-xiv" to "portrait_full_benedict_xiv",
+        "boniface-i" to "portrait_full_boniface_i",
+        "boniface-ii" to "portrait_full_boniface_ii",
+        "boniface-iii" to "portrait_full_boniface_iii",
+        "boniface-iv" to "portrait_full_boniface_iv",
+        "boniface-ix" to "portrait_full_boniface_ix",
+        "boniface-v" to "portrait_full_boniface_v",
+        "boniface-vi" to "portrait_full_boniface_vi",
+        "boniface-viii" to "portrait_full_boniface_viii",
+        "caius" to "portrait_full_caius",
+        "callixtus-i" to "portrait_full_callixtus_i",
+        "callixtus-ii" to "portrait_full_callixtus_ii",
+        "callixtus-iii" to "portrait_full_callixtus_iii",
+        "catherine-of-siena" to "portrait_full_catherine_of_siena",
+        "celestine-i" to "portrait_full_celestine_i",
+        "celestine-ii" to "portrait_full_celestine_ii",
+        "celestine-iii" to "portrait_full_celestine_iii",
+        "celestine-iv" to "portrait_full_celestine_iv",
+        "celestine-v" to "portrait_full_celestine_v",
+        "clare-of-assisi" to "portrait_full_clare_of_assisi",
+        "clement-i" to "portrait_full_clement_i",
+        "clement-ii" to "portrait_full_clement_ii",
+        "clement-iii" to "portrait_full_clement_iii",
+        "clement-iv" to "portrait_full_clement_iv",
+        "clement-ix" to "portrait_full_clement_ix",
+        "clement-v" to "portrait_full_clement_v",
+        "clement-vi" to "portrait_full_clement_vi",
+        "clement-vii" to "portrait_full_clement_vii",
+        "clement-viii" to "portrait_full_clement_viii",
+        "clement-x" to "portrait_full_clement_x",
+        "clement-xi" to "portrait_full_clement_xi",
+        "clement-xii" to "portrait_full_clement_xii",
+        "clement-xiii" to "portrait_full_clement_xiii",
+        "clement-xiv" to "portrait_full_clement_xiv",
+        "cletus" to "portrait_full_cletus",
+        "conon" to "portrait_full_conon",
+        "constantine" to "portrait_full_constantine",
+        "cornelius" to "portrait_full_cornelius",
+        "damasus-i" to "portrait_full_damasus_i",
+        "damasus-ii" to "portrait_full_damasus_ii",
+        "dionysius" to "portrait_full_dionysius",
+        "donus" to "portrait_full_donus",
+        "eleutherius" to "portrait_full_eleutherius",
+        "eugene-i" to "portrait_full_eugene_i",
+        "eugene-ii" to "portrait_full_eugene_ii",
+        "eugene-iii" to "portrait_full_eugene_iii",
+        "eugene-iv" to "portrait_full_eugene_iv",
+        "eusebius" to "portrait_full_eusebius",
+        "eutychian" to "portrait_full_eutychian",
+        "evaristus" to "portrait_full_evaristus",
+        "fabian" to "portrait_full_fabian",
+        "felix-i" to "portrait_full_felix_i",
+        "felix-iii" to "portrait_full_felix_iii",
+        "felix-iv" to "portrait_full_felix_iv",
+        "formosus" to "portrait_full_formosus",
+        "francis-of-assisi" to "portrait_full_francis_of_assisi",
+        "gelasius-i" to "portrait_full_gelasius_i",
+        "gelasius-ii" to "portrait_full_gelasius_ii",
+        "gregory-ii" to "portrait_full_gregory_ii",
+        "gregory-iii" to "portrait_full_gregory_iii",
+        "gregory-iv" to "portrait_full_gregory_iv",
+        "gregory-ix" to "portrait_full_gregory_ix",
+        "gregory-the-great" to "portrait_full_gregory_the_great",
+        "gregory-v" to "portrait_full_gregory_v",
+        "gregory-vi" to "portrait_full_gregory_vi",
+        "gregory-vii" to "portrait_full_gregory_vii",
+        "gregory-viii" to "portrait_full_gregory_viii",
+        "gregory-x" to "portrait_full_gregory_x",
+        "gregory-xi" to "portrait_full_gregory_xi",
+        "gregory-xii" to "portrait_full_gregory_xii",
+        "gregory-xiii" to "portrait_full_gregory_xiii",
+        "gregory-xiv" to "portrait_full_gregory_xiv",
+        "gregory-xv" to "portrait_full_gregory_xv",
+        "gregory-xvi" to "portrait_full_gregory_xvi",
+        "hilarius" to "portrait_full_hilarius",
+        "honorius-i" to "portrait_full_honorius_i",
+        "honorius-ii" to "portrait_full_honorius_ii",
+        "honorius-iii" to "portrait_full_honorius_iii",
+        "honorius-iv" to "portrait_full_honorius_iv",
+        "hormisdas" to "portrait_full_hormisdas",
+        "hyginus" to "portrait_full_hyginus",
+        "ignatius-of-loyola" to "portrait_full_ignatius_of_loyola",
+        "innocent-i" to "portrait_full_innocent_i",
+        "innocent-ii" to "portrait_full_innocent_ii",
+        "innocent-iii" to "portrait_full_innocent_iii",
+        "innocent-iv" to "portrait_full_innocent_iv",
+        "innocent-ix" to "portrait_full_innocent_ix",
+        "innocent-v" to "portrait_full_innocent_v",
+        "innocent-vi" to "portrait_full_innocent_vi",
+        "innocent-vii" to "portrait_full_innocent_vii",
+        "innocent-viii" to "portrait_full_innocent_viii",
+        "innocent-x" to "portrait_full_innocent_x",
+        "innocent-xi" to "portrait_full_innocent_xi",
+        "innocent-xii" to "portrait_full_innocent_xii",
+        "innocent-xiii" to "portrait_full_innocent_xiii",
+        "joan-of-arc" to "portrait_full_joan_of_arc",
+        "john-i" to "portrait_full_john_i",
+        "john-ii" to "portrait_full_john_ii",
+        "john-iii" to "portrait_full_john_iii",
+        "john-iv" to "portrait_full_john_iv",
+        "john-ix" to "portrait_full_john_ix",
+        "john-v" to "portrait_full_john_v",
+        "john-vi" to "portrait_full_john_vi",
+        "john-vii" to "portrait_full_john_vii",
+        "john-viii" to "portrait_full_john_viii",
+        "john-x" to "portrait_full_john_x",
+        "john-xi" to "portrait_full_john_xi",
+        "john-xii" to "portrait_full_john_xii",
+        "john-xiii" to "portrait_full_john_xiii",
+        "john-xiv" to "portrait_full_john_xiv",
+        "john-xix" to "portrait_full_john_xix",
+        "john-xv" to "portrait_full_john_xv",
+        "john-xvii" to "portrait_full_john_xvii",
+        "john-xviii" to "portrait_full_john_xviii",
+        "john-xxi" to "portrait_full_john_xxi",
+        "john-xxii" to "portrait_full_john_xxii",
+        "julius-i" to "portrait_full_julius_i",
+        "julius-ii" to "portrait_full_julius_ii",
+        "julius-iii" to "portrait_full_julius_iii",
+        "lando" to "portrait_full_lando",
+        "leo-ii" to "portrait_full_leo_ii",
+        "leo-iii" to "portrait_full_leo_iii",
+        "leo-iv" to "portrait_full_leo_iv",
+        "leo-ix" to "portrait_full_leo_ix",
+        "leo-the-great" to "portrait_full_leo_the_great",
+        "leo-v" to "portrait_full_leo_v",
+        "leo-vi" to "portrait_full_leo_vi",
+        "leo-vii" to "portrait_full_leo_vii",
+        "leo-viii" to "portrait_full_leo_viii",
+        "leo-x" to "portrait_full_leo_x",
+        "leo-xi" to "portrait_full_leo_xi",
+        "leo-xii" to "portrait_full_leo_xii",
+        "liberius" to "portrait_full_liberius",
+        "linus" to "portrait_full_linus",
+        "lucius-i" to "portrait_full_lucius_i",
+        "lucius-ii" to "portrait_full_lucius_ii",
+        "lucius-iii" to "portrait_full_lucius_iii",
+        "marcellinus" to "portrait_full_marcellinus",
+        "marcellus-i" to "portrait_full_marcellus_i",
+        "marcellus-ii" to "portrait_full_marcellus_ii",
+        "marinus-i" to "portrait_full_marinus_i",
+        "marinus-ii" to "portrait_full_marinus_ii",
+        "mark" to "portrait_full_mark",
+        "martin-i" to "portrait_full_martin_i",
+        "martin-iv" to "portrait_full_martin_iv",
+        "martin-v" to "portrait_full_martin_v",
+        "miltiades" to "portrait_full_miltiades",
+        "nicholas-i" to "portrait_full_nicholas_i",
+        "nicholas-ii" to "portrait_full_nicholas_ii",
+        "nicholas-iii" to "portrait_full_nicholas_iii",
+        "nicholas-iv" to "portrait_full_nicholas_iv",
+        "nicholas-v" to "portrait_full_nicholas_v",
+        "paschal-i" to "portrait_full_paschal_i",
+        "paschal-ii" to "portrait_full_paschal_ii",
+        "patrick" to "portrait_full_patrick",
+        "paul-i" to "portrait_full_paul_i",
+        "paul-ii" to "portrait_full_paul_ii",
+        "paul-iii" to "portrait_full_paul_iii",
+        "paul-iv" to "portrait_full_paul_iv",
+        "paul-v" to "portrait_full_paul_v",
+        "pelagius-i" to "portrait_full_pelagius_i",
+        "pelagius-ii" to "portrait_full_pelagius_ii",
+        "peter" to "apostle_full_peter",
+        "pius-i" to "portrait_full_pius_i",
+        "pius-ii" to "portrait_full_pius_ii",
+        "pius-iii" to "portrait_full_pius_iii",
+        "pius-iv" to "portrait_full_pius_iv",
+        "pius-v" to "portrait_full_pius_v",
+        "pius-vi" to "portrait_full_pius_vi",
+        "pius-vii" to "portrait_full_pius_vii",
+        "pius-viii" to "portrait_full_pius_viii",
+        "pontian" to "portrait_full_pontian",
+        "romanus" to "portrait_full_romanus",
+        "rose-of-lima" to "portrait_full_rose_of_lima",
+        "sabinian" to "portrait_full_sabinian",
+        "sergius-i" to "portrait_full_sergius_i",
+        "sergius-ii" to "portrait_full_sergius_ii",
+        "sergius-iii" to "portrait_full_sergius_iii",
+        "sergius-iv" to "portrait_full_sergius_iv",
+        "severinus" to "portrait_full_severinus",
+        "silverius" to "portrait_full_silverius",
+        "simplicius" to "portrait_full_simplicius",
+        "siricius" to "portrait_full_siricius",
+        "sisinnius" to "portrait_full_sisinnius",
+        "sixtus-i" to "portrait_full_sixtus_i",
+        "sixtus-ii" to "portrait_full_sixtus_ii",
+        "sixtus-iii" to "portrait_full_sixtus_iii",
+        "sixtus-iv" to "portrait_full_sixtus_iv",
+        "sixtus-v" to "portrait_full_sixtus_v",
+        "soter" to "portrait_full_soter",
+        "stephen-i" to "portrait_full_stephen_i",
+        "stephen-ii" to "portrait_full_stephen_ii",
+        "stephen-iii" to "portrait_full_stephen_iii",
+        "stephen-iv" to "portrait_full_stephen_iv",
+        "stephen-ix" to "portrait_full_stephen_ix",
+        "stephen-v" to "portrait_full_stephen_v",
+        "stephen-vi" to "portrait_full_stephen_vi",
+        "stephen-vii" to "portrait_full_stephen_vii",
+        "stephen-viii" to "portrait_full_stephen_viii",
+        "sylvester-i" to "portrait_full_sylvester_i",
+        "sylvester-ii" to "portrait_full_sylvester_ii",
+        "sylvester-iii" to "portrait_full_sylvester_iii",
+        "symmachus" to "portrait_full_symmachus",
+        "telesphorus" to "portrait_full_telesphorus",
+        "teresa-of-avila" to "portrait_full_teresa_of_avila",
+        "theodore-i" to "portrait_full_theodore_i",
+        "theodore-ii" to "portrait_full_theodore_ii",
+        "thomas-aquinas" to "portrait_full_thomas_aquinas",
+        "urban-i" to "portrait_full_urban_i",
+        "urban-ii" to "portrait_full_urban_ii",
+        "urban-iii" to "portrait_full_urban_iii",
+        "urban-iv" to "portrait_full_urban_iv",
+        "urban-v" to "portrait_full_urban_v",
+        "urban-vi" to "portrait_full_urban_vi",
+        "urban-vii" to "portrait_full_urban_vii",
+        "urban-viii" to "portrait_full_urban_viii",
+        "valentine" to "portrait_full_valentine",
+        "victor-i" to "portrait_full_victor_i",
+        "victor-ii" to "portrait_full_victor_ii",
+        "victor-iii" to "portrait_full_victor_iii",
+        "vigilius" to "portrait_full_vigilius",
+        "vincent-de-paul" to "portrait_full_vincent_de_paul",
+        "vitalian" to "portrait_full_vitalian",
+        "zachary" to "portrait_full_zachary",
+        "zephyrinus" to "portrait_full_zephyrinus",
+        "zosimus" to "portrait_full_zosimus",
+        "agnes-of-rome" to "portrait_full_agnes_of_rome",
+        "ambrose-of-milan" to "portrait_full_ambrose_of_milan",
+        "anthony-the-great" to "portrait_full_anthony_the_great",
+        "cecilia" to "portrait_full_cecilia",
+        "george" to "portrait_full_george",
+        "jerome" to "portrait_full_jerome",
+        "lucy-of-syracuse" to "portrait_full_lucy_of_syracuse",
+        "nicholas-of-myra" to "portrait_full_nicholas_of_myra",
+        "sebastian" to "portrait_full_sebastian",
+        "dominic" to "portrait_full_dominic",
+        "monica" to "portrait_full_monica",
+        "bernard-of-clairvaux" to "portrait_full_bernard_of_clairvaux",
+        "elizabeth-ann-seton" to "portrait_full_elizabeth_ann_seton",
+        "kateri-tekakwitha" to "portrait_full_kateri_tekakwitha",
+        "martin-de-porres" to "portrait_full_martin_de_porres",
+        "juan-diego" to "portrait_full_juan_diego",
+        "francis-xavier" to "portrait_full_francis_xavier",
+        "devasahayam-pillai" to "portrait_full_devasahayam_pillai",
+        "maximilian-kolbe" to "portrait_full_maximilian_kolbe",
+        "padre-pio" to "portrait_full_padre_pio",
+        "therese-of-lisieux" to "portrait_full_therese_of_lisieux",
+        "bernadette-soubirous" to "portrait_full_bernadette_soubirous",
+        "john-vianney" to "portrait_full_john_vianney",
+        "john-bosco" to "portrait_full_john_bosco",
+        "damien-of-molokai" to "portrait_full_damien_of_molokai",
+        "anthony-mary-claret" to "portrait_full_anthony_mary_claret",
+        "josephine-bakhita" to "portrait_full_josephine_bakhita",
+        "faustina-kowalska" to "portrait_full_faustina_kowalska",
+        "maria-goretti" to "portrait_full_maria_goretti",
+        "euphrasia-eluvathingal" to "portrait_full_euphrasia_eluvathingal",
+        "mariam-thresia" to "portrait_full_mariam_thresia",
+        "kuriakose-elias-chavara" to "portrait_full_kuriakose_elias_chavara",
+        "thomas-more" to "portrait_full_thomas_more",
+        "ignatius-of-antioch" to "portrait_full_ignatius_of_antioch",
+        "polycarp-of-smyrna" to "portrait_full_polycarp_of_smyrna",
+        "justin-martyr" to "portrait_full_justin_martyr",
+        "irenaeus-of-lyon" to "portrait_full_irenaeus_of_lyon",
+        "athanasius-of-alexandria" to "portrait_full_athanasius_of_alexandria",
+        "john-chrysostom" to "portrait_full_john_chrysostom",
+        "basil-the-great" to "portrait_full_basil_the_great",
+        "gregory-of-nazianzus" to "portrait_full_gregory_of_nazianzus",
+        "cyril-of-jerusalem" to "portrait_full_cyril_of_jerusalem",
+        "hilary-of-poitiers" to "portrait_full_hilary_of_poitiers",
+        "bonaventure" to "portrait_full_bonaventure",
+        "albert-the-great" to "portrait_full_albert_the_great",
+        "anselm-of-canterbury" to "portrait_full_anselm_of_canterbury",
+        "francis-de-sales" to "portrait_full_francis_de_sales",
+        "alphonsus-liguori" to "portrait_full_alphonsus_liguori",
+        "louis-de-montfort" to "portrait_full_louis_de_montfort",
+        "john-of-the-cross" to "portrait_full_john_of_the_cross",
+        "peter-claver" to "portrait_full_peter_claver",
+        "isaac-jogues" to "portrait_full_isaac_jogues",
+        "andrew-kim-taegon" to "portrait_full_andrew_kim_taegon",
+        "paul-miki" to "portrait_full_paul_miki",
+        "gonsalo-garcia" to "portrait_full_gonsalo_garcia",
+        "charles-borromeo" to "portrait_full_charles_borromeo",
+        "philip-neri" to "portrait_full_philip_neri",
+        "gemma-galgani" to "portrait_full_gemma_galgani",
+        "gerard-majella" to "portrait_full_gerard_majella",
+        "valentine-of-rome" to "portrait_full_valentine_of_rome",
+        "christopher" to "portrait_full_christopher",
+        "camillus-de-lellis" to "portrait_full_camillus_de_lellis",
+        "hildegard-of-bingen" to "portrait_full_hildegard_of_bingen",
+        "catherine-of-genoa" to "portrait_full_catherine_of_genoa",
+        "angela-merici" to "portrait_full_angela_merici",
+        "margaret-mary-alacoque" to "portrait_full_margaret_mary_alacoque",
+        "bridget-of-sweden" to "portrait_full_bridget_of_sweden",
+        "frances-of-rome" to "portrait_full_frances_of_rome",
+        "gianna-beretta-molla" to "portrait_full_gianna_beretta_molla",
+        "rita-of-cascia" to "portrait_full_rita_of_cascia",
+        "zita-of-lucca" to "portrait_full_zita_of_lucca",
+        "toribio-de-mogrovejo" to "portrait_full_toribio_de_mogrovejo",
+        "junipero-serra" to "portrait_full_junipero_serra",
+        "rose-philippine-duchesne" to "portrait_full_rose_philippine_duchesne",
+        "katharine-drexel" to "portrait_full_katharine_drexel",
+        "frances-xavier-cabrini" to "portrait_full_frances_xavier_cabrini",
+        "charles-lwanga" to "portrait_full_charles_lwanga",
+        "joseph-vaz" to "portrait_full_joseph_vaz",
+        "teresa-of-calcutta" to "portrait_full_teresa_of_calcutta",
+        "nicholas-of-flue" to "portrait_full_nicholas_of_flue",
+        "anthony-zaccaria" to "portrait_full_anthony_zaccaria",
+        "vincent-ferrer" to "portrait_full_vincent_ferrer",
+        "peter-chanel" to "portrait_full_peter_chanel",
+        "andre-bessette" to "portrait_full_andre_bessette",
+        "marguerite-bourgeoys" to "portrait_full_marguerite_bourgeoys",
+        "john-neumann" to "portrait_full_john_neumann",
+        "robert-bellarmine" to "portrait_full_robert_bellarmine",
+        "peter-canisius" to "portrait_full_peter_canisius",
+        "lawrence-of-brindisi" to "portrait_full_lawrence_of_brindisi",
+        "ephrem-the-syrian" to "portrait_full_ephrem_the_syrian",
+        "scholastica" to "portrait_full_scholastica",
+        "elizabeth-of-hungary" to "portrait_full_elizabeth_of_hungary",
+        "charbel-makhlouf" to "portrait_full_charbel_makhlouf",
+        "carlo-acutis" to "portrait_full_carlo_acutis",
+        "aloysius-gonzaga" to "portrait_full_aloysius_gonzaga",
+        "stanislaus-kostka" to "portrait_full_stanislaus_kostka",
+        "joseph-of-cupertino" to "portrait_full_joseph_of_cupertino",
+        "catherine-laboure" to "portrait_full_catherine_laboure",
+        "louis-martin" to "portrait_full_louis_martin",
+        "zelie-martin" to "portrait_full_zelie_martin",
+        "januarius" to "portrait_full_januarius",
+        "walburga" to "portrait_full_walburga",
+        "philomena" to "portrait_full_philomena",
+        "peregrine-laziosi" to "portrait_full_peregrine_laziosi",
+        "joseph-cafasso" to "portrait_full_joseph_cafasso",
+        "clare-of-montefalco" to "portrait_full_clare_of_montefalco",
+        "veronica-giuliani" to "portrait_full_veronica_giuliani",
+        "paschal-baylon" to "portrait_full_paschal_baylon",
+        "nicholas-of-tolentino" to "portrait_full_nicholas_of_tolentino",
+        "roch" to "portrait_full_roch",
+        "blaise" to "portrait_full_blaise",
+        "frei-galvao" to "portrait_full_frei_galvao",
+        "isidore-the-farmer" to "portrait_full_isidore_the_farmer",
+        "elizabeth-of-portugal" to "portrait_full_elizabeth_of_portugal",
+        "genevieve-of-paris" to "portrait_full_genevieve_of_paris",
+        "hyacinth-of-poland" to "portrait_full_hyacinth_of_poland",
+        "winifred-of-wales" to "portrait_full_winifred_of_wales",
+        "cosmas" to "portrait_full_cosmas",
+        "damian" to "portrait_full_damian",
+        "simeon-stylites" to "portrait_full_simeon_stylites",
+        "martin-of-tours" to "portrait_full_martin_of_tours",
+        "gregory-thaumaturgus" to "portrait_full_gregory_thaumaturgus",
+        "joseph" to "portrait_full_joseph",
+        "john-the-baptist" to "portrait_full_john_the_baptist",
+        "mark-the-evangelist" to "portrait_full_mark_the_evangelist",
+        "luke-the-evangelist" to "portrait_full_luke_the_evangelist",
+        "barnabas" to "portrait_full_barnabas",
+        "stephen" to "portrait_full_stephen",
+        "lawrence" to "portrait_full_lawrence",
+        "vincent-of-saragossa" to "portrait_full_vincent_of_saragossa",
+        "gervase" to "portrait_full_gervase",
+        "protase" to "portrait_full_protase",
+        "mary-magdalene" to "portrait_full_mary_magdalene",
+        "agatha" to "portrait_full_agatha",
+        "catherine-of-alexandria" to "portrait_full_catherine_of_alexandria",
+        "anastasia" to "portrait_full_anastasia",
+        "john-de-britto" to "portrait_full_john_de_britto",
+        "saturninus-of-toulouse" to "portrait_full_saturninus_of_toulouse",
+        "perpetua" to "portrait_full_perpetua",
+        "felicity" to "portrait_full_felicity",
+        "cyprian-of-carthage" to "portrait_full_cyprian_of_carthage",
+        "boniface-of-mainz" to "portrait_full_boniface_of_mainz",
+        "brigid-of-ireland" to "portrait_full_brigid_of_ireland",
+        "thomas-becket" to "portrait_full_thomas_becket",
+        "columba" to "portrait_full_columba",
+        "joachim" to "portrait_full_joachim",
+        "anne" to "portrait_full_anne",
+        "pancras" to "portrait_full_pancras",
+        "denis-of-paris" to "portrait_full_denis_of_paris",
+        "maurice" to "portrait_full_maurice",
+        "vitus" to "portrait_full_vitus",
+        "wenceslaus" to "portrait_full_wenceslaus",
+        "cajetan" to "portrait_full_cajetan",
+        "michael-the-archangel" to "portrait_full_michael_the_archangel",
+        "gabriel-the-archangel" to "portrait_full_gabriel_the_archangel",
+        "raphael-the-archangel" to "portrait_full_raphael_the_archangel",
+        "alphonsa-of-india" to "portrait_full_alphonsa_of_india",
+        "edith-stein" to "portrait_full_edith_stein",
+        "titus-brandsma" to "portrait_full_titus_brandsma",
+        "oscar-romero" to "portrait_full_oscar_romero",
+        "bernardine-of-siena" to "portrait_full_bernardine_of_siena",
+        "vincent-pallotti" to "portrait_full_vincent_pallotti",
+        "daniel-comboni" to "portrait_full_daniel_comboni",
+        "josemaria-escriva" to "portrait_full_josemaria_escriva",
+        "pier-giorgio-frassati" to "portrait_full_pier_giorgio_frassati",
+        "dominic-savio" to "portrait_full_dominic_savio",
+        "teresa-of-the-andes" to "portrait_full_teresa_of_the_andes",
+        "elizabeth-of-the-trinity" to "portrait_full_elizabeth_of_the_trinity",
+        "john-ogilvie" to "portrait_full_john_ogilvie",
+        "oliver-plunkett" to "portrait_full_oliver_plunkett",
+        "margaret-clitherow" to "portrait_full_margaret_clitherow",
+        "edmund-campion" to "portrait_full_edmund_campion",
+        "peter-faber" to "portrait_full_peter_faber",
+        "francis-borgia" to "portrait_full_francis_borgia",
+        "casimir-of-poland" to "portrait_full_casimir_of_poland",
+        "stanislaus-of-krakow" to "portrait_full_stanislaus_of_krakow",
+        "adalbert-of-prague" to "portrait_full_adalbert_of_prague",
+        "norbert-of-xanten" to "portrait_full_norbert_of_xanten",
+        "hedwig-of-silesia" to "portrait_full_hedwig_of_silesia",
+        "miguel-pro" to "portrait_full_miguel_pro",
+        "anuarite-nengapeta" to "portrait_full_anuarite_nengapeta",
+        "kizito" to "portrait_full_kizito",
+        "rose-of-viterbo" to "portrait_full_rose_of_viterbo",
+        "cuthbert" to "portrait_full_cuthbert",
+        "bede-the-venerable" to "portrait_full_bede_the_venerable",
+        "ansgar" to "portrait_full_ansgar",
+        "willibrord" to "portrait_full_willibrord",
     )
 
     // Devotional scene paintings for Marian apparitions — Mary and visionary(s) at the reported site.
@@ -2582,72 +1826,72 @@ object Portraits {
         "stary-wielislaw-basilica" to Res.drawable.church_stary_wielislaw_basilica,
     )
 
-    private val churchPortraitsFull: Map<String, DrawableResource> = mapOf(
-        "aglona-basilica" to Res.drawable.church_full_aglona_basilica,
-        "annunciation-basilica-nazareth" to Res.drawable.church_full_annunciation_basilica_nazareth,
-        "antipolo-cathedral" to Res.drawable.church_full_antipolo_cathedral,
-        "aparecida-basilica" to Res.drawable.church_full_aparecida_basilica,
-        "basilica-holy-redeemer-tiruchirapalli" to Res.drawable.church_full_basilica_holy_redeemer_tiruchirapalli,
-        "basilica-our-lady-guadalupe" to Res.drawable.church_full_basilica_our_lady_guadalupe,
-        "bom-jesus-basilica-goa" to Res.drawable.church_full_bom_jesus_basilica_goa,
-        "chartres-cathedral" to Res.drawable.church_full_chartres_cathedral,
-        "chiquinquira-basilica" to Res.drawable.church_full_chiquinquira_basilica,
-        "copacabana-basilica-bolivia" to Res.drawable.church_full_copacabana_basilica_bolivia,
-        "divine-mercy-basilica-krakow" to Res.drawable.church_full_divine_mercy_basilica_krakow,
-        "einsiedeln-basilica" to Res.drawable.church_full_einsiedeln_basilica,
-        "el-cobre-basilica-cuba" to Res.drawable.church_full_el_cobre_basilica_cuba,
-        "fatima-basilica" to Res.drawable.church_full_fatima_basilica,
-        "gora-swietej-anny-basilica" to Res.drawable.church_full_gora_swietej_anny_basilica,
-        "haemi-martyrs-shrine" to Res.drawable.church_full_haemi_martyrs_shrine,
-        "holy-blood-basilica-bruges" to Res.drawable.church_full_holy_blood_basilica_bruges,
-        "holy-sepulchre-basilica" to Res.drawable.church_full_holy_sepulchre_basilica,
-        "jasna-gora-basilica" to Res.drawable.church_full_jasna_gora_basilica,
-        "jeoldusan-martyrs-shrine" to Res.drawable.church_full_jeoldusan_martyrs_shrine,
-        "kevelaer-basilica" to Res.drawable.church_full_kevelaer_basilica,
-        "knock-basilica" to Res.drawable.church_full_knock_basilica,
-        "la-vang-basilica" to Res.drawable.church_full_la_vang_basilica,
-        "loreto-basilica" to Res.drawable.church_full_loreto_basilica,
-        "lourdes-basilica" to Res.drawable.church_full_lourdes_basilica,
-        "lujan-basilica" to Res.drawable.church_full_lujan_basilica,
-        "mariazell-basilica" to Res.drawable.church_full_mariazell_basilica,
-        "national-shrine-immaculate-conception-dc" to Res.drawable.church_full_national_shrine_immaculate_conception_dc,
-        "notre-dame-de-paris" to Res.drawable.church_full_notre_dame_de_paris,
-        "notre-dame-de-quebec-basilica" to Res.drawable.church_full_notre_dame_de_quebec_basilica,
-        "our-lady-of-assumption-basilica-kamanayakkanpatti" to Res.drawable.church_full_our_lady_of_assumption_basilica_kamanayakkanpatti,
-        "our-lady-of-lourdes-basilica-poondi" to Res.drawable.church_full_our_lady_of_lourdes_basilica_poondi,
-        "our-lady-of-nativity-basilica-mulagumoodu" to Res.drawable.church_full_our_lady_of_nativity_basilica_mulagumoodu,
-        "our-lady-of-peace-basilica-yamoussoukro" to Res.drawable.church_full_our_lady_of_peace_basilica_yamoussoukro,
-        "our-lady-of-pillar-basilica-zaragoza" to Res.drawable.church_full_our_lady_of_pillar_basilica_zaragoza,
-        "our-lady-of-snows-basilica-thoothukudi" to Res.drawable.church_full_our_lady_of_snows_basilica_thoothukudi,
-        "padre-pio-shrine-batangas" to Res.drawable.church_full_padre_pio_shrine_batangas,
-        "pompei-basilica" to Res.drawable.church_full_pompei_basilica,
-        "porziuncola-basilica-assisi" to Res.drawable.church_full_porziuncola_basilica_assisi,
-        "sacre-coeur" to Res.drawable.church_full_sacre_coeur,
-        "sacred-heart-basilica-koekelberg" to Res.drawable.church_full_sacred_heart_basilica_koekelberg,
-        "sagrada-familia" to Res.drawable.church_full_sagrada_familia,
-        "san-francesco-assisi" to Res.drawable.church_full_san_francesco_assisi,
-        "san-thome-basilica-chennai" to Res.drawable.church_full_san_thome_basilica_chennai,
-        "santa-croce-basilica-florence" to Res.drawable.church_full_santa_croce_basilica_florence,
-        "santiago-de-compostela" to Res.drawable.church_full_santiago_de_compostela,
-        "st-andrews-basilica-arthunkal" to Res.drawable.church_full_st_andrews_basilica_arthunkal,
-        "st-anthony-basilica-padua" to Res.drawable.church_full_st_anthony_basilica_padua,
-        "st-john-lateran" to Res.drawable.church_full_st_john_lateran,
-        "st-marks-basilica-venice" to Res.drawable.church_full_st_marks_basilica_venice,
-        "st-mary-major" to Res.drawable.church_full_st_mary_major,
-        "st-paul-outside-the-walls" to Res.drawable.church_full_st_paul_outside_the_walls,
-        "st-peters-basilica" to Res.drawable.church_full_st_peters_basilica,
-        "st-sernin-basilica-toulouse" to Res.drawable.church_full_st_sernin_basilica_toulouse,
-        "st-thomas-shrine-malayattoor" to Res.drawable.church_full_st_thomas_shrine_malayattoor,
-        "superga-basilica-turin" to Res.drawable.church_full_superga_basilica_turin,
-        "trzebnica-basilica" to Res.drawable.church_full_trzebnica_basilica,
-        "velankanni-basilica" to Res.drawable.church_full_velankanni_basilica,
-        "vezelay-basilica" to Res.drawable.church_full_vezelay_basilica,
-        "annai-velankanni-basilica-besant-nagar" to Res.drawable.church_full_annai_velankanni_basilica_besant_nagar,
-        "elele-international-shrine" to Res.drawable.church_full_elele_international_shrine,
-        "our-lady-of-holy-rosary-basilica-karumathampatti" to Res.drawable.church_full_our_lady_of_holy_rosary_basilica_karumathampatti,
-        "st-john-de-britto-basilica-oriyur" to Res.drawable.church_full_st_john_de_britto_basilica_oriyur,
-        "st-thomas-mount-basilica-chennai" to Res.drawable.church_full_st_thomas_mount_basilica_chennai,
-        "stary-wielislaw-basilica" to Res.drawable.church_full_stary_wielislaw_basilica,
+    private val churchPortraitsFull: Map<String, String> = mapOf(
+        "aglona-basilica" to "church_full_aglona_basilica",
+        "annunciation-basilica-nazareth" to "church_full_annunciation_basilica_nazareth",
+        "antipolo-cathedral" to "church_full_antipolo_cathedral",
+        "aparecida-basilica" to "church_full_aparecida_basilica",
+        "basilica-holy-redeemer-tiruchirapalli" to "church_full_basilica_holy_redeemer_tiruchirapalli",
+        "basilica-our-lady-guadalupe" to "church_full_basilica_our_lady_guadalupe",
+        "bom-jesus-basilica-goa" to "church_full_bom_jesus_basilica_goa",
+        "chartres-cathedral" to "church_full_chartres_cathedral",
+        "chiquinquira-basilica" to "church_full_chiquinquira_basilica",
+        "copacabana-basilica-bolivia" to "church_full_copacabana_basilica_bolivia",
+        "divine-mercy-basilica-krakow" to "church_full_divine_mercy_basilica_krakow",
+        "einsiedeln-basilica" to "church_full_einsiedeln_basilica",
+        "el-cobre-basilica-cuba" to "church_full_el_cobre_basilica_cuba",
+        "fatima-basilica" to "church_full_fatima_basilica",
+        "gora-swietej-anny-basilica" to "church_full_gora_swietej_anny_basilica",
+        "haemi-martyrs-shrine" to "church_full_haemi_martyrs_shrine",
+        "holy-blood-basilica-bruges" to "church_full_holy_blood_basilica_bruges",
+        "holy-sepulchre-basilica" to "church_full_holy_sepulchre_basilica",
+        "jasna-gora-basilica" to "church_full_jasna_gora_basilica",
+        "jeoldusan-martyrs-shrine" to "church_full_jeoldusan_martyrs_shrine",
+        "kevelaer-basilica" to "church_full_kevelaer_basilica",
+        "knock-basilica" to "church_full_knock_basilica",
+        "la-vang-basilica" to "church_full_la_vang_basilica",
+        "loreto-basilica" to "church_full_loreto_basilica",
+        "lourdes-basilica" to "church_full_lourdes_basilica",
+        "lujan-basilica" to "church_full_lujan_basilica",
+        "mariazell-basilica" to "church_full_mariazell_basilica",
+        "national-shrine-immaculate-conception-dc" to "church_full_national_shrine_immaculate_conception_dc",
+        "notre-dame-de-paris" to "church_full_notre_dame_de_paris",
+        "notre-dame-de-quebec-basilica" to "church_full_notre_dame_de_quebec_basilica",
+        "our-lady-of-assumption-basilica-kamanayakkanpatti" to "church_full_our_lady_of_assumption_basilica_kamanayakkanpatti",
+        "our-lady-of-lourdes-basilica-poondi" to "church_full_our_lady_of_lourdes_basilica_poondi",
+        "our-lady-of-nativity-basilica-mulagumoodu" to "church_full_our_lady_of_nativity_basilica_mulagumoodu",
+        "our-lady-of-peace-basilica-yamoussoukro" to "church_full_our_lady_of_peace_basilica_yamoussoukro",
+        "our-lady-of-pillar-basilica-zaragoza" to "church_full_our_lady_of_pillar_basilica_zaragoza",
+        "our-lady-of-snows-basilica-thoothukudi" to "church_full_our_lady_of_snows_basilica_thoothukudi",
+        "padre-pio-shrine-batangas" to "church_full_padre_pio_shrine_batangas",
+        "pompei-basilica" to "church_full_pompei_basilica",
+        "porziuncola-basilica-assisi" to "church_full_porziuncola_basilica_assisi",
+        "sacre-coeur" to "church_full_sacre_coeur",
+        "sacred-heart-basilica-koekelberg" to "church_full_sacred_heart_basilica_koekelberg",
+        "sagrada-familia" to "church_full_sagrada_familia",
+        "san-francesco-assisi" to "church_full_san_francesco_assisi",
+        "san-thome-basilica-chennai" to "church_full_san_thome_basilica_chennai",
+        "santa-croce-basilica-florence" to "church_full_santa_croce_basilica_florence",
+        "santiago-de-compostela" to "church_full_santiago_de_compostela",
+        "st-andrews-basilica-arthunkal" to "church_full_st_andrews_basilica_arthunkal",
+        "st-anthony-basilica-padua" to "church_full_st_anthony_basilica_padua",
+        "st-john-lateran" to "church_full_st_john_lateran",
+        "st-marks-basilica-venice" to "church_full_st_marks_basilica_venice",
+        "st-mary-major" to "church_full_st_mary_major",
+        "st-paul-outside-the-walls" to "church_full_st_paul_outside_the_walls",
+        "st-peters-basilica" to "church_full_st_peters_basilica",
+        "st-sernin-basilica-toulouse" to "church_full_st_sernin_basilica_toulouse",
+        "st-thomas-shrine-malayattoor" to "church_full_st_thomas_shrine_malayattoor",
+        "superga-basilica-turin" to "church_full_superga_basilica_turin",
+        "trzebnica-basilica" to "church_full_trzebnica_basilica",
+        "velankanni-basilica" to "church_full_velankanni_basilica",
+        "vezelay-basilica" to "church_full_vezelay_basilica",
+        "annai-velankanni-basilica-besant-nagar" to "church_full_annai_velankanni_basilica_besant_nagar",
+        "elele-international-shrine" to "church_full_elele_international_shrine",
+        "our-lady-of-holy-rosary-basilica-karumathampatti" to "church_full_our_lady_of_holy_rosary_basilica_karumathampatti",
+        "st-john-de-britto-basilica-oriyur" to "church_full_st_john_de_britto_basilica_oriyur",
+        "st-thomas-mount-basilica-chennai" to "church_full_st_thomas_mount_basilica_chennai",
+        "stary-wielislaw-basilica" to "church_full_stary_wielislaw_basilica",
     )
 
     private val apparitionScenes: Map<String, DrawableResource> = mapOf(
@@ -2678,32 +1922,32 @@ object Portraits {
         "cuapa" to Res.drawable.apparition_cuapa,
     )
 
-    private val apparitionScenesFull: Map<String, DrawableResource> = mapOf(
-        "lourdes" to Res.drawable.apparition_full_lourdes,
-        "our-lady-of-akita" to Res.drawable.apparition_full_our_lady_of_akita,
-        "our-lady-of-fatima" to Res.drawable.apparition_full_our_lady_of_fatima,
-        "our-lady-of-guadalupe" to Res.drawable.apparition_full_our_lady_of_guadalupe,
-        "our-lady-of-knock" to Res.drawable.apparition_full_our_lady_of_knock,
-        "our-lady-of-la-salette" to Res.drawable.apparition_full_our_lady_of_la_salette,
-        "rue-du-bac" to Res.drawable.apparition_full_rue_du_bac,
-        "pontmain" to Res.drawable.apparition_full_pontmain,
-        "beauraing" to Res.drawable.apparition_full_beauraing,
-        "banneux" to Res.drawable.apparition_full_banneux,
-        "our-lady-of-good-success" to Res.drawable.apparition_full_our_lady_of_good_success,
-        "our-lady-of-laus" to Res.drawable.apparition_full_our_lady_of_laus,
-        "betania" to Res.drawable.apparition_full_betania,
-        "kibeho" to Res.drawable.apparition_full_kibeho,
-        "san-nicolas" to Res.drawable.apparition_full_san_nicolas,
-        "our-lady-of-good-help" to Res.drawable.apparition_full_our_lady_of_good_help,
-        "our-lady-of-siluva" to Res.drawable.apparition_full_our_lady_of_siluva,
-        "our-lady-of-aparecida" to Res.drawable.apparition_full_our_lady_of_aparecida,
-        "zeitoun" to Res.drawable.apparition_full_zeitoun,
-        "medjugorje" to Res.drawable.apparition_full_medjugorje,
-        "velankanni" to Res.drawable.apparition_full_velankanni,
-        "pellevoisin" to Res.drawable.apparition_full_pellevoisin,
-        "our-lady-of-the-rock" to Res.drawable.apparition_full_our_lady_of_the_rock,
-        "mount-zvir" to Res.drawable.apparition_full_mount_zvir,
-        "cuapa" to Res.drawable.apparition_full_cuapa,
+    private val apparitionScenesFull: Map<String, String> = mapOf(
+        "lourdes" to "apparition_full_lourdes",
+        "our-lady-of-akita" to "apparition_full_our_lady_of_akita",
+        "our-lady-of-fatima" to "apparition_full_our_lady_of_fatima",
+        "our-lady-of-guadalupe" to "apparition_full_our_lady_of_guadalupe",
+        "our-lady-of-knock" to "apparition_full_our_lady_of_knock",
+        "our-lady-of-la-salette" to "apparition_full_our_lady_of_la_salette",
+        "rue-du-bac" to "apparition_full_rue_du_bac",
+        "pontmain" to "apparition_full_pontmain",
+        "beauraing" to "apparition_full_beauraing",
+        "banneux" to "apparition_full_banneux",
+        "our-lady-of-good-success" to "apparition_full_our_lady_of_good_success",
+        "our-lady-of-laus" to "apparition_full_our_lady_of_laus",
+        "betania" to "apparition_full_betania",
+        "kibeho" to "apparition_full_kibeho",
+        "san-nicolas" to "apparition_full_san_nicolas",
+        "our-lady-of-good-help" to "apparition_full_our_lady_of_good_help",
+        "our-lady-of-siluva" to "apparition_full_our_lady_of_siluva",
+        "our-lady-of-aparecida" to "apparition_full_our_lady_of_aparecida",
+        "zeitoun" to "apparition_full_zeitoun",
+        "medjugorje" to "apparition_full_medjugorje",
+        "velankanni" to "apparition_full_velankanni",
+        "pellevoisin" to "apparition_full_pellevoisin",
+        "our-lady-of-the-rock" to "apparition_full_our_lady_of_the_rock",
+        "mount-zvir" to "apparition_full_mount_zvir",
+        "cuapa" to "apparition_full_cuapa",
     )
 
     // Devotional scene paintings for feasts — the biblical/liturgical event itself.
@@ -2758,55 +2002,55 @@ object Portraits {
         "holy-innocents" to Res.drawable.feast_holy_innocents,
     )
 
-    private val feastScenesFull: Map<String, DrawableResource> = mapOf(
-        "mary-mother-of-god" to Res.drawable.feast_full_mary_mother_of_god,
-        "epiphany" to Res.drawable.feast_full_epiphany,
-        "joseph-spouse-of-mary" to Res.drawable.feast_full_joseph_spouse_of_mary,
-        "annunciation" to Res.drawable.feast_full_annunciation,
-        "nativity-of-john-the-baptist" to Res.drawable.feast_full_nativity_of_john_the_baptist,
-        "sts-peter-and-paul" to Res.drawable.feast_full_sts_peter_and_paul,
-        "assumption-of-mary" to Res.drawable.feast_full_assumption_of_mary,
-        "all-saints" to Res.drawable.feast_full_all_saints,
-        "immaculate-conception" to Res.drawable.feast_full_immaculate_conception,
-        "christmas" to Res.drawable.feast_full_christmas,
-        "ash-wednesday" to Res.drawable.feast_full_ash_wednesday,
-        "palm-sunday" to Res.drawable.feast_full_palm_sunday,
-        "good-friday" to Res.drawable.feast_full_good_friday,
-        "easter" to Res.drawable.feast_full_easter,
-        "ascension" to Res.drawable.feast_full_ascension,
-        "pentecost" to Res.drawable.feast_full_pentecost,
-        "trinity-sunday" to Res.drawable.feast_full_trinity_sunday,
-        "corpus-christi" to Res.drawable.feast_full_corpus_christi,
-        "christ-the-king" to Res.drawable.feast_full_christ_the_king,
-        "sacred-heart" to Res.drawable.feast_full_sacred_heart,
-        "all-souls" to Res.drawable.feast_full_all_souls,
-        "presentation-of-the-lord" to Res.drawable.feast_full_presentation_of_the_lord,
-        "conversion-of-saint-paul" to Res.drawable.feast_full_conversion_of_saint_paul,
-        "chair-of-saint-peter" to Res.drawable.feast_full_chair_of_saint_peter,
-        "mark-the-evangelist" to Res.drawable.feast_full_mark_the_evangelist,
-        "philip-and-james" to Res.drawable.feast_full_philip_and_james,
-        "matthias" to Res.drawable.feast_full_matthias,
-        "visitation" to Res.drawable.feast_full_visitation,
-        "thomas-the-apostle" to Res.drawable.feast_full_thomas_the_apostle,
-        "mary-magdalene" to Res.drawable.feast_full_mary_magdalene,
-        "james-the-greater" to Res.drawable.feast_full_james_the_greater,
-        "transfiguration" to Res.drawable.feast_full_transfiguration,
-        "lawrence" to Res.drawable.feast_full_lawrence,
-        "bartholomew" to Res.drawable.feast_full_bartholomew,
-        "nativity-of-mary" to Res.drawable.feast_full_nativity_of_mary,
-        "exaltation-of-the-holy-cross" to Res.drawable.feast_full_exaltation_of_the_holy_cross,
-        "matthew" to Res.drawable.feast_full_matthew,
-        "archangels" to Res.drawable.feast_full_archangels,
-        "luke-the-evangelist" to Res.drawable.feast_full_luke_the_evangelist,
-        "simon-and-jude" to Res.drawable.feast_full_simon_and_jude,
-        "dedication-of-the-lateran-basilica" to Res.drawable.feast_full_dedication_of_the_lateran_basilica,
-        "dedication-of-sts-peter-and-paul-basilicas" to Res.drawable.feast_full_dedication_of_sts_peter_and_paul_basilicas,
-        "andrew" to Res.drawable.feast_full_andrew,
-        "holy-family" to Res.drawable.feast_full_holy_family,
-        "baptism-of-the-lord" to Res.drawable.feast_full_baptism_of_the_lord,
-        "stephen" to Res.drawable.feast_full_stephen,
-        "john" to Res.drawable.feast_full_john,
-        "holy-innocents" to Res.drawable.feast_full_holy_innocents,
+    private val feastScenesFull: Map<String, String> = mapOf(
+        "mary-mother-of-god" to "feast_full_mary_mother_of_god",
+        "epiphany" to "feast_full_epiphany",
+        "joseph-spouse-of-mary" to "feast_full_joseph_spouse_of_mary",
+        "annunciation" to "feast_full_annunciation",
+        "nativity-of-john-the-baptist" to "feast_full_nativity_of_john_the_baptist",
+        "sts-peter-and-paul" to "feast_full_sts_peter_and_paul",
+        "assumption-of-mary" to "feast_full_assumption_of_mary",
+        "all-saints" to "feast_full_all_saints",
+        "immaculate-conception" to "feast_full_immaculate_conception",
+        "christmas" to "feast_full_christmas",
+        "ash-wednesday" to "feast_full_ash_wednesday",
+        "palm-sunday" to "feast_full_palm_sunday",
+        "good-friday" to "feast_full_good_friday",
+        "easter" to "feast_full_easter",
+        "ascension" to "feast_full_ascension",
+        "pentecost" to "feast_full_pentecost",
+        "trinity-sunday" to "feast_full_trinity_sunday",
+        "corpus-christi" to "feast_full_corpus_christi",
+        "christ-the-king" to "feast_full_christ_the_king",
+        "sacred-heart" to "feast_full_sacred_heart",
+        "all-souls" to "feast_full_all_souls",
+        "presentation-of-the-lord" to "feast_full_presentation_of_the_lord",
+        "conversion-of-saint-paul" to "feast_full_conversion_of_saint_paul",
+        "chair-of-saint-peter" to "feast_full_chair_of_saint_peter",
+        "mark-the-evangelist" to "feast_full_mark_the_evangelist",
+        "philip-and-james" to "feast_full_philip_and_james",
+        "matthias" to "feast_full_matthias",
+        "visitation" to "feast_full_visitation",
+        "thomas-the-apostle" to "feast_full_thomas_the_apostle",
+        "mary-magdalene" to "feast_full_mary_magdalene",
+        "james-the-greater" to "feast_full_james_the_greater",
+        "transfiguration" to "feast_full_transfiguration",
+        "lawrence" to "feast_full_lawrence",
+        "bartholomew" to "feast_full_bartholomew",
+        "nativity-of-mary" to "feast_full_nativity_of_mary",
+        "exaltation-of-the-holy-cross" to "feast_full_exaltation_of_the_holy_cross",
+        "matthew" to "feast_full_matthew",
+        "archangels" to "feast_full_archangels",
+        "luke-the-evangelist" to "feast_full_luke_the_evangelist",
+        "simon-and-jude" to "feast_full_simon_and_jude",
+        "dedication-of-the-lateran-basilica" to "feast_full_dedication_of_the_lateran_basilica",
+        "dedication-of-sts-peter-and-paul-basilicas" to "feast_full_dedication_of_sts_peter_and_paul_basilicas",
+        "andrew" to "feast_full_andrew",
+        "holy-family" to "feast_full_holy_family",
+        "baptism-of-the-lord" to "feast_full_baptism_of_the_lord",
+        "stephen" to "feast_full_stephen",
+        "john" to "feast_full_john",
+        "holy-innocents" to "feast_full_holy_innocents",
     )
 
     // Devotional scene paintings for Eucharistic miracles — the reported event itself.
@@ -2954,148 +2198,148 @@ object Portraits {
         "zaragoza" to Res.drawable.miracle_zaragoza,
     )
 
-    private val miracleScenesFull: Map<String, DrawableResource> = mapOf(
-        "alatri" to Res.drawable.miracle_full_alatri,
-        "alboraya-almacera" to Res.drawable.miracle_full_alboraya_almacera,
-        "alcala-de-henares" to Res.drawable.miracle_full_alcala_de_henares,
-        "alcoy" to Res.drawable.miracle_full_alcoy,
-        "alkmaar" to Res.drawable.miracle_full_alkmaar,
-        "amsterdam" to Res.drawable.miracle_full_amsterdam,
-        "assisi-clare" to Res.drawable.miracle_full_assisi_clare,
-        "asti" to Res.drawable.miracle_full_asti,
-        "augsburg" to Res.drawable.miracle_full_augsburg,
-        "avignon" to Res.drawable.miracle_full_avignon,
-        "bagno-di-romagna" to Res.drawable.miracle_full_bagno_di_romagna,
-        "balasar" to Res.drawable.miracle_full_balasar,
-        "benningen" to Res.drawable.miracle_full_benningen,
-        "bergen-op-zoom" to Res.drawable.miracle_full_bergen_op_zoom,
-        "betania" to Res.drawable.miracle_full_betania,
-        "bettbrunn" to Res.drawable.miracle_full_bettbrunn,
-        "blanot" to Res.drawable.miracle_full_blanot,
-        "bois-dhaine" to Res.drawable.miracle_full_bois_dhaine,
-        "bois-seigneur-isaac" to Res.drawable.miracle_full_bois_seigneur_isaac,
-        "bologna-imelda" to Res.drawable.miracle_full_bologna_imelda,
-        "bordeaux" to Res.drawable.miracle_full_bordeaux,
-        "boxmeer" to Res.drawable.miracle_full_boxmeer,
-        "boxtel-hoogstraten" to Res.drawable.miracle_full_boxtel_hoogstraten,
-        "breda-niervaart" to Res.drawable.miracle_full_breda_niervaart,
-        "bruges" to Res.drawable.miracle_full_bruges,
-        "calanda" to Res.drawable.miracle_full_calanda,
-        "canosio" to Res.drawable.miracle_full_canosio,
-        "caravaca-de-la-cruz" to Res.drawable.miracle_full_caravaca_de_la_cruz,
-        "carmelite-siena" to Res.drawable.miracle_full_carmelite_siena,
-        "cascia" to Res.drawable.miracle_full_cascia,
-        "cava-dei-tirreni" to Res.drawable.miracle_full_cava_dei_tirreni,
-        "champion-wisconsin" to Res.drawable.miracle_full_champion_wisconsin,
-        "chateauneuf-de-galaure" to Res.drawable.miracle_full_chateauneuf_de_galaure,
-        "chiaravalle-bernard" to Res.drawable.miracle_full_chiaravalle_bernard,
-        "chirattakonam" to Res.drawable.miracle_full_chirattakonam,
-        "cimballa" to Res.drawable.miracle_full_cimballa,
-        "daroca" to Res.drawable.miracle_full_daroca,
-        "dijon" to Res.drawable.miracle_full_dijon,
-        "douai" to Res.drawable.miracle_full_douai,
-        "dronero" to Res.drawable.miracle_full_dronero,
-        "dulmen" to Res.drawable.miracle_full_dulmen,
-        "erding" to Res.drawable.miracle_full_erding,
-        "eten" to Res.drawable.miracle_full_eten,
-        "ettiswil" to Res.drawable.miracle_full_ettiswil,
-        "eucharistic-miracle-buenos-aires" to Res.drawable.miracle_full_eucharistic_miracle_buenos_aires,
-        "fatima-angel" to Res.drawable.miracle_full_fatima_angel,
-        "faverney" to Res.drawable.miracle_full_faverney,
-        "ferrara" to Res.drawable.miracle_full_ferrara,
-        "fiecht" to Res.drawable.miracle_full_fiecht,
-        "florence" to Res.drawable.miracle_full_florence,
-        "foligno-angela" to Res.drawable.miracle_full_foligno_angela,
-        "gerona" to Res.drawable.miracle_full_gerona,
-        "glotowo" to Res.drawable.miracle_full_glotowo,
-        "gorkum-escorial" to Res.drawable.miracle_full_gorkum_escorial,
-        "gruaro" to Res.drawable.miracle_full_gruaro,
-        "guadalupe-mexico" to Res.drawable.miracle_full_guadalupe_mexico,
-        "guadalupe-spain" to Res.drawable.miracle_full_guadalupe_spain,
-        "herentals" to Res.drawable.miracle_full_herentals,
-        "herkenrode-hasselt" to Res.drawable.miracle_full_herkenrode_hasselt,
-        "ivorra" to Res.drawable.miracle_full_ivorra,
-        "konnersreuth" to Res.drawable.miracle_full_konnersreuth,
-        "krakow-divine-mercy" to Res.drawable.miracle_full_krakow_divine_mercy,
-        "kranenburg" to Res.drawable.miracle_full_kranenburg,
-        "la-rochelle" to Res.drawable.miracle_full_la_rochelle,
-        "lanciano" to Res.drawable.miracle_full_lanciano,
-        "lateran-council" to Res.drawable.miracle_full_lateran_council,
-        "legnica" to Res.drawable.miracle_full_legnica,
-        "les-ulmes" to Res.drawable.miracle_full_les_ulmes,
-        "liege" to Res.drawable.miracle_full_liege,
-        "lourdes-healings" to Res.drawable.miracle_full_lourdes_healings,
-        "ludbreg" to Res.drawable.miracle_full_ludbreg,
-        "macerata" to Res.drawable.miracle_full_macerata,
-        "marseille-en-beauvais" to Res.drawable.miracle_full_marseille_en_beauvais,
-        "mary-of-egypt" to Res.drawable.miracle_full_mary_of_egypt,
-        "meerssen-fire-1465" to Res.drawable.miracle_full_meerssen_fire_1465,
-        "meerssen" to Res.drawable.miracle_full_meerssen,
-        "middleburg" to Res.drawable.miracle_full_middleburg,
-        "miracle-of-bolsena" to Res.drawable.miracle_full_miracle_of_bolsena,
-        "miracle-of-santarem" to Res.drawable.miracle_full_miracle_of_santarem,
-        "miracle-of-siena" to Res.drawable.miracle_full_miracle_of_siena,
-        "mogliano" to Res.drawable.miracle_full_mogliano,
-        "mogoro" to Res.drawable.miracle_full_mogoro,
-        "moncada" to Res.drawable.miracle_full_moncada,
-        "montefalco-clare" to Res.drawable.miracle_full_montefalco_clare,
-        "montieri" to Res.drawable.miracle_full_montieri,
-        "montserrat" to Res.drawable.miracle_full_montserrat,
-        "morne-rouge" to Res.drawable.miracle_full_morne_rouge,
-        "morrovalle" to Res.drawable.miracle_full_morrovalle,
-        "muro-lucano" to Res.drawable.miracle_full_muro_lucano,
-        "naples-five-wounds" to Res.drawable.miracle_full_naples_five_wounds,
-        "neuvy-saint-sepulcre" to Res.drawable.miracle_full_neuvy_saint_sepulcre,
-        "o-cebreiro" to Res.drawable.miracle_full_o_cebreiro,
-        "offida" to Res.drawable.miracle_full_offida,
-        "onil" to Res.drawable.miracle_full_onil,
-        "orvieto-thomas-of-cori" to Res.drawable.miracle_full_orvieto_thomas_of_cori,
-        "patierno" to Res.drawable.miracle_full_patierno,
-        "peshtigo" to Res.drawable.miracle_full_peshtigo,
-        "peter-damian" to Res.drawable.miracle_full_peter_damian,
-        "pibrac" to Res.drawable.miracle_full_pibrac,
-        "pitigliano" to Res.drawable.miracle_full_pitigliano,
-        "ponferrada" to Res.drawable.miracle_full_ponferrada,
-        "poznan" to Res.drawable.miracle_full_poznan,
-        "pressac" to Res.drawable.miracle_full_pressac,
-        "proceno-agnes" to Res.drawable.miracle_full_proceno_agnes,
-        "regensburg" to Res.drawable.miracle_full_regensburg,
-        "rimini" to Res.drawable.miracle_full_rimini,
-        "rome-devoted-lambs" to Res.drawable.miracle_full_rome_devoted_lambs,
-        "rome-gregory-great" to Res.drawable.miracle_full_rome_gregory_great,
-        "rome-santa-pudenziana" to Res.drawable.miracle_full_rome_santa_pudenziana,
-        "rosano" to Res.drawable.miracle_full_rosano,
-        "sachseln" to Res.drawable.miracle_full_sachseln,
-        "saint-andre-de-la-reunion" to Res.drawable.miracle_full_saint_andre_de_la_reunion,
-        "saint-gilles" to Res.drawable.miracle_full_saint_gilles,
-        "saint-satyrus" to Res.drawable.miracle_full_saint_satyrus,
-        "salzano" to Res.drawable.miracle_full_salzano,
-        "san-giorgio-a-cremano" to Res.drawable.miracle_full_san_giorgio_a_cremano,
-        "san-juan-de-las-abadesas" to Res.drawable.miracle_full_san_juan_de_las_abadesas,
-        "san-juan-honduras" to Res.drawable.miracle_full_san_juan_honduras,
-        "san-mauro-la-bruca" to Res.drawable.miracle_full_san_mauro_la_bruca,
-        "scala" to Res.drawable.miracle_full_scala,
-        "scete" to Res.drawable.miracle_full_scete,
-        "seefeld" to Res.drawable.miracle_full_seefeld,
-        "silla" to Res.drawable.miracle_full_silla,
-        "sokolka" to Res.drawable.miracle_full_sokolka,
-        "stiphout" to Res.drawable.miracle_full_stiphout,
-        "tixtla" to Res.drawable.miracle_full_tixtla,
-        "trani" to Res.drawable.miracle_full_trani,
-        "tumaco" to Res.drawable.miracle_full_tumaco,
-        "turin-1640" to Res.drawable.miracle_full_turin_1640,
-        "turin" to Res.drawable.miracle_full_turin,
-        "valencia-santo-caliz" to Res.drawable.miracle_full_valencia_santo_caliz,
-        "vercelli-bicchieri" to Res.drawable.miracle_full_vercelli_bicchieri,
-        "veroli" to Res.drawable.miracle_full_veroli,
-        "vienna-stanislaus-kostka" to Res.drawable.miracle_full_vienna_stanislaus_kostka,
-        "vilakkannur" to Res.drawable.miracle_full_vilakkannur,
-        "volterra" to Res.drawable.miracle_full_volterra,
-        "walldurn" to Res.drawable.miracle_full_walldurn,
-        "weingarten" to Res.drawable.miracle_full_weingarten,
-        "weiten-raxendorf" to Res.drawable.miracle_full_weiten_raxendorf,
-        "wilsnack" to Res.drawable.miracle_full_wilsnack,
-        "zaragoza" to Res.drawable.miracle_full_zaragoza,
+    private val miracleScenesFull: Map<String, String> = mapOf(
+        "alatri" to "miracle_full_alatri",
+        "alboraya-almacera" to "miracle_full_alboraya_almacera",
+        "alcala-de-henares" to "miracle_full_alcala_de_henares",
+        "alcoy" to "miracle_full_alcoy",
+        "alkmaar" to "miracle_full_alkmaar",
+        "amsterdam" to "miracle_full_amsterdam",
+        "assisi-clare" to "miracle_full_assisi_clare",
+        "asti" to "miracle_full_asti",
+        "augsburg" to "miracle_full_augsburg",
+        "avignon" to "miracle_full_avignon",
+        "bagno-di-romagna" to "miracle_full_bagno_di_romagna",
+        "balasar" to "miracle_full_balasar",
+        "benningen" to "miracle_full_benningen",
+        "bergen-op-zoom" to "miracle_full_bergen_op_zoom",
+        "betania" to "miracle_full_betania",
+        "bettbrunn" to "miracle_full_bettbrunn",
+        "blanot" to "miracle_full_blanot",
+        "bois-dhaine" to "miracle_full_bois_dhaine",
+        "bois-seigneur-isaac" to "miracle_full_bois_seigneur_isaac",
+        "bologna-imelda" to "miracle_full_bologna_imelda",
+        "bordeaux" to "miracle_full_bordeaux",
+        "boxmeer" to "miracle_full_boxmeer",
+        "boxtel-hoogstraten" to "miracle_full_boxtel_hoogstraten",
+        "breda-niervaart" to "miracle_full_breda_niervaart",
+        "bruges" to "miracle_full_bruges",
+        "calanda" to "miracle_full_calanda",
+        "canosio" to "miracle_full_canosio",
+        "caravaca-de-la-cruz" to "miracle_full_caravaca_de_la_cruz",
+        "carmelite-siena" to "miracle_full_carmelite_siena",
+        "cascia" to "miracle_full_cascia",
+        "cava-dei-tirreni" to "miracle_full_cava_dei_tirreni",
+        "champion-wisconsin" to "miracle_full_champion_wisconsin",
+        "chateauneuf-de-galaure" to "miracle_full_chateauneuf_de_galaure",
+        "chiaravalle-bernard" to "miracle_full_chiaravalle_bernard",
+        "chirattakonam" to "miracle_full_chirattakonam",
+        "cimballa" to "miracle_full_cimballa",
+        "daroca" to "miracle_full_daroca",
+        "dijon" to "miracle_full_dijon",
+        "douai" to "miracle_full_douai",
+        "dronero" to "miracle_full_dronero",
+        "dulmen" to "miracle_full_dulmen",
+        "erding" to "miracle_full_erding",
+        "eten" to "miracle_full_eten",
+        "ettiswil" to "miracle_full_ettiswil",
+        "eucharistic-miracle-buenos-aires" to "miracle_full_eucharistic_miracle_buenos_aires",
+        "fatima-angel" to "miracle_full_fatima_angel",
+        "faverney" to "miracle_full_faverney",
+        "ferrara" to "miracle_full_ferrara",
+        "fiecht" to "miracle_full_fiecht",
+        "florence" to "miracle_full_florence",
+        "foligno-angela" to "miracle_full_foligno_angela",
+        "gerona" to "miracle_full_gerona",
+        "glotowo" to "miracle_full_glotowo",
+        "gorkum-escorial" to "miracle_full_gorkum_escorial",
+        "gruaro" to "miracle_full_gruaro",
+        "guadalupe-mexico" to "miracle_full_guadalupe_mexico",
+        "guadalupe-spain" to "miracle_full_guadalupe_spain",
+        "herentals" to "miracle_full_herentals",
+        "herkenrode-hasselt" to "miracle_full_herkenrode_hasselt",
+        "ivorra" to "miracle_full_ivorra",
+        "konnersreuth" to "miracle_full_konnersreuth",
+        "krakow-divine-mercy" to "miracle_full_krakow_divine_mercy",
+        "kranenburg" to "miracle_full_kranenburg",
+        "la-rochelle" to "miracle_full_la_rochelle",
+        "lanciano" to "miracle_full_lanciano",
+        "lateran-council" to "miracle_full_lateran_council",
+        "legnica" to "miracle_full_legnica",
+        "les-ulmes" to "miracle_full_les_ulmes",
+        "liege" to "miracle_full_liege",
+        "lourdes-healings" to "miracle_full_lourdes_healings",
+        "ludbreg" to "miracle_full_ludbreg",
+        "macerata" to "miracle_full_macerata",
+        "marseille-en-beauvais" to "miracle_full_marseille_en_beauvais",
+        "mary-of-egypt" to "miracle_full_mary_of_egypt",
+        "meerssen-fire-1465" to "miracle_full_meerssen_fire_1465",
+        "meerssen" to "miracle_full_meerssen",
+        "middleburg" to "miracle_full_middleburg",
+        "miracle-of-bolsena" to "miracle_full_miracle_of_bolsena",
+        "miracle-of-santarem" to "miracle_full_miracle_of_santarem",
+        "miracle-of-siena" to "miracle_full_miracle_of_siena",
+        "mogliano" to "miracle_full_mogliano",
+        "mogoro" to "miracle_full_mogoro",
+        "moncada" to "miracle_full_moncada",
+        "montefalco-clare" to "miracle_full_montefalco_clare",
+        "montieri" to "miracle_full_montieri",
+        "montserrat" to "miracle_full_montserrat",
+        "morne-rouge" to "miracle_full_morne_rouge",
+        "morrovalle" to "miracle_full_morrovalle",
+        "muro-lucano" to "miracle_full_muro_lucano",
+        "naples-five-wounds" to "miracle_full_naples_five_wounds",
+        "neuvy-saint-sepulcre" to "miracle_full_neuvy_saint_sepulcre",
+        "o-cebreiro" to "miracle_full_o_cebreiro",
+        "offida" to "miracle_full_offida",
+        "onil" to "miracle_full_onil",
+        "orvieto-thomas-of-cori" to "miracle_full_orvieto_thomas_of_cori",
+        "patierno" to "miracle_full_patierno",
+        "peshtigo" to "miracle_full_peshtigo",
+        "peter-damian" to "miracle_full_peter_damian",
+        "pibrac" to "miracle_full_pibrac",
+        "pitigliano" to "miracle_full_pitigliano",
+        "ponferrada" to "miracle_full_ponferrada",
+        "poznan" to "miracle_full_poznan",
+        "pressac" to "miracle_full_pressac",
+        "proceno-agnes" to "miracle_full_proceno_agnes",
+        "regensburg" to "miracle_full_regensburg",
+        "rimini" to "miracle_full_rimini",
+        "rome-devoted-lambs" to "miracle_full_rome_devoted_lambs",
+        "rome-gregory-great" to "miracle_full_rome_gregory_great",
+        "rome-santa-pudenziana" to "miracle_full_rome_santa_pudenziana",
+        "rosano" to "miracle_full_rosano",
+        "sachseln" to "miracle_full_sachseln",
+        "saint-andre-de-la-reunion" to "miracle_full_saint_andre_de_la_reunion",
+        "saint-gilles" to "miracle_full_saint_gilles",
+        "saint-satyrus" to "miracle_full_saint_satyrus",
+        "salzano" to "miracle_full_salzano",
+        "san-giorgio-a-cremano" to "miracle_full_san_giorgio_a_cremano",
+        "san-juan-de-las-abadesas" to "miracle_full_san_juan_de_las_abadesas",
+        "san-juan-honduras" to "miracle_full_san_juan_honduras",
+        "san-mauro-la-bruca" to "miracle_full_san_mauro_la_bruca",
+        "scala" to "miracle_full_scala",
+        "scete" to "miracle_full_scete",
+        "seefeld" to "miracle_full_seefeld",
+        "silla" to "miracle_full_silla",
+        "sokolka" to "miracle_full_sokolka",
+        "stiphout" to "miracle_full_stiphout",
+        "tixtla" to "miracle_full_tixtla",
+        "trani" to "miracle_full_trani",
+        "tumaco" to "miracle_full_tumaco",
+        "turin-1640" to "miracle_full_turin_1640",
+        "turin" to "miracle_full_turin",
+        "valencia-santo-caliz" to "miracle_full_valencia_santo_caliz",
+        "vercelli-bicchieri" to "miracle_full_vercelli_bicchieri",
+        "veroli" to "miracle_full_veroli",
+        "vienna-stanislaus-kostka" to "miracle_full_vienna_stanislaus_kostka",
+        "vilakkannur" to "miracle_full_vilakkannur",
+        "volterra" to "miracle_full_volterra",
+        "walldurn" to "miracle_full_walldurn",
+        "weingarten" to "miracle_full_weingarten",
+        "weiten-raxendorf" to "miracle_full_weiten_raxendorf",
+        "wilsnack" to "miracle_full_wilsnack",
+        "zaragoza" to "miracle_full_zaragoza",
     )
 
     fun forEntity(type: ContentType, id: String): DrawableResource? = when (type) {
@@ -3108,7 +2352,11 @@ object Portraits {
         else -> null
     }
 
-    fun fullForEntity(type: ContentType, id: String): DrawableResource? = when (type) {
+    /**
+     * Name of the large version, which is not in the app: it downloads on first view
+     * ([com.ynotlabs.cathopedia.data.RemotePictures]). Show [forEntity] until it arrives.
+     */
+    fun fullForEntity(type: ContentType, id: String): String? = when (type) {
         ContentType.APOSTLE -> apostlePortraitsFull[id]
         ContentType.SAINT, ContentType.POPE -> photographPortraitsFull[id] ?: paintedPortraitsFull[id]
         ContentType.APPARITION -> apparitionScenesFull[id]

@@ -288,7 +288,7 @@ private fun verseShareCard(readings: DailyMassReadings, language: String, saint:
         citation = fullBookNameCitation(verse.citation, language),
         credit = verse.translation,
         dayTitle = readings.title,
-        saintImage = saint?.let { Portraits.fullForEntity(it.type, it.id) },
+        saintImage = saint?.let { Portraits.forEntity(it.type, it.id) },
         saintName = saint?.name,
         day = runCatching { LocalDate.parse(readings.date).toEpochDays().toLong() }.getOrDefault(0L),
     )
@@ -763,7 +763,7 @@ private fun HomeSaintPortraitCard(saint: ContentSummary, cardHeight: Dp, styles:
     val shape = RoundedCornerShape(18.dp)
     val background = HomeSurface
     val discover = LocalScreenText.current["screen.saints.discover"]
-    val portrait = Portraits.fullForEntity(saint.type, saint.id)
+    val portrait = Portraits.forEntity(saint.type, saint.id)
     Box(Modifier.fillMaxWidth().height(cardHeight).clip(shape).background(background)
         .border(1.dp, HomeGold.copy(alpha = 0.65f), shape)
         .semantics(mergeDescendants = true) {}.clickable(role = Role.Button, onClick = onClick)) {
@@ -808,7 +808,7 @@ private fun CompactHomeItem(
     val shape = RoundedCornerShape(16.dp)
     val portraitShape = RoundedCornerShape(12.dp)
     val pictureSize = if (showType) 64.dp else 60.dp
-    val portrait = Portraits.fullForEntity(item.type, item.id)
+    val portrait = Portraits.forEntity(item.type, item.id)
     Row(Modifier.fillMaxWidth().clip(shape).background(HomeSurface.copy(alpha = 0.55f))
         .border(1.dp, HomeGold.copy(alpha = 0.5f), shape).semantics(mergeDescendants = true) {}
         .clickable(role = Role.Button, onClick = onClick)
