@@ -24,6 +24,13 @@ kotlin {
         }
     }
 
+    // The simulator test program is linked by Gradle alone, without Xcode's Firebase packages
+    // or its sqlite3 setting. See tools/ios_test_stubs/build.sh.
+    iosSimulatorArm64().binaries.getTest("DEBUG").linkerOpts(
+        "-lsqlite3",
+        "-F${layout.buildDirectory.dir("iosTestStubs").get().asFile.absolutePath}",
+    )
+
     androidLibrary {
         namespace = "com.ynotlabs.cathopedia.shared"
         compileSdk = 36
@@ -100,6 +107,16 @@ compose.resources {
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
+
+val iosTestStubs by tasks.registering(Exec::class) {
+    description = "Builds empty Firebase frameworks that the iOS simulator tests link against."
+    val script = rootProject.layout.projectDirectory.file("tools/ios_test_stubs/build.sh").asFile
+    val output = layout.buildDirectory.dir("iosTestStubs")
+    inputs.file(script)
+    outputs.dir(output)
+    commandLine(script.absolutePath, output.get().asFile.absolutePath)
+}
+tasks.matching { it.name == "linkDebugTestIosSimulatorArm64" }.configureEach { dependsOn(iosTestStubs) }
 
 sqldelight {
     databases {
