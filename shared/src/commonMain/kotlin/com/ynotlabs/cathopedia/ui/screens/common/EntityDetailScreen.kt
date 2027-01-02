@@ -532,6 +532,26 @@ fun EntityDetailScreen(
     }
 }
 
+private val HeroShade = Brush.verticalGradient(
+    0f to Color.Black.copy(alpha = 0.38f),
+    0.27f to Color.Transparent,
+    0.58f to Color.Transparent,
+    0.82f to Color.Black.copy(alpha = 0.28f),
+    1f to Color.Black.copy(alpha = 0.92f),
+)
+
+// Miracle pictures often have a white altar cloth just where the title sits, so the shade starts
+// higher and is already dark behind the first line.
+private val MiracleHeroShade = Brush.verticalGradient(
+    0f to Color.Black.copy(alpha = 0.38f),
+    0.27f to Color.Transparent,
+    0.50f to Color.Transparent,
+    0.60f to Color.Black.copy(alpha = 0.22f),
+    0.69f to Color.Black.copy(alpha = 0.56f),
+    0.78f to Color.Black.copy(alpha = 0.70f),
+    1f to Color.Black.copy(alpha = 0.92f),
+)
+
 @Composable
 private fun DetailHero(
     type: ContentType,
@@ -595,13 +615,7 @@ private fun DetailHero(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.38f),
-                            0.27f to Color.Transparent,
-                            0.58f to Color.Transparent,
-                            0.82f to Color.Black.copy(alpha = 0.28f),
-                            1f to Color.Black.copy(alpha = 0.92f),
-                        ),
+                        if (type == ContentType.MIRACLE) MiracleHeroShade else HeroShade,
                     ),
             )
         }
