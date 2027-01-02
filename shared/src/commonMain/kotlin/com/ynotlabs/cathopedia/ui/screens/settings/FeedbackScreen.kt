@@ -528,25 +528,19 @@ private fun FeedbackAttachments(
                     modifier = Modifier.fillMaxWidth().padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary,
-                    ) {
-                        Box(Modifier.size(46.dp), contentAlignment = Alignment.Center) {
-                            if (processing) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(22.dp),
-                                    strokeWidth = 2.dp,
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                )
-                            } else {
-                                Image(
-                                    themedPainter(Res.drawable.ic_add_photo),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(24.dp),
-                                )
-                            }
+                    Box(Modifier.size(46.dp), contentAlignment = Alignment.Center) {
+                        if (processing) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(22.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        } else {
+                            Image(
+                                themedPainter(Res.drawable.ic_add_photo),
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxSize(),
+                            )
                         }
                     }
                     Spacer(Modifier.size(12.dp))

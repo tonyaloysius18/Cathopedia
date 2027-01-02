@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,6 +52,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontFamily
@@ -114,7 +114,9 @@ import com.ynotlabs.cathopedia.resources.holy_mass_icon
 import com.ynotlabs.cathopedia.resources.liturgical_vestments_icon
 import com.ynotlabs.cathopedia.resources.religious_order_icon
 import com.ynotlabs.cathopedia.resources.nav_search
+import com.ynotlabs.cathopedia.ui.components.WordFitText
 import com.ynotlabs.cathopedia.ui.theme.themedPainter
+import kotlin.math.roundToInt
 
 /** Everything the Explore screen loads once: the hub cards and the per-type tile counts. */
 data class ExploreData(
@@ -374,7 +376,7 @@ private fun ExploreHero(
                 contentDescription = null,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .fillMaxWidth(0.58f)
+                    .fillMaxWidth(0.48f)
                     .height(126.dp)
                     .offset(y = (-10).dp),
                 contentScale = ContentScale.Fit,
@@ -627,6 +629,21 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
     )
 }
 
+/** Where a half-width card's text may start: below the 35 dp icon and its 12 dp margin. */
+private val HalfCardTextTop = 53.dp
+
+/**
+ * Gives a card the height [ratio] asks for, or more when its content needs it, so a long title
+ * pushes the card taller instead of running into the icon above it.
+ */
+private fun Modifier.heightForWidthAtLeast(ratio: Float): Modifier = layout { measurable, constraints ->
+    val height = (constraints.maxWidth / ratio).roundToInt()
+        .coerceIn(constraints.minHeight, constraints.maxHeight)
+    val placeable = measurable.measure(constraints.copy(minHeight = height))
+    // maxOf: when the row asks for an intrinsic height, the content is measured without the minimum.
+    layout(placeable.width, maxOf(placeable.height, height)) { placeable.place(0, 0) }
+}
+
 @Composable
 private fun VestmentsSectionCard(
     onClick: () -> Unit,
@@ -635,7 +652,7 @@ private fun VestmentsSectionCard(
     val s = LocalStrings.current
     Card(
         modifier = modifier
-            .aspectRatio(1.3f)
+            .heightForWidthAtLeast(1.3f)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(2.dp, CardBorder),
@@ -643,20 +660,22 @@ private fun VestmentsSectionCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(Modifier.fillMaxSize()) {
+            // Fills the card without counting towards its height, which the text decides.
+            Box(Modifier.matchParentSize()) {
+                Image(
+                    painter = themedPainter(Res.drawable.explore_vestments),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 8.dp),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.CenterEnd,
+                )
 
-            Image(
-                painter = themedPainter(Res.drawable.explore_vestments),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp),
-                contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterEnd,
-            )
-
-            ArtworkFadeOverlay(
-                includeBottomFade = true,
-            )
+                ArtworkFadeOverlay(
+                    includeBottomFade = true,
+                )
+            }
 
             Image(
                 painter = themedPainter(Res.drawable.liturgical_vestments_icon),
@@ -671,9 +690,9 @@ private fun VestmentsSectionCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
-                Text(
+                WordFitText(
                     text = s.exploreVestmentsTitle,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = FontFamily.Serif,
@@ -686,6 +705,7 @@ private fun VestmentsSectionCard(
                     text = s.exploreVestmentsSubtitle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 13.sp,
+                    lineHeight = 18.sp,
                 )
             }
         }
@@ -704,7 +724,7 @@ private fun PortraitExploreCard(
 
     Card(
         modifier = modifier
-            .aspectRatio(1.3f)
+            .heightForWidthAtLeast(1.3f)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(2.dp, CardBorder),
@@ -712,18 +732,21 @@ private fun PortraitExploreCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(Modifier.fillMaxSize()) {
-            CategoryArtwork(
-                type = type,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp),
-                contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterEnd,
-            )
+            // Fills the card without counting towards its height, which the text decides.
+            Box(Modifier.matchParentSize()) {
+                CategoryArtwork(
+                    type = type,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 8.dp),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.CenterEnd,
+                )
 
-            ArtworkFadeOverlay(
-                includeBottomFade = true,
-            )
+                ArtworkFadeOverlay(
+                    includeBottomFade = true,
+                )
+            }
 
             CategoryGlyph(
                 type = type,
@@ -737,9 +760,9 @@ private fun PortraitExploreCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
-                Text(
+                WordFitText(
                     text = title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = FontFamily.Serif,
@@ -769,7 +792,7 @@ private fun EventExploreCard(
 
     Card(
         modifier = modifier
-            .aspectRatio(1.3f)
+            .heightForWidthAtLeast(1.3f)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(2.dp, CardBorder),
@@ -777,18 +800,21 @@ private fun EventExploreCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(Modifier.fillMaxSize()) {
-            CategoryArtwork(
-                type = type,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp),
-                contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterEnd,
-            )
+            // Fills the card without counting towards its height, which the text decides.
+            Box(Modifier.matchParentSize()) {
+                CategoryArtwork(
+                    type = type,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 8.dp),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.CenterEnd,
+                )
 
-            ArtworkFadeOverlay(
-                includeBottomFade = true,
-            )
+                ArtworkFadeOverlay(
+                    includeBottomFade = true,
+                )
+            }
 
             CategoryGlyph(
                 type = type,
@@ -802,9 +828,9 @@ private fun EventExploreCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
-                Text(
+                WordFitText(
                     text = title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = FontFamily.Serif,
@@ -940,7 +966,7 @@ private fun PortraitArtCard(
 ) {
     Card(
         modifier = modifier
-            .aspectRatio(1.3f)
+            .heightForWidthAtLeast(1.3f)
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(2.dp, CardBorder),
@@ -948,17 +974,20 @@ private fun PortraitArtCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(Modifier.fillMaxSize()) {
-            Image(
-                painter = themedPainter(artwork),
-                contentDescription = null,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp),
-                contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterEnd,
-            )
+            // Fills the card without counting towards its height, which the text decides.
+            Box(Modifier.matchParentSize()) {
+                Image(
+                    painter = themedPainter(artwork),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 8.dp),
+                    contentScale = ContentScale.Fit,
+                    alignment = Alignment.CenterEnd,
+                )
 
-            ArtworkFadeOverlay(includeBottomFade = true)
+                ArtworkFadeOverlay(includeBottomFade = true)
+            }
 
             if (icon != null) {
                 Image(
@@ -975,9 +1004,9 @@ private fun PortraitArtCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
-                Text(
+                WordFitText(
                     text = title,
                     color = MaterialTheme.colorScheme.onBackground,
                     fontFamily = FontFamily.Serif,
