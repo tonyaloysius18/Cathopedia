@@ -629,8 +629,11 @@ private fun FeastCalendarCard(language: String, profile: OrdoProfile, onClick: (
     )
 }
 
-/** Where a half-width card's text may start: below the 35 dp icon and its 12 dp margin. */
-private val HalfCardTextTop = 53.dp
+/** The medallion in the corner of every card. */
+private val CardIconSize = 46.dp
+
+/** Where a card's text may start: below the icon and its 12 dp margin. */
+private val CardTextTop = 62.dp
 
 /**
  * Gives a card the height [ratio] asks for, or more when its content needs it, so a long title
@@ -683,14 +686,14 @@ private fun VestmentsSectionCard(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(12.dp)
-                    .size(35.dp),
+                    .size(CardIconSize),
                 contentScale = ContentScale.Fit,
             )
 
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 WordFitText(
                     text = s.exploreVestmentsTitle,
@@ -754,13 +757,13 @@ private fun PortraitExploreCard(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(12.dp),
-                size = 35.dp,
+                size = CardIconSize,
             )
 
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 WordFitText(
                     text = title,
@@ -822,13 +825,13 @@ private fun EventExploreCard(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(12.dp),
-                size = 35.dp,
+                size = CardIconSize,
             )
 
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 WordFitText(
                     text = title,
@@ -871,21 +874,23 @@ private fun WideExploreCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(140.dp)
+                .heightIn(min = 140.dp)
         ) {
             CategoryArtwork(
                 type = type,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .matchParentSize()
                     .padding(top = 8.dp),
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.CenterEnd,
             )
 
-            ArtworkFadeOverlay(
-                includeBottomFade = true,
-                wideCardFade = needsStrongerWideFade,
-            )
+            Box(Modifier.matchParentSize()) {
+                ArtworkFadeOverlay(
+                    includeBottomFade = true,
+                    wideCardFade = needsStrongerWideFade,
+                )
+            }
 
             CategoryGlyph(
                 type = type,
@@ -893,13 +898,13 @@ private fun WideExploreCard(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(12.dp),
-                size = 35.dp,
+                size = CardIconSize,
             )
 
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 Text(
                     text = title,
@@ -996,7 +1001,7 @@ private fun PortraitArtCard(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(12.dp)
-                        .size(35.dp),
+                        .size(CardIconSize),
                     contentScale = ContentScale.Fit,
                 )
             }
@@ -1004,7 +1009,7 @@ private fun PortraitArtCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 12.dp, top = HalfCardTextTop, end = 12.dp, bottom = 12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 WordFitText(
                     text = title,
@@ -1096,19 +1101,19 @@ private fun ArtExploreCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(140.dp)
+                .heightIn(min = 140.dp)
         ) {
             Image(
                 painter = themedPainter(artwork),
                 contentDescription = null,
                 modifier = Modifier
-                    .fillMaxSize()
+                    .matchParentSize()
                     .padding(top = 8.dp),
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.CenterEnd,
             )
 
-            Box(Modifier.fillMaxSize().alpha(fadeStrength)) {
+            Box(Modifier.matchParentSize().alpha(fadeStrength)) {
                 ArtworkFadeOverlay(includeBottomFade = true)
             }
 
@@ -1119,7 +1124,7 @@ private fun ArtExploreCard(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(12.dp)
-                        .size(35.dp),
+                        .size(CardIconSize),
                     contentScale = ContentScale.Fit,
                 )
             } else {
@@ -1135,7 +1140,7 @@ private fun ArtExploreCard(
             Column(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(12.dp),
+                    .padding(start = 12.dp, top = CardTextTop, end = 12.dp, bottom = 12.dp),
             ) {
                 Text(
                     text = title,
@@ -1252,7 +1257,7 @@ private fun CategoryGlyph(
     type: ContentType,
     title: String,
     modifier: Modifier = Modifier,
-    size: androidx.compose.ui.unit.Dp = 35.dp,
+    size: androidx.compose.ui.unit.Dp = CardIconSize,
 ) {
     val s = LocalStrings.current
     val iconPainter = when (type) {

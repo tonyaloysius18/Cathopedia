@@ -1,5 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.bible
 
+import com.ynotlabs.cathopedia.ui.components.MedallionButton
+import com.ynotlabs.cathopedia.resources.ic_text_larger
+import com.ynotlabs.cathopedia.resources.ic_text_smaller
 import com.ynotlabs.cathopedia.ui.components.savedToast
 import com.ynotlabs.cathopedia.ui.components.LocalToast
 import com.ynotlabs.cathopedia.ui.tour.TourTarget
@@ -901,30 +904,8 @@ private fun ReaderHeader(
             HeaderPill(chapter.toString(), t["screen.bible.choose_chapter"], Modifier, onPickChapter)
         }
         Spacer(Modifier.width(8.dp))
-        HeaderSizeButton("Aa−", t["screen.bible.text_smaller"], enabled = canShrink, onClick = onShrink)
-        Spacer(Modifier.width(6.dp))
-        HeaderSizeButton("Aa+", t["screen.bible.text_larger"], enabled = canGrow, onClick = onGrow)
-    }
-}
-
-/** A small text-size button in the reader's header. */
-@Composable
-private fun HeaderSizeButton(label: String, description: String, enabled: Boolean, onClick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val shape = RoundedCornerShape(50)
-    Box(
-        Modifier.size(width = 46.dp, height = 34.dp).clip(shape)
-            .border(1.dp, if (enabled) CardBorder else CardBorder.copy(alpha = 0.3f), shape)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            label,
-            color = if (enabled) colors.primary else colors.onSurfaceVariant.copy(alpha = 0.4f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 14.sp,
-        )
+        MedallionButton(Res.drawable.ic_text_smaller, t["screen.bible.text_smaller"], enabled = canShrink, iconSize = 36.dp, onClick = onShrink)
+        MedallionButton(Res.drawable.ic_text_larger, t["screen.bible.text_larger"], enabled = canGrow, iconSize = 36.dp, onClick = onGrow)
     }
 }
 

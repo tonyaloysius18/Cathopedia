@@ -14,14 +14,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.ynotlabs.cathopedia.rosary.BeadKind
 import com.ynotlabs.cathopedia.rosary.RosaryBead
+import com.ynotlabs.cathopedia.rosary.RosaryCrucifix
+import com.ynotlabs.cathopedia.rosary.RosaryDesign
 import com.ynotlabs.cathopedia.rosary.rosaryLayout
-import com.ynotlabs.cathopedia.resources.Res
-import com.ynotlabs.cathopedia.resources.rosary_bead_hm_01
-import com.ynotlabs.cathopedia.resources.rosary_bead_hm_02
-import com.ynotlabs.cathopedia.resources.rosary_bead_hm_03
-import com.ynotlabs.cathopedia.resources.rosary_bead_of_01
-import com.ynotlabs.cathopedia.resources.rosary_centerpiece_medal
-import com.ynotlabs.cathopedia.resources.rosary_landing_single_decade_marian
 import com.ynotlabs.cathopedia.ui.theme.rosaryColors
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -29,43 +24,21 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
-import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.painterResource
 
 /** The artwork the tuned coordinates were laid out against (portrait). */
 private const val ROSARY_ASPECT = 600f / 900f
 
-// Only three Hail Mary sprites ship so far (bead_hm_04..06 are pending — see
-// tools/rosary_sprite_report.md). The six-way spriteVariant cycles onto the
-// three available patterns so adjacent beads still differ and the loop reads as
-// real beads rather than placeholders; drop in the missing PNGs and widen this
-// list and they light up automatically.
-private val hailMarySprites: List<DrawableResource> = listOf(
-    Res.drawable.rosary_bead_hm_01,
-    Res.drawable.rosary_bead_hm_02,
-    Res.drawable.rosary_bead_hm_03,
-)
-
-private fun beadSprite(bead: RosaryBead): DrawableResource? = when (bead.kind) {
-    BeadKind.CROSS -> Res.drawable.rosary_landing_single_decade_marian
-    BeadKind.CENTERPIECE -> Res.drawable.rosary_centerpiece_medal
-    BeadKind.OUR_FATHER -> Res.drawable.rosary_bead_of_01
-    BeadKind.HAIL_MARY -> hailMarySprites.getOrNull((bead.spriteVariant - 1) % hailMarySprites.size)
-}
-
 /** Shared artwork for the prayer strand and overview, including the landing's exact crucifix. */
 @Composable
-fun beadPainter(bead: RosaryBead): Painter? {
-    val sprite = beadSprite(bead) ?: return null
-    if (bead.kind != BeadKind.CROSS) return painterResource(sprite)
+fun beadPainter(bead: RosaryBead, design: RosaryDesign = LocalRosaryDesign.current): Painter {
+    val sprite = design.spriteFor(bead)
+    if (bead.kind != BeadKind.CROSS || design.crucifix != RosaryCrucifix.BLUE_ENAMEL) return painterResource(sprite)
 
     val image = imageResource(sprite)
     return remember(image) {
@@ -90,8 +63,6 @@ fun beadPainter(bead: RosaryBead): Painter? {
  * single flat image. The cord is drawn in Compose behind the beads, following
  * the same [rosaryLayout] path. Sizes and positions are fractions of the box, so
  * this scales cleanly and the geometry is reusable (A8).
- *
- * A missing sprite falls back to a drawn placeholder disc rather than crashing.
  */
 @Composable
 fun RosaryComposition(
@@ -99,13 +70,16 @@ fun RosaryComposition(
     beads: List<RosaryBead> = rosaryLayout,
     selectedBeadIndex: Int? = null,
     aspectRatio: Float = ROSARY_ASPECT,
+    /** Pairs of bead indices the chain joins. */
+    links: List<Pair<Int, Int>> = fullRosaryLinks,
 ) {
     val colors = rosaryColors()
+    val chain = rosaryChainColor()
     BoxWithConstraints(modifier.aspectRatio(aspectRatio)) {
         val w = maxWidth
         val h = maxHeight
 
-        Canvas(Modifier.size(w, h)) { drawCord(beads, colors.chain) }
+        Canvas(Modifier.size(w, h)) { drawCord(beads, links, chain) }
 
         beads.forEach { bead ->
             val diameter = w * (bead.radius * 2f)
@@ -129,26 +103,20 @@ fun RosaryComposition(
                         },
                 )
             }
-            if (painter != null) {
-                Image(
-                    painter = painter,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = beadModifier,
-                )
-            } else {
-                // Placeholder disc — keeps the layout intact when a sprite is absent.
-                Box(
-                    beadModifier
-                        .clip(CircleShape)
-                        .drawBehind { drawPlaceholder(colors.marian) },
-                )
-            }
+            Image(
+                painter = painter,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = beadModifier,
+            )
         }
     }
 }
 
-private fun DrawScope.drawCord(beads: List<RosaryBead>, color: Color) {
+/** The pendant up to the medal, round the five decades, and back to the medal. */
+private val fullRosaryLinks: List<Pair<Int, Int>> = (0 until 61).map { it to it + 1 } + (61 to 6)
+
+private fun DrawScope.drawCord(beads: List<RosaryBead>, links: List<Pair<Int, Int>>, color: Color) {
     if (beads.isEmpty()) return
     fun point(index: Int): Offset? = beads.firstOrNull { it.index == index }?.let {
         Offset(it.x * size.width, it.y * size.height)
@@ -159,14 +127,5 @@ private fun DrawScope.drawCord(beads: List<RosaryBead>, color: Color) {
         val end = point(to) ?: return
         drawRosaryChain(start, end, color)
     }
-    for (i in 0 until 6) link(i, i + 1)
-    for (i in 6 until 61) link(i, i + 1)
-    link(61, 6)
-}
-
-private fun DrawScope.drawPlaceholder(color: Color) {
-    drawRoundRect(
-        color = color.copy(alpha = 0.55f),
-        cornerRadius = CornerRadius(size.minDimension / 2f, size.minDimension / 2f),
-    )
+    links.forEach { (from, to) -> link(from, to) }
 }

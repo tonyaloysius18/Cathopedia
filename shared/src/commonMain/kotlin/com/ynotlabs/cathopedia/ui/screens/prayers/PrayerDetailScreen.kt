@@ -138,6 +138,7 @@ import com.ynotlabs.cathopedia.resources.ic_previous
 import com.ynotlabs.cathopedia.resources.info
 import com.ynotlabs.cathopedia.ui.components.KeepScreenOn
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import com.ynotlabs.cathopedia.ui.components.MedallionButton
 import com.ynotlabs.cathopedia.ui.components.PrayerBodyText
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
@@ -324,7 +325,7 @@ fun PrayerDetailScreen(
                 )
 
                 if (current != null) Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextSizeButton(
+                    MedallionButton(
                         icon = Res.drawable.ic_keep_screen_on,
                         description = s.prayerDetailKeepScreenOn,
                         active = keepScreenOn,
@@ -566,7 +567,7 @@ private fun SacredPrayerHeader(
 
         // Smaller and larger text sit either side of the title.
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextSizeButton(
+            MedallionButton(
                 icon = Res.drawable.ic_text_smaller,
                 description = s.prayerDetailFontSmaller,
                 enabled = currentIndex > 0,
@@ -582,7 +583,7 @@ private fun SacredPrayerHeader(
                 modifier = Modifier.weight(1f).padding(horizontal = 8.dp).semantics { heading() },
                 minScale = 0.55f,
             )
-            TextSizeButton(
+            MedallionButton(
                 icon = Res.drawable.ic_text_larger,
                 description = s.prayerDetailFontLarger,
                 enabled = currentIndex < FONT_SCALE_STEPS.lastIndex,
@@ -725,32 +726,6 @@ private fun PrayerSectionCard(
                 )
             }
         }
-    }
-}
-
-/** Themed reading medallion; disabled text controls and the inactive sun are dimmed. */
-@Composable
-private fun TextSizeButton(
-    icon: DrawableResource,
-    description: String,
-    enabled: Boolean = true,
-    active: Boolean = true,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(CircleShape)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) {
-        Image(
-            painter = themedPainter(icon),
-            contentDescription = null,
-            modifier = Modifier.size(40.dp),
-            alpha = if (enabled && active) 1f else 0.4f,
-        )
     }
 }
 

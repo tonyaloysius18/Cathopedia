@@ -1,6 +1,8 @@
 package com.ynotlabs.cathopedia.ui.screens.rosary
 
 import androidx.compose.foundation.BorderStroke
+import com.ynotlabs.cathopedia.rosary.RosaryDesign
+import com.ynotlabs.cathopedia.ui.components.LocalRosaryDesign
 import com.ynotlabs.cathopedia.ui.theme.RosaryMarianCard
 import com.ynotlabs.cathopedia.ui.theme.RosaryMarianPanel
 import androidx.compose.ui.text.font.FontFamily
@@ -161,6 +163,7 @@ internal fun RosaryLandingScreen(
     onBack: () -> Unit,
     todaySet: MysterySet = MysterySet.JOYFUL,
     onMysterySelected: (MysterySet) -> Unit = {},
+    onDesign: () -> Unit = {},
 ) {
     Scaffold(
         topBar = {
@@ -208,6 +211,7 @@ internal fun RosaryLandingScreen(
                                 verticalArrangement = Arrangement.spacedBy(20.dp),
                             ) {
                                 RosaryLandingHero(strings, todaySet, onStart)
+                                MyRosaryCard(strings, onDesign)
                                 resumeSession?.let { session ->
                                     ResumeRosaryCard(session, strings, onResume = { onResume(session) })
                                 }
@@ -226,6 +230,7 @@ internal fun RosaryLandingScreen(
                     }
                 }
                 if (!wide) {
+                    item { MyRosaryCard(strings, onDesign, Modifier.padding(horizontal = 20.dp)) }
                     item {
                         RosaryMysteriesGallery(
                             strings, mysteriesBySet, todaySet, columns, onMysterySelected,
@@ -308,17 +313,25 @@ private fun RosaryLandingHero(
                     Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
                 }
             }
-            // Crop the empty side margins of the square PNG at display time.
-            // The complete, narrow rosary remains inside this portrait frame.
-            Image(
-                painter = painterResource(Res.drawable.rosary_landing_single_decade_marian),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.width(artWidth).height(if (compact) 196.dp else 208.dp)
-                    .clipToBounds()
-                    .clickable(role = Role.Button, onClick = onStart)
-                    .semantics { contentDescription = strings[RosaryStringKeys.Start].orEmpty() },
-            )
+            val start = Modifier.clickable(role = Role.Button, onClick = onStart)
+                .semantics { contentDescription = strings[RosaryStringKeys.Start].orEmpty() }
+            if (LocalRosaryDesign.current != RosaryDesign()) {
+                // The user's own beads take the place of the painted ones.
+                Box(Modifier.width(artWidth).then(start), contentAlignment = Alignment.Center) {
+                    RosaryPreview(Modifier.fillMaxWidth())
+                }
+            } else {
+                // Crop the empty side margins of the square PNG at display time.
+                // The complete, narrow rosary remains inside this portrait frame.
+                Image(
+                    painter = painterResource(Res.drawable.rosary_landing_single_decade_marian),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.width(artWidth).height(if (compact) 196.dp else 208.dp)
+                        .clipToBounds()
+                        .then(start),
+                )
+            }
         }
     }
 }

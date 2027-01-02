@@ -51,6 +51,7 @@ import com.ynotlabs.cathopedia.rosary.RosaryBead
 import com.ynotlabs.cathopedia.rosary.RosaryState
 import com.ynotlabs.cathopedia.rosary.rosaryLayout
 import com.ynotlabs.cathopedia.ui.components.beadPainter
+import com.ynotlabs.cathopedia.ui.components.rosaryChainColor
 import com.ynotlabs.cathopedia.ui.components.drawRosaryChain
 import com.ynotlabs.cathopedia.ui.theme.rosaryColors
 import kotlinx.coroutines.Job
@@ -89,7 +90,7 @@ internal fun RosaryBeadCarousel(
     var alignmentJob by remember { mutableStateOf<Job?>(null) }
     val surface = MaterialTheme.colorScheme.background
     val glow = rosaryColors().candle
-    val metal = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
+    val metal = rosaryChainColor(silver = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f))
 
     fun alignTo(index: Int) {
         alignmentJob?.cancel()
@@ -222,7 +223,7 @@ internal fun RosaryBeadCarousel(
                             )
                         }
                     }
-                    beadPainter(bead)?.let { painter ->
+                    beadPainter(bead).let { painter ->
                         val brightness = 0.65f + 0.35f * highlight
                         Image(
                             painter,

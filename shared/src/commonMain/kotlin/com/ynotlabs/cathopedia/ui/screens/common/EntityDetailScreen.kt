@@ -23,6 +23,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,8 +81,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.ynotlabs.cathopedia.data.CathopediaRepository
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.i18n.ScreenText
@@ -417,7 +416,12 @@ fun EntityDetailScreen(
             .fillMaxSize()
             .background(DetailBg),
     ) {
-        if (current == null) {
+        if (current == null && portrait != null) {
+            // The picture is known before the text is read, so the page slides in with it in place.
+            Box(Modifier.fillMaxWidth().height(590.dp)) {
+                HeroPicture(type, portrait, fullPortrait, contentDescription = null)
+            }
+        } else if (current == null) {
             CircularProgressIndicator(
                 color = DetailGold,
                 modifier = Modifier.align(Alignment.Center),
@@ -553,6 +557,45 @@ private val DeepHeroShade = Brush.verticalGradient(
     1f to Color.Black.copy(alpha = 0.92f),
 )
 
+/**
+ * The picture at the top of the page. The small version shows at once and the large one fades in over
+ * it, framed the same way, so the picture turns sharper without moving.
+ *
+ * The bundled pictures of popes and apostles are close-ups of a wider painting, and as sharp as the
+ * large one is at that size. They stay as they are; the whole painting is for the full-screen view.
+ */
+@Composable
+private fun HeroPicture(
+    type: ContentType,
+    portrait: DrawableResource,
+    fullPortrait: String?,
+    contentDescription: String?,
+) {
+    val small = painterResource(portrait)
+    // Loaded for every page, so the full-screen view is ready when the picture is tapped.
+    val large = fullPortrait?.let { rememberRemotePicture(it) }
+    Image(
+        painter = small,
+        contentDescription = contentDescription,
+        contentScale = ContentScale.Crop,
+        alignment = Alignment.TopCenter,
+        modifier = Modifier.fillMaxSize(),
+    )
+    if (type == ContentType.POPE || type == ContentType.APOSTLE) return
+    val sharp = large?.framedLike(small.intrinsicSize.width / small.intrinsicSize.height)
+    val sharpAlpha by animateFloatAsState(if (sharp != null) 1f else 0f, tween(durationMillis = 300))
+    if (sharp != null) {
+        Image(
+            painter = sharp,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+            alpha = sharpAlpha,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
 @Composable
 private fun DetailHero(
     type: ContentType,
@@ -591,26 +634,7 @@ private fun DetailHero(
                 .fillMaxSize()
                 .clickable(enabled = canOpenFullImage, onClick = onImageClick),
         ) {
-            // The small version shows at once; the large one fades in over it when it has loaded.
-            val full = fullPortrait?.let { rememberRemotePicture(it).painter }
-            val fullAlpha by animateFloatAsState(if (full != null) 1f else 0f)
-            Image(
-                painter = painterResource(portrait),
-                contentDescription = data.name,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.TopCenter,
-                modifier = Modifier.fillMaxSize(),
-            )
-            if (full != null) {
-                Image(
-                    painter = full,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.TopCenter,
-                    alpha = fullAlpha,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+            HeroPicture(type, portrait, fullPortrait, contentDescription = data.name)
 
             Box(
                 modifier = Modifier
@@ -1593,6 +1617,7 @@ private fun CompactNoPortraitHeader(
     }
 }
 
+/** The whole picture on the whole screen; pinch or double-tap to look closer. */
 @Composable
 private fun PortraitLightbox(
     image: DrawableResource,
@@ -1601,58 +1626,14 @@ private fun PortraitLightbox(
     caption: String,
     onDismiss: () -> Unit,
 ) {
-    val s = LocalStrings.current
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFF030605)),
-        ) {
-            Image(
-                painter = rememberRemotePicture(fullImage).painter ?: painterResource(image),
-                contentDescription = title,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 4.dp, vertical = 72.dp),
-            )
-
-            CathopediaBackButton(
-                onClick = onDismiss,
-                contentDescription = s.closeFullImage,
-                icon = entityBackArrow(),
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .statusBarsPadding()
-                    .padding(16.dp),
-            )
-
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .navigationBarsPadding()
-                    .padding(horizontal = 20.dp, vertical = 22.dp),
-            ) {
-                Text(
-                    text = title,
-                    color = Color.White,
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = caption,
-                    color = Color.White.copy(alpha = 0.58f),
-                    fontSize = 9.sp,
-                    letterSpacing = 0.45.sp,
-                )
-            }
-        }
-    }
+    FullscreenImageViewer(
+        pageCount = 1,
+        title = title,
+        captionForPage = { caption },
+        painterForPage = { rememberRemotePicture(fullImage).painter ?: painterResource(image) },
+        onDismiss = onDismiss,
+        backIcon = entityBackArrow(),
+    )
 }
 
 /** Translates a [DocumentContent] kind tag for display. */

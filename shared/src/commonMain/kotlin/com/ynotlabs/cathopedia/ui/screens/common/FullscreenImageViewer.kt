@@ -1,11 +1,13 @@
 package com.ynotlabs.cathopedia.ui.screens.common
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,12 +37,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -48,6 +52,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.ynotlabs.cathopedia.i18n.LocalStrings
 import com.ynotlabs.cathopedia.ui.components.CathopediaBackButton
+import org.jetbrains.compose.resources.DrawableResource
+
+private const val DOUBLE_TAP_ZOOM = 2.2f
 
 /** Full-screen, swipeable image viewer with pinch zoom and a persistent caption area. */
 @Composable
@@ -58,6 +65,8 @@ internal fun FullscreenImageViewer(
     captionForPage: (Int) -> String,
     painterForPage: @Composable (Int) -> Painter?,
     onDismiss: () -> Unit,
+    /** Fixed back arrow for pages with their own palette; null follows the day's colour. */
+    backIcon: DrawableResource? = null,
 ) {
     if (pageCount <= 0) return
 
@@ -75,7 +84,13 @@ internal fun FullscreenImageViewer(
                 .fillMaxSize()
                 .background(Color(0xFF030605)),
         ) {
-            Column(
+            if (pageCount == 1) {
+                // A single picture has the whole screen, with its title lying over the foot of it.
+                Crossfade(painterForPage(0), label = "fullscreenPicture") { painter ->
+                    if (painter != null) ZoomablePageImage(painter, contentDescription = title, page = 0)
+                }
+                SinglePictureTitle(title, captionForPage(0), Modifier.align(Alignment.BottomStart))
+            } else Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .statusBarsPadding()
@@ -112,6 +127,7 @@ internal fun FullscreenImageViewer(
             CathopediaBackButton(
                 onClick = onDismiss,
                 contentDescription = s.closeFullImage,
+                icon = backIcon,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .statusBarsPadding()
@@ -161,6 +177,12 @@ private fun ZoomablePageImage(
                         }
                     } while (event.changes.any { it.pressed })
                 }
+            }
+            .pointerInput(page) {
+                detectTapGestures(onDoubleTap = {
+                    scale = if (scale > 1f) 1f else DOUBLE_TAP_ZOOM
+                    pan = Offset.Zero
+                })
             },
         contentAlignment = Alignment.Center,
     ) {
@@ -177,6 +199,21 @@ private fun ZoomablePageImage(
                     translationY = pan.y
                 },
         )
+    }
+}
+
+@Composable
+private fun SinglePictureTitle(title: String, caption: String, modifier: Modifier) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.72f))))
+            .navigationBarsPadding()
+            .padding(start = 20.dp, top = 40.dp, end = 20.dp, bottom = 22.dp),
+    ) {
+        Text(title, color = Color.White, fontFamily = FontFamily.Serif, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+        Spacer(Modifier.height(4.dp))
+        Text(caption, color = Color.White.copy(alpha = 0.7f), fontSize = 10.sp, lineHeight = 14.sp, letterSpacing = 0.45.sp)
     }
 }
 

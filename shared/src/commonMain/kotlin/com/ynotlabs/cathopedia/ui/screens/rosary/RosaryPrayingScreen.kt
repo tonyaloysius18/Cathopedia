@@ -3,6 +3,9 @@ package com.ynotlabs.cathopedia.ui.screens.rosary
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.border
+import com.ynotlabs.cathopedia.i18n.AppLanguages
+import com.ynotlabs.cathopedia.i18n.LocalStrings
+import com.ynotlabs.cathopedia.rosary.RosaryLanguages
 import com.ynotlabs.cathopedia.ui.theme.RosaryMarianPanel
 import com.ynotlabs.cathopedia.ui.theme.RosaryMarianCard
 import androidx.compose.ui.text.font.FontWeight
@@ -146,6 +149,9 @@ private data class ResolvedRosaryPrayer(
     val mystery: MysteryDetail?,
     /** The Missal's Creed, where it may be shown, on the page with the Apostles' Creed. */
     val modernCreed: ModernCreed? = null,
+    /** The language of these prayers, and the words "Fruit of the mystery" in it. */
+    val language: String,
+    val fruitLabel: String,
 )
 
 @OptIn(ExperimentalTime::class)
@@ -154,6 +160,7 @@ internal fun RosaryPrayingScreen(
     repository: CathopediaRepository,
     sessionRepository: RosarySessionRepository,
     language: String,
+    languages: RosaryLanguages,
     session: RosarySessionState,
     carouselOnLeft: Boolean,
     onClose: () -> Unit,
@@ -190,22 +197,27 @@ internal fun RosaryPrayingScreen(
     // mystery the moment the bead changes instead of flashing the set's name while
     // each step loads.
     val mysteries = remember(session.id, language) { mutableStateMapOf<String, MysteryDetail>() }
-    LaunchedEffect(state.mysterySet, language) {
+    LaunchedEffect(state.mysterySet, language, languages) {
         for (decade in 1..5) {
             val id = "${state.mysterySet.tag}-$decade"
-            if (id !in mysteries) repository.mysteryDetail(id, language)?.let { mysteries[id] = it }
+            val spoken = mysteryLanguage(languages.forDecade(decade, language), language)
+            if (id !in mysteries) repository.mysteryDetail(id, spoken)?.let { mysteries[id] = it }
         }
     }
     LaunchedEffect(state.currentStepIndex, language) {
         resolved = null
         val current = state
+        val spoken = languages.forDecade(current.currentDecade, language)
+        val mysterySpoken = mysteryLanguage(spoken, language)
         val prayers = current.currentBeadPrayerSteps.map { step ->
             val slug = current.steps[step].prayerSlug
-            if (slug == RosarySequence.ANNOUNCE_MYSTERY) null else repository.prayerDetail(slug, language)
+            if (slug == RosarySequence.ANNOUNCE_MYSTERY) null else repository.prayerDetail(slug, spoken)
         }
-        val mystery = current.mysteryId()?.let { id -> mysteries[id] ?: repository.mysteryDetail(id, language) }
-        val modernCreed = if (prayers.any { it?.id == APOSTLES_CREED }) IcelTexts.modernApostlesCreed(language, debugBuild) else null
-        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayers, mystery, modernCreed)
+        val mystery = current.mysteryId()?.let { id -> mysteries[id] ?: repository.mysteryDetail(id, mysterySpoken) }
+        val modernCreed = if (prayers.any { it?.id == APOSTLES_CREED }) IcelTexts.modernApostlesCreed(spoken, debugBuild) else null
+        val fruitLabel = repository.resolveHubStrings(listOf(RosaryPrayingStringKeys.MysteryFruit), mysterySpoken)
+            .values.firstOrNull().orEmpty()
+        resolved = ResolvedRosaryPrayer(current.currentStepIndex, prayers, mystery, modernCreed, spoken, fruitLabel)
     }
     LaunchedEffect(state.currentStepIndex) {
         val elapsed = ((Clock.System.now().toEpochMilliseconds() - session.startedAt) / 1000).coerceAtLeast(0)
@@ -311,6 +323,7 @@ internal fun RosaryPrayingScreen(
                 if (carouselOnLeft) rail()
                 PrayerPane(
                     content = PrayerPaneContent(state, currentContent),
+                    appLanguage = language,
                     strings = strings,
                     useModernCreed = useModernCreed,
                     onCreedVersion = {
@@ -333,6 +346,9 @@ internal fun RosaryPrayingScreen(
     }
     }
 }
+
+/** The mysteries have no Latin text, so a Latin decade names its mystery in the app's language. */
+private fun mysteryLanguage(spoken: String, appLanguage: String): String = if (spoken == "la") appLanguage else spoken
 
 /** The mystery the current step belongs to, or null before the first decade. */
 private fun RosaryState.mysteryId(): String? =
@@ -384,6 +400,7 @@ private data class PrayerPaneContent(val state: RosaryState, val resolved: Resol
 @Composable
 private fun PrayerPane(
     content: PrayerPaneContent,
+    appLanguage: String,
     strings: Map<String, String>,
     useModernCreed: Boolean,
     onCreedVersion: (Boolean) -> Unit,
@@ -402,6 +419,16 @@ private fun PrayerPane(
               RosaryMarianPanel(padding = 20.dp) {
                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 val mystery = page.resolved?.mystery
+                val announcing = page.state.currentStep.prayerSlug == RosarySequence.ANNOUNCE_MYSTERY
+                // The announcement has no Latin text: see mysteryLanguage.
+                val shownLanguage = page.resolved?.language?.let { if (announcing) mysteryLanguage(it, appLanguage) else it }
+                shownLanguage?.takeIf { it != appLanguage }?.let { spoken ->
+                    Text(
+                        AppLanguages.labelFor(spoken, LocalStrings.current),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = RosaryMarianCard.muted,
+                    )
+                }
                 val beadNumber = page.state.currentNode?.indexInDecade
                 if (beadNumber != null) {
                     Text(
@@ -411,11 +438,10 @@ private fun PrayerPane(
                         color = RosaryMarianCard.gold,
                     )
                 }
-                val announcing = page.state.currentStep.prayerSlug == RosarySequence.ANNOUNCE_MYSTERY
                 if (!announcing && page.state.currentStep.mysteryId != null && mystery != null) {
                     RosaryMysteryPrayerHeader(
                         mystery = mystery,
-                        fruitLabel = strings[RosaryPrayingStringKeys.MysteryFruit].orEmpty(),
+                        fruitLabel = page.resolved.fruitLabel,
                     )
                 }
                 when {
@@ -443,7 +469,7 @@ private fun PrayerPane(
                         }
                         mystery?.let {
                             Text(
-                                strings[RosaryPrayingStringKeys.MysteryFruit].orEmpty().replace("{fruit}", it.fruit),
+                                page.resolved.fruitLabel.replace("{fruit}", it.fruit),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = RosaryMarianCard.gold,
                             )

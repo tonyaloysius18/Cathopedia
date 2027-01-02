@@ -4,6 +4,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.Layout
+import com.ynotlabs.cathopedia.ui.components.MedallionButton
+import com.ynotlabs.cathopedia.resources.ic_text_larger
+import com.ynotlabs.cathopedia.resources.ic_text_smaller
 import com.ynotlabs.cathopedia.ui.theme.liturgical
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -394,10 +397,7 @@ private fun MassHeader(
                     modifier = Modifier.widthIn(max = if (showToday && !separateTodayRow) 372.dp else 304.dp)
                         .fillMaxWidth().align(Alignment.CenterHorizontally),
                 ) {
-                    TextButton(onClick = { onTextScale(-0.1f) },
-                        modifier = Modifier.width(44.dp).height(44.dp), contentPadding = PaddingValues(0.dp)) {
-                        Text("Aa−", color = colors.primary, fontSize = 14.sp)
-                    }
+                    MedallionButton(Res.drawable.ic_text_smaller, t["screen.bible.text_smaller"], iconSize = 34.dp) { onTextScale(-0.1f) }
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)) {
@@ -427,10 +427,7 @@ private fun MassHeader(
                             }
                         }
                     }
-                    TextButton(onClick = { onTextScale(0.1f) },
-                        modifier = Modifier.width(44.dp).height(44.dp), contentPadding = PaddingValues(0.dp)) {
-                        Text("Aa+", color = colors.primary, fontSize = 14.sp)
-                    }
+                    MedallionButton(Res.drawable.ic_text_larger, t["screen.bible.text_larger"], iconSize = 34.dp) { onTextScale(0.1f) }
                 }
                 if (separateTodayRow) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

@@ -112,7 +112,7 @@ class Backup(private val database: CathopediaDatabase) {
         const val FORMAT = 2
 
         val KEYS = setOf(
-            "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "ordo_profile",
+            "language", "theme_mode", "prayer_font_scale", "rosary_organic_shape", "rosary_design", "rosary_languages", "ordo_profile",
             "mass_text_scale", "mass_view", "user_profile", "novena_reminder", "intentions_reminder", "pilgrimage_reminder",
             "readings_reminder", "morning_reminder", "angelus_reminder", "rosary_reminder", "evening_reminder", "great_days_reminder",
         )

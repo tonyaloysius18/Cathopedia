@@ -20,4 +20,8 @@ object PreferenceKeys {
     const val ROSARY_CURRENT_INDEX = "rosary_current_index"
     const val ROSARY_SESSION_STARTED_AT = "rosary_session_started_at"
     const val ROSARY_ORGANIC_SHAPE = "rosary_organic_shape"
+
+    /** My Rosary: the beads the user chose, and the languages they pray in. */
+    const val ROSARY_DESIGN = "rosary_design"
+    const val ROSARY_LANGUAGES = "rosary_languages"
 }

@@ -70,6 +70,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ynotlabs.cathopedia.data.CathopediaRepository
@@ -387,26 +389,33 @@ private fun RowDivider() {
 private fun ProfileField(label: String, value: String, onChange: (String) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val focusManager = LocalFocusManager.current
-    OutlinedTextField(
-        value = value,
-        onValueChange = { onChange(it.take(60)) },
-        label = { Text(label) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-        shape = RoundedCornerShape(14.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = colors.surfaceContainer,
-            unfocusedContainerColor = colors.surfaceContainer,
-            focusedBorderColor = colors.primary.copy(alpha = 0.6f),
-            unfocusedBorderColor = colors.outline,
-            focusedTextColor = colors.onBackground,
-            unfocusedTextColor = colors.onBackground,
-            focusedLabelColor = colors.primary,
-            cursorColor = colors.primary,
-        ),
-        modifier = Modifier.fillMaxWidth(),
-    )
+    // The name sits above the box: on its border it needed a dark patch behind it to be readable.
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            label,
+            color = colors.onSurfaceVariant,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(start = 4.dp).clearAndSetSemantics { },
+        )
+        OutlinedTextField(
+            value = value,
+            onValueChange = { onChange(it.take(60)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+            shape = RoundedCornerShape(14.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = colors.surfaceContainer,
+                unfocusedContainerColor = colors.surfaceContainer,
+                focusedBorderColor = colors.primary.copy(alpha = 0.6f),
+                unfocusedBorderColor = colors.outline,
+                focusedTextColor = colors.onBackground,
+                unfocusedTextColor = colors.onBackground,
+                cursorColor = colors.primary,
+            ),
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+        )
+    }
 }
 
 @Composable

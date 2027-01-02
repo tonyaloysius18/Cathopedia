@@ -1,6 +1,7 @@
 package com.ynotlabs.cathopedia.ui.screens.rosary
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,13 +9,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.ynotlabs.cathopedia.data.CathopediaRepository
+import com.ynotlabs.cathopedia.data.PreferenceKeys
 import com.ynotlabs.cathopedia.data.RosarySessionRepository
+import com.ynotlabs.cathopedia.i18n.AppLanguages
 import com.ynotlabs.cathopedia.liturgical.LiturgicalCalendar
 import com.ynotlabs.cathopedia.model.MysterySet
 import com.ynotlabs.cathopedia.model.MysterySummary
 import com.ynotlabs.cathopedia.model.RosaryMeter
 import com.ynotlabs.cathopedia.model.RosarySessionState
+import com.ynotlabs.cathopedia.rosary.RosaryDesign
+import com.ynotlabs.cathopedia.rosary.RosaryLanguages
 import com.ynotlabs.cathopedia.rosary.mysterySetForDate
+import com.ynotlabs.cathopedia.ui.components.LocalRosaryDesign
 import com.ynotlabs.cathopedia.ui.theme.RosaryTheme
 import kotlinx.coroutines.launch
 
@@ -31,6 +37,13 @@ fun RosaryScreen(
     var showLanding by remember { mutableStateOf(true) }
     var resumeSession by remember { mutableStateOf<RosarySessionState?>(null) }
     var activeSession by remember { mutableStateOf<RosarySessionState?>(null) }
+    var showDesign by remember { mutableStateOf(false) }
+    var design by remember { mutableStateOf(RosaryDesign.decode(repository.getPreference(PreferenceKeys.ROSARY_DESIGN))) }
+    var languages by remember {
+        mutableStateOf(
+            RosaryLanguages.decode(repository.getPreference(PreferenceKeys.ROSARY_LANGUAGES), AppLanguages.contentCodes),
+        )
+    }
     val todayMysterySet = remember { mysterySetForDate(LiturgicalCalendar.today()) }
     var meter by remember {
         mutableStateOf(
@@ -53,7 +66,7 @@ fun RosaryScreen(
             resumeSession = sessionRepository.resumeInProgress()
             meter = sessionRepository.meter()
             localized = repository.resolveHubStrings(
-                RosaryStringKeys.landing + MysteryDialogStringKeys.all +
+                RosaryStringKeys.landing + MysteryDialogStringKeys.all + RosaryDesignStringKeys.all +
                     MysterySet.entries.map { "rosary.mystery.${it.tag}" },
                 language,
             )
@@ -71,8 +84,25 @@ fun RosaryScreen(
         }
     }
 
+    CompositionLocalProvider(LocalRosaryDesign provides design) {
     RosaryTheme {
-        if (showLanding) {
+        if (showDesign) {
+            RosaryDesignScreen(
+                strings = localized,
+                language = language,
+                design = design,
+                languages = languages,
+                onDesignChange = {
+                    design = it
+                    repository.setPreference(PreferenceKeys.ROSARY_DESIGN, it.encode())
+                },
+                onLanguagesChange = {
+                    languages = it
+                    repository.setPreference(PreferenceKeys.ROSARY_LANGUAGES, it.encode())
+                },
+                onBack = { showDesign = false },
+            )
+        } else if (showLanding) {
             RosaryLandingScreen(
                 strings = localized,
                 mysteriesBySet = mysteriesBySet,
@@ -85,6 +115,7 @@ fun RosaryScreen(
                     showLanding = false
                 },
                 onMysterySelected = ::startMysterySet,
+                onDesign = { showDesign = true },
                 onBack = onBack,
             )
         } else {
@@ -93,6 +124,7 @@ fun RosaryScreen(
                     repository = repository,
                     sessionRepository = sessionRepository,
                     language = language,
+                    languages = languages,
                     session = session,
                     carouselOnLeft = carouselOnLeft,
                     onClose = { showLanding = true },
@@ -103,5 +135,6 @@ fun RosaryScreen(
                 )
             }
         }
+    }
     }
 }
