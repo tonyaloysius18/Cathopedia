@@ -19,6 +19,21 @@ object RemotePictures {
     /** Cache folder (not backed up, and the system may clear it); set by the platform at launch. */
     var directory: String? = null
 
+    /**
+     * Pictures redrawn since they were first published. Their saved copy has another name, so a phone
+     * that kept the old picture downloads the new one. Raise the number when one changes again.
+     */
+    private val EDITIONS = mapOf(
+        "miracle_full_alatri" to 2,
+        "miracle_full_bagno_di_romagna" to 2,
+        "miracle_full_bettbrunn" to 2,
+        "miracle_full_cimballa" to 2,
+        "miracle_full_daroca" to 2,
+        "miracle_full_florence" to 2,
+    )
+
+    private fun cacheName(name: String): String = EDITIONS[name]?.let { "$name-$it.webp" } ?: "$name.webp"
+
     // The last few decoded pictures, so going back to a page does not flash the small version first.
     private const val KEEP = 8
     private val recent = LinkedHashMap<String, ImageBitmap>()
@@ -30,14 +45,14 @@ object RemotePictures {
     suspend fun load(name: String): ImageBitmap? {
         recent[name]?.let { return it }
         val image = withContext(Dispatchers.IO) {
-            val bytes = RemoteCache.fileBytes("$FOLDER$name.webp", directory, "$name.webp") ?: return@withContext null
+            val bytes = RemoteCache.fileBytes("$FOLDER$name.webp", directory, cacheName(name)) ?: return@withContext null
             try {
                 bytes.decodeToImageBitmap()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 // Not a picture (a login page on public Wi-Fi, for instance): forget it, so it is fetched again.
-                RemoteCache.delete(directory, "$name.webp")
+                RemoteCache.delete(directory, cacheName(name))
                 null
             }
         } ?: return null
