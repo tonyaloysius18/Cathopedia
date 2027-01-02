@@ -2,6 +2,7 @@ package com.ynotlabs.cathopedia.ui.screens.common
 
 import org.jetbrains.compose.resources.painterResource
 import com.ynotlabs.cathopedia.ui.rememberRemotePicture
+import com.ynotlabs.cathopedia.ui.components.FitTitleText
 import com.ynotlabs.cathopedia.ui.components.savedToast
 import com.ynotlabs.cathopedia.ui.components.LocalToast
 import com.ynotlabs.cathopedia.pilgrimage.PilgrimLink
@@ -540,9 +541,9 @@ private val HeroShade = Brush.verticalGradient(
     1f to Color.Black.copy(alpha = 0.92f),
 )
 
-// Miracle pictures often have a white altar cloth just where the title sits, so the shade starts
-// higher and is already dark behind the first line.
-private val MiracleHeroShade = Brush.verticalGradient(
+// For miracles and churches: a white altar cloth or a bright facade is often just where the title
+// sits, and their names can take four lines. The shade starts higher and is dark behind the first line.
+private val DeepHeroShade = Brush.verticalGradient(
     0f to Color.Black.copy(alpha = 0.38f),
     0.27f to Color.Transparent,
     0.50f to Color.Transparent,
@@ -615,7 +616,7 @@ private fun DetailHero(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        if (type == ContentType.MIRACLE) MiracleHeroShade else HeroShade,
+                        if (type == ContentType.MIRACLE || type == ContentType.CHURCH) DeepHeroShade else HeroShade,
                     ),
             )
         }
@@ -697,16 +698,7 @@ private fun DetailHero(
 
             Spacer(Modifier.height(10.dp))
 
-            Text(
-                text = data.name,
-                color = DetailHeroCream,
-                fontFamily = FontFamily.Serif,
-                fontSize = 37.sp,
-                lineHeight = 40.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            FitTitleText(text = data.name, color = DetailHeroCream)
 
             val heroMeta = when (type) {
                 ContentType.POPE -> papacyTimeline
