@@ -23,5 +23,7 @@ object PreferenceKeys {
 
     /** My Rosary: the beads the user chose, and the languages they pray in. */
     const val ROSARY_DESIGN = "rosary_design"
+    /** The design the user made themselves, kept while a ready-made one is in use. */
+    const val ROSARY_OWN_DESIGN = "rosary_own_design"
     const val ROSARY_LANGUAGES = "rosary_languages"
 }

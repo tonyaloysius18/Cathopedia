@@ -1,6 +1,8 @@
 package com.ynotlabs.cathopedia.rosary
 
 import com.ynotlabs.cathopedia.ui.centredFrame
+import com.ynotlabs.cathopedia.ui.screens.rosary.DesignPart
+import com.ynotlabs.cathopedia.ui.screens.rosary.partAt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -15,6 +17,18 @@ class RosaryDesignTest {
     }
 
     @Test
+    fun everyPartIsSavedUnderItsOwnName() {
+        listOf(
+            HailMaryBead.entries.map { it.tag },
+            OurFatherBead.entries.map { it.tag },
+            RosaryCrucifix.entries.map { it.tag },
+            RosaryMedal.entries.map { it.tag },
+            RosaryChain.entries.map { it.tag },
+        ).forEach { assertEquals(it.size, it.toSet().size) }
+        assertEquals(RosaryPreset.entries.size, RosaryPreset.entries.map { it.design }.toSet().size)
+    }
+
+    @Test
     fun nothingSavedOrUnknownPartsGiveTheOriginalBeads() {
         assertEquals(RosaryDesign(), RosaryDesign.decode(null))
         assertEquals(RosaryDesign(), RosaryDesign.decode(""))
@@ -22,6 +36,33 @@ class RosaryDesignTest {
             RosaryDesign(ourFather = OurFatherBead.RUBY),
             RosaryDesign.decode("diamond,ruby,blue_enamel"),
         )
+    }
+
+    @Test
+    fun anOwnDesignJoinsTheCarouselWithoutMovingTheOthers() {
+        val own = RosaryDesign(medal = RosaryMedal.BENEDICT)
+        val before = rosaryDesignPages(null)
+        val after = rosaryDesignPages(own)
+        assertEquals(RosaryPreset.entries.size, before.size)
+        assertEquals(before.size + 1, after.size)
+        assertEquals(RosaryDesignPage(own, null), after.first())
+        assertEquals(before.drop(1), after.subList(1, before.size))
+        assertEquals(before.first(), after.last())
+    }
+
+    @Test
+    fun aReadyMadeDesignInUseIsNotAnOwnOne() {
+        val own = RosaryDesign(medal = RosaryMedal.BENEDICT)
+        assertEquals(null, ownRosaryDesign(null, RosaryPreset.ROSE.design))
+        assertEquals(own, ownRosaryDesign(null, own))
+        assertEquals(own, ownRosaryDesign(own.encode(), RosaryPreset.ROSE.design))
+    }
+
+    @Test
+    fun tappingTheRosaryFindsThePart() {
+        rosaryPreviewLayout.forEach { assertEquals(it.kind, partAt(it.x, it.y).kind) }
+        // The middle of the loop.
+        assertEquals(DesignPart.CHAIN, partAt(0.5f, 0.325f))
     }
 
     @Test

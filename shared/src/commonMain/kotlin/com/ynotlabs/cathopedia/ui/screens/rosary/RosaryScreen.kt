@@ -19,6 +19,7 @@ import com.ynotlabs.cathopedia.model.RosaryMeter
 import com.ynotlabs.cathopedia.model.RosarySessionState
 import com.ynotlabs.cathopedia.rosary.RosaryDesign
 import com.ynotlabs.cathopedia.rosary.RosaryLanguages
+import com.ynotlabs.cathopedia.rosary.ownRosaryDesign
 import com.ynotlabs.cathopedia.rosary.mysterySetForDate
 import com.ynotlabs.cathopedia.ui.components.LocalRosaryDesign
 import com.ynotlabs.cathopedia.ui.theme.RosaryTheme
@@ -39,6 +40,9 @@ fun RosaryScreen(
     var activeSession by remember { mutableStateOf<RosarySessionState?>(null) }
     var showDesign by remember { mutableStateOf(false) }
     var design by remember { mutableStateOf(RosaryDesign.decode(repository.getPreference(PreferenceKeys.ROSARY_DESIGN))) }
+    var ownDesign by remember {
+        mutableStateOf(ownRosaryDesign(repository.getPreference(PreferenceKeys.ROSARY_OWN_DESIGN), design))
+    }
     var languages by remember {
         mutableStateOf(
             RosaryLanguages.decode(repository.getPreference(PreferenceKeys.ROSARY_LANGUAGES), AppLanguages.contentCodes),
@@ -91,9 +95,16 @@ fun RosaryScreen(
                 strings = localized,
                 language = language,
                 design = design,
+                ownDesign = ownDesign,
                 languages = languages,
                 onDesignChange = {
                     design = it
+                    repository.setPreference(PreferenceKeys.ROSARY_DESIGN, it.encode())
+                },
+                onOwnDesignChange = {
+                    ownDesign = it
+                    design = it
+                    repository.setPreference(PreferenceKeys.ROSARY_OWN_DESIGN, it.encode())
                     repository.setPreference(PreferenceKeys.ROSARY_DESIGN, it.encode())
                 },
                 onLanguagesChange = {

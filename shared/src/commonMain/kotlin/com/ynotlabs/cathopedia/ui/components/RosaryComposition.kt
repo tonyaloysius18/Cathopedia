@@ -74,7 +74,7 @@ fun RosaryComposition(
     links: List<Pair<Int, Int>> = fullRosaryLinks,
 ) {
     val colors = rosaryColors()
-    val chain = rosaryChainColor()
+    val chain = rosaryChainLook()
     BoxWithConstraints(modifier.aspectRatio(aspectRatio)) {
         val w = maxWidth
         val h = maxHeight
@@ -116,7 +116,7 @@ fun RosaryComposition(
 /** The pendant up to the medal, round the five decades, and back to the medal. */
 private val fullRosaryLinks: List<Pair<Int, Int>> = (0 until 61).map { it to it + 1 } + (61 to 6)
 
-private fun DrawScope.drawCord(beads: List<RosaryBead>, links: List<Pair<Int, Int>>, color: Color) {
+private fun DrawScope.drawCord(beads: List<RosaryBead>, links: List<Pair<Int, Int>>, chain: ChainLook) {
     if (beads.isEmpty()) return
     fun point(index: Int): Offset? = beads.firstOrNull { it.index == index }?.let {
         Offset(it.x * size.width, it.y * size.height)
@@ -125,7 +125,8 @@ private fun DrawScope.drawCord(beads: List<RosaryBead>, links: List<Pair<Int, In
     fun link(from: Int, to: Int) {
         val start = point(from) ?: return
         val end = point(to) ?: return
-        drawRosaryChain(start, end, color)
+        // Finer in the small pictures.
+        drawRosaryChain(start, end, chain, (size.width * 0.03f).toDp().coerceIn(1.8.dp, 5.5.dp))
     }
     links.forEach { (from, to) -> link(from, to) }
 }
